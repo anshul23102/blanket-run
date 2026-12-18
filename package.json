@@ -1,0 +1,23 @@
+{
+  "name": "blanket-run",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "core",
+    "api",
+    "intake",
+    "web",
+    "infra"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "clean-shelters": "tsx scripts/clean-shelters.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "csv-parse": "^7.0.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
