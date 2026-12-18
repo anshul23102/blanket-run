@@ -1,0 +1,12 @@
+[
+ {"id":"K01","name":"AIIMS subway (Aurobindo Marg)","lat":28.5675,"lon":77.2088,"approxPeople":40,"label":"Demo cluster"},
+ {"id":"K02","name":"Safdarjung Hospital gate (Ring Road side)","lat":28.5700,"lon":77.2040,"approxPeople":35,"label":"Demo cluster"},
+ {"id":"K03","name":"Jama Masjid steps","lat":28.6507,"lon":77.2334,"approxPeople":60,"label":"Demo cluster"},
+ {"id":"K04","name":"Kashmere Gate ISBT","lat":28.6676,"lon":77.2283,"approxPeople":45,"label":"Demo cluster"},
+ {"id":"K05","name":"Nizamuddin Dargah lane","lat":28.5913,"lon":77.2418,"approxPeople":50,"label":"Demo cluster"},
+ {"id":"K06","name":"Sarai Kale Khan flyover","lat":28.5885,"lon":77.2580,"approxPeople":30,"label":"Demo cluster"},
+ {"id":"K07","name":"New Delhi station, Paharganj side","lat":28.6430,"lon":77.2190,"approxPeople":40,"label":"Demo cluster"},
+ {"id":"K08","name":"Yamuna Pushta","lat":28.6605,"lon":77.2450,"approxPeople":70,"label":"Demo cluster"},
+ {"id":"K09","name":"Hanuman Mandir, Connaught Place","lat":28.6292,"lon":77.2135,"approxPeople":35,"label":"Demo cluster"},
+ {"id":"K10","name":"Old Delhi railway station","lat":28.6610,"lon":77.2270,"approxPeople":45,"label":"Demo cluster"}
+]

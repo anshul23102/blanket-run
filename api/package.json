@@ -1,0 +1,1 @@
+{"name":"@br/api","version":"0.1.0","type":"module","dependencies":{"@aws-lambda-powertools/logger":"^2.37.0","@aws-sdk/client-dynamodb":"^3.1193.0","@aws-sdk/client-scheduler":"^3.1193.0","@aws-sdk/credential-provider-node":"^3.973.2","@aws-sdk/lib-dynamodb":"^3.1193.0","@aws-sdk/util-dynamodb":"^3.996.11","@smithy/signature-v4":"^5.7.6","zod":"^4.6.7"}}

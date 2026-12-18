@@ -1,0 +1,16 @@
+{
+  "latitude": 28.625,
+  "longitude": 77.25,
+  "generationtime_ms": 0.05,
+  "utc_offset_seconds": 19800,
+  "timezone": "Asia/Kolkata",
+  "timezone_abbreviation": "GMT+5:30",
+  "elevation": 216.0,
+  "daily_units": { "time": "iso8601", "temperature_2m_min": "°C", "precipitation_sum": "mm", "weather_code": "wmo code" },
+  "daily": {
+    "time": ["2026-12-18", "2026-12-19"],
+    "temperature_2m_min": [7.4, 6.0],
+    "precipitation_sum": [0.0, 0.0],
+    "weather_code": [3, 2]
+  }
+}

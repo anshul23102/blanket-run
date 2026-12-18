@@ -4,3 +4,7 @@ cdk.out/
 .env*
 dynamodb-local/
 coverage/
+web/dist/
+dist/
+.DS_Store
+*.log

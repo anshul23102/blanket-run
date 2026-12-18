@@ -1,0 +1,103 @@
+import sheltersJson from '../../data/shelters.json';
+import pointsJson from '../../data/collection-points.json';
+import clustersJson from '../../data/clusters.json';
+import type { Cluster, CollectionPoint, Shelter, SpotKind } from './types';
+
+export const SHELTERS = sheltersJson as Shelter[];
+export const POINTS = pointsJson as CollectionPoint[];
+
+/**
+ * Demo street clusters (design 9b), shared with the replay in data/clusters.json.
+ * Landmark + approximate head count only; labelled "Demo cluster" in the UI.
+ */
+const CLUSTER_HI: Record<string, string> = {
+  K01: 'एम्स सबवे (अरबिंदो मार्ग)',
+  K02: 'सफ़दरजंग अस्पताल गेट (रिंग रोड)',
+  K03: 'जामा मस्जिद की सीढ़ियाँ',
+  K04: 'कश्मीरी गेट ISBT',
+  K05: 'निज़ामुद्दीन दरगाह की गली',
+  K06: 'सराय काले खाँ फ़्लाईओवर',
+  K07: 'नई दिल्ली स्टेशन, पहाड़गंज साइड',
+  K08: 'यमुना पुश्ता',
+  K09: 'हनुमान मंदिर, कनॉट प्लेस',
+  K10: 'पुरानी दिल्ली रेलवे स्टेशन',
+};
+export const CLUSTERS: Cluster[] = (clustersJson as Omit<Cluster, 'nameHi'>[]).map((c) => ({
+  id: c.id, name: c.name, nameHi: CLUSTER_HI[c.id] ?? c.name, lat: c.lat, lon: c.lon, approxPeople: c.approxPeople,
+}));
+
+const shelterById = new Map(SHELTERS.map((s) => [s.id, s]));
+const clusterById = new Map(CLUSTERS.map((c) => [c.id, c]));
+const pointById = new Map(POINTS.map((p) => [p.id, p]));
+
+/** Clusters as shelter-shaped records so core's rankRuns can route to them unchanged. */
+export function clusterAsShelter(c: Cluster): Shelter {
+  return { id: c.id, name: c.name, district: 'Street cluster', purpose: 'other', capacity: c.approxPeople, lat: c.lat, lon: c.lon, locationKnown: true };
+}
+
+export const SPOTS = new Map<string, Shelter>([...SHELTERS.map((s) => [s.id, s] as const), ...CLUSTERS.map((c) => [c.id, clusterAsShelter(c)] as const)]);
+
+export interface SpotInfo {
+  id: string;
+  kind: SpotKind;
+  name: string;
+  nameHi?: string;
+  district: string;
+  lat: number | null;
+  lon: number | null;
+  locationKnown: boolean;
+  approxPeople?: number;
+  capacity?: number;
+  purpose?: Shelter['purpose'];
+}
+
+export function spot(id: string): SpotInfo {
+  const c = clusterById.get(id);
+  if (c) return { id, kind: 'cluster', name: c.name, nameHi: c.nameHi, district: 'Street cluster', lat: c.lat, lon: c.lon, locationKnown: true, approxPeople: c.approxPeople };
+  const s = shelterById.get(id);
+  if (s) return { id, kind: 'shelter', name: s.name, district: s.district, lat: s.lat, lon: s.lon, locationKnown: s.locationKnown, capacity: s.capacity, purpose: s.purpose };
+  return { id, kind: 'shelter', name: id, district: '', lat: null, lon: null, locationKnown: false };
+}
+
+/** "Demo collection point: Gurudwara Bangla Sahib" → "Gurudwara Bangla Sahib" (the demo label is shown separately). */
+export function pointName(id: string): string {
+  const p = pointById.get(id);
+  return p ? p.name.replace(/^Demo collection point:\s*/, '') : id;
+}
+
+export function pointOf(id: string): CollectionPoint | undefined {
+  return pointById.get(id);
+}
+
+/**
+ * Short anonymous code for a shelter's token card, e.g. S002 → "BR-4K7".
+ * Deterministic, no personal data; 3 chars of an unambiguous alphabet.
+ */
+const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+export function tokenCode(shelterId: string): string {
+  let h = 2166136261;
+  for (const ch of shelterId) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  let s = '';
+  for (let i = 0; i < 3; i++) {
+    s += ALPHABET[h % ALPHABET.length];
+    h = Math.floor(h / ALPHABET.length);
+  }
+  return `BR-${s}`;
+}
+
+export function shelterByToken(code: string): Shelter | undefined {
+  const norm = code.trim().toUpperCase();
+  return SHELTERS.find((s) => tokenCode(s.id) === norm);
+}
+
+/**
+ * DUSIB's last reported occupancy. There is no live feed yet, so these are
+ * demo values derived from capacity and labelled "Demo" wherever shown.
+ */
+export function officialOccupancy(shelterId: string): { count: number; reported: string } | null {
+  const s = shelterById.get(shelterId);
+  if (!s) return null;
+  let h = 7;
+  for (const ch of s.id) h = (h * 31 + ch.charCodeAt(0)) % 997;
+  return { count: Math.max(10, Math.round(s.capacity * (0.8 + (h % 40) / 100))), reported: '2026-12-18' };
+}
