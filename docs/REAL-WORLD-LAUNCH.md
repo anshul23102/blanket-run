@@ -2,6 +2,8 @@
 
 Written 19 Dec 2026 by a solo student builder. Question: **"What do we need to run this in Delhi tomorrow, and what would break?"** Sources and raw findings: [research/15-launch-research.md](research/15-launch-research.md) (tags there: `[read]`, `[summary]`, `[secondary]`, `[inference]`, `[unverified]`). Earlier research: [research/](research/README.md).
 
+**Update, evening of 19 Dec 2026.** Since this plan was first written the app gained: an opt-in alert bell (no push to a closed app), Help near you, helplines on every run, a board "What to do first" strip with filters and a counts-only WhatsApp status text, shorter caretaker and volunteer flows with undo, a delivery slip and a how-to-ask poster, an offline shell, and a Telegram demo reply for unlinked chats. 996 unit and integration tests pass (1 skipped) and 56 end-to-end checks pass. Alarm forwarding to an operator Telegram chat is **written in CDK but not deployed**. Rows below are updated where they changed; nothing was used by a real NGO.
+
 Conventions: **[estimate]** is my number, not a quote. **[unverified]** means I could not confirm it. Exchange rate assumed INR 90 per USD for budget lines. Nothing in this document has been tested with real users.
 
 ---
@@ -10,7 +12,7 @@ Conventions: **[estimate]** is my number, not a quote. **[unverified]** means I 
 
 **What can run tomorrow, exactly.** With one friendly NGO and one to three shelter caretakers, the web app at the Amplify URL can run as a **shadow tool beside the NGO's existing WhatsApp group**, not instead of it. The author creates the accounts by hand (coordinator, three caretakers, up to about 20 volunteers; `docs/ADMIN-ONBOARDING.md`), sets the Telegram token and webhook, seeds the shelters, and the NGO coordinator enters **real stock** from their collection points. Caretakers update **counts only** (blankets short, people tonight, women/children flags). Volunteers claim runs; the database stops two people taking the same blanket; every screen has `tel:` buttons for 112, 14461 and the other helplines. Printed token cards and QR posters work today. At this size the account limits (Lambda concurrency 10, throttles) are **not** the problem: about 30 users polling every 20 s is roughly 1.5 requests a second. The coordinator keeps the WhatsApp group as the fallback and phones the shelter if the app and the shelter disagree.
 
-**What cannot run tomorrow, and what would break.** No Indian phone number, missed-call line, SMS or WhatsApp (each needs the NGO's registration papers and 2 to 4 weeks). No voice notes in (Transcribe blocked on this account). Nothing is in Mumbai: the app is in Sydney and caretaker text goes to Bedrock in us-east-1, so we cannot say "your data stays in India". No one owns support at 2 AM except the author, who is a student with an exam calendar. DUSIB has not been asked, and the shelter caretakers work for a Shelter Management Agency (SMA) that has not said yes. The copy has not been read by a native Hindi speaker. There is no privacy notice, no named grievance contact, no alert that reaches a phone. The first cold night will find the next five problems; this plan is how to find them with a safety net underneath.
+**What cannot run tomorrow, and what would break.** No Indian phone number, missed-call line, SMS or WhatsApp (each needs the NGO's registration papers and 2 to 4 weeks). No voice notes in (Transcribe blocked on this account). Nothing is in Mumbai: the app is in Sydney and caretaker text goes to Bedrock in us-east-1, so we cannot say "your data stays in India". No one owns support at 2 AM except the author, who is a student with an exam calendar. DUSIB has not been asked, and the shelter caretakers work for a Shelter Management Agency (SMA) that has not said yes. The copy has not been read by a native Hindi speaker. There is no privacy notice and no named grievance contact. The app's alert bell works only while the app is open (no push to a closed app), and the alarm forwarder that would send a failure to the author's phone is written but not deployed. The first cold night will find the next five problems; this plan is how to find them with a safety net underneath.
 
 **What this app is not.** It does not rescue anyone, run a shelter or replace 112. It moves blankets. It is harmful if it becomes a map of where homeless people sleep (section 11).
 
@@ -22,9 +24,9 @@ Conventions: **[estimate]** is my number, not a quote. **[unverified]** means I 
 
 | # | Item | Why it blocks | Owner | Time to fix | Workaround |
 |---|---|---|---|---|---|
-| 1 | **Telegram bot not live**: token in SSM is the placeholder, webhook not set (`DEPLOYED.md`) | Caretakers cannot send a need by chat (P) | Author | 30 min | App-only for caretakers until done |
+| 1 | **Telegram bot may not be live**: at deploy the SSM token was the placeholder and the webhook was not set (`DEPLOYED.md`); owner to confirm current state. The unlinked-chat demo reply also needs the intake Lambda redeployed | Caretakers cannot send a need by chat (P) | Author | 30 min (steps in `docs/TELEGRAM-DEMO.md`) | App-only for caretakers until done |
 | 2 | **No coordinator account yet**; all passwords admin-reset (SES sandbox, no emailed codes) | Nobody can sign in; a forgotten password at 11 PM needs the author (P) | Author | 1 hour + a reset runbook | Print a one-page reset procedure; give the NGO coordinator a second admin-level contact in the NGO only after training |
-| 3 | **No alert reaches a person**: `budgetEmail` unset, so the $20 budget and the DLQ alarm email are skipped; no uptime check (P) | A failed redirect or expiry is silent at night | Author | 2-3 hours | Set `budgetEmail`; add a Lambda that forwards alarm to Telegram (free); free external uptime ping; the coordinator phones the author at set check-in times |
+| 3 | **No alert reaches a person (today)**: `budgetEmail` unset, so the $20 budget and the DLQ alarm email are skipped; no uptime check. A forwarder to an operator Telegram chat for the DLQ alarm, four Lambda error alarms and the budget is **written in CDK, not deployed**, and needs two SSM parameters (`docs/ADMIN-ONBOARDING.md` section 4) (P) | A failed redirect or expiry is silent at night | Author | 1 hour (create parameters, `cdk deploy`, raise a test alarm) | Set `budgetEmail`; free external uptime ping; the coordinator phones the author at set check-in times |
 | 4 | **Nobody at DUSIB or the SMA has agreed** (P) | Caretakers are SMA employees; confirming receipt in our app is outside their job description | Author + NGO lead | 1-2 weeks for an answer | Start with one shelter whose SMA the NGO already works with; NGO supplies blankets via the DUSIB donation SOP and its slip, app is the NGO's internal tool |
 | 5 | **No privacy notice, consent text, retention rule, grievance contact** (P) | We store volunteer and caretaker phone/email/name; DPDP duties start about 13 May 2027 and the right behaviour starts now | Author + NGO | 2-3 days drafting; CA/lawyer read 1 week | Collect the minimum; show a Hindi/English notice at first sign-in; name the NGO coordinator as grievance contact |
 | 6 | **Hindi and English not read by a native speaker; token cards and posters not proofed** (P) | A wrong word on a printed card cannot be fixed on the night | Author + NGO volunteer | 1 day | Print only 50 cards first |
@@ -243,7 +245,7 @@ All commands below are **to run later** after the owner approves; nothing was ru
 - Set the Telegram token and webhook (`DEPLOYED.md` "Still to do").
 - `aws cognito-idp admin-create-user` for the coordinator, three caretakers and about 20 volunteers (`ADMIN-ONBOARDING.md`).
 - Set CDK context `budgetEmail` so the $20 budget and DLQ alarm email exist; redeploy.
-- Add a small Lambda subscribed to the alerts SNS topic that forwards to the author's Telegram chat (free). Alerts to a phone by **SMS are not an option** without DLT; do not rely on AWS SNS SMS to India [unverified; confirm in the SNS India docs].
+- Deploy the alarm forwarder that is already written (SNS topic to the author's Telegram chat, free): create `/blanket-run/operator-bot-token` and `/blanket-run/operator-chat-id`, redeploy, raise a test alarm. Alerts to a phone by **SMS are not an option** without DLT; do not rely on AWS SNS SMS to India [unverified; confirm in the SNS India docs].
 - Add a free external uptime check to the Amplify URL and the API `/health` route.
 - Take a table export before each night: `aws dynamodb export-table-to-point-in-time` or a scan to S3 (costs only storage), plus PITR (already on).
 
@@ -261,7 +263,7 @@ Why: the data-residency promise; Transcribe; SES; larger default quotas; not dep
 ### 7.3 Backups, monitoring, on-call
 
 - **PITR:** on (CDK). Set `RecoveryPeriodInDays` explicitly (1-35; price does not change with the window, [AWS](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html)). Test one restore into a throwaway table before the season; time it.
-- **Alarms (add):** API 5xx rate; Lambda errors and throttles; DynamoDB throttled requests; DLQ depth (exists); claim-conflict rate; "no board update in 30 minutes" on nights flagged active; Amplify/API ping failing. Route to SNS -> Lambda -> Telegram, and email.
+- **Alarms (DLQ depth and four Lambda error alarms exist in code; forwarding is not deployed). Still to add:** API 5xx rate; Lambda errors and throttles; DynamoDB throttled requests; DLQ depth (exists); claim-conflict rate; "no board update in 30 minutes" on nights flagged active; Amplify/API ping failing. Route to SNS -> Lambda -> Telegram, and email.
 - **Budget:** $20 budget exists when `budgetEmail` is set; add an anomaly alert at a lower threshold for a student account.
 - **Logs:** CloudWatch retention is 2 weeks (CDK); keep it, and ensure logs hold no phone numbers or free text.
 
@@ -291,7 +293,7 @@ Pass conditions are in research/09 section 4: zero oversell, zero duplicate clai
 
 ### 7.6 Dependencies and cost guardrails
 
-- `npm audit`, `npm outdated`; pin and update before each season; rerun the 592 tests and CI.
+- `npm audit`, `npm outdated`; pin and update before each season; rerun the full test suite (996 passed, 1 skipped on 19 Dec 2026; 56 end-to-end checks passed) and CI.
 - Budget alarm, alert on Bedrock invocations per day, API throttles on (stage 300/600), claim route 100/300 (Wave 1A).
 - Free-tier caveat: research/03 says new accounts get up to USD 200 credits over 6 months; confirm what ends when the plan or credits end [unverified for this account].
 
@@ -428,7 +430,7 @@ Evidence so far: nobody has used it outside the demo. The numbers on need, cost 
 
 1. **Talk to the NGO lead for 45 minutes.** Use the research/06 questions. Confirm: pilot district and 1-3 shelters, who their SMA is, who is the coordinator, and whether they already have a WhatsApp Business number, an IVR line and their 12A/80G papers. Get a yes in writing (email is enough).
 2. **Finish the three deploy gaps:** Telegram token and webhook; first coordinator account; `budgetEmail` set and redeployed. (Section 7.1.) About half a day.
-3. **Make alerts reach your phone:** SNS to a small Lambda to your Telegram; an external uptime ping. Test by breaking something on purpose.
+3. **Make alerts reach your phone:** deploy the written SNS-to-Telegram forwarder; add an external uptime ping. Test by breaking something on purpose. (Separately, volunteers' in-app alerts do not reach a closed app: tell them to keep the app open or in the background on a night run.)
 4. **Write and test the password-reset runbook** with the NGO coordinator on a spare account.
 5. **Email DUSIB Director (Night Shelter)** at dirnds.dusib@gmail.com and dusibnightshelter@gmail.com and phone 011-23378789: who you are, counts only, how you will use the donation slip, and ask the questions in the final section. Then phone 14461 once, in daytime, to see whether it works.
 6. **Draft the bilingual notice and retention table** (5.2-5.3); give it to the NGO's CA or a lawyer friend; name the grievance contact.
@@ -459,7 +461,7 @@ Evidence so far: nobody has used it outside the demo. The numbers on need, cost 
 ## Five lines for README and SUBMISSION (paste, do not edit those files from here)
 
 1. **Launch status:** one friendly NGO plus one to three shelters could run Blanket Run tomorrow as a shadow tool beside WhatsApp; it has not been used outside the demo.
-2. **Not live:** Indian phone number, missed-call IVR, SMS, WhatsApp, USSD and Hindi voice-in; each needs the NGO's registration papers and 2-4 weeks (see docs/REAL-WORLD-LAUNCH.md).
+2. **Not live:** Indian phone number, missed-call IVR, SMS, WhatsApp, USSD, Hindi voice-in, and push alerts to a closed app; the first five need the NGO's registration papers and 2-4 weeks (see docs/REAL-WORLD-LAUNCH.md).
 3. **Data:** counts only, no names, faces or ID; nothing is shared with enforcement; the app runs in Sydney (not Mumbai) and caretaker text goes to Bedrock in us-east-1, so we do not claim India-only data.
 4. **Plan:** a 4-week single-NGO pilot with metrics, a harm log, go/no-go criteria, a 30-60-90 roadmap and an INR budget (docs/REAL-WORLD-LAUNCH.md; sources in docs/research/15-launch-research.md).
 5. **It does not replace** rescue vans, shelters or 112; it moves blankets to the shelter that is out tonight.

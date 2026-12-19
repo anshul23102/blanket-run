@@ -1,6 +1,6 @@
 # Research behind Blanket Run
 
-Written 18-19 Dec 2026, before and during the build. Every fact carries a source link; claims marked `[inference]` or `[design inference]` are our own reasoning. These files were written **before deployment**: where they say Mumbai (ap-south-1) or Amazon Transcribe for voice-in, the deployed system differs (Sydney, ap-southeast-2; Transcribe blocked by an account-level policy). See the main README "Known limits".
+Written 18-19 Dec 2026, before and during the build; files 12-16 were written on 19 Dec while the final screens were added, so they can describe a state of the app that has since changed (for example, 16 notes there was no speech output on the web app; a Hindi Listen button has since been added). Every fact carries a source link; claims marked `[inference]` or `[design inference]` are our own reasoning. These files were written **before deployment**: where they say Mumbai (ap-south-1) or Amazon Transcribe for voice-in, the deployed system differs (Sydney, ap-southeast-2; Transcribe blocked by an account-level policy). See the main README "Known limits".
 
 | File | What it is |
 |---|---|
@@ -15,6 +15,11 @@ Written 18-19 Dec 2026, before and during the build. Every fact carries a source
 | 09-scale-security.md | Scale, concurrency and security review before deploy |
 | 10-analytics-data.md | Metrics, data flow and reporting |
 | 11-ground-reality-deep.md | One night, one shelter: deeper ground facts |
+| 12-audit-hackathon.md | An independent read of the hackathon rules and the app from a judge's view, 19 Dec 2026 |
+| 13-nearby-data.md | The offline nearby-help data layer (hospitals, police, free food, shelters) behind Help near you |
+| 14-ux-copy-audit.md | UX and copy audit of the screens, with a copy-lint result (its own count of violations; re-run the lint for the current number) |
+| 15-launch-research.md | Sources and raw findings behind `docs/REAL-WORLD-LAUNCH.md` (DUSIB and NGO process, SMS/WhatsApp onboarding, DPDP, account move) |
+| 16-gaps-and-wins.md | What still separated the app from real use, and the ranked changes that led to the last 24 hours of work; includes a "do not build" list and an unverified list |
 | data/dusib_map_markers.csv | All 1,233 markers parsed from DUSIB's public night-shelter map |
 | data/dusib_shelters_only.csv | The 237 shelters from that map (name, type, purpose, district, capacity, coordinates) |
 | data/dusib_shelters_live_2026-12-19.csv | Shelter list from DUSIB's live pages, with coordinate source and recent nightly counts |

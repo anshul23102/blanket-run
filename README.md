@@ -5,26 +5,50 @@
 Built solo by TeamBreezy for AWS Winter Hacks (WeMakeDevs × AWS), 17–20 Dec 2026.
 
 **Live app (no sign-in): <https://main.d380llrm3jsq1m.amplifyapp.com>** (opens in Hindi; tap **Try the demo**)
-**Telegram bot: <https://t.me/BlanketRunDelhi_bot>** (`@BlanketRunDelhi_bot`)
+**Telegram bot: <https://t.me/BlanketRunDelhi_bot>** (`@BlanketRunDelhi_bot`). The bot code is deployed, but it answers only once the owner has set the bot token and webhook (`docs/TELEGRAM-DEMO.md`). `[OWNER: confirm it answers, or delete this line]`
 [Demo video (under 3:00): VIDEO_URL] · [Builder Center post: BLOG_URL] · [Repo: REPO_URL]
 
-> Every statistic links to its source. Anything not yet measured or checked is marked `[TO VERIFY]`. See [What's real vs simulated](#whats-real-vs-simulated) and [Known limits](#known-limits).
+`[OWNER-ONLY items, including these placeholders: see the owner checklist in docs/SUBMISSION.md. Delete this line before submitting.]`
+
+> Every statistic links to its source. What is simulated is labelled in the app and listed in [What's real vs simulated](#whats-real-vs-simulated); what is not measured or not possible is in [Known limits](#known-limits).
 
 ---
 
-## In 20 seconds
+## Who, the moment, the number
 
-**Who it is for.** Rukhsana, a coordinator at a small Delhi NGO (a composite; the night is real). It is 9 PM on a cold-wave night. She has **40 volunteers** in a WhatsApp group, about **300 blankets** in three places, and **12 shelters** calling. She is working out who is out *tonight* from phone calls and memory.
+**Who.** Rukhsana, a coordinator at a small Delhi NGO (a composite; the night is real).
 
-**What it does.** Shelter needs are ranked by tonight's cold, by what is still missing, and by who is there (women, children, elderly). A volunteer claims a run, and the database makes sure two volunteers cannot take the same blanket. If a shelter's need is met while a volunteer is driving, the volunteer's phone sends them to the next-highest need. A shelter caretaker can also ask through a Telegram bot, in Hindi or Hinglish. Counts only: no names, faces or ID. Beyond blankets, a shelter can ask for 17 winter-survival items in four groups (warmth, food and drink, hygiene and health, children): see [`docs/ITEMS.md`](docs/ITEMS.md).
+**The moment.** 9 PM on 15 January 2026. Safdarjung has recorded **2.9°C**, the coldest night of the month ([IMD](https://mausam.imd.gov.in/newdelhi/archive/2026-02-03/press_release_en.pdf)). She has **40 volunteers** in a WhatsApp group, about **300 blankets** in three places, and **12 shelters** calling. She is working out who is out *tonight* from phone calls and memory.
 
-**Proof that claims cannot overbook** (50 volunteers, 10 blankets, run against the deployed AWS database in Sydney, `scripts/race-aws.ts`):
+**The number.** 50 volunteers tap Claim at once on 10 blankets, against the deployed AWS database in Sydney (`scripts/race-aws.ts`). Exactly 10 win:
 
 ```text
 race on AWS (ap-southeast-2): 50 attempts, 10 won, stock 0, need remaining 90, 2972 ms
 ```
 
-**Try it:** open the live link, tap **Try the demo / डेमो देखें**. No sign-in; every simulated item is labelled. **592 automated tests pass** (1 live-AI test is skipped because it needs credentials).
+**Try it in 2 minutes:** open the live link, tap **Try the demo**, then follow the [steps below](#try-it-in-2-minutes). No sign-in; every simulated item is labelled. **996 automated tests pass, 1 skipped** (73 test files; the skipped one is the live-AI test, which needs credentials), and **56 end-to-end browser checks pass** at phone and laptop sizes.
+
+## What it does
+
+Shelter needs are ranked by tonight's cold, by what is still missing, and by who is there (women, children, elderly). A volunteer claims a run, and the database makes sure two volunteers cannot take the same blanket. If a shelter's need is met while a volunteer is driving, the volunteer's phone sends them to the next-highest need. A shelter caretaker can also ask through a Telegram bot, in Hindi or Hinglish (once the owner has set the bot token and webhook). Counts only: no names, faces or ID. Beyond blankets, a shelter can ask for 17 winter-survival items in four groups (warmth, food and drink, hygiene and health, children): see [`docs/ITEMS.md`](docs/ITEMS.md).
+
+### What changed in the last 24 hours (19 Dec 2026)
+
+Everything below is in the code and was checked in the repo; none of it has been used by a real NGO.
+
+- **Alerts, honestly.** A bell in the header opens an alert centre. Notifications are opt-in (asked only from a tap), carry no personal details, and are shown only while the app is open or in the background on the phone: **there is no server push, so nothing arrives when the app is closed**. On iPhone, system notifications need the app added to the Home Screen; the app says so.
+- **Help near you.** On the Help screen, hospitals, police stations and DUSIB shelters with space, nearest first, with call, navigate and SMS buttons. Police stations always carry an "unverified" tag, and a hospital does unless its emergency care is confirmed; shelter bed counts say how old they are. The phone's location stays on the phone. Works offline from bundled lists.
+- **Helplines on every run.** The volunteer's run card always shows 112, 102, 1091, 181 and 1098 as one-tap `tel:` links. Numbers not confirmed against a government page carry an "unverified" tag.
+- **One temperature.** Every screen shows a temperature through one function, with its source and age; demo and replay values are labelled **Simulated / Demo**.
+- **Board.** A "What to do first" strip (worked out by code from the priority score, the clock and stock counts, not by a model), district and item filters, and a "tonight's status" text for the WhatsApp group (counts and district names only; you read it, then copy or open WhatsApp).
+- **Faster for caretakers and volunteers.** Shelter: one-tap bundles, then a read-back ("Send it?"), "Yes, send", and a 6-second Cancel window. Volunteer: Take, Picked up, Delivered with a 6-second undo and a hold meter (45 minutes). A night-safety line, a low-battery mode, and a Hindi **Listen** button that appears only when the phone has a Hindi voice.
+- **"I can't make it".** Hides the run **on this phone only**. There is no release endpoint, so the 45-minute hold still ends by itself on the server and the items return to stock then.
+- **Paper.** A delivery slip (not an official DUSIB form: its fields follow the idea of the donation procedure and were not confirmed) and an A4 "how to ask for a blanket" poster.
+- **When someone is turned away.** "ID refused" and "needs rescue tonight" cards on the Help screen prefill a call script (no personal data); the app does not send anyone.
+- **Offline and install.** The app shell, shelter list and helpline numbers are cached for offline use; an install hint appears on Android and iPhone.
+- **Telegram demo reply.** A chat that is not linked to a shelter gets a labelled demo card and the message "nothing was saved". It writes no need, session or link. Needs the intake Lambda redeployed (owner).
+- **Alarm forwarding (written, not deployed).** CDK code forwards the dead-letter-queue alarm, four Lambda error alarms and the budget alert to an operator Telegram chat. It is **not deployed** and needs two SSM parameters created by hand ([docs/ADMIN-ONBOARDING.md](docs/ADMIN-ONBOARDING.md), section 4).
+- **Accessibility audit** with fixes: [docs/A11Y-AUDIT.md](docs/A11Y-AUDIT.md). End-to-end report: [docs/E2E-REPORT.md](docs/E2E-REPORT.md).
 
 ### Why each AWS service
 
@@ -41,10 +65,10 @@ Everything runs in **Asia Pacific (Sydney), ap-southeast-2**, except the Bedrock
 | **Amazon EventBridge Scheduler** | Releases a claim after 45 minutes; hourly cold check; official-feed sync | Schedules fire on the minute; DynamoDB TTL can lag. |
 | **Amazon Bedrock** (Amazon Nova Lite, `us-east-1`) | Reads a caretaker's message into fixed fields: item counts and flags | Forced tool use plus code checks. It reads; it never ranks. |
 | **Amazon Polly** (Hindi) | Speaks the confirmation back in Hindi | For caretakers who prefer listening to reading. |
-| **Amazon S3** | Voice and analytics buckets with lifecycle rules | Deletes old objects automatically. |
+| **Amazon S3** | A voice bucket (objects expire after 7 days) and an analytics archive of nightly counts-only summaries (versioned, Object Lock) | Private buckets; the voice bucket deletes itself on a schedule. |
 | **AWS Amplify Hosting** | Serves the web app | HTTPS and a CDN. |
-| **AWS Systems Manager Parameter Store** | Token-card key, chat-id pepper, Telegram secrets | SecureString, kept out of the code. |
-| **Amazon SQS** (dead-letter queue) + **CloudWatch** | Catches failed stream and scheduler events | A failed redirect or expiry is visible, not silent. |
+| **AWS Systems Manager Parameter Store** | Token-card key, chat-id pepper, Telegram secrets, and (once set up) the operator alert bot token and chat id (SecureStrings created by hand; the stack only grants read access) | Kept out of the code. |
+| **Amazon SQS** (dead-letter queue) + **CloudWatch** | Catches failed stream and scheduler events; an alarm watches the queue depth | A failed redirect or expiry is visible, not silent. Today the alarm reaches a person only if a budget/alert email was configured at deploy. A forwarder to an operator Telegram chat is written in CDK but **not deployed** (needs two SSM parameters). |
 | **AWS CDK** (TypeScript) | The whole stack as code | Same language as the app. |
 
 ---
@@ -66,35 +90,33 @@ Blanket Run is the **supply layer**. It doesn't run shelters or rescue. It point
 
 ## Try it in 2 minutes
 
-1. Open **<https://main.d380llrm3jsq1m.amplifyapp.com>** on a laptop and a phone. It opens in Hindi; switch language in the app if you prefer.
-2. Tap **Try the demo / डेमो देखें**. Demo mode loads simulated needs on the real DUSIB shelters, and every simulated item is labelled. No sign-in.
-3. On the laptop pick **Coordinator**: needs ranked by tonight's cold, live stock, and who is carrying what.
-4. On the phone pick **Volunteer**: claim the top run, then mark it picked up.
-5. On the laptop, open that shelter as **Shelter** and lower its need. The phone gets a "plan changed" card with the next-highest need. `[TO VERIFY]` exact button labels on each screen.
-6. Open **Replay** to watch 15 Jan 2026 played back on the real shelters.
-7. On Telegram open [@BlanketRunDelhi_bot](https://t.me/BlanketRunDelhi_bot) and type `30 kambal chahiye, 8 bachche hain`. The bot reads it back as a confirm card; tap to confirm. Telegram needs a chat link made with a token card from the app first. `[TO VERIFY]` the first-time linking steps for a new tester.
+1. Open **<https://main.d380llrm3jsq1m.amplifyapp.com>** on a laptop and, if you can, a phone. It opens in Hindi; the language button switches to English.
+2. Tap **Try the demo / डेमो देखें**. Demo mode loads simulated needs on the real DUSIB shelters, and every simulated item is labelled "Demo data". No sign-in. You land on the coordinator board, **Tonight's board**: needs ranked by tonight's cold, stock, and who is on the road.
+3. Go back to the home screen and pick **Volunteer**. Tap **Take this run**, then **Picked up**. (This is the claim that the database makes impossible to double-book.)
+4. In a second window, pick **Shelter (rain basera)**, choose your shelter, lower the request for the shelter you were sent to, to less than the volunteer is carrying, then **Yes, send**. Allow about 6 seconds: there is a Cancel window before it goes. The volunteer's screen shows **The plan has changed. See the new run.** with the next-highest need.
+5. Back on the home screen, **Recorded night** plays 15 Jan 2026 back on the real shelters (needs and volunteers simulated).
+6. Also worth a tap: the bell in the header (alerts), **Help and phone numbers** then **Help near you** (pick an area instead of sharing your location), and **Tonight's board** then the "tonight's status" text for WhatsApp.
+7. Optional, Telegram (works only if the bot token and webhook are set; see [docs/TELEGRAM-DEMO.md](docs/TELEGRAM-DEMO.md)): message [@BlanketRunDelhi_bot](https://t.me/BlanketRunDelhi_bot) `30 kambal chahiye, 8 bachche hain`. A chat that is not linked gets a demo card and the line that nothing was saved. To save a need for real, link a shelter first with `/start <code>` from a token card (the **Token cards and posters** screen prints one) and tap Yes on the confirm card.
 
 ---
 
 ## Screens
 
-| Coordinator board | Volunteer run | Shelter request | Token card |
-|---|---|---|---|
-| `docs/screens/board.png` `[TO ADD]` | `docs/screens/volunteer.png` `[TO ADD]` | `docs/screens/shelter.png` `[TO ADD]` | `docs/screens/token.png` `[TO ADD]` |
+The screens you will see: Home, Tonight's board (coordinator), Volunteer, Shelter, Collection point, Token cards and posters (including the A4 "how to ask" poster), Delivery slip, Recorded night, Night report, and Help and phone numbers (which holds Help near you, the situation cards, and the ID-refused and needs-rescue cards). The alert bell is in the header of every screen.
 
-Architecture diagram: `docs/architecture.svg` `[TO ADD]`
+Screenshots and the architecture diagram: SCREENSHOTS_AND_DIAGRAM_TO_BE_ADDED_BY_OWNER (`docs/screens/*.png`, `docs/architecture.svg`). Neither exists yet.
 
 ---
 
 ## How it works
 
-1. **A shelter asks.** A caretaker taps counts in the app (big + and − buttons, no keyboard), or types a Telegram message in Hindi, Hinglish or English: "30 kambal chahiye, 8 bachche hain". The bot reads it back as a confirm card. The caretaker confirms with one tap. (Hindi voice notes in are not available; see [Known limits](#known-limits).)
+1. **A shelter asks.** A caretaker taps counts in the app (big + and − buttons, one-tap bundles, no keyboard), reads the summary back, and says Yes; there is a 6-second Cancel before it is sent. Or, once the bot is set up, types a Telegram message in Hindi, Hinglish or English: "30 kambal chahiye, 8 bachche hain". The bot reads it back as a confirm card. The caretaker confirms with one tap. (Hindi voice notes in are not available; see [Known limits](#known-limits).)
 2. **Code ranks the need.** The score uses tonight's cold level, how much is still missing, and the women/children, elderly and wet-night flags ([weights below](#ranking-weights)).
 3. **A volunteer claims a run.** One DynamoDB transaction takes the units from the collection point's stock and from the shelter's need at the same time. If either would go below zero, the whole claim fails. A claim is held for **45 minutes**, then released if nobody picks it up. A volunteer can hold at most 3 active claims.
-4. **Plans change on the road.** If the shelter's need drops while a volunteer is driving, DynamoDB Streams triggers a re-rank, and AppSync Events pushes the next-highest need to the volunteer's phone. `[TO VERIFY]` end-to-end redirect latency on AWS: not measured yet.
+4. **Plans change on the road.** If the shelter's need drops while a volunteer is driving, DynamoDB Streams triggers a re-rank, and AppSync Events pushes the next-highest need to the volunteer's phone, where it also lands in the alert centre. It reaches a phone that has the app open; there is no push to a closed app. End-to-end redirect latency on AWS has not been measured, so no time is claimed.
 5. **The shelter confirms delivery.** The board shows outcome tiles, not just totals.
 
-**For someone with no phone:** a printed token card (QR code plus a short code such as `BR-XXXXXX`) lets any helper file "request for someone else". It records counts only. Every screen has one-tap `tel:` hand-offs to **14461** (DUSIB) and **112**, and an emergency sheet by situation.
+**For someone with no phone:** a printed token card (QR code plus a short code such as `BR-XXXXXX`) lets any helper file "request for someone else". It records counts only. Every screen has one-tap `tel:` hand-offs to **14461** (DUSIB) and **112**, an emergency sheet by situation, and every volunteer run card shows 112, 102, 1091, 181 and 1098.
 
 **For street clusters:** a drop point is a landmark with an approximate head count, never a person. Locations of women/children clusters are blurred for non-coordinators, and sightings fade over time.
 
@@ -108,7 +130,9 @@ Architecture diagram: `docs/architecture.svg` `[TO ADD]`
 | **NDMA SACHET cold-wave and fog alerts** | Official feed parsed. It can raise the night's level, never lower it. |
 | **Open-Meteo** | Forecast and air quality (masks prompt, extra priority for elderly and children). |
 | **Goonj drop-off centres** | A list of Delhi-NCR centres, labelled "not a partner unless confirmed". |
-| **Emergency sheet** | Situation-based `tel:` links (112, 1098, 181, 14461 and others) with a Hindi "what to say". Blanket Run does not call for you. |
+| **Emergency sheet** | Situation-based `tel:` links (112, 1098, 181, 14461 and others) with a Hindi "what to say", plus "ID refused" and "needs rescue tonight" cards. Numbers not confirmed against a government page are tagged "unverified" (status per number in `data/emergency.json`). Blanket Run does not call for you. |
+| **Help near you** | Nearest emergency hospitals, police stations and DUSIB shelters with space, from bundled OpenStreetMap and DUSIB lists and the last DUSIB occupancy snapshot (dated). Straight-line distance, not road time. Call, navigate and SMS buttons on the user's own phone. Not an official registry. |
+| **WhatsApp / SMS hand-offs** | `wa.me` and `sms:` links with prefilled, counts-only text (tonight's status, a place link). They open the user's own app; nothing is sent by Blanket Run. |
 | **Navigation** | Deep links into the user's maps app on each run card. |
 | **Donate panel** | Never holds money. Goods receipts say "not an 80G certificate". |
 
@@ -144,7 +168,7 @@ Also tested ([`api/test/repo.test.ts`](api/test/repo.test.ts)): a retried claim 
 
 **Local load test** (DynamoDB Local on an M2 MacBook; this checks correctness under concurrency, **not AWS throughput**): zero oversells and zero duplicate claims across steady, burst (200 claims on 100 units: exactly 100 won) and retry-storm scenarios. Full tables and what is not covered: [docs/LOADTEST.md](docs/LOADTEST.md).
 
-**Tests:** 592 automated tests pass; 1 live-AI test is skipped because it needs credentials. A GitHub Actions workflow (`.github/workflows/ci.yml`) runs the type checks, the tests (including the race test against DynamoDB Local), the web build and the infrastructure synth on every push.
+**Tests:** `npx vitest run` on 19 Dec 2026: **996 passed, 1 skipped** (73 test files; the skipped one is the live-AI test, which needs AWS credentials). **End to end:** 56 Playwright checks pass at phone (375 px) and laptop (1200 px) sizes, plus a 320 px layout check, in `web/e2e`; they run against the Vite dev server, so they prove in-app behaviour, not the installed-app (service worker) cache ([docs/E2E-REPORT.md](docs/E2E-REPORT.md)). The built entry chunk is about 131 KB gzip. A GitHub Actions workflow (`.github/workflows/ci.yml`) is set up to run the type checks, the tests (including the race test against DynamoDB Local), the web build and the CDK synth on every push.
 
 ---
 
@@ -175,9 +199,9 @@ The weights are our judgement, not a validated model. They should be tuned with 
 - **Nothing is shared with enforcement.**
 - **Caretaker phone numbers** in the DUSIB source data are dropped on import ([`scripts/clean-shelters.ts`](scripts/clean-shelters.ts); a test checks no phone field survives), and the occupancy sync never stores caretaker contacts.
 - **Delete my data:** there is a `DELETE /me` endpoint; claim history stays so stock reconciles, but no longer points at a person.
-- **Voice and analytics buckets** use lifecycle rules to expire old objects.
+- **Voice objects** expire from S3 after 7 days. The analytics archive holds counts and opaque ids only.
 - **No ID needed** from anyone being helped. ID demands keep people out of shelters ([Frontline, Jan 2025](https://frontline.thehindu.com/society/delhi-election-2025-winter-homeless-shelters-overcrowding-basic-amenities-dusib-dda-demolitions-beautification/article69100222.ece)).
-- Logs carry ids and counts, not message text `[TO VERIFY]`.
+- The Telegram handler logs only an error name on failure, never message text.
 
 ---
 
@@ -187,11 +211,18 @@ The weights are our judgement, not a validated model. They should be tuned with 
 |---|---|
 | 237 DUSIB shelters (name, type, purpose, district, capacity, location) | **Real**, from DUSIB's public map. 183 have usable coordinates; 54 fall outside Delhi and are shown as "location unknown", not mapped. |
 | DUSIB daily occupancy, NDMA SACHET alerts, Open-Meteo forecast and air quality, Goonj centres | **Real feeds** (counts and public data only). |
-| 15 Jan 2026 weather (Safdarjung 2.9°C, cold wave, fog) | **Real**, IMD. |
+| 15 Jan 2026 weather (Safdarjung 2.9°C, cold wave, fog) | **Real**, IMD. In the app, the replay reads a bundled sample file, so its temperature is captioned "Simulated / Demo · recorded night", never as a live reading. |
+| Temperatures on screen | One function decides what each shows: demo is "Simulated / Demo"; live is "Forecast (Open-Meteo)" with its age and the warm-bias note. |
 | **Needs**, volunteers and stock in demo mode and the replay | **Simulated**, labelled in the app. Needs on real shelters are simulated; no shelter has asked through Blanket Run. |
 | The collection points | **Simulated**, labelled "Demo collection point". None has agreed to anything. |
 | Claims, expiry, redirects, delivery, race protection | **Real code on real AWS** (Sydney), tested. |
-| Telegram text intake (Bedrock reads, code verifies, caretaker confirms) and Hindi voice replies (Polly) | **Real**, deployed. |
+| Telegram text intake (Bedrock reads, code verifies, caretaker confirms) and Hindi voice replies (Polly) | **Real code, deployed as a Lambda.** The bot answers only once the owner has set the bot token and webhook; `[OWNER: confirm live]`. |
+| Telegram demo reply for an unlinked chat | In code and tests; saves nothing. Needs the intake Lambda redeployed. |
+| Alerts: the bell, notifications, vibration | **Real code, in the browser only.** Opt-in; shown while the app is open or in the background; no server push, so nothing reaches a closed app. Demo alerts are labelled "Demo, not a real alert". |
+| Help near you (hospitals, police, shelters with space) | **Real public data** (OpenStreetMap, DUSIB), not an official registry. Police and unconfirmed hospitals are tagged "unverified". DUSIB landline numbers are unverified. |
+| Helpline numbers | Each is marked official (read on or confirmed via a government page on 19 Dec 2026) or unverified in `data/emergency.json`. Not test-called. |
+| Delivery slip, A4 poster | **Real**, printable. The slip is **not an official DUSIB form**. |
+| Operator alarm forwarding to Telegram | **Code written, not deployed.** Needs two SSM parameters. |
 | Hindi voice notes in | **Not available** (see limits). |
 | Token cards and posters | **Real**, printable from the app. |
 | Indian phone number, SMS, WhatsApp, USSD, missed-call menu | **Not built.** |
@@ -203,13 +234,20 @@ The weights are our judgement, not a validated model. They should be tuned with 
 
 - **Region.** Everything runs in Asia Pacific (Sydney), because AWS's new project-style accounts assign a Region by the country of the contact address (India → Sydney) and it can't be changed. It is not Mumbai. Amazon Bedrock (Nova Lite) is called in us-east-1.
 - **No Hindi voice notes in.** Amazon Transcribe is blocked on this AWS account type by an organization-level service control policy. If a caretaker sends a voice note, the bot politely asks them to type. Hindi voice replies through Polly work.
-- **Account limits found and handled.** The Lambda concurrent-executions quota is 10 on this new account; an increase request is with AWS support `[TO VERIFY: limit raised?]`. SES is in sandbox, so sign-in uses admin-created accounts instead of emailed codes. WAF and CloudFront are not available for this project type, so protection is in-app limits and API throttles.
+- **Account limits found and handled.** The Lambda concurrent-executions quota is 10 on this new account; an increase request was filed with AWS support and the CDK stack sets no reserved concurrency, so the limit is assumed still 10. SES is in sandbox, so sign-in uses admin-created accounts instead of emailed codes. WAF and CloudFront are not available for this project type, so protection is in-app limits and API throttles.
 - **No Indian phone number or SMS.** Sending SMS to Indian numbers needs TRAI DLT registration with an organisation's PAN, TAN, GSTIN and CIN ([AWS docs](https://docs.aws.amazon.com/sms-voice/latest/userguide/registrations-sms-senderid-india.html)). A student can't get that. Production needs an NGO or DUSIB partner.
 - **No government inbound API.** 112, police and helpline connections are `tel:` links and prefilled text. Blanket Run does not call for you.
 - **Open-Meteo runs warm.** Its archive shows Delhi's coldest night of winter 2024-25 at 7.0°C, while ground reports had about 4.2°C ([research/03](docs/research/03-language-money-city.md)). We subtract 3°C from its forecast minimum, a rough correction from one comparison. IMD's own API needs IP whitelisting, which we didn't have time to get.
 - **DUSIB's data has flaws.** Latitude and longitude were swapped in the map data (we swap them back), 54 shelters still fall outside Delhi, and capacities add up to 15,938 against the official 7,092 ([DUSIB map](https://delhishelterboard.in/night-shelter/map/); [Winter Action Plan](https://delhishelterboard.in/main/wp-content/uploads/2025/11/Final-Winter-Action-Plan-2025-26.pdf)). We show the data as given.
 - **Load numbers are local.** The load test did not run against AWS; see [docs/LOADTEST.md](docs/LOADTEST.md).
 - **Hindi and English only.** **Not piloted.** Routing is straight-line distance with a navigation link.
+- **No push to a closed app.** The alert bell and notifications work while the app is open or in the background. There is no push server, so a phone with the app closed gets nothing. On iPhone, notifications need the app added to the Home Screen (iOS 16.4 or later).
+- **"I can't make it" is local.** It hides the run on this phone only. There is no release endpoint; the 45-minute hold ends by itself and the stock returns then.
+- **Helplines are not test-called.** Numbers are marked official or unverified from government pages read on 19 Dec 2026. We have not phoned them. Two official Delhi pages disagree about the ambulance number (102 and 1099); the app shows 102. DUSIB landlines in Help near you are unverified, and the map may miss police stations.
+- **Hindi has not been read by a native speaker**, and the Hindi Listen button works only on phones that have a Hindi voice (it is hidden otherwise). A sheet of changed strings for a native speaker to check is in [docs/HINDI-REVIEW.md](docs/HINDI-REVIEW.md).
+- **Accessibility was audited in Chrome only.** No real screen reader (VoiceOver, TalkBack, NVDA) was used; see [docs/A11Y-AUDIT.md](docs/A11Y-AUDIT.md) for what was and was not tested.
+- **End-to-end tests run on the dev server**, so the installed-app cache and notifications on a real phone are untested.
+- **The delivery slip is not an official DUSIB form**; its fields were not confirmed.
 
 ---
 
@@ -217,7 +255,7 @@ The weights are our judgement, not a validated model. They should be tuned with 
 
 **Estimate, not a bill:** about **$31 a month for one city** (50 shelters, 500 volunteers, 20,000 messages a month), from the AWS Price List API on 18 Dec 2026. Bedrock is about half of it. The arithmetic is in [research/03, section B3](docs/research/03-language-money-city.md). It was priced for Mumbai (ap-south-1); the deployed Region is Sydney, so the real figure may differ.
 
-Hackathon spend to date: `[TO VERIFY from Cost Explorer: $__ over __ days]`.
+Actual hackathon spend: not stated here (see the Cost Explorer figure in the submission writeup, if given).
 
 ---
 
@@ -229,10 +267,10 @@ The ground-reality research behind the design, every fact with a source link, is
 
 | Data | Source | Licence / terms |
 |---|---|---|
-| Night shelter list, locations, daily occupancy | [DUSIB](https://delhishelterboard.in/night-shelter/map/) | Public government website. `[TO VERIFY]` no explicit licence found; used for a non-commercial demo with credit. |
+| Night shelter list, locations, daily occupancy | [DUSIB](https://delhishelterboard.in/night-shelter/map/) | Public government website. No explicit licence found; used for a non-commercial demo with credit. |
 | Daily minimum temperatures, cold-wave rules | [India Meteorological Department](https://mausam.imd.gov.in/) | Public reports, cited. |
-| Cold-wave and fog alerts | [NDMA SACHET](https://sachet.ndma.gov.in/) | Public feed. `[TO VERIFY]` terms. |
-| Forecast and air quality | [Open-Meteo](https://open-meteo.com/) | CC BY 4.0, free for non-commercial use. `[TO VERIFY]` current terms. |
+| Cold-wave and fog alerts | [NDMA SACHET](https://sachet.ndma.gov.in/) | Public feed. Terms not checked; used read-only for a non-commercial demo. |
+| Forecast and air quality | [Open-Meteo](https://open-meteo.com/) | CC BY 4.0, free for non-commercial use (as published by Open-Meteo; check current terms before commercial use). |
 | Map tiles and data | [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | ODbL, attribution shown on the map. |
 | Map library | [Leaflet](https://leafletjs.com/) | BSD-2-Clause |
 
@@ -240,10 +278,10 @@ The ground-reality research behind the design, every fact with a source link, is
 
 ## AI tools used
 
-- **Claude Code** (Claude Opus 5.5 and Sonnet 5.5) wrote most of the code, tests and research from a plan I wrote. I reviewed the AI-written code by running the tests and live checks.
+- **Claude Code** (Claude Opus 5.5 and Sonnet 5.5) wrote most of the code, tests and research from a plan I wrote. I checked the AI-written code by running the tests and live checks (one run of `npx vitest run` before submission).
 - **What I decided myself:** the problem and who it is for; "code decides, AI only reads"; counts only, no faces or names; the ranking weights; what to label as simulated; the AWS architecture; and what to cut.
 - **In the product:** Amazon Bedrock (Nova Lite) reads caretaker messages into fixed fields. It does not rank needs or make decisions.
-- `[TO VERIFY]` video narration: recorded in my own voice. If text-to-speech is used instead, name the tool here.
+- Video narration: see the YouTube description for how it was recorded (own voice, or the text-to-speech tool named there).
 
 ---
 
@@ -252,14 +290,14 @@ The ground-reality research behind the design, every fact with a source link, is
 Requires Node 22+ and Java 17+ (for DynamoDB Local).
 
 ```bash
-git clone [REPO_URL] && cd blanket-run
+git clone REPO_URL && cd blanket-run
 npm install
 bash scripts/ddb-local.sh &          # DynamoDB Local on :8000 (downloads once)
 npx vitest run                       # all tests, including the race test
-npx tsx scripts/seed.ts              # [TO VERIFY] loads shelters, demo stock and needs
-npx tsx api/src/local-server.ts      # [TO VERIFY] API on :3001
-npm run dev -w web                   # [TO VERIFY] web app on :5173
+npm run dev -w web                   # web app (Vite); "Try the demo" runs on built-in mock data, no API needed
 ```
+
+To run the real API locally too: `npx tsx api/src/local-server.ts` (API on :3001 against DynamoDB Local; see the header of [`api/src/local-server.ts`](api/src/local-server.ts)), and load demo data with `DDB_ENDPOINT=http://localhost:8000 TABLE_NAME=BlanketRun npx tsx scripts/seed.ts` (`--dry-run` prints the counts: 237 shelters, 6 collection points, 15 needs, 11 street spots).
 
 Bedrock is faked in tests. To run the extraction tests against real Bedrock: `BEDROCK_LIVE=1 npx vitest run intake/test/extract.live.test.ts` (needs AWS credentials).
 
@@ -275,6 +313,12 @@ TABLE_NAME=<table output> AWS_REGION=ap-southeast-2 npx tsx scripts/race-aws.ts
 ```
 
 Admin accounts, token-card secrets and Telegram setup: [docs/ADMIN-ONBOARDING.md](docs/ADMIN-ONBOARDING.md). Never enable AWS Organizations, Control Tower or IAM Identity Center on a Free-plan account: the credits stop applying ([research/04](docs/research/04-aws-architecture.md)).
+
+---
+
+## Process and history
+
+Planned 17-18 Dec 2026, built 18-19 Dec, committed in a few milestones (so the history is a handful of large commits, not a day-by-day log). Built in Claude Code sessions from my plan; see [AI tools used](#ai-tools-used).
 
 ---
 

@@ -7,10 +7,11 @@ Description field (one sentence):
   Donated blankets pile up in one place while a shelter across Delhi runs out. How I built a supply layer on AWS that can't double-claim a blanket, reads Hindi and Hinglish requests, and re-routes volunteers mid-drive. Built solo for WeMakeDevs x AWS Winter Hacks.
 Tags: hackathon, amazon-dynamodb, aws-lambda, amazon-bedrock, amazon-polly, aws-amplify, aws-cdk
 Images (each with a one-line factual caption):
-  - board.png: "The coordinator board on the replay of 15 Jan 2026."  [TO ADD]
+  - board.png: "Tonight's board in demo mode: simulated needs on real DUSIB shelters."  [TO ADD]
+  - nearby.png: "Help near you: nearest hospitals, police and shelters with space; location stays on the phone."  [TO ADD]
   - redirect.png: "A volunteer's phone after the shelter's need was met mid-route."  [TO ADD]
   - architecture.svg/png: "One CDK stack in ap-southeast-2. Bedrock in us-east-1."  [TO ADD]
-Every [TO VERIFY] must be filled with a real figure or the sentence cut before publishing.
+Before publishing, replace the OWNER placeholders in the text (spend, narration source, links, the Telegram sentence) and add the images.
 -->
 
 # Ten blankets, fifty volunteers: who gets them on Delhi's coldest night?
@@ -19,7 +20,7 @@ On 15 January 2026, Safdarjung recorded **2.9°C**, the coldest night of the mon
 
 Delhi's shelter board has 7,092 beds in 197 shelters ([DUSIB](https://delhishelterboard.in/main/wp-content/uploads/2025/11/Final-Winter-Action-Plan-2025-26.pdf)). An NGO headcount estimates about 3 lakh homeless people ([SAM:BKS](https://hlrn.org.in/documents/Press_Note_Homeless_Headcount_2024_SAM_BKS.pdf)). A donation blanket costs ₹100-300 ([IndiaMART](https://www.indiamart.com/proddetail/donation-blanket-2849472023433.html)). Money isn't the bottleneck. Logistics is.
 
-I built **Blanket Run** solo, as a final-year student, for WeMakeDevs × AWS Winter Hacks (team TeamBreezy). Try it with no sign-in: <https://main.d380llrm3jsq1m.amplifyapp.com> (it opens in Hindi; tap "Try the demo"). The Telegram bot is at <https://t.me/BlanketRunDelhi_bot>.
+I built **Blanket Run** solo, as a final-year student, for WeMakeDevs × AWS Winter Hacks (team TeamBreezy). Try it with no sign-in: <https://main.d380llrm3jsq1m.amplifyapp.com> (it opens in Hindi; tap "Try the demo"). The Telegram bot is at <https://t.me/BlanketRunDelhi_bot> (OWNER: keep this sentence only if you confirmed the bot answers; the code is deployed but needs its token and webhook set).
 
 ## The idea
 
@@ -27,10 +28,25 @@ Blanket Run is a supply layer. It doesn't run shelters or rescue; DUSIB already 
 
 - **Needs ranked by the cold.** IMD's cold-wave rules, the official NDMA SACHET alert feed (which can raise the night's level, never lower it), unmet count, and women/children, elderly and wet-night flags.
 - **Claims that can't overbook.** Two volunteers can never take the same blanket.
-- **Hindi and Hinglish requests.** A caretaker types "30 kambal chahiye, 8 bachche hain" on Telegram and confirms a card.
-- **Mid-route redirect.** If a shelter gets enough while you're driving, your phone sends you to the next one.
+- **Hindi and Hinglish requests.** A caretaker taps counts in the app, reads them back and says yes, or (once the bot is set up) types "30 kambal chahiye, 8 bachche hain" on Telegram and confirms a card.
+- **Mid-route redirect.** If a shelter gets enough while you're driving, your phone sends you to the next one, and the alert stays in a bell in the header. Alerts are opt-in and need the app open or in the background: there is no push to a closed app, and on iPhone they need the app on the Home Screen.
 - **A token card** so someone with no phone can be helped through any helper.
 - **Real feeds:** DUSIB's daily occupancy (counts and capacity only), Open-Meteo forecast and air quality, Goonj drop-off centres, an emergency sheet with `tel:` links. No government system offers an inbound API, so the link to 112 or helplines is a dial link, not an integration. Blanket Run doesn't call for you.
+
+## What changed in the last 24 hours
+
+The last day went into making it usable on a bad night, not into new AWS services:
+
+- **Help near you.** Nearest emergency hospitals, police and DUSIB shelters with space, with call, navigate and SMS buttons. The location stays on the phone. Anything I could not confirm says "unverified" (police stations always; hospitals unless emergency care is confirmed). Shelter bed counts show how old they are.
+- **Helplines on every run:** 112, 102, 1091, 181, 1098, each marked official or unverified from the government pages I read on 19 Dec. I have not phoned them, and two official Delhi pages disagree on the ambulance number (the app shows 102).
+- **One temperature.** An audit found different screens showing 7.5, 3 and 2.9°C. Now one function decides the number, its source and its age, and demo values say "Simulated / Demo".
+- **Board:** a "What to do first" strip worked out by code (not a model), district and item filters, and a counts-only status text for the WhatsApp group.
+- **Fewer taps.** Caretaker bundles with a read-back and a 6-second cancel; volunteer take, picked up and delivered with a 6-second undo and a hold meter. "I can't make it" hides the run on that phone only, because the server has no release call: the 45-minute hold still ends by itself.
+- **Hindi Listen button**, shown only when the phone has a Hindi voice, a night-safety line and a low-battery mode.
+- **Paper:** a delivery slip (not an official DUSIB form) and an A4 "how to ask" poster, plus "ID refused" and "needs rescue tonight" cards that prefill what to say on the phone.
+- **Offline shell and install hint**, and an accessibility audit with fixes (`docs/A11Y-AUDIT.md` in the repo).
+- **Telegram demo reply:** a chat that isn't linked gets a labelled demo card and "nothing was saved".
+- **Alarm forwarding, written but not deployed:** CDK code that sends the dead-letter-queue alarm, Lambda error alarms and the budget alert to an operator Telegram chat. It needs two SSM parameters I haven't created, so today an alarm reaches a person only if a budget email was set.
 
 ## Code decides, AI only reads
 
@@ -53,7 +69,7 @@ Everything is in **Asia Pacific (Sydney), ap-southeast-2**. That wasn't my choic
 | AppSync Events | Pushes the board and redirects to phones, with polling as fallback. |
 | EventBridge Scheduler | Releases a claim at 45 minutes; checks the cold; syncs official feeds. |
 | Bedrock, Polly | Reads text into fixed fields; speaks Hindi back. |
-| S3 | Voice and analytics buckets with lifecycle rules. |
+| S3 | A voice bucket (objects expire after 7 days) and a counts-only analytics archive (versioned, Object Lock). |
 | Amplify Hosting | The web app. |
 | SQS DLQ, CloudWatch | Failures are visible. |
 | CDK | One stack. |
@@ -87,24 +103,24 @@ Each of these really happened.
 
 **5. A new rule broke an old test.** After adding "max 3 active claims per volunteer", an integration test that reused the same volunteer names failed on its 4th run. Unique names per run fixed it. *Lesson:* a business rule changes what "independent test" means.
 
-**6. The account fought back too.** I found, by testing each service before building on it, that AWS showed "verification" errors and that an organization-level policy blocks Amazon Transcribe on this account type. So Hindi voice notes in don't work: the bot politely asks the sender to type. Hindi voice replies through Polly do work. Lambda concurrency is capped at 10 (an increase request is with AWS support `[TO VERIFY: raised?]`), SES is in sandbox so sign-in uses admin-created accounts, and WAF/CloudFront aren't available for this project type, so I added in-app limits and API throttles. *Lesson:* test the platform's limits on day one.
+**6. The account fought back too.** I found, by testing each service before building on it, that AWS showed "verification" errors and that an organization-level policy blocks Amazon Transcribe on this account type. So Hindi voice notes in don't work: the bot politely asks the sender to type. Hindi voice replies through Polly do work. Lambda concurrency is capped at 10 (I filed an increase request with AWS support; the stack sets no reserved concurrency, so I assume it is still 10), SES is in sandbox so sign-in uses admin-created accounts, and WAF/CloudFront aren't available for this project type, so I added in-app limits and API throttles. *Lesson:* test the platform's limits on day one.
 
 ## Numbers
 
-- **592** automated tests pass (1 live-AI test is skipped because it needs credentials).
+- **996** automated tests pass, 1 skipped (73 files; the live-AI test needs credentials); `npx vitest run` on 19 Dec 2026. **56** Playwright end-to-end checks pass at phone and laptop sizes, on the dev server (so they don't cover the installed-app cache). Built entry chunk: about 131 KB gzip.
 - Race test on AWS: 50 attempts, **10 won**, stock **0**, need remaining **90**, 2972 ms.
 - Local load test (DynamoDB Local on an M2 MacBook; checks correctness, not AWS throughput): zero oversells and zero duplicate claims; 200 simultaneous claims on 100 units gave exactly 100 wins. See `docs/LOADTEST.md`.
 - Extraction: 93.2% of 44 messages, 0 invented counts.
-- Cost: about **$31 a month for one city** (50 shelters, 500 volunteers, 20,000 messages) is an **estimate** priced for Mumbai from the AWS Price List API, not a bill; Sydney prices may differ. Hackathon spend so far: `[TO VERIFY from Cost Explorer]`.
-- Redirect latency on AWS: `[TO VERIFY: not measured]`.
+- Cost: about **$31 a month for one city** (50 shelters, 500 volunteers, 20,000 messages) is an **estimate** priced for Mumbai from the AWS Price List API, not a bill; Sydney prices may differ. Actual hackathon spend: SPEND_TO_BE_ADDED_BY_OWNER_FROM_COST_EXPLORER.
+- Redirect latency on AWS: not measured, so I make no latency claim.
 
 ## Honest limits
 
-It's not piloted with any NGO. Needs on real shelters are simulated and labelled; official feeds are real. There is no Indian phone number, SMS, WhatsApp or USSD, because SMS to Indian numbers needs DLT registration an NGO partner would have to hold. Hindi voice notes in are blocked on this account. The priority weights are my judgement. Hindi and English only. Next: one NGO for the rest of this winter.
+It's not piloted with any NGO. Needs on real shelters are simulated and labelled; official feeds are real. The Hindi hasn't been read by a native speaker, and the accessibility audit used Chrome, not a real screen reader. Notifications don't reach a closed app, and I haven't tried them on a real iPhone. There is no Indian phone number, SMS, WhatsApp or USSD, because SMS to Indian numbers needs DLT registration an NGO partner would have to hold. Hindi voice notes in are blocked on this account. The priority weights are my judgement. Hindi and English only. Next: one NGO for the rest of this winter.
 
 ## How I built it
 
-Solo, 17-20 December. Claude Code (Claude Opus 5.5 and Sonnet 5.5) wrote most of the code, tests and research from a plan I wrote. I reviewed the AI-written code by running the tests and live checks. I decided the problem, the "code decides, AI only reads" rule, counts-only privacy, the weights, the architecture, and what to cut. `[TO VERIFY: narration is my own voice; if text-to-speech, name the tool.]`
+Solo, 17-20 December. Claude Code (Claude Opus 5.5 and Sonnet 5.5) wrote most of the code, tests and research from a plan I wrote. I checked the AI-written code by running the tests and live checks. I decided the problem, the "code decides, AI only reads" rule, counts-only privacy, the weights, the architecture, and what to cut. The video narration is NARRATION_SOURCE_TO_BE_CONFIRMED_BY_OWNER (own voice, or name the text-to-speech tool).
 
 **Links:** [Video: VIDEO_URL] · [Repo: REPO_URL] · [Live app](https://main.d380llrm3jsq1m.amplifyapp.com) · [Telegram bot](https://t.me/BlanketRunDelhi_bot)
 
