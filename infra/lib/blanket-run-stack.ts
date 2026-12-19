@@ -556,23 +556,26 @@ export class BlanketRunStack extends cdk.Stack {
       autoDeploy: true,
       throttle: { rateLimit: 300, burstLimit: 600 },
     });
+    const httpRoutes: apigw.HttpRoute[] = [];
     if (httpFn) {
       const integration = new HttpLambdaIntegration('HttpIntegration', httpFn);
       const authorizer = new HttpUserPoolAuthorizer('CognitoJwt', userPool, { userPoolClients: [userPoolClient] });
       // Public (no login): tonight's cold level and token-card lookups.
-      httpApi.addRoutes({ path: '/night', methods: [apigw.HttpMethod.GET], integration });
-      httpApi.addRoutes({ path: '/tokens/{code}', methods: [apigw.HttpMethod.GET], integration });
+      httpRoutes.push(...httpApi.addRoutes({ path: '/night', methods: [apigw.HttpMethod.GET], integration }));
+      httpRoutes.push(...httpApi.addRoutes({ path: '/tokens/{code}', methods: [apigw.HttpMethod.GET], integration }));
       // Hot routes get their own route key so they can carry their own throttle (see below).
-      httpApi.addRoutes({ path: '/claims', methods: [apigw.HttpMethod.POST], integration, authorizer });
-      httpApi.addRoutes({ path: '/board', methods: [apigw.HttpMethod.GET], integration, authorizer });
+      httpRoutes.push(...httpApi.addRoutes({ path: '/claims', methods: [apigw.HttpMethod.POST], integration, authorizer }));
+      httpRoutes.push(...httpApi.addRoutes({ path: '/board', methods: [apigw.HttpMethod.GET], integration, authorizer }));
       // Everything else needs a Cognito JWT; the handler checks cognito:groups per route.
-      httpApi.addRoutes({ path: '/{proxy+}', methods: [apigw.HttpMethod.GET, apigw.HttpMethod.POST, apigw.HttpMethod.DELETE], integration, authorizer });
+      httpRoutes.push(...httpApi.addRoutes({ path: '/{proxy+}', methods: [apigw.HttpMethod.GET, apigw.HttpMethod.POST, apigw.HttpMethod.DELETE], integration, authorizer }));
     }
 
     if (httpFn) {
       // Per-route throttles (requests/s, burst): 1,000 users share these.
       // CfnStage.routeSettings is passed through verbatim, so the keys are CloudFormation's.
       const perRoute = (rate: number, burst: number) => ({ ThrottlingRateLimit: rate, ThrottlingBurstLimit: burst });
+      // routeSettings name routes by key, so the stage must be created after them.
+      for (const r of httpRoutes) (stage.node.defaultChild as apigw.CfnStage).addDependency(r.node.defaultChild as cdk.CfnResource);
       (stage.node.defaultChild as apigw.CfnStage).routeSettings = {
         'POST /claims': perRoute(100, 300),
         'GET /board': perRoute(20, 50),

@@ -8,3 +8,4 @@ web/dist/
 dist/
 .DS_Store
 *.log
+docs/DEPLOYED.md
