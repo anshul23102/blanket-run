@@ -31,8 +31,8 @@
 - [ ] `dynamodb-local/` and `node_modules/` are not committed.
 - [ ] README placeholders replaced: `[VIDEO_URL]`, `[BLOG_URL]`, `[REPO_URL]`, screenshots, `docs/architecture.svg`, and every `[TO VERIFY]` confirmed or removed.
 - [ ] `docs/research/` is in the repo (the README links to it).
-- [ ] No CI workflow exists: either add one or leave it out of any claim.
-- [ ] A `LICENSE` file is added.
+- [x] CI workflow added (`.github/workflows/ci.yml`); confirm the latest run is green on GitHub before submitting.
+- [x] MIT `LICENSE` file added.
 
 **Live app and bot**
 - [ ] The live link opens on a phone with mobile data, signed out, and "Try the demo" works.

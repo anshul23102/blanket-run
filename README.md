@@ -144,7 +144,7 @@ Also tested ([`api/test/repo.test.ts`](api/test/repo.test.ts)): a retried claim 
 
 **Local load test** (DynamoDB Local on an M2 MacBook; this checks correctness under concurrency, **not AWS throughput**): zero oversells and zero duplicate claims across steady, burst (200 claims on 100 units: exactly 100 won) and retry-storm scenarios. Full tables and what is not covered: [docs/LOADTEST.md](docs/LOADTEST.md).
 
-**Tests:** 592 automated tests pass; 1 live-AI test is skipped because it needs credentials. No CI workflow is in the repo yet `[TO VERIFY: add .github/workflows or say so in the submission]`.
+**Tests:** 592 automated tests pass; 1 live-AI test is skipped because it needs credentials. A GitHub Actions workflow (`.github/workflows/ci.yml`) runs the type checks, the tests (including the race test against DynamoDB Local), the web build and the infrastructure synth on every push.
 
 ---
 
@@ -280,4 +280,4 @@ Admin accounts, token-card secrets and Telegram setup: [docs/ADMIN-ONBOARDING.md
 
 ## Licence
 
-`[TO VERIFY]` choose a licence (e.g. MIT) and add `LICENSE`.
+MIT. See [LICENSE](LICENSE).
