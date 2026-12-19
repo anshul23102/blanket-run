@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<cap:alert xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+    <cap:identifier>IN-1794187147049022</cap:identifier>
+    <cap:sender>IMD-New-Delhi</cap:sender>
+    <cap:sent>2026-11-09T06:48:46+05:30</cap:sent>
+    <cap:status>Actual</cap:status>
+    <cap:msgType>Update</cap:msgType>
+    <cap:scope>Public</cap:scope>
+    <cap:restriction/>
+    <cap:addresses/>
+    <cap:note/>
+    <cap:references>96772-133686</cap:references>
+    <cap:incidents/>
+    <cap:info>
+        <cap:language>en-IN</cap:language>
+        <cap:category>Met</cap:category>
+        <cap:event>Very Dense Fog</cap:event>
+        <cap:urgency>Immediate</cap:urgency>
+        <cap:severity>Extreme</cap:severity>
+        <cap:certainty>Likely</cap:certainty>
+        <cap:audience>1</cap:audience>
+        <cap:effective>2026-11-09T03:40:00+05:30</cap:effective>
+        <cap:onset>2026-11-09T06:49:07+05:30</cap:onset>
+        <cap:expires>2026-11-09T09:00:00+05:30</cap:expires>
+        <cap:headline>Very Dense Fog is very likely to occur at many places over Central, East, New Delhi, North, North East, Shahdara, South, South East in next 3 hours.</cap:headline>
+        <cap:description/>
+        <cap:instruction>Please follow SDMA guidelines.</cap:instruction>
+        <cap:contact/>
+        <cap:parameter>
+            <cap:valueName>alertForSatelliteMedia</cap:valueName>
+            <cap:value>true</cap:value>
+        </cap:parameter>
+        <cap:parameter>
+            <cap:valueName>associatedEvent</cap:valueName>
+            <cap:value>false</cap:value>
+        </cap:parameter>
+        <cap:parameter>
+            <cap:valueName>associatedEventList</cap:valueName>
+            <cap:value>Very Dense Fog</cap:value>
+        </cap:parameter>
+        <cap:parameter>
+            <cap:valueName>districtNames</cap:valueName>
+            <cap:value>Central, East, New Delhi, North, North East, Shahdara, South, South East</cap:value>
+        </cap:parameter>
+        <cap:parameter>
+            <cap:valueName>event</cap:valueName>
+            <cap:value>Very Dense Fog</cap:value>
+        </cap:parameter>
+        <cap:parameter>
+            <cap:valueName>event_type</cap:valueName>
+            <cap:value>nowcast</cap:value>
+        </cap:parameter>
+        <cap:parameter>
+            <cap:valueName>instructionToPublic</cap:valueName>
+            <cap:value>Please follow SDMA guidelines.</cap:value>
+        </cap:parameter>
+        <cap:parameter>
+            <cap:valueName>previousInfoId</cap:valueName>
+            <cap:value>133686</cap:value>
+        </cap:parameter>
+        <cap:parameter>
+            <cap:valueName>probabilisticForecast</cap:valueName>
+            <cap:value>Very Likely</cap:value>
+        </cap:parameter>
+        <cap:parameter>
+            <cap:valueName>SatelliteMedia--message</cap:valueName>
+            <cap:value>Very Dense Fog is Very Likely to occur over Central, East, New Delhi, North, North East, Shahdara, South, South East and adjoining areas in next 2 hours. Please follow SDMA guidelines.</cap:value>
+        </cap:parameter>
+        <cap:parameter>
+            <cap:valueName>time</cap:valueName>
+            <cap:value>2</cap:value>
+        </cap:parameter>
+        
+    <cap:parameter>
+<cap:valueName>Polygon URL</cap:valueName>
+<cap:value>https://sachet.ndma.gov.in/cap_public_website/FetchPolygonXMLFile?identifier=1794187147049022</cap:value>
+</cap:parameter>
+</cap:info>
+</cap:alert>

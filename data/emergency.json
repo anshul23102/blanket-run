@@ -1,0 +1,134 @@
+{
+ "_meta": {
+  "note": "Hand-off numbers only. Blanket Run never calls for anyone; the app shows tel: links the volunteer taps. Source: research/08-real-world-integrations.md section 3.1 (checked 19 Dec 2026). 'secondary' = reported by a secondary source, re-check before launch.",
+  "reviewed": "2026-12-19"
+ },
+ "numbers": {
+  "112": {
+   "agency": "ERSS-112: police, fire, ambulance",
+   "source": "https://112.gov.in/",
+   "verified": "official; Android adds caller location"
+  },
+  "102": {
+   "agency": "CATS ambulance, Delhi",
+   "source": "https://cats.delhi.gov.in/",
+   "verified": "official site lists 102"
+  },
+  "1098": {
+   "agency": "Childline",
+   "source": "https://www.childlineindia.org/a/about/childline-india",
+   "verified": "official"
+  },
+  "1091": {
+   "agency": "Delhi Police women in distress",
+   "source": "https://delhipolice.gov.in/",
+   "verified": "official site lists 1091"
+  },
+  "181": {
+   "agency": "Women Helpline",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1910101",
+   "verified": "official (PIB)"
+  },
+  "14567": {
+   "agency": "Elderline",
+   "source": "https://www.instagram.com/p/DEbum5wS2OR/",
+   "verified": "secondary"
+  },
+  "1291": {
+   "agency": "Delhi Police senior citizens",
+   "source": "https://www.gktoday.in/delhi-police-launches-mobile-app-senior-citizens/",
+   "verified": "secondary"
+  },
+  "14416": {
+   "agency": "Tele-MANAS mental health",
+   "source": "https://telemanas.mohfw.gov.in/home",
+   "verified": "official"
+  },
+  "14461": {
+   "agency": "DUSIB rain basera helpline",
+   "source": "https://delhishelterboard.in/",
+   "verified": "unverified this winter: also show landlines"
+  },
+  "011-23378789": {
+   "agency": "DUSIB control room",
+   "source": "https://delhishelterboard.in/",
+   "verified": "official DUSIB circular"
+  },
+  "011-23370560": {
+   "agency": "DUSIB control room, second line",
+   "source": "https://delhishelterboard.in/",
+   "verified": "official DUSIB circular"
+  }
+ },
+ "situations": [
+  {
+   "id": "not_responding",
+   "tone": "stop",
+   "numbers": [
+    "112"
+   ]
+  },
+  {
+   "id": "hypothermia",
+   "tone": "stop",
+   "numbers": [
+    "112",
+    "102"
+   ]
+  },
+  {
+   "id": "child_alone",
+   "tone": "warn",
+   "numbers": [
+    "1098",
+    "112"
+   ]
+  },
+  {
+   "id": "woman_danger",
+   "tone": "stop",
+   "numbers": [
+    "112",
+    "1091",
+    "181"
+   ]
+  },
+  {
+   "id": "smoke",
+   "tone": "stop",
+   "numbers": [
+    "112"
+   ]
+  },
+  {
+   "id": "elderly",
+   "tone": "warn",
+   "numbers": [
+    "14567",
+    "1291",
+    "112"
+   ]
+  },
+  {
+   "id": "mental",
+   "tone": "go",
+   "numbers": [
+    "14416"
+   ]
+  },
+  {
+   "id": "needs_bed",
+   "tone": "go",
+   "numbers": [
+    "14461",
+    "011-23378789",
+    "011-23370560"
+   ]
+  }
+ ],
+ "himmatPlus": {
+  "play": "https://play.google.com/store/apps/details?id=com.dp.himmat",
+  "package": "com.dp.himmat",
+  "note": "Delhi Police app; SOS sends location to the control room. No API."
+ }
+}

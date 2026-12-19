@@ -6,7 +6,7 @@ import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import { NodejsFunction, OutputFormat } from 'aws-cdk-lib/aws-lambda-nodejs';
 import { SqsDestination } from 'aws-cdk-lib/aws-lambda-destinations';
-import { SqsDlq } from 'aws-cdk-lib/aws-lambda-event-sources';
+import { SqsDlq, SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
@@ -30,6 +30,7 @@ export const LAMBDA_ENTRIES = {
   http: 'api/src/http.ts',
   fanout: 'api/src/fanout.ts',
   expiry: 'api/src/expiry.ts',
+  sweeper: 'api/src/sweeper.ts',
   coldCheck: 'api/src/cold-check.ts',
   telegram: 'intake/src/telegram.ts',
 } as const;
@@ -38,6 +39,10 @@ export type LambdaName = keyof typeof LAMBDA_ENTRIES;
 /** Created by hand (SSM SecureString, standard tier), never by CDK. */
 export const TELEGRAM_TOKEN_PARAM = '/blanket-run/telegram-token';
 export const TELEGRAM_SECRET_PARAM = '/blanket-run/telegram-secret';
+/** HMAC key for token cards (SecureString, created by hand): `aws ssm put-parameter --type SecureString ...`. */
+export const TOKEN_KEY_PARAM = '/blanket-run/token-key';
+/** Pepper for hashed Telegram chat ids (SecureString, created by hand). */
+export const CHAT_KEY_PEPPER_PARAM = '/blanket-run/chat-key-pepper';
 export const CLAIMS_SCHEDULE_GROUP = 'claims';
 /** Reference data copied next to the http and fanout bundles (read via DATA_DIR). */
 export const DATA_FILES = ['shelters.json', 'collection-points.json', 'clusters.json'] as const;
@@ -87,6 +92,7 @@ export class BlanketRunStack extends cdk.Stack {
       timeToLiveAttribute: 'ttl',
       encryption: dynamodb.TableEncryption.DEFAULT, // AWS-owned key
       removalPolicy: cdk.RemovalPolicy.RETAIN,
+      deletionProtection: true,
     });
     // GSI1: needs by status/priority, stock, claims by volunteer, nights, clusters (api/src/table.ts).
     table.addGlobalSecondaryIndex({
@@ -131,8 +137,15 @@ export class BlanketRunStack extends cdk.Stack {
     // ---------- Cognito (Essentials: email OTP, groups) ----------
     const userPool = new cognito.UserPool(this, 'UserPool', {
       featurePlan: cognito.FeaturePlan.ESSENTIALS,
-      selfSignUpEnabled: true,
+      // People are onboarded by an admin (AdminCreateUser): open sign-up would let anyone burn the
+      // daily email quota and claim a volunteer account.
+      selfSignUpEnabled: false,
       signInAliases: { email: true },
+      // Set only by an admin (AdminUpdateUserAttributes); the app client below cannot write them.
+      customAttributes: {
+        shelterId: new cognito.StringAttribute({ mutable: true, minLen: 1, maxLen: 64 }),
+        pointId: new cognito.StringAttribute({ mutable: true, minLen: 1, maxLen: 64 }),
+      },
       autoVerify: { email: true },
       signInPolicy: { allowedFirstAuthFactors: { password: true, emailOtp: true } },
       accountRecovery: cognito.AccountRecovery.EMAIL_ONLY,
@@ -155,6 +168,9 @@ export class BlanketRunStack extends cdk.Stack {
       accessTokenValidity: cdk.Duration.hours(8),
       idTokenValidity: cdk.Duration.hours(8),
       refreshTokenValidity: cdk.Duration.days(30),
+      // The ID token carries custom:shelterId / custom:pointId (readable) but a user can never change them.
+      readAttributes: new cognito.ClientAttributes().withStandardAttributes({ email: true }).withCustomAttributes('shelterId', 'pointId'),
+      writeAttributes: new cognito.ClientAttributes().withStandardAttributes({ email: true }),
     });
     (['coordinator', 'volunteer', 'shelter', 'point'] as const).forEach((g, i) => {
       new cognito.CfnUserPoolGroup(this, `Group-${g}`, {
@@ -222,6 +238,15 @@ export class BlanketRunStack extends cdk.Stack {
       APPSYNC_EVENTS_URL: eventsHttpUrl, // publish-appsync.ts: SigV4 (IAM) when APPSYNC_API_KEY is unset
     };
 
+    // Voice notes are acknowledged to Telegram at once and processed from this queue (at most 5 at a time).
+    const voiceQueue = new sqs.Queue(this, 'VoiceQueue', {
+      visibilityTimeout: cdk.Duration.seconds(180), // above the telegram Lambda timeout (120 s)
+      retentionPeriod: cdk.Duration.hours(6),
+      encryption: sqs.QueueEncryption.SQS_MANAGED,
+      enforceSSL: true,
+      deadLetterQueue: { queue: dlq, maxReceiveCount: 3 },
+    });
+
     const makeFn = (name: LambdaName, opts: { timeout?: number; memory?: number; env?: Record<string, string>; data?: boolean } = {}) => {
       const rel = LAMBDA_ENTRIES[name];
       const entry = join(props.repoRoot, rel);
@@ -273,7 +298,8 @@ export class BlanketRunStack extends cdk.Stack {
     };
 
     const expiryFn = makeFn('expiry');
-    const httpFn = makeFn('http', { data: true, env: { CLAIM_HOLD_MINUTES: '45' } });
+    const sweeperFn = makeFn('sweeper', { timeout: 60 });
+    const httpFn = makeFn('http', { data: true, env: { CLAIM_HOLD_MINUTES: '45', TOKEN_KEY_PARAM } });
     // fanout creates the per-claim expiry schedule when the claim arrives on the stream.
     const fanoutFn = makeFn('fanout', {
       timeout: 60,
@@ -296,6 +322,9 @@ export class BlanketRunStack extends cdk.Stack {
         VOICE_BUCKET: voiceBucket.bucketName,
         TELEGRAM_TOKEN_PARAM,
         TELEGRAM_SECRET_PARAM,
+        TOKEN_KEY_PARAM,
+        CHAT_KEY_PEPPER_PARAM,
+        VOICE_QUEUE_URL: voiceQueue.queueUrl,
         POLLY_REGION: this.region,
         POLLY_VOICE_ID: 'Kajal',
         TRANSCRIBE_LANGUAGE: 'hi-IN',
@@ -310,10 +339,33 @@ export class BlanketRunStack extends cdk.Stack {
       eventsApi.grantPublish(expiryFn);
     }
 
+    // sweeper: every 5 minutes, expire holds whose per-claim schedule failed or never fired
+    if (sweeperFn) {
+      table.grantReadWriteData(sweeperFn);
+      sweeperFn.configureAsyncInvoke({ retryAttempts: 2, onFailure: new SqsDestination(dlq) });
+      new scheduler.Schedule(this, 'SweeperEvery5Min', {
+        description: 'Blanket Run: expire overdue claim holds (safety net for the per-claim schedules)',
+        schedule: scheduler.ScheduleExpression.rate(cdk.Duration.minutes(5)),
+        target: new schedulerTargets.LambdaInvoke(sweeperFn, {
+          role: schedulerRole,
+          deadLetterQueue: dlq,
+          retryAttempts: 2,
+          input: scheduler.ScheduleTargetInput.fromObject({ source: 'sweeper-5min' }),
+        }),
+      });
+    }
+
     // http: table only (claim schedules are created by fanout)
     if (httpFn) {
       table.grantReadWriteData(httpFn);
       eventsApi.grantPublish(httpFn);
+      httpFn.addToRolePolicy(
+        new iam.PolicyStatement({
+          sid: 'ReadTokenKey',
+          actions: ['ssm:GetParameter'],
+          resources: [`arn:${this.partition}:ssm:${this.region}:${this.account}:parameter${TOKEN_KEY_PARAM}`],
+        }),
+      );
     }
 
     // fanout: stream (bisect, 3 retries, DLQ, partial batch failures) + publish
@@ -385,7 +437,7 @@ export class BlanketRunStack extends cdk.Stack {
         new iam.PolicyStatement({
           sid: 'ReadTelegramSecrets',
           actions: ['ssm:GetParameter'],
-          resources: [TELEGRAM_TOKEN_PARAM, TELEGRAM_SECRET_PARAM].map(
+          resources: [TELEGRAM_TOKEN_PARAM, TELEGRAM_SECRET_PARAM, TOKEN_KEY_PARAM, CHAT_KEY_PEPPER_PARAM].map(
             (p) => `arn:${this.partition}:ssm:${this.region}:${this.account}:parameter${p}`,
           ),
         }),
@@ -411,10 +463,15 @@ export class BlanketRunStack extends cdk.Stack {
           resources: [`arn:${this.partition}:polly:${this.region}:${this.account}:lexicon/*`],
         }),
       );
+      // The webhook answers 200 at once and queues voice notes; the same function works the queue,
+      // five at a time, so a flood of voice notes cannot take every Lambda slot from the API.
+      // (reservedConcurrentExecutions needs the account quota raised above 10; see research/09 P0-1.)
+      voiceQueue.grantSendMessages(telegramFn);
+      telegramFn.addEventSource(new SqsEventSource(voiceQueue, { batchSize: 1, maxConcurrency: 5, reportBatchItemFailures: true }));
       telegramUrl = telegramFn.addFunctionUrl({ authType: lambda.FunctionUrlAuthType.NONE });
     }
 
-    // ---------- HTTP API: Cognito JWT authorizer, throttle 20 rps / burst 40 ----------
+    // ---------- HTTP API: Cognito JWT authorizer, throttle 300 rps / burst 600 (+ per-route limits) ----------
     const httpApi = new apigw.HttpApi(this, 'HttpApi', {
       apiName: 'blanket-run-api',
       createDefaultStage: false,
@@ -422,6 +479,7 @@ export class BlanketRunStack extends cdk.Stack {
         allowOrigins: ['*'], // bearer-token API, no cookies
         allowMethods: [apigw.CorsHttpMethod.GET, apigw.CorsHttpMethod.POST, apigw.CorsHttpMethod.OPTIONS],
         allowHeaders: ['authorization', 'content-type', 'idempotency-key'],
+        exposeHeaders: ['retry-after', 'etag'], // the web outbox reads Retry-After from a 503
         maxAge: cdk.Duration.hours(1),
       },
     });
@@ -429,7 +487,7 @@ export class BlanketRunStack extends cdk.Stack {
       httpApi,
       stageName: '$default',
       autoDeploy: true,
-      throttle: { rateLimit: 20, burstLimit: 40 },
+      throttle: { rateLimit: 300, burstLimit: 600 },
     });
     if (httpFn) {
       const integration = new HttpLambdaIntegration('HttpIntegration', httpFn);
@@ -437,8 +495,23 @@ export class BlanketRunStack extends cdk.Stack {
       // Public (no login): tonight's cold level and token-card lookups.
       httpApi.addRoutes({ path: '/night', methods: [apigw.HttpMethod.GET], integration });
       httpApi.addRoutes({ path: '/tokens/{code}', methods: [apigw.HttpMethod.GET], integration });
+      // Hot routes get their own route key so they can carry their own throttle (see below).
+      httpApi.addRoutes({ path: '/claims', methods: [apigw.HttpMethod.POST], integration, authorizer });
+      httpApi.addRoutes({ path: '/board', methods: [apigw.HttpMethod.GET], integration, authorizer });
       // Everything else needs a Cognito JWT; the handler checks cognito:groups per route.
       httpApi.addRoutes({ path: '/{proxy+}', methods: [apigw.HttpMethod.GET, apigw.HttpMethod.POST], integration, authorizer });
+    }
+
+    if (httpFn) {
+      // Per-route throttles (requests/s, burst): 1,000 users share these.
+      // CfnStage.routeSettings is passed through verbatim, so the keys are CloudFormation's.
+      const perRoute = (rate: number, burst: number) => ({ ThrottlingRateLimit: rate, ThrottlingBurstLimit: burst });
+      (stage.node.defaultChild as apigw.CfnStage).routeSettings = {
+        'POST /claims': perRoute(100, 300),
+        'GET /board': perRoute(20, 50),
+        'GET /tokens/{code}': perRoute(5, 10),
+        'GET /night': perRoute(20, 50),
+      };
     }
 
     // ---------- Amplify Hosting (manual zip deploys: no repo, no tokens) ----------

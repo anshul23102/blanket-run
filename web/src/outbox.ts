@@ -1,7 +1,9 @@
 /**
  * Offline-first write queue. Every write (claim, picked, delivered, need, stock)
- * is saved to IndexedDB first, then sent. A network failure leaves it queued;
- * it is retried when the app opens and on the browser's `online` event.
+ * is saved to IndexedDB first, then sent. A network failure or a 5xx/429 leaves it queued;
+ * it is retried when the app opens, on the browser's `online` event, when the tab becomes visible,
+ * and on a timer: exponential backoff with full jitter (250 ms to 60 s), never sooner than the
+ * server's Retry-After. A claim still queued after 10 minutes is dropped (the volunteer is asked again).
  *
  * The queue key is the request id (for a claim, the claimId), so a double tap
  * or a retry after a flaky 2G round trip never creates a second request, and
@@ -20,7 +22,7 @@ export interface OutboxRequest {
 export type SendResult =
   | { status: 'sent'; httpStatus: number; response: unknown }
   | { status: 'rejected'; httpStatus: number; response: unknown }
-  | { status: 'retry' };
+  | { status: 'retry'; retryAfterMs?: number };
 
 export type EnqueueResult = Exclude<SendResult, { status: 'retry' }> | { status: 'queued' };
 
@@ -36,6 +38,32 @@ export interface Outbox {
 }
 
 const STORE = 'outbox';
+
+/** A claim that could not be sent for this long is stale: the stock was probably given to someone else. */
+export const CLAIM_MAX_QUEUE_MS = 10 * 60_000;
+
+/** Full jitter: a random delay up to min(60 s, 1 s x 2^attempts), at least 250 ms. */
+export function backoffDelay(attempts: number, random: () => number = Math.random): number {
+  return Math.max(250, random() * Math.min(60_000, 1000 * 2 ** attempts));
+}
+
+/** Requests that must stay in order (a claim, then its picked/delivered; a need, then its confirm). */
+function groupOf(req: OutboxRequest): string {
+  const b = req.body as { claimId?: string; id?: string } | null;
+  if (req.kind === 'claim') return `claim:${b?.claimId ?? req.id}`;
+  const c = /^\/claims\/([^/]+)\//.exec(req.path);
+  if (c) return `claim:${c[1]}`;
+  const n = /^\/needs\/([^/]+)/.exec(req.path);
+  if (n) return `need:${n[1]}`;
+  if (req.kind === 'need') return `need:${b?.id ?? req.id}`;
+  return req.id;
+}
+
+const defaultSchedule = (fn: () => void, ms: number): (() => void) => {
+  const h = setTimeout(fn, ms);
+  (h as unknown as { unref?: () => void }).unref?.();
+  return () => clearTimeout(h);
+};
 
 function openDb(idb: IDBFactory, name: string): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -62,9 +90,17 @@ export function createOutbox(opts: {
   send: Sender;
   dbName?: string;
   idb?: IDBFactory;
+  now?: () => number;
+  random?: () => number;
+  /** Runs `fn` after `ms`; returns a cancel function. Injectable for tests. */
+  schedule?: (fn: () => void, ms: number) => () => void;
   onSettled?: (req: OutboxRequest, res: Exclude<SendResult, { status: 'retry' }>) => void;
 }): Outbox {
   const idb = opts.idb ?? globalThis.indexedDB;
+  const now = opts.now ?? Date.now;
+  const random = opts.random ?? Math.random;
+  const schedule = opts.schedule ?? defaultSchedule;
+  let cancelTimer: (() => void) | null = null;
   const dbp = openDb(idb, opts.dbName ?? 'blanket-run');
   const listeners = new Set<() => void>();
   const notify = () => listeners.forEach((fn) => fn());
@@ -78,9 +114,32 @@ export function createOutbox(opts: {
     return all.sort((a, b) => a.createdAt - b.createdAt);
   }
 
+  function arm(ms: number) {
+    cancelTimer?.();
+    cancelTimer = schedule(() => {
+      cancelTimer = null;
+      void flush();
+    }, ms);
+  }
+
+  async function settle(db: IDBDatabase, req: OutboxRequest, res: Exclude<SendResult, { status: 'retry' }>) {
+    await tx(db, 'readwrite', (s) => s.delete(req.id));
+    results.set(req.id, res);
+    opts.onSettled?.(req, res);
+    notify();
+  }
+
   async function drain(): Promise<void> {
     const db = await dbp;
+    const blocked = new Set<string>(); // groups with a request that is waiting to be retried
+    let retryIn: number | null = null;
     for (const req of await pending()) {
+      const group = groupOf(req);
+      if (blocked.has(group)) continue; // keep order inside a group; other requests go on
+      if (req.kind === 'claim' && now() - req.createdAt > CLAIM_MAX_QUEUE_MS) {
+        await settle(db, req, { status: 'rejected', httpStatus: 410, response: { error: 'queued_too_long' } });
+        continue;
+      }
       let res: SendResult;
       try {
         res = await opts.send(req);
@@ -88,20 +147,24 @@ export function createOutbox(opts: {
         res = { status: 'retry' };
       }
       if (res.status === 'retry') {
-        await tx(db, 'readwrite', (s) => s.put({ ...req, attempts: req.attempts + 1 }));
+        const attempts = req.attempts + 1;
+        await tx(db, 'readwrite', (s) => s.put({ ...req, attempts }));
         notify();
-        return; // the network is down: keep order, try again later
+        blocked.add(group);
+        const wait = Math.max(res.retryAfterMs ?? 0, backoffDelay(attempts, random));
+        retryIn = retryIn === null ? wait : Math.min(retryIn, wait);
+        continue;
       }
-      await tx(db, 'readwrite', (s) => s.delete(req.id));
-      results.set(req.id, res);
-      opts.onSettled?.(req, res);
-      notify();
+      await settle(db, req, res);
     }
+    if (retryIn !== null) arm(retryIn);
   }
 
   /** Single flight: overlapping calls (open + online + a tap) share one drain. */
   function flush(): Promise<void> {
     if (!running) {
+      cancelTimer?.(); // this pass re-arms the timer if anything is still waiting
+      cancelTimer = null;
       running = drain().finally(() => {
         running = null;
       });
@@ -113,7 +176,7 @@ export function createOutbox(opts: {
     const db = await dbp;
     const existing = await tx<OutboxRequest | undefined>(db, 'readonly', (s) => s.get(input.id) as IDBRequest<OutboxRequest | undefined>);
     if (!existing) {
-      await tx(db, 'readwrite', (s) => s.put({ ...input, createdAt: Date.now(), attempts: 0 } satisfies OutboxRequest));
+      await tx(db, 'readwrite', (s) => s.put({ ...input, createdAt: now(), attempts: 0 } satisfies OutboxRequest));
       notify();
     }
     if (running) await running; // let an in-flight drain finish, then run one that sees this request
@@ -141,11 +204,20 @@ export function createOutbox(opts: {
 }
 
 /** Retry on app open and whenever the browser reports the network is back. */
-export function attachOutbox(outbox: Outbox, target: EventTarget = globalThis as unknown as EventTarget): () => void {
+export function attachOutbox(
+  outbox: Outbox,
+  target: EventTarget = globalThis as unknown as EventTarget,
+  doc: (EventTarget & { visibilityState?: string }) | undefined = (globalThis as { document?: EventTarget & { visibilityState?: string } }).document,
+): () => void {
   const onOnline = () => void outbox.flush();
+  const onVisible = () => { if (doc?.visibilityState !== 'hidden') void outbox.flush(); };
   target.addEventListener('online', onOnline);
+  doc?.addEventListener('visibilitychange', onVisible);
   void outbox.flush();
-  return () => target.removeEventListener('online', onOnline);
+  return () => {
+    target.removeEventListener('online', onOnline);
+    doc?.removeEventListener('visibilitychange', onVisible);
+  };
 }
 
 export function uuid(): string {

@@ -31,6 +31,9 @@ export const t = {
     emergency: 'किसी की हालत ठंड से बिगड़ रही हो तो तुरंत 112 पर कॉल करें।',
     helpline: HELPLINE_HI,
     speak_question: 'सही है तो हाँ दबाएँ।',
+    rate_limited: 'बहुत ज़्यादा संदेश हो गए। एक घंटे बाद फिर भेजें, या 14461 पर कॉल करें।',
+    too_many_tries: 'बहुत बार गलत कोड डाला गया। एक घंटे बाद फिर कोशिश करें, या शेल्टर का QR स्कैन करें।',
+    voice_too_long: 'आवाज़ संदेश 60 सेकंड से छोटा रखें, या लिखकर भेजें।',
   },
   en: {
     item_blanket: 'Blankets', item_ground_sheet: 'Ground sheets/mats', item_jacket_adult: 'Jackets/sweaters (adult)', item_jacket_child: 'Jackets/sweaters (child)',
@@ -55,6 +58,9 @@ export const t = {
     emergency: 'If someone is getting worse from the cold, call 112 now.',
     helpline: HELPLINE_EN,
     speak_question: 'If this is right, press yes.',
+    rate_limited: 'Too many messages. Please try again in an hour, or call 14461.',
+    too_many_tries: 'Too many wrong codes. Try again in an hour, or scan the QR at the shelter.',
+    voice_too_long: 'Please keep voice notes under 60 seconds, or type it.',
   },
 } as const;
 

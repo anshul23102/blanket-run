@@ -6,7 +6,7 @@
 import { BedrockRuntimeClient, ConverseCommand, type ConverseCommandInput, type ConverseCommandOutput, type Tool } from '@aws-sdk/client-bedrock-runtime';
 import { z } from 'zod';
 import { ITEM_TYPES, type Counts, type ItemType, type Need } from '@br/core';
-import { numberMentions, type NumberMention } from './numbers.js';
+import { itemMentions, numberMentions, type NumberMention } from './numbers.js';
 import { followUpFor, type Lang } from './i18n.js';
 
 export type ConverseFn = (input: ConverseCommandInput) => Promise<ConverseCommandOutput>;
@@ -99,6 +99,32 @@ function take(mentions: (NumberMention & { used?: boolean })[], value: number, k
   return false;
 }
 
+const RE_WOMEN_CHILDREN = /aurat|auraten|mahila|bachch|bacche|women|woman|children|child|kids|औरत|महिला|बच्च/i;
+const RE_ELDERLY = /buzurg|bujurg|budhe|boodhe|elderly|old people|बुज़ुर्ग|बुजुर्ग|बूढ़े/i;
+const RE_WET = /baarish|barish|geela|geeli|rain|wet|बारिश|गीला|गीली/i;
+
+/**
+ * Model-free reading for when Bedrock is throttled or down. Only numbers written next to an item
+ * word count (same rules as the model path); each item is taken once. Returns null when nothing
+ * can be read, so the caller asks the caretaker to type the numbers.
+ */
+export function fallbackExtract(text: string): ExtractResult | null {
+  const { items, people } = itemMentions(text);
+  const counts: Counts = {};
+  for (const { item, value } of items) {
+    if (value <= 0 || value > MAX_COUNT || counts[item] !== undefined) continue;
+    counts[item] = value;
+  }
+  if (!Object.keys(counts).length) return null;
+  return {
+    ok: true,
+    counts,
+    flags: { womenChildren: RE_WOMEN_CHILDREN.test(text), elderly: RE_ELDERLY.test(text), wetNight: RE_WET.test(text) },
+    peopleTonight: people.length === 1 && people[0]! <= MAX_COUNT ? people[0]! : null,
+    confidence: 0.3,
+  };
+}
+
 export async function extractNeed(text: string, deps: { converse: ConverseFn }, opts: { lang?: Lang } = {}): Promise<ExtractResult> {
   const lang = opts.lang ?? 'hi';
   const ask = (item: ItemType): ExtractResult => ({ ok: false, followUp: followUpFor(item, lang), item });
@@ -107,7 +133,8 @@ export async function extractNeed(text: string, deps: { converse: ConverseFn }, 
   try {
     out = await deps.converse(buildConverseInput(text));
   } catch {
-    return ask('blanket');
+    // Bedrock throttled or down: read "<number> <item word>" without the model, else ask for numbers.
+    return fallbackExtract(text) ?? ask('blanket');
   }
   const use = out.output?.message?.content?.find((b) => b.toolUse?.name === 'record_need')?.toolUse;
   const parsed = ToolInput.safeParse(use?.input);

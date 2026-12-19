@@ -3,12 +3,13 @@
 //   TGCHAT#<chatKey> / LINK      shelterId                         ttl 180 days (refreshed on /start)
 //   TGCHAT#<chatKey> / SESSION   pending confirm card or follow-up ttl 30 minutes
 //   TGUPD#<update_id> / SEEN     dedupe of Telegram retries       ttl 2 days
+//   TGCHAT#<chatKey> / CNT#<name> hourly counters (rate limits, bad /start tries)  ttl set on write
 //
 // chatKey is a peppered SHA-256 of the chat id (telegram.ts chatKey): the raw chat id is never
 // stored. A follow-up session keeps the partial message text so the next reply can complete it;
 // it lives at most 30 minutes (checked on read as well, since DynamoDB TTL deletes lazily).
 import type { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
-import { DeleteCommand, GetCommand, PutCommand } from '@aws-sdk/lib-dynamodb';
+import { DeleteCommand, GetCommand, PutCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import type { ChatStore, Session } from './telegram.js';
 
 export const LINK_TTL_S = 180 * 86_400;
@@ -47,6 +48,21 @@ export function createDynamoChatStore(client: DynamoDBDocumentClient, table: str
         TableName: table,
         Item: { PK: pk(k), SK: 'SESSION', entity: 'tg_session', session: s, ttl: nowS() + SESSION_TTL_S },
       }));
+    },
+    async getCount(k, name) {
+      const r = await client.send(new GetCommand({ TableName: table, Key: { PK: pk(k), SK: `CNT#${name}` }, ConsistentRead: true }));
+      const item = live(r.Item);
+      return typeof item?.n === 'number' ? item.n : 0;
+    },
+    async addCount(k, name, ttlSeconds) {
+      const r = await client.send(new UpdateCommand({
+        TableName: table, Key: { PK: pk(k), SK: `CNT#${name}` },
+        UpdateExpression: 'SET entity = :e, #ttl = :ttl ADD n :one',
+        ExpressionAttributeNames: { '#ttl': 'ttl' },
+        ExpressionAttributeValues: { ':e': 'tg_counter', ':ttl': nowS() + ttlSeconds, ':one': 1 },
+        ReturnValues: 'UPDATED_NEW',
+      }));
+      return Number(r.Attributes?.n ?? 1);
     },
     async seenUpdate(updateId) {
       try {

@@ -307,7 +307,6 @@ export function NetStrip() {
 
 export function TopBar({ titleKey, theme, onTheme, onBack, right, wrap }: { titleKey: string; theme?: Theme; onTheme?: () => void; onBack?: () => void; right?: ReactNode; wrap?: boolean }) {
   const { lang, setLang, t } = useI18n();
-  const [help, setHelp] = useState(false);
   return (
     <>
       <header className={`topbar${wrap ? ' topbar-wrap' : ''}`}>
@@ -336,17 +335,16 @@ export function TopBar({ titleKey, theme, onTheme, onBack, right, wrap }: { titl
             {theme === 'night' ? <Sun size={22} /> : <Moon size={22} />}
           </button>
         )}
-        <button type="button" className="help-btn" onClick={() => setHelp(true)}>
+        <a className="help-btn" href="#/help" aria-label={t('help.page_title')}>
           <Phone size={20} />
           <span lang={lang}>{t('help.button').replace('📞', '').trim()}</span>
-        </button>
+        </a>
       </header>
       {isDemo() && (
         <p className="demo-strip narrow-only">
           <span lang="hi">डेमो डेटा</span> · <span lang="en">Demo data</span>
         </p>
       )}
-      <HelpSheet open={help} onClose={() => setHelp(false)} startOnHypo={false} />
     </>
   );
 }

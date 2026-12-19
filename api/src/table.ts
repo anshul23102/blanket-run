@@ -5,6 +5,8 @@
 //   NEED#id        / META                 GSI1PK NEEDS#open|closed  GSI1SK <priority 000-100>#<id>
 //   CLAIM#id       / META                 GSI1PK VOL#<volunteerId>  GSI1SK <createdAt>#<id>
 //                                         GSI2PK CLAIMS#active GSI2SK <expiresAt>#<id>  (sparse: held/picked only)
+//   VOLACTIVE#<volunteerId> / META        active claim counter (cap of 3, in the claim transaction)
+//   TOKEN#<code>   / META                 revoked token card (tokens.ts)
 //   EVENT#yyyy-mm-dd / <iso>#<uuid>       audit log (date is the Delhi/IST date)
 //   NIGHT#date     / META                 GSI1PK NIGHTS         GSI1SK <date>        (cold-check.ts)
 //   CLUSTER#id     / META                 GSI1PK CLUSTERS       GSI1SK <id>          (cluster-store.ts)
@@ -31,6 +33,8 @@ export const keys = {
   stock: (pointId: string) => ({ PK: `POINT#${pointId}`, SK: 'STOCK' }),
   need: (id: string) => ({ PK: `NEED#${id}`, SK: 'META' }),
   claim: (id: string) => ({ PK: `CLAIM#${id}`, SK: 'META' }),
+  /** Counter of a volunteer's claims still en route (held, picked or redirected); see repo.claim. */
+  volActive: (volunteerId: string) => ({ PK: `VOLACTIVE#${volunteerId}`, SK: 'META' }),
   eventPk: (date: string) => `EVENT#${date}`,
   cluster: (id: string) => ({ PK: `CLUSTER#${id}`, SK: 'META' }),
   coverPk: (night: string) => `COVER#${night}`,
@@ -50,7 +54,7 @@ export const gsi = {
 };
 
 /** Storage-only attributes that never leak into domain objects. */
-const INTERNAL = new Set(['PK', 'SK', 'GSI1PK', 'GSI1SK', 'GSI2PK', 'GSI2SK', 'ttl', 'entity', 'claimIds', 'detached', 'priority', 'deliveredAt', 'pickedAt']);
+const INTERNAL = new Set(['PK', 'SK', 'GSI1PK', 'GSI1SK', 'GSI2PK', 'GSI2SK', 'ttl', 'entity', 'claimIds', 'confirmIds', 'detached', 'priority', 'deliveredAt', 'pickedAt']);
 
 export function strip<T>(item: Record<string, unknown>, extraDrop: string[] = []): T {
   const out: Record<string, unknown> = {};

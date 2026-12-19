@@ -1,0 +1,239 @@
+{
+ "_meta": {
+  "source": "https://goonj.org/dropping-centres/",
+  "fetchedOn": "2026-12-19",
+  "label": "Source: goonj.org. Not a partner unless confirmed.",
+  "labelHi": "स्रोत: goonj.org. जब तक पुष्टि न हो, यह हमारा साथी नहीं है।",
+  "partner": false,
+  "privacy": "Individual volunteers' names and mobile numbers on the source page are deliberately NOT copied. Only Goonj's own toll-free/landline numbers are kept.",
+  "coordinates": "lat/lon are null: the page gives addresses only. Geocode (Amazon Location / Mappls) before using on a map; never guess.",
+  "orgPhoneNote": "Goonj toll-free 1800 202 9012 and 011-41401216 as published on the page.",
+  "count": 21
+ },
+ "centres": [
+  {
+   "id": "G01",
+   "name": "Karkardooma",
+   "area": "Delhi",
+   "address": "99, AGCR Enclave, Opp. Karkardooma Court, Karkardooma, New Delhi",
+   "timing": "9 am to 6 pm Everyday",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "id": "G02",
+   "name": "Mayur Vihar",
+   "area": "Delhi",
+   "address": "277, Pocket C, Mayur Vihar Phase 2, Delhi 110091",
+   "timing": "11 AM - 4 PM (Monday to Saturday) & 8 AM - 11 AM (Sunday)",
+   "callBeforeVisiting": true,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "id": "G03",
+   "name": "Rohini",
+   "area": "Delhi",
+   "address": "Bhiwani Pariwar Maitri Sangh Library, Sector -14, Rohini, Delhi (Near Sita Apartments, Near Bala Ji Mandir, Parshant Vihar, Delhi - 110085)",
+   "timing": "11:00 AM To 5:00 PM (Closed on Sundays & National Holidays)",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "id": "G04",
+   "name": "Goonj Center of Circularity",
+   "area": "Delhi",
+   "address": "Goonj Near Sunder Public School, Gujjar Rajesh Pilot Marg, Behind G.D. Goenka School, Madanpur Khadar, Sarita Vihar, New Delhi 110076",
+   "timing": "Monday - Saturday 10.00 AM - 5.00 PM (Sunday closed)",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null,
+   "orgPhones": [
+    "1800 202 9012",
+    "011-41401216"
+   ]
+  },
+  {
+   "id": "G05",
+   "name": "Bali Nagar",
+   "area": "Delhi",
+   "address": "C-14 Bali Nagar, Near Raja Garden, West Delhi (Landmark: Near Mother Dairy)",
+   "timing": "10:00 AM - 5:00 PM (Sundays only)",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "id": "G06",
+   "name": "Dilli Haat - Janakpuri",
+   "area": "Delhi",
+   "address": "Lal Sain Mandir Marg, Virender Nagar, Janakpuri, New Delhi, Delhi, 110058",
+   "timing": "11:00 AM To 5:00 PM",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null,
+   "orgPhones": [
+    "1800 202 9012"
+   ]
+  },
+  {
+   "id": "G07",
+   "name": "Dilli Haat - Pitampura",
+   "area": "Delhi",
+   "address": "Shop No.1, Dilli Haat, Near Metro Station, Near Pitampura TV Tower, Netaji Subhash Place, Pitampura, New Delhi, Delhi 110034",
+   "timing": "11:00 AM To 5:00 PM",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null,
+   "orgPhones": [
+    "1800 202 9012"
+   ]
+  },
+  {
+   "id": "G08",
+   "name": "Karol Bagh",
+   "area": "Delhi",
+   "address": "Satbhrawan Arya Girls Sr. Sec. School, Arya Samaj Road, Karol Bagh, Central Delhi",
+   "timing": "Every Saturday, 10:00 AM to 2:00 PM",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null,
+   "note": "Closed on public holidays."
+  },
+  {
+   "id": "G09",
+   "name": "RK Puram",
+   "area": "Delhi",
+   "address": "Flat No. 463, Sector 5, RK Puram, New Delhi, Near DAV Model Bal Vidyalaya",
+   "timing": "9:00 AM - 7:00 PM (Everyday)",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "id": "G10",
+   "name": "Vasant Vihar",
+   "area": "Delhi",
+   "address": "C-6/6, Vasant Vihar, New Delhi",
+   "timing": "10:00 AM - 5:00 PM (Sunday closed)",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "id": "G11",
+   "name": "Sector Chi I",
+   "area": "Greater Noida",
+   "address": "4E-302, AWHO Township, Sector Chi I, Pocket V, Greater Noida, 201310",
+   "timing": "All days",
+   "callBeforeVisiting": true,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "id": "G12",
+   "name": "Sector Omicron 3",
+   "area": "Greater Noida",
+   "address": "Clean Craft, Shop No. 29, Plumeria Arcade, Plot GH 01, Sector Omicron 3",
+   "timing": "10:00 AM to 8:00 PM | Friday to Wednesday",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "id": "G13",
+   "name": "Badshahpur - Sector 69",
+   "area": "Gurugram",
+   "address": "Recycling Hub, Badshahpur Forest Corridor, South Peripheral Rd, Near Tatvam Villas, Dhani, Sector 69, Gurugram",
+   "timing": "8:00 AM to 5:00 PM (All 7 days except public holidays)",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null,
+   "note": "In collaboration with iamgurgaon organization."
+  },
+  {
+   "id": "G14",
+   "name": "DLF Phase-I",
+   "area": "Gurugram",
+   "address": "Samadhaan Hub, Sikanderpur pahadi, Near Khushboo Chowk, Sector 26, DLF Phase-1, Gurgaon",
+   "timing": "10:00 AM to 5:00 PM",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null,
+   "note": "In collaboration with iamgurgaon organization."
+  },
+  {
+   "id": "G15",
+   "name": "Gurugram (Sector 56, Block B)",
+   "area": "Gurugram",
+   "address": "Samadhaan Hub, C4H3+RWR, Block B, Sector 56 Gurugram Haryana 122022",
+   "timing": "08:00 AM - 05:00 PM",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null,
+   "note": "In collaboration with iamgurgaon organization."
+  },
+  {
+   "id": "G16",
+   "name": "Gurugram (Sector 48)",
+   "area": "Gurugram",
+   "address": "Samadhan Hub Sector 48, Vipul World, Near Goenka School and STP",
+   "timing": "8:00 AM to 5:00 PM",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "id": "G17",
+   "name": "Gurugram (Sector 56, second unit)",
+   "area": "Gurugram",
+   "address": "RU Samadhan Hub - Sector 56 (Second Unit)",
+   "timing": "8:00 AM - 5:00 PM",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "id": "G18",
+   "name": "Salahpur",
+   "area": "Gurugram",
+   "address": "Swiss Cottage School, Salahpur, Bijwasan, New Delhi (Opp. Sector 23 of Gurgaon)",
+   "timing": "Monday - Friday (9 AM to 12 PM)",
+   "callBeforeVisiting": false,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "id": "G19",
+   "name": "Sector 168",
+   "area": "Noida",
+   "address": "Flat No. 1406, Tower 1 Sunworld Arista, Sector 168 Noida, Uttar Pradesh 201305",
+   "timing": "9:00 AM - 8:00 PM (Any day of the week)",
+   "callBeforeVisiting": true,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "id": "G20",
+   "name": "Sector 28",
+   "area": "Noida",
+   "address": "215, Sector 28, Noida (near Brahmaputra Market)",
+   "timing": "Opens ONLY on weekdays (Monday-Friday); call to fix a drop-off time",
+   "callBeforeVisiting": true,
+   "lat": null,
+   "lon": null
+  },
+  {
+   "id": "G21",
+   "name": "Sector 46",
+   "area": "Noida",
+   "address": "A-506 Sector-46, Noida (Landmark: Opposite Central Park)",
+   "timing": "5:00 PM - 7:00 PM All Days",
+   "callBeforeVisiting": true,
+   "lat": null,
+   "lon": null
+  }
+ ]
+}

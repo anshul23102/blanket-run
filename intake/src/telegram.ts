@@ -6,7 +6,7 @@
 // Privacy: the chat id is only used in memory to reply; storage keys are a SHA-256 of it, and nothing
 // from the message (text, numbers, chat id, names) is logged.
 import { createHash, timingSafeEqual } from 'node:crypto';
-import type { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from 'aws-lambda';
+import type { APIGatewayProxyEventV2, APIGatewayProxyResultV2, SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
 import type { Counts, Need, Shelter } from '@br/core';
 import type { ExtractResult } from './extract.js';
@@ -40,6 +40,10 @@ export interface ChatStore {
   setSession(chatKey: string, s: Session | null): Promise<void>;
   /** Atomically mark an update as seen; true if it had been seen before. */
   seenUpdate(updateId: number): Promise<boolean>;
+  /** Small per-chat counters (rate limits, bad /start tries). `name` already carries its time bucket. */
+  getCount(chatKey: string, name: string): Promise<number>;
+  /** Atomic +1; returns the new value. The counter may be forgotten after `ttlSeconds`. */
+  addCount(chatKey: string, name: string, ttlSeconds: number): Promise<number>;
 }
 
 export interface TelegramDeps {
@@ -51,21 +55,38 @@ export interface TelegramDeps {
   extract(text: string, opts: { lang: Lang }): Promise<ExtractResult>;
   transcribe(ogg: Uint8Array, opts: { id: string }): Promise<string>;
   speak?(textHi: string): Promise<Uint8Array>;
+  /**
+   * Queue for slow work (voice notes). With it, the webhook answers 200 straight away and the
+   * queue worker (createTelegramWorker) does the download, transcription and reply.
+   */
+  enqueue?(body: string): Promise<void>;
   now?(): Date;
 }
 
 const SESSION_TTL_MS = 30 * 60 * 1000;
 const MAX_TEXT = 500;
 
+/** Per chat, per hour. */
+export const LIMITS = { messages: 20, voiceNotes: 5, badStarts: 5, maxVoiceSeconds: 60 } as const;
+const HOUR_MS = 3_600_000;
+const HOUR_S = 3600;
+
+let pepper: string | undefined;
+/** The secret pepper for hashed chat ids (from SSM in Lambda). Unset = the public dev default. */
+export function setChatPepper(value: string | undefined) { pepper = value; }
+
 export function chatKey(chatId: number | string): string {
-  return createHash('sha256').update(`${process.env.CHAT_KEY_PEPPER ?? 'blanket-run'}:${chatId}`).digest('hex');
+  return createHash('sha256').update(`${process.env.CHAT_KEY_PEPPER ?? pepper ?? 'blanket-run'}:${chatId}`).digest('hex');
 }
 
 export function memoryStore(): ChatStore {
   const shelters = new Map<string, string>();
   const sessions = new Map<string, Session>();
   const seen = new Set<number>();
+  const counts = new Map<string, number>();
   return {
+    getCount: async (k, name) => counts.get(`${k}:${name}`) ?? 0,
+    addCount: async (k, name) => { const n = (counts.get(`${k}:${name}`) ?? 0) + 1; counts.set(`${k}:${name}`, n); return n; },
     getShelter: async (k) => shelters.get(k) ?? null,
     setShelter: async (k, s) => { shelters.set(k, s); },
     getSession: async (k) => sessions.get(k) ?? null,
@@ -88,7 +109,7 @@ function logSafe(event: string, err?: unknown) {
   logger.warn(event, { errorName: err instanceof Error ? err.name : undefined });
 }
 
-interface TgMessage { message_id: number; chat: { id: number }; text?: string; voice?: { file_id: string }; from?: { language_code?: string } }
+interface TgMessage { message_id: number; chat: { id: number }; text?: string; voice?: { file_id: string; duration?: number }; from?: { language_code?: string } }
 interface TgUpdate { update_id: number; message?: TgMessage; callback_query?: { id: string; data?: string; message?: { chat: { id: number } } } }
 
 const ok = (): APIGatewayProxyResultV2 => ({ statusCode: 200, body: 'ok' });
@@ -112,7 +133,7 @@ export function createTelegramHandler(deps: TelegramDeps) {
 
     try {
       if (update.callback_query) await onCallback(deps, update);
-      else if (update.message) await onMessage(deps, update.update_id, update.message);
+      else if (update.message) await onMessage(deps, update.update_id, update.message, false);
     } catch (e) {
       logSafe('update_failed', e);
     }
@@ -120,19 +141,67 @@ export function createTelegramHandler(deps: TelegramDeps) {
   };
 }
 
+/**
+ * SQS worker for the voice notes the webhook queued: the slow part (download, Transcribe, model,
+ * Polly). Limits were already applied at the webhook. A body that cannot be parsed is dropped, since
+ * retrying it can never help; a thrown error is reported so SQS retries and finally dead-letters it.
+ */
+export function createTelegramWorker(deps: TelegramDeps) {
+  return async (event: SQSEvent): Promise<SQSBatchResponse> => {
+    const batchItemFailures: SQSBatchResponse['batchItemFailures'] = [];
+    for (const rec of event.Records ?? []) {
+      let update: TgUpdate;
+      try {
+        update = JSON.parse(rec.body) as TgUpdate;
+      } catch {
+        continue;
+      }
+      if (typeof update?.update_id !== 'number' || !update.message) continue;
+      try {
+        await onMessage(deps, update.update_id, update.message, true);
+      } catch (e) {
+        logSafe('worker_failed', e);
+        batchItemFailures.push({ itemIdentifier: rec.messageId });
+      }
+    }
+    return { batchItemFailures };
+  };
+}
+
 async function reply(deps: TelegramDeps, chatId: number, text: string, buttons?: Button[][]) {
   await deps.telegram.sendMessage(chatId, text, buttons ? { buttons } : undefined);
 }
 
-async function onMessage(deps: TelegramDeps, updateId: number, msg: TgMessage) {
+/** Per-chat hourly limit. Returns true when the message may go on; replies once when it first trips. */
+async function admit(deps: TelegramDeps, chatId: number, key: string, name: string, limit: number, hour: number): Promise<boolean> {
+  const n = await deps.store.addCount(key, `${name}:${hour}`, 2 * HOUR_S);
+  if (n <= limit) return true;
+  if (n === limit + 1) await reply(deps, chatId, t.hi.rate_limited);
+  return false;
+}
+
+async function onMessage(deps: TelegramDeps, updateId: number, msg: TgMessage, fromQueue: boolean) {
   const chatId = msg.chat.id;
   const key = chatKey(chatId);
   const text = (msg.text ?? '').trim();
+  const nowMs = (deps.now?.() ?? new Date()).getTime();
+  const hour = Math.floor(nowMs / HOUR_MS);
+
+  if (!fromQueue) {
+    if (!(await admit(deps, chatId, key, 'msg', LIMITS.messages, hour))) return;
+    if (msg.voice && (msg.voice.duration ?? 0) > LIMITS.maxVoiceSeconds) return reply(deps, chatId, t.hi.voice_too_long);
+  }
 
   if (text.startsWith('/start')) {
+    // Guessing codes: after 5 bad tries in an hour this chat is refused, even with a good code.
+    const bucket = `startfail:${hour}`;
+    if ((await deps.store.getCount(key, bucket)) >= LIMITS.badStarts) return reply(deps, chatId, t.hi.too_many_tries);
     const token = text.split(/\s+/)[1] ?? '';
     const shelterId = token ? await deps.resolveShelterToken(token) : null;
-    if (!shelterId) return reply(deps, chatId, t.hi.bad_token);
+    if (!shelterId) {
+      await deps.store.addCount(key, bucket, 2 * HOUR_S);
+      return reply(deps, chatId, t.hi.bad_token);
+    }
     await deps.store.setShelter(key, shelterId);
     await deps.store.setSession(key, null);
     return reply(deps, chatId, `${t.hi.linked}\n${t.hi.emergency}\n${t.hi.helpline}`);
@@ -146,7 +215,23 @@ async function onMessage(deps: TelegramDeps, updateId: number, msg: TgMessage) {
   let source: 'telegram' | 'voice' = 'telegram';
   if (msg.voice) {
     source = 'voice';
-    await reply(deps, chatId, t.hi.heard);
+    if (!fromQueue) {
+      if (!(await admit(deps, chatId, key, 'voice', LIMITS.voiceNotes, hour))) return;
+      await reply(deps, chatId, t.hi.heard);
+      if (deps.enqueue) {
+        // Answer Telegram now; the queue worker does the slow part.
+        try {
+          // Only what the worker needs (no names or other profile fields) goes on the queue.
+          await deps.enqueue(JSON.stringify({
+            update_id: updateId,
+            message: { message_id: msg.message_id, chat: { id: chatId }, voice: msg.voice, ...(msg.from?.language_code ? { from: { language_code: msg.from.language_code } } : {}) },
+          }));
+          return;
+        } catch (e) {
+          logSafe('enqueue_failed', e); // fall through and do it here
+        }
+      }
+    }
     try {
       const bytes = await deps.telegram.getFileBytes(msg.voice.file_id);
       body = (await deps.transcribe(bytes, { id: String(updateId) })).trim();
@@ -275,6 +360,20 @@ export function ssmParam(name: string): () => Promise<string> {
 
 export type StorageWiring = Pick<TelegramDeps, 'saveNeed' | 'store' | 'resolveShelterToken'>;
 
+/** Sends a message to the voice queue (VOICE_QUEUE_URL). Undefined when no queue is configured. */
+export function sqsEnqueue(queueUrl = process.env.VOICE_QUEUE_URL): TelegramDeps['enqueue'] {
+  if (!queueUrl) return undefined;
+  let client: Promise<{ send(cmd: unknown): Promise<unknown>; SendMessageCommand: new (i: { QueueUrl: string; MessageBody: string }) => unknown }> | undefined;
+  return async (body) => {
+    client ??= import('@aws-sdk/client-sqs').then((m) => {
+      const c = new m.SQSClient({});
+      return { send: (cmd: unknown) => c.send(cmd as never), SendMessageCommand: m.SendMessageCommand as never };
+    });
+    const c = await client;
+    await c.send(new c.SendMessageCommand({ QueueUrl: queueUrl, MessageBody: body }));
+  };
+}
+
 /**
  * Storage wiring from the api package, on the BlanketRun table (TABLE_NAME):
  *  - saveNeed: repo.upsertNeed (source telegram/voice, idempotent on the update_id key);
@@ -282,7 +381,7 @@ export type StorageWiring = Pick<TelegramDeps, 'saveNeed' | 'store' | 'resolveSh
  *  - resolveShelterToken: the token-card code (BR-XXXX) -> shelter id, as GET /tokens/{code}.
  */
 export async function createStorageWiring(): Promise<StorageWiring> {
-  const [{ makeDocClient, TABLE_NAME }, { createRepo }, { createTokenResolver }, { createNightStore }, { createGetNight }, { createDynamoChatStore }, { createSaveNeed }, shelters] =
+  const [{ makeDocClient, TABLE_NAME }, { createRepo }, { createTokenResolver, createDynamoTokenStore, loadTokenKey }, { createNightStore }, { createGetNight }, { createDynamoChatStore }, { createSaveNeed }, shelters] =
     await Promise.all([
       import('../../api/src/table.js'),
       import('../../api/src/repo.js'),
@@ -294,7 +393,9 @@ export async function createStorageWiring(): Promise<StorageWiring> {
       import('../../data/shelters.json', { with: { type: 'json' } }).then((m) => m.default as Shelter[]),
     ]);
   const client = makeDocClient();
-  const resolve = createTokenResolver(shelters);
+  // HMAC key for token cards (SSM in Lambda; TOKEN_KEY in dev/tests) and the revocation list.
+  if (process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.TOKEN_KEY_PARAM) await loadTokenKey();
+  const resolve = createTokenResolver(shelters, createDynamoTokenStore(client, TABLE_NAME));
   return {
     saveNeed: createSaveNeed({
       repo: createRepo(client, TABLE_NAME),
@@ -306,29 +407,42 @@ export async function createStorageWiring(): Promise<StorageWiring> {
   };
 }
 
-/**
- * Builds the production handler. The storage pieces (saveNeed, the chat store, token lookup) come from
- * the api package's repo, wired in by infra.
- */
-export async function createDefaultHandler(wiring?: StorageWiring) {
+/** Production dependencies: storage from the api package plus Telegram, Bedrock, Transcribe and Polly. */
+async function buildDeps(wiring?: StorageWiring): Promise<TelegramDeps> {
   wiring ??= await createStorageWiring();
   const [{ extractNeed, bedrockConverse }, voice] = await Promise.all([import('./extract.js'), import('./voice.js')]);
+  // Fail closed: the chat-id pepper comes from SSM, never the public default (set before any chatKey call).
+  if (process.env.CHAT_KEY_PEPPER_PARAM && !process.env.CHAT_KEY_PEPPER) setChatPepper(await ssmParam(process.env.CHAT_KEY_PEPPER_PARAM)());
   const token = await ssmParam(process.env.TELEGRAM_TOKEN_PARAM ?? '/blanket-run/telegram-token')();
   const converse = bedrockConverse();
-  return createTelegramHandler({
+  const enqueue = sqsEnqueue();
+  return {
     ...wiring,
     getSecret: ssmParam(process.env.TELEGRAM_SECRET_PARAM ?? '/blanket-run/telegram-secret'),
     telegram: createTelegramApi(token),
     extract: (text, opts) => extractNeed(text, { converse }, opts),
     transcribe: (ogg, opts) => voice.transcribe(ogg, opts),
     speak: (text) => voice.speak(text),
-  });
+    ...(enqueue ? { enqueue } : {}),
+  };
 }
 
-let lambdaHandler: Promise<(event: APIGatewayProxyEventV2) => Promise<APIGatewayProxyResultV2>> | undefined;
+/**
+ * Builds the production webhook handler. The storage pieces (saveNeed, the chat store, token lookup)
+ * come from the api package's repo, wired in by infra.
+ */
+export async function createDefaultHandler(wiring?: StorageWiring) {
+  return createTelegramHandler(await buildDeps(wiring));
+}
 
-/** Lambda entry (function URL). Built once per container. */
-export async function handler(event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> {
-  lambdaHandler ??= createDefaultHandler().catch((e) => { lambdaHandler = undefined; throw e; });
-  return (await lambdaHandler)(event);
+type Built = { webhook: ReturnType<typeof createTelegramHandler>; worker: ReturnType<typeof createTelegramWorker> };
+let built: Promise<Built> | undefined;
+
+/** Lambda entry: the function URL webhook and the SQS voice queue (same function, told apart by event shape). */
+export async function handler(event: APIGatewayProxyEventV2 | SQSEvent): Promise<APIGatewayProxyResultV2 | SQSBatchResponse> {
+  built ??= buildDeps()
+    .then((deps) => ({ webhook: createTelegramHandler(deps), worker: createTelegramWorker(deps) }))
+    .catch((e) => { built = undefined; throw e; });
+  const b = await built;
+  return 'Records' in event && Array.isArray(event.Records) ? b.worker(event) : b.webhook(event as APIGatewayProxyEventV2);
 }

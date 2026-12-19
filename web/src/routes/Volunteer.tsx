@@ -6,6 +6,7 @@ import { Arrow, Check, Cluster as ClusterIcon, Eye, ItemIcon, MapIcon, Point, Re
 import { useLive } from '../live';
 import { metres } from '../mock';
 import type { Claim, Coverage, RedirectEvent, Run } from '../types';
+import { NavigateButton } from '../components/NavigateButton';
 import { Cell, FireWarning, HelpSheet, minutesLeft, NetStrip, Sheet, Toast, TopBar, fmtTime, useNow, useTheme, useToast } from '../ui';
 
 /** A claim as this phone remembers it. */
@@ -402,11 +403,7 @@ function ActiveRun({ c, now, coverage, onPicked, onDeliver, onQuietDone }: {
         <Route pointId={c.pointId} spotId={c.spotId} />
         <ClusterLines spotId={c.spotId} coverage={coverage} />
         {c.local === 'queued' && <p className="note"><Bi k="need.sent_offline" /></p>}
-        {dest && (
-          <a className="btn btn-ghost btn-block" href={`https://www.google.com/maps/dir/?api=1&destination=${dest.lat},${dest.lon}`} target="_blank" rel="noreferrer">
-            <MapIcon size={22} /><Bi k="run.open_map" />
-          </a>
-        )}
+        {dest && <NavigateButton lat={dest.lat} lon={dest.lon} />}
       </div>
       <div className="actionbar">
         {c.status === 'held' && (

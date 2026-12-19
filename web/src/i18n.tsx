@@ -2,10 +2,12 @@ import { useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { I18nCtx as Ctx, type I18nValue } from './i18n-context';
 import hi from './i18n/hi.json';
 import en from './i18n/en.json';
+import helpHi from './i18n/help.hi.json';
+import helpEn from './i18n/help.en.json';
 
 export type Lang = 'hi' | 'en';
 type Dict = Record<string, string>;
-const DICTS: Record<Lang, Dict> = { hi, en };
+const DICTS: Record<Lang, Dict> = { hi: { ...hi, ...helpHi }, en: { ...en, ...helpEn } };
 export type Vars = Record<string, string | number>;
 
 function fill(s: string, vars?: Vars): string {

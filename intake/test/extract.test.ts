@@ -152,9 +152,9 @@ describe('extractNeed', () => {
     expect(r.ok).toBe(false);
   });
 
-  it('asks a follow-up when Bedrock fails', async () => {
+  it('asks a follow-up when Bedrock fails and the text has no readable number (a readable one uses the deterministic fallback: see wave1a-telegram.test.ts)', async () => {
     const converse = async () => { throw new Error('ThrottlingException'); };
-    const r = await extractNeed('30 kambal', { converse });
+    const r = await extractNeed('kambal chahiye', { converse });
     expect(r.ok).toBe(false);
   });
 

@@ -3,12 +3,17 @@
  * writes go through the IndexedDB outbox, so they survive no network and a
  * reload, and a claim is always retried with the same claimId.
  *
- * Transport: VITE_API_URL set → fetch against the real API (with the dev role
- * in `x-dev-role` until Cognito is wired). Unset, or "Try the demo" → the
- * in-browser demo backend (mock.ts), labelled "Demo data" in the UI.
+ * Transport: VITE_API_URL set → fetch against the real API with the Cognito ID token
+ * (auth.ts; the sign-in screen opens when a protected call has no session). A dev build
+ * with no Cognito config falls back to the local server's x-dev-* headers. Unset, or
+ * "Try the demo" → the in-browser demo backend (mock.ts), labelled "Demo data" in the UI,
+ * which never talks to a server.
  */
 import type { Counts, ItemType } from '@br/core';
 import { attachOutbox, createOutbox, uuid, type EnqueueResult, type Outbox, type OutboxRequest, type SendResult } from './outbox';
+import { authConfigFromEnv, createAuth, type Auth } from './auth';
+import { createHttpTransport, type Reply, type Transport } from './http-transport';
+import { runsPath } from './paths';
 import { createMock, type Mock } from './mock';
 import type {
   BoardNeed, BoardView, Claim, ClaimReason, ColdNight, Coverage, NeedInput, RedirectEvent, Role, RunsView, ShelterView, Stock, TokenView,
@@ -41,26 +46,33 @@ export class HttpError extends Error {
   }
 }
 
-interface Reply {
-  status: number;
-  body: unknown;
-}
-type Transport = (method: 'GET' | 'POST', path: string, body: unknown, role: Role | 'public') => Promise<Reply>;
+/* ---------- sign-in ---------- */
 
-const httpTransport: Transport = async (method, path, body, role) => {
-  const headers: Record<string, string> = { 'x-dev-role': role, 'x-dev-user': deviceId() };
-  if (body !== undefined) headers['content-type'] = 'application/json';
-  if (body && typeof body === 'object' && 'claimId' in body) headers['idempotency-key'] = String((body as { claimId: string }).claimId);
-  const res = await fetch(`${API_URL!.replace(/\/$/, '')}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
-  const text = await res.text();
-  let parsed: unknown = null;
-  try {
-    parsed = text ? JSON.parse(text) : null;
-  } catch {
-    parsed = text;
-  }
-  return { status: res.status, body: parsed };
-};
+const authConfig = authConfigFromEnv(import.meta.env);
+/** Null in demo builds and in a dev build pointed at the local server (x-dev-* headers). */
+export const auth: Auth | null = authConfig ? createAuth({ config: authConfig }) : null;
+
+export type AuthWhy = 'signin' | 'forbidden';
+const authListeners = new Set<(why: AuthWhy) => void>();
+/** The sign-in screen listens here; it opens when a protected call has no valid session. */
+export function onAuthRequired(fn: (why: AuthWhy) => void): () => void {
+  authListeners.add(fn);
+  return () => authListeners.delete(fn);
+}
+/** Signed in (or out): retry whatever was waiting for it. */
+export function afterAuthChange() {
+  window.dispatchEvent(new Event('online')); // outbox flush + an immediate refresh of every live screen
+}
+
+const httpTransport: Transport = (...args) =>
+  (httpTransportInstance ??= createHttpTransport({
+    apiUrl: API_URL!,
+    auth,
+    dev: import.meta.env.DEV,
+    deviceId,
+    onAuthRequired: (why) => authListeners.forEach((fn) => fn(why)),
+  }))(...args);
+let httpTransportInstance: Transport | undefined;
 
 let mock: Mock | null = null;
 const changeListeners = new Set<() => void>();
@@ -106,11 +118,15 @@ const ROLE_FOR_KIND: Record<string, Role> = {
 async function send(req: OutboxRequest): Promise<SendResult> {
   let r: Reply;
   try {
-    r = await transport('POST', req.path, req.body, ROLE_FOR_KIND[req.kind] ?? 'public');
+    // The outbox id is the retry key: the server turns a repeat of this request into a no-op.
+    r = await transport('POST', req.path, req.body, ROLE_FOR_KIND[req.kind] ?? 'public', { idemKey: req.id });
   } catch {
     return { status: 'retry' };
   }
-  if (r.status >= 500 || r.status === 408 || r.status === 429) return { status: 'retry' };
+  // 401: not signed in (yet): the write waits in the outbox until the user signs in.
+  if (r.status >= 500 || r.status === 408 || r.status === 429 || r.status === 401) {
+    return { status: 'retry', ...(r.retryAfterMs ? { retryAfterMs: r.retryAfterMs } : {}) };
+  }
   if (r.status >= 400) return { status: 'rejected', httpStatus: r.status, response: r.body };
   return { status: 'sent', httpStatus: r.status, response: r.body };
 }
@@ -155,12 +171,14 @@ export const api = {
   night: () => get<ColdNight>('/night', 'public'),
   board: () => get<BoardView>('/board', 'coordinator'),
   runs: (from?: { lat: number; lon: number }) =>
-    get<RunsView | RunsView['runs']>(from ? `/runs?lat=${from.lat.toFixed(4)}&lon=${from.lon.toFixed(4)}` : '/runs', 'volunteer').then(
+    get<RunsView | RunsView['runs']>(runsPath(from), 'volunteer').then(
       (r): RunsView => (Array.isArray(r) ? { runs: r } : r),
     ),
   token: (code: string) => get<TokenView>(`/tokens/${encodeURIComponent(code)}`, 'public'),
+  /** Every shelter's current token-card code (coordinators; for printing). */
+  tokens: () => get<{ tokens: { shelterId: string; code: string }[] }>('/tokens', 'coordinator').then((r) => r.tokens),
 
-  /* Proposed additions for Task 4 (not in its route table yet). Each falls back quietly on a 404. */
+  /* Routes the web app polls. Each falls back quietly on a 404 (an older API). */
   myClaims: () => get<{ claims: Claim[] }>('/claims/mine', 'volunteer').then((r) => r.claims).catch(() => [] as Claim[]),
   volEvents: (since: string) =>
     get<{ events: RedirectEvent[] }>(`/vol/${deviceId()}/events?since=${encodeURIComponent(since)}`, 'volunteer').then((r) => r.events).catch(() => [] as RedirectEvent[]),

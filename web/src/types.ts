@@ -58,7 +58,7 @@ export interface RunsView {
   coverage?: Coverage[];
 }
 
-export type ClaimReason = 'stock' | 'need_closed' | 'need_filled' | 'duplicate';
+export type ClaimReason = 'stock' | 'need_closed' | 'need_filled' | 'duplicate' | 'too_many_active';
 
 export type RedirectEvent = { type: 'redirect'; claimId: string; newRun: Run | null; at: string };
 

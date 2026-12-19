@@ -94,11 +94,11 @@ describe('BlanketRun stack', () => {
     });
   });
 
-  it('Lambdas: 5 x Node 22 arm64 with X-Ray', () => {
+  it('Lambdas: 6 x Node 22 arm64 with X-Ray (http, fanout, expiry, sweeper, cold-check, telegram)', () => {
     const fns = t.findResources('AWS::Lambda::Function', {
       Properties: { Runtime: 'nodejs22.x', Architectures: ['arm64'], TracingConfig: { Mode: 'Active' } },
     });
-    expect(Object.keys(fns)).toHaveLength(5);
+    expect(Object.keys(fns)).toHaveLength(6);
   });
 
   it('stream mapping: bisect, 3 retries, DLQ, partial batch failures', () => {
@@ -110,9 +110,9 @@ describe('BlanketRun stack', () => {
     });
   });
 
-  it('HTTP API stage throttles 20 rps / burst 40 and has a JWT authorizer', () => {
+  it('HTTP API stage throttles 300 rps / burst 600 and has a JWT authorizer', () => {
     t.hasResourceProperties('AWS::ApiGatewayV2::Stage', {
-      DefaultRouteSettings: { ThrottlingRateLimit: 20, ThrottlingBurstLimit: 40 },
+      DefaultRouteSettings: { ThrottlingRateLimit: 300, ThrottlingBurstLimit: 600 },
     });
     t.hasResourceProperties('AWS::ApiGatewayV2::Authorizer', { AuthorizerType: 'JWT' });
   });

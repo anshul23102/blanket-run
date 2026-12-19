@@ -131,6 +131,7 @@ export function createFanoutFakeRepo(): FanoutFakeRepo {
     markPicked: async (id) => { const c = claims.get(id)!; c.status = 'picked'; return clone(c); },
     deliver: notUsed('deliver'),
     confirmByShelter: notUsed('confirmByShelter'),
+    setNeedReview: notUsed('setNeedReview'),
     expire,
     reduceNeed,
     listOpenNeeds: async () => [...needs.values()].filter((n) => n.status === 'open').map(strip),

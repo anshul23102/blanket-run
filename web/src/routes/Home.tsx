@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api, getMock, isDemo, setDemo } from '../api';
 import { Bi, useI18n } from '../i18n';
-import { Arrow, Cluster, Mark, Play, Point, Printer, Scooter, Shelter } from '../icons';
+import { Arrow, Cluster, Mark, Phone, Play, Point, Printer, Scooter, Shelter } from '../icons';
 import type { ColdNight } from '../types';
 import { NightBanner, useTheme } from '../ui';
 
@@ -34,6 +34,7 @@ export default function Home() {
           <h1><Bi k="home.title" /></h1>
           <p className="home-tag"><Bi k="home.tagline" /></p>
         </div>
+        <a className="help-btn" href="#/help"><Phone size={20} /><span lang={lang}>{t('help.button').replace('📞', '').trim()}</span></a>
         <button type="button" className="pill pill-lg" onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')} lang={lang === 'hi' ? 'en' : 'hi'}>
           {lang === 'hi' ? 'English' : 'हिंदी'}
         </button>

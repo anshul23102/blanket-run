@@ -1,0 +1,43 @@
+// DynamoDB implementation of FeedStore. Uses the shared single table but only its own key prefixes
+// (FEED#..., OCC#...) so it never touches repo.ts entities. Counts and official text only, no personal data.
+//
+//   FEED#sachet / CURRENT      the active official alerts
+//   FEED#air / CURRENT         latest air-quality reading
+//   FEED#occupancy / META      asOf, fetchedAt, reporting counts
+//   OCC#S001 / LATEST          one per shelter: capacity and latest day/night count (null = unknown)
+import { BatchWriteCommand, PutCommand, type DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
+import type { AirQuality, FeedStore, OccupancySnapshot, SachetAlert } from './types.js';
+
+const HOUR = 3600;
+const ttlIn = (seconds: number, now = Date.now()) => Math.floor(now / 1000) + seconds;
+
+export function createDynamoFeedStore(client: DynamoDBDocumentClient, table: string): FeedStore {
+  const put = (Item: Record<string, unknown>) => client.send(new PutCommand({ TableName: table, Item }));
+  return {
+    async putAlerts(alerts: SachetAlert[], fetchedAt: string) {
+      await put({ PK: 'FEED#sachet', SK: 'CURRENT', entity: 'feed', alerts, fetchedAt, ttl: ttlIn(6 * HOUR) });
+    },
+    async putAir(air: AirQuality) {
+      await put({ PK: 'FEED#air', SK: 'CURRENT', entity: 'feed', ...air, ttl: ttlIn(6 * HOUR) });
+    },
+    async putOccupancy(s: OccupancySnapshot) {
+      const lastDate = s.shelters.flatMap((x) => x.nights.map((n) => n.date)).sort().pop() ?? null;
+      const reporting = s.shelters.filter((x) => x.latest?.date === lastDate).length;
+      await put({
+        PK: 'FEED#occupancy', SK: 'META', entity: 'feed', source: s.source, sourceUrl: s.sourceUrl, asOf: s.asOf,
+        fetchedAt: s.fetchedAt, shelters: s.shelters.length, lastDate, reportingOnLastDate: reporting, ttl: ttlIn(48 * HOUR),
+      });
+      for (let i = 0; i < s.shelters.length; i += 25) {
+        const chunk = s.shelters.slice(i, i + 25).map((x) => ({
+          PutRequest: {
+            Item: {
+              PK: `OCC#${x.shelterId}`, SK: 'LATEST', entity: 'occupancy', shelterId: x.shelterId, nsCode: x.nsCode, type: x.type,
+              capacity: x.capacity, latest: x.latest, asOf: s.asOf, fetchedAt: s.fetchedAt, ttl: ttlIn(48 * HOUR),
+            },
+          },
+        }));
+        await client.send(new BatchWriteCommand({ RequestItems: { [table]: chunk } }));
+      }
+    },
+  };
+}

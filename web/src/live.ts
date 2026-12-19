@@ -1,7 +1,8 @@
 /**
- * Live updates behind one interface. Today: polling every 20 s while the page
- * is visible, plus an immediate refresh on reconnect, on return to the tab,
- * and (demo mode) whenever any tab writes. Later: AppSync Events channels
+ * Live updates behind one interface. Today: polling every 20 s (+-25 % jitter, so a thousand
+ * phones do not tick together) while the page is visible, backing off up to 120 s after errors,
+ * plus a refresh on reconnect (after a random 0-5 s, so a reconnect storm is spread out), on
+ * return to the tab, and (demo mode) whenever any tab writes. Later: AppSync Events channels
  * `/board` and `/vol/<id>` behind the same `subscribe`.
  */
 import { useEffect, useRef, useState } from 'react';
@@ -13,35 +14,61 @@ export interface Live {
 }
 
 export const POLL_MS = 20_000;
+const MAX_BACKOFF_MS = 120_000;
+
+/** `ms` +-25 %. */
+export function jitter(ms: number, random: () => number = Math.random): number {
+  return ms * (0.75 + 0.5 * random());
+}
+/** Delay before the next poll: jittered interval, doubling per consecutive failure, at most 120 s. */
+export function nextPollDelay(intervalMs: number, failures: number, random: () => number = Math.random): number {
+  if (failures <= 0) return jitter(intervalMs, random);
+  return Math.min(MAX_BACKOFF_MS, jitter(Math.min(MAX_BACKOFF_MS, intervalMs * 2 ** failures), random));
+}
+/** Random 0-5 s wait after the browser says we are back online. */
+export function onlineDelay(random: () => number = Math.random): number {
+  return random() * 5000;
+}
 
 export function createPollingLive(intervalMs = POLL_MS): Live {
   return {
     subscribe(_channel, load, onData, onError) {
       let alive = true;
       let busy = false;
+      let failures = 0;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      let onlineTimer: ReturnType<typeof setTimeout> | undefined;
+      const arm = () => {
+        clearTimeout(timer);
+        if (alive) timer = setTimeout(() => void tick(), nextPollDelay(intervalMs, failures));
+      };
       const tick = async () => {
         if (!alive || busy) return;
-        if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return; // save battery and data
+        if (typeof document !== 'undefined' && document.visibilityState === 'hidden') { arm(); return; } // save battery and data
         busy = true;
         try {
           const d = await load();
+          failures = 0;
           if (alive) onData(d);
         } catch (e) {
+          failures++;
           if (alive) onError?.(e);
         } finally {
           busy = false;
+          arm();
         }
       };
       void tick();
-      const timer = setInterval(tick, intervalMs);
       const onVisible = () => document.visibilityState === 'visible' && void tick();
-      window.addEventListener('online', tick);
+      const onOnline = () => { clearTimeout(onlineTimer); onlineTimer = setTimeout(() => void tick(), onlineDelay()); };
+      window.addEventListener('online', onOnline);
       document.addEventListener('visibilitychange', onVisible);
       const offDemo = isDemo() ? onDemoChange(() => void tick()) : () => {};
       return () => {
         alive = false;
-        clearInterval(timer);
-        window.removeEventListener('online', tick);
+        clearTimeout(timer);
+        clearTimeout(onlineTimer);
+        window.removeEventListener('online', onOnline);
         document.removeEventListener('visibilitychange', onVisible);
         offDemo();
       };

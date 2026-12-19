@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { api } from '../api';
+import { api, isDemo } from '../api';
 import { SHELTERS, shelterByToken, tokenCode } from '../data';
 import { Bi, useI18n } from '../i18n';
 import { Printer } from '../icons';
@@ -18,7 +18,16 @@ export default function Token() {
   const [shelterId, setShelterId] = useState(() => localStorage.getItem('br-my-shelter') ?? 'S002');
   const [format, setFormat] = useState<'a6' | 'a4'>('a6');
   const s = SHELTERS.find((x) => x.id === shelterId) ?? SHELTERS[0]!;
-  const code = tokenCode(s.id);
+  // With a server, the card carries the server's keyed 6-character code (GET /tokens, coordinators).
+  // The demo, with no server, keeps its local short code.
+  const [codes, setCodes] = useState<Record<string, string> | null>(null);
+  const [codeError, setCodeError] = useState(false);
+  useEffect(() => {
+    if (isDemo()) return;
+    api.tokens().then((list) => setCodes(Object.fromEntries(list.map((t) => [t.shelterId, t.code])))).catch(() => setCodeError(true));
+  }, []);
+  const live = !isDemo();
+  const code = live ? (codes?.[s.id] ?? '') : tokenCode(s.id);
 
   useEffect(() => {
     document.documentElement.dataset.print = format;
@@ -44,7 +53,14 @@ export default function Token() {
           <button type="button" className="btn btn-primary" onClick={() => window.print()}><Printer size={22} /><Bi k="gen.print" /></button>
         </div>
       </div>
-      <div className={`print-area print-${format}`}>
+      {live && !code && (
+        <p className="lede pad no-print" role={codeError ? 'alert' : undefined}>
+          {codeError
+            ? <><span lang="hi">कोड नहीं मिले। कोऑर्डिनेटर खाते से साइन इन करें।</span> · <span lang="en">Could not load codes. Sign in with a coordinator account.</span></>
+            : <Bi k="gen.loading" />}
+        </p>
+      )}
+      <div className={`print-area print-${format}`} hidden={live && !code}>
         {format === 'a6'
           ? <TokenCardA6 code={code} shelterName={s.name} url={tokenUrl(code)} />
           : <TokenPosterA4 code={code} shelterName={s.name} url={tokenUrl(code)} />}

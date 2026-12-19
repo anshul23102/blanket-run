@@ -32,7 +32,12 @@ export function parseGroups(raw: unknown): Role[] {
   return [...new Set(parts.map((p) => p.trim().replace(/^"|"$/g, '')).filter(isRole))];
 }
 
-export const devAuthEnabled = () => process.env.DEV_AUTH === '1';
+/**
+ * Dev headers only on a developer machine: DEV_AUTH=1 and never inside Lambda
+ * (AWS_LAMBDA_FUNCTION_NAME is always set there), so one wrong env var cannot turn
+ * `x-dev-role: coordinator` into real access.
+ */
+export const devAuthEnabled = () => process.env.DEV_AUTH === '1' && !process.env.AWS_LAMBDA_FUNCTION_NAME;
 
 /** Returns null for an anonymous caller (no token, or a token with no known group). */
 export function principalFrom(event: APIGatewayProxyEventV2): Principal | null {

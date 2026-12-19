@@ -10,6 +10,8 @@ const Point = lazy(() => import('./routes/Point'));
 const Token = lazy(() => import('./routes/Token'));
 const TokenLanding = lazy(() => import('./routes/Token').then((m) => ({ default: m.TokenLanding })));
 const Replay = lazy(() => import('./routes/Replay'));
+const Help = lazy(() => import('./routes/Help'));
+const Onboarding = lazy(() => import('./routes/Onboarding'));
 
 function useHash(): string {
   const [hash, setHash] = useState(location.hash.replace(/^#/, '') || '/');
@@ -34,6 +36,8 @@ function Route({ path }: { path: string }) {
     case 'token': return <Token />;
     case 't': return <TokenLanding key={b} code={decodeURIComponent(b ?? '')} />;
     case 'replay': return <Replay />;
+    case 'help': return <Help />;
+    case 'onboarding': return <Onboarding />;
     default: return <Home />;
   }
 }

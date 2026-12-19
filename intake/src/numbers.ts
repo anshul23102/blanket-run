@@ -6,6 +6,8 @@
 // Each number is also tagged with the noun it belongs to (item / people / other), so a count
 // of people ("40 log") can never stand in for a count of blankets.
 
+import type { ItemType } from '@br/core';
+
 export type MentionKind = 'item' | 'people' | 'other' | 'unknown';
 export interface NumberMention { value: number; kind: MentionKind; start: number; end: number }
 
@@ -253,4 +255,42 @@ export function numberMentions(text: string): NumberMention[] {
 /** All numbers in the text, in order of appearance. */
 export function numbersIn(text: string): number[] {
   return numberMentions(text).map((m) => m.value);
+}
+
+// ---- deterministic reading, used when the model is unavailable ----
+const words = (s: string) => s.split(/\s+/).filter(Boolean).map(normalise);
+const ITEM_OF_WORD = new Map<string, ItemType>();
+for (const [item, list] of Object.entries({
+  blanket: 'kambal kambalon kambl kmbal kmbl kammal kambals kamble blanket blankets blankt blankts blanktes rajai razai rajaai rajaiyan quilt quilts कंबल कम्बल कंबलों रजाई',
+  ground_sheet: 'dari dariyan darri chatai chataai chataiyan mat mats tirpal tarpal tarpaulin tarpaulins tarp plastic sheet sheets groundsheet groundsheets ground दरी दरियां चटाई चटाइयां तिरपाल प्लास्टिक शीट',
+  jacket_adult: 'jacket jackets jaket jakit jackt sweater sweaters swetar sweter sweatar sveter coat coats hoodie hoodies जैकेट जेकेट स्वेटर कोट',
+  socks: 'moze moje moza moja mojey mozey jurab jurabe jurabein socks sock मोज़े मोजे मोजा मोज़ा जुराब जुराबें',
+  cap: 'topi topiyan topiya topiyaan cap caps beanie monkeycap टोपी टोपियां टोपियाँ',
+}) as [ItemType, string][]) for (const w of words(list)) ITEM_OF_WORD.set(w, item);
+
+/**
+ * Plain "<number> <item word>" pairs, no model involved: each number that belongs to an item word
+ * (before or right after it) and the item it names; numbers that belong to people are listed apart.
+ * Same rules as numberMentions, so "40 log" never becomes an item count.
+ */
+export function itemMentions(text: string): { items: { item: ItemType; value: number }[]; people: number[] } {
+  const toks = tokenize(text ?? '');
+  const items: { item: ItemType; value: number }[] = [];
+  const people: number[] = [];
+  for (const m of numberMentions(text)) {
+    if (m.kind === 'people') { people.push(m.value); continue; }
+    if (m.kind !== 'item') continue;
+    let word: string | null = null;
+    const prev = wordAt(toks, m.start - 1);
+    if (prev && ITEM_OF_WORD.has(prev)) word = prev;
+    for (let j = m.end + 1; !word && j <= m.end + 4 && j < toks.length; j++) {
+      const w = wordAt(toks, j);
+      if (!w) break;
+      if (ITEM_OF_WORD.has(w)) word = w;
+      else if (!FILLERS.has(w)) break;
+    }
+    const item = word ? ITEM_OF_WORD.get(word) : undefined;
+    if (item) items.push({ item, value: m.value });
+  }
+  return { items, people };
 }

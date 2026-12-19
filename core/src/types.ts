@@ -28,6 +28,8 @@ export interface Need {
   version: number;
   createdAt: string;
   source: 'app' | 'telegram' | 'voice' | 'token';
+  /** Counts far above the shelter's capacity: shown on the board, not ranked for volunteers until a coordinator approves. */
+  needsReview?: boolean;
 }
 
 export interface Stock { pointId: string; available: Counts; version: number; }
@@ -52,5 +54,9 @@ export interface ColdNight {
   level: 'normal' | 'cold' | 'cold_wave' | 'severe_cold_wave';
 }
 
-export const CLAIM_HOLD_MINUTES = 45;
+/** How long a claim holds stock. Env CLAIM_HOLD_MINUTES overrides it (server side; tests of expiry). */
+export const CLAIM_HOLD_MINUTES: number = (() => {
+  const raw = typeof process !== 'undefined' ? Number(process.env?.CLAIM_HOLD_MINUTES) : NaN;
+  return Number.isFinite(raw) && raw > 0 ? raw : 45;
+})();
 export const HELPLINES = { dusib: '14461', controlRoom: '011-23378789', emergency: '112' } as const;

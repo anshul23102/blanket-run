@@ -33,7 +33,8 @@ import type { Claim, Counts, ItemType } from '../../core/src/types.js';
 const ALLOWED_ORIGINS = new Set(['http://localhost:5173', 'http://127.0.0.1:5173']);
 const CORS_HEADERS = {
   'access-control-allow-methods': 'GET,POST,OPTIONS',
-  'access-control-allow-headers': 'content-type,authorization,x-dev-role,x-dev-sub,x-dev-user,x-dev-shelter,x-dev-point',
+  'access-control-allow-headers': 'content-type,authorization,idempotency-key,if-none-match,x-dev-role,x-dev-sub,x-dev-user,x-dev-shelter,x-dev-point',
+  'access-control-expose-headers': 'etag,retry-after',
   'access-control-max-age': '600',
 };
 const MAX_BODY = 64 * 1024;
@@ -193,7 +194,7 @@ export async function startLocalServer(port = 3001, overrides: Partial<Deps> = {
       const out: APIGatewayProxyStructuredResultV2 = await handle(event);
       const headers: Record<string, string> = { ...cors };
       for (const [k, v] of Object.entries(out.headers ?? {})) headers[k] = String(v);
-      res.writeHead(out.statusCode ?? 200, headers).end(out.body ?? '');
+      res.writeHead(out.statusCode ?? 200, headers).end(out.isBase64Encoded ? Buffer.from(out.body ?? '', 'base64') : (out.body ?? ''));
     } catch {
       res.writeHead(500, { 'content-type': 'application/json', ...cors }).end(JSON.stringify({ error: 'internal' }));
     }

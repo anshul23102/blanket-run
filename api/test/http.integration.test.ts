@@ -36,7 +36,10 @@ describe.skipIf(!ddbUp)('HTTP API on DynamoDB Local', () => {
     });
   const coord = { 'x-dev-role': 'coordinator', 'x-dev-sub': 'it-coord' };
   const shelter = { 'x-dev-role': 'shelter', 'x-dev-sub': 'it-care', 'x-dev-shelter': 'S002' };
-  const vol = (n: number) => ({ 'x-dev-role': 'volunteer', 'x-dev-sub': `it-vol-${n}` });
+  // Unique per run: the table outlives a run and each volunteer may hold at most 3 active claims.
+  const runId = Math.random().toString(36).slice(2, 8);
+  const volId = (n: number) => `it-vol-${runId}-${n}`;
+  const vol = (n: number) => ({ 'x-dev-role': 'volunteer', 'x-dev-sub': volId(n) });
 
   it('shelter posts, coordinator stocks, two volunteers race for the last blanket: one wins', async () => {
     const needRes = await req('POST', '/needs', shelter, {
@@ -82,11 +85,11 @@ describe.skipIf(!ddbUp)('HTTP API on DynamoDB Local', () => {
     const upd = await req('POST', '/needs', shelter, { id: need.id, shelterId: 'S002', counts: { blanket: 3 }, flags, peopleTonight: 3 });
     expect(upd.status).toBe(201);
 
-    const ev = await req('GET', `/vol/it-vol-7/events?since=${encodeURIComponent(since)}`, vol(7));
+    const ev = await req('GET', `/vol/${volId(7)}/events?since=${encodeURIComponent(since)}`, vol(7));
     expect(ev.status).toBe(200);
     const { events } = await ev.json() as { events: { type: string; claimId: string; reason: string }[] };
     expect(events).toEqual([expect.objectContaining({ type: 'redirect', claimId, reason: 'need_reduced' })]);
-    expect((await req('GET', '/vol/it-vol-7/events', vol(8))).status).toBe(403);
+    expect((await req('GET', `/vol/${volId(7)}/events`, vol(8))).status).toBe(403);
   });
 
   it('serves street clusters seeded from data/clusters.json and logs coverage idempotently', async () => {

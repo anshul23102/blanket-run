@@ -28,11 +28,17 @@ import { keys, gsi, strip, istDate, GSI1, GSI2, ACTIVE_CLAIMS_PK } from './table
 export class Forbidden extends Error { override name = 'Forbidden'; }
 export class NotFound extends Error { override name = 'NotFound'; }
 export class Conflict extends Error { override name = 'Conflict'; }
+/** The time budget ran out under contention: nothing was changed, the client should retry shortly. */
+export class Retryable extends Error { override name = 'Retryable'; }
 
-export type ClaimReason = 'stock' | 'need_closed' | 'need_filled' | 'duplicate';
+export type ClaimReason = 'stock' | 'need_closed' | 'need_filled' | 'duplicate' | 'too_many_active';
 export type ClaimResult = { ok: true; claim: Claim } | { ok: false; reason: ClaimReason };
-export interface ClaimInput { claimId: string; volunteerId: string; pointId: string; needId: string; item: ItemType; qty: number; now: Date }
-export type NeedInput = Omit<Need, 'id' | 'version' | 'createdAt' | 'status'> & { id?: string; priority?: number };
+export interface ClaimInput {
+  claimId: string; volunteerId: string; pointId: string; needId: string; item: ItemType; qty: number; now: Date;
+  /** Refuse (reason too_many_active) when the volunteer already has this many claims en route. */
+  maxActive?: number;
+}
+export type NeedInput = Omit<Need, 'id' | 'version' | 'createdAt' | 'status'> & { id?: string; priority?: number; needsReview?: boolean };
 export type NeedRecord = Need & { delivered: Counts; received: Counts; closedReason?: string };
 export interface AuditEvent { at: string; type: string; [k: string]: unknown }
 
@@ -46,7 +52,9 @@ export interface Repo {
   getClaim(claimId: string): Promise<Claim | null>;
   markPicked(claimId: string, volunteerId: string, now?: Date): Promise<Claim>;
   deliver(claimId: string, volunteerId: string, now: Date): Promise<Claim>;
-  confirmByShelter(needId: string, receivedCounts: Counts): Promise<NeedRecord>;
+  /** `confirmId` makes a retry a no-op: the same id never adds `received` twice. */
+  confirmByShelter(needId: string, receivedCounts: Counts, confirmId?: string): Promise<NeedRecord>;
+  setNeedReview(needId: string, needsReview: boolean): Promise<NeedRecord>;
   expire(claimId: string, now: Date): Promise<boolean>;
   reduceNeed(needId: string, newRemaining: Counts): Promise<Claim[]>;
   listOpenNeeds(): Promise<NeedRecord[]>;
@@ -59,9 +67,14 @@ export interface Repo {
 export interface DynamoRepo extends Repo {
   /** Held or picked claims, oldest expiry first. One query on the sparse GSI2 (no scan). */
   listActiveClaims(): Promise<Claim[]>;
+  /** Held claims whose hold ended before `now` (GSI2 sorts by expiresAt): the sweeper's work list. */
+  listExpiredHolds(now: Date): Promise<Claim[]>;
 }
 
 const MAX_TX_ATTEMPTS = 40;
+/** A claim under contention gives up after this long (then Retryable, 503 + Retry-After). */
+export const CLAIM_BUDGET_MS = 3000;
+export interface RepoOptions { claimBudgetMs?: number }
 const DAY_S = 86_400;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const backoff = (attempt: number) => sleep(Math.random() * Math.min(250, 8 * 2 ** Math.min(attempt, 5)));
@@ -98,7 +111,8 @@ const toClaim = (r: Raw): Claim => strip<Claim>(r);
 const toNeed = (r: Raw): NeedRecord => strip<NeedRecord>(r);
 const toStock = (r: Raw): Stock => strip<Stock>(r, ['GSI1PK']);
 
-export function createRepo(client: DynamoDBDocumentClient, table: string): DynamoRepo {
+export function createRepo(client: DynamoDBDocumentClient, table: string, opts: RepoOptions = {}): DynamoRepo {
+  const claimBudgetMs = opts.claimBudgetMs ?? CLAIM_BUDGET_MS;
   const get = async (key: Record<string, string>): Promise<Raw | null> =>
     (await client.send(new GetCommand({ TableName: table, Key: key, ConsistentRead: true }))).Item ?? null;
 
@@ -112,6 +126,15 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
     } while (ExclusiveStartKey);
     return out;
   };
+
+  /** Frees one of a volunteer's active-claim slots; sits in the same transaction as the status change. */
+  const releaseActive = (volunteerId: string) => ({
+    Update: {
+      TableName: table, Key: keys.volActive(volunteerId),
+      UpdateExpression: 'SET active = if_not_exists(active, :zero) - :one',
+      ExpressionAttributeValues: { ':zero': 0, ':one': 1 },
+    },
+  });
 
   const eventPut = (now: Date, type: string, data: Record<string, unknown>) => ({
     Put: {
@@ -150,6 +173,7 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
         id, shelterId: input.shelterId, remaining, requested: cleanCounts(input.requested),
         flags: input.flags, peopleTonight: input.peopleTonight, source: input.source,
         status: 'open', version: 1, createdAt: now.toISOString(), delivered: {}, received: {},
+        ...(input.needsReview ? { needsReview: true } : {}),
       };
       try {
         await client.send(new TransactWriteCommand({
@@ -168,12 +192,12 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
     // (including units already en route), exactly like reduceNeed.
     await client.send(new UpdateCommand({
       TableName: table, Key: keys.need(id),
-      UpdateExpression: 'SET requested = :rq, flags = :f, peopleTonight = :p, #src = :s, priority = :pr, GSI1SK = :g, version = version + :one',
+      UpdateExpression: 'SET requested = :rq, flags = :f, peopleTonight = :p, #src = :s, priority = :pr, GSI1SK = :g, needsReview = :nr, version = version + :one',
       ConditionExpression: 'attribute_exists(PK)',
       ExpressionAttributeNames: { '#src': 'source' },
       ExpressionAttributeValues: {
         ':rq': cleanCounts(input.requested), ':f': input.flags, ':p': input.peopleTonight, ':s': input.source,
-        ':pr': priority, ':g': gsi.need('open', priority, id).GSI1SK, ':one': 1,
+        ':pr': priority, ':g': gsi.need('open', priority, id).GSI1SK, ':one': 1, ':nr': input.needsReview === true,
       },
     }));
     await reduceNeed(id, remaining);
@@ -204,7 +228,7 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
     return (await getNeed(needId))!;
   }
 
-  async function confirmByShelter(needId: string, receivedCounts: Counts): Promise<NeedRecord> {
+  async function confirmByShelter(needId: string, receivedCounts: Counts, confirmId?: string): Promise<NeedRecord> {
     const counts = cleanCounts(receivedCounts);
     const names: Record<string, string> = {};
     const values: Record<string, unknown> = { ':zero': 0, ':one': 1 };
@@ -212,6 +236,8 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
       names[`#i${i}`] = k; values[`:v${i}`] = v;
       return `received.#i${i} = if_not_exists(received.#i${i}, :zero) + :v${i}`;
     });
+    // A retried confirm (same id) is guarded by a string set on the need: it adds `received` once.
+    if (confirmId) values[':cid'] = new Set([confirmId]);
     const now = new Date();
     try {
       await client.send(new TransactWriteCommand({
@@ -219,13 +245,43 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
           {
             Update: {
               TableName: table, Key: keys.need(needId),
-              UpdateExpression: `SET ${[...sets, 'version = version + :one'].join(', ')}`,
-              ConditionExpression: 'attribute_exists(PK)',
+              UpdateExpression: `SET ${[...sets, 'version = version + :one'].join(', ')}${confirmId ? ' ADD confirmIds :cid' : ''}`,
+              ConditionExpression: confirmId
+                ? 'attribute_exists(PK) AND (attribute_not_exists(confirmIds) OR NOT contains(confirmIds, :cidv))'
+                : 'attribute_exists(PK)',
               ...(sets.length ? { ExpressionAttributeNames: names } : {}),
-              ExpressionAttributeValues: values,
+              ExpressionAttributeValues: confirmId ? { ...values, ':cidv': confirmId } : values,
             },
           },
           eventPut(now, 'received', { needId, counts }),
+        ],
+      }));
+    } catch (e) {
+      if (cancelReasons(e) && failedAt(cancelReasons(e)!, 0)) {
+        const existing = await getNeedRaw(needId);
+        if (!existing) throw new NotFound(`need ${needId}`);
+        if (confirmId) return toNeed(existing); // seen this confirm already: nothing to add
+        throw new NotFound(`need ${needId}`);
+      }
+      throw e;
+    }
+    return (await getNeed(needId))!;
+  }
+
+  async function setNeedReview(needId: string, needsReview: boolean): Promise<NeedRecord> {
+    const now = new Date();
+    try {
+      await client.send(new TransactWriteCommand({
+        TransactItems: [
+          {
+            Update: {
+              TableName: table, Key: keys.need(needId),
+              UpdateExpression: 'SET needsReview = :nr, version = version + :one',
+              ConditionExpression: 'attribute_exists(PK)',
+              ExpressionAttributeValues: { ':nr': needsReview, ':one': 1 },
+            },
+          },
+          eventPut(now, needsReview ? 'need_flagged' : 'need_approved', { needId }),
         ],
       }));
     } catch (e) {
@@ -281,10 +337,22 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
         Put: { TableName: table, Item: claimItem, ConditionExpression: 'attribute_not_exists(PK)' },
       },
       eventPut(now, 'claimed', { claimId, pointId, needId, item, qty }), // 3: audit
+      { // 4: the volunteer's active-claim counter (the cap is enforced here, inside the transaction)
+        Update: {
+          TableName: table, Key: keys.volActive(volunteerId),
+          UpdateExpression: 'SET active = if_not_exists(active, :zero) + :one',
+          ...(input.maxActive ? { ConditionExpression: 'attribute_not_exists(active) OR active < :max' } : {}),
+          ExpressionAttributeValues: { ':zero': 0, ':one': 1, ...(input.maxActive ? { ':max': input.maxActive } : {}) },
+        },
+      },
     ];
 
     let useToken = true;
-    for (let attempt = 0; attempt < MAX_TX_ATTEMPTS; attempt++) {
+    const deadline = Date.now() + claimBudgetMs;
+    for (let attempt = 0; ; attempt++) {
+      // Contention is retried inside a time budget, not a fixed attempt count: a Lambda slot is
+      // never held for long, and the caller gets a retryable error rather than a wrong "no stock".
+      if (attempt > 0 && Date.now() >= deadline) throw new Retryable('claim: busy, try again');
       try {
         await client.send(new TransactWriteCommand({ TransactItems, ...(useToken ? { ClientRequestToken: claimId } : {}) }));
         return { ok: true, claim: toClaim(claimItem) };
@@ -308,10 +376,11 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
         if (isConflictOnly(rs)) { await backoff(attempt); continue; }
 
         // A failed condition. A duplicate claim id takes precedence: return the existing claim.
-        if (failedAt(rs, 2) || failedAt(rs, 0) || failedAt(rs, 1)) {
+        if (failedAt(rs, 2) || failedAt(rs, 0) || failedAt(rs, 1) || failedAt(rs, 4)) {
           const existing = await getClaimRaw(claimId);
           if (existing) return existingResult(existing, input);
         }
+        if (failedAt(rs, 4)) return { ok: false, reason: 'too_many_active' };
         if (failedAt(rs, 1)) {
           // CancellationReasons[].Item is raw AttributeValue JSON (not unmarshalled), so read the need.
           const needItem = await getNeedRaw(needId);
@@ -325,7 +394,6 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
         throw e;
       }
     }
-    throw new Conflict('claim: too much contention, try again');
   }
 
   async function markPicked(claimId: string, volunteerId: string, now: Date = new Date()): Promise<Claim> {
@@ -355,7 +423,9 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
   }
 
   async function deliver(claimId: string, volunteerId: string, now: Date): Promise<Claim> {
-    for (let attempt = 0; attempt < MAX_TX_ATTEMPTS; attempt++) {
+    const deadline = Date.now() + claimBudgetMs;
+    for (let attempt = 0; ; attempt++) {
+      if (attempt > 0 && Date.now() >= deadline) throw new Retryable('deliver: busy, try again');
       const c = await getClaimRaw(claimId);
       if (!c) throw new NotFound(`claim ${claimId}`);
       if (c.volunteerId !== volunteerId) throw new Forbidden('not your claim');
@@ -383,6 +453,7 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
               },
             },
             eventPut(now, 'delivered', { claimId, pointId: c.pointId, needId: c.needId, item: c.item, qty: c.qty, overCommitted: c.detached === true }),
+            releaseActive(c.volunteerId),
           ],
         }));
         return toClaim({ ...c, status: 'delivered', deliveredAt: now.toISOString() });
@@ -393,7 +464,6 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
         await backoff(attempt); // conflict or claim changed underneath us: re-read and decide again
       }
     }
-    throw new Conflict('deliver: too much contention, try again');
   }
 
   async function expire(claimId: string, now: Date): Promise<boolean> {
@@ -433,6 +503,7 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
         });
       }
       TransactItems.push(eventPut(now, 'expired', { claimId, pointId: c.pointId, needId: c.needId, item: c.item, qty: c.qty }));
+      TransactItems.push(releaseActive(c.volunteerId));
       try {
         await client.send(new TransactWriteCommand({ TransactItems }));
         return true;
@@ -540,12 +611,20 @@ export function createRepo(client: DynamoDBDocumentClient, table: string): Dynam
       ExpressionAttributeNames: { '#status': 'status' },
       ExpressionAttributeValues: { ':p': ACTIVE_CLAIMS_PK, ':held': 'held', ':picked': 'picked' },
     })).map(toClaim);
+  const listExpiredHolds = async (now: Date) =>
+    (await queryAll({
+      IndexName: GSI2, KeyConditionExpression: 'GSI2PK = :p AND GSI2SK < :now',
+      FilterExpression: '#status = :held',
+      ExpressionAttributeNames: { '#status': 'status' },
+      // '~' sorts after every id character, so `<now~` includes claims expiring at this exact instant.
+      ExpressionAttributeValues: { ':p': ACTIVE_CLAIMS_PK, ':now': `${now.toISOString()}~`, ':held': 'held' },
+    })).map(toClaim);
   const events = async (date: string) =>
     (await queryAll({ KeyConditionExpression: 'PK = :p', ExpressionAttributeValues: { ':p': keys.eventPk(date) }, ConsistentRead: true }))
       .map((e) => strip<AuditEvent>(e));
 
   return {
     putStock, getStock, upsertNeed, getNeed, closeNeed, claim, getClaim, markPicked, deliver,
-    confirmByShelter, expire, reduceNeed, listOpenNeeds, listStock, listClaimsForVolunteer, listActiveClaims, events,
+    confirmByShelter, setNeedReview, expire, reduceNeed, listOpenNeeds, listStock, listClaimsForVolunteer, listActiveClaims, listExpiredHolds, events,
   };
 }

@@ -15,6 +15,7 @@ export interface FakeRepo extends Repo {
   needs: Map<string, NeedRecord>;
   claims: Map<string, Claim>;
   log: AuditEvent[];
+  listExpiredHolds(now: Date): Promise<Claim[]>;
 }
 
 /** `clock` stamps need/close/receive events (the real repo uses wall time; tests pin it). */
@@ -25,6 +26,7 @@ export function createFakeRepo(clock: () => Date = () => new Date()): FakeRepo {
   const log: AuditEvent[] = [];
   const event = (now: Date, type: string, data: Record<string, unknown>) => log.push({ at: now.toISOString(), type, ...data });
   const copy = <T>(x: T): T => structuredClone(x);
+  const confirmedIds = new Set<string>();
 
   const repo: FakeRepo = {
     stocks, needs, claims, log,
@@ -46,6 +48,7 @@ export function createFakeRepo(clock: () => Date = () => new Date()): FakeRepo {
           id, shelterId: input.shelterId, remaining: { ...input.remaining }, requested: { ...input.requested },
           flags: { ...input.flags }, peopleTonight: input.peopleTonight, source: input.source,
           status: 'open', version: 1, createdAt: now.toISOString(), delivered: {}, received: {},
+          ...(input.needsReview ? { needsReview: true } : {}),
         };
         needs.set(id, n);
         event(now, 'need_created', { needId: id, shelterId: input.shelterId, counts: input.remaining, source: input.source });
@@ -53,7 +56,7 @@ export function createFakeRepo(clock: () => Date = () => new Date()): FakeRepo {
       }
       Object.assign(existing, {
         requested: { ...input.requested }, flags: { ...input.flags }, peopleTonight: input.peopleTonight,
-        source: input.source, version: existing.version + 1,
+        source: input.source, version: existing.version + 1, needsReview: input.needsReview === true,
       });
       await repo.reduceNeed(id, input.remaining);
       return copy(needs.get(id)!);
@@ -76,6 +79,10 @@ export function createFakeRepo(clock: () => Date = () => new Date()): FakeRepo {
         const same = existing.volunteerId === volunteerId && existing.pointId === pointId &&
           existing.needId === needId && existing.item === item && existing.qty === qty;
         return same ? { ok: true, claim: copy(existing) } : { ok: false, reason: 'duplicate' };
+      }
+      if (input.maxActive) {
+        const active = [...claims.values()].filter((c) => c.volunteerId === volunteerId && ['held', 'picked', 'redirected'].includes(c.status)).length;
+        if (active >= input.maxActive) return { ok: false, reason: 'too_many_active' };
       }
       const s = stocks.get(pointId);
       if (!s || (s.available[item] ?? 0) < qty) return { ok: false, reason: 'stock' };
@@ -117,9 +124,13 @@ export function createFakeRepo(clock: () => Date = () => new Date()): FakeRepo {
       return copy(c);
     },
 
-    async confirmByShelter(needId, received: Counts) {
+    async confirmByShelter(needId, received: Counts, confirmId?: string) {
       const n = needs.get(needId);
       if (!n) throw new NotFound(`need ${needId}`);
+      if (confirmId) {
+        if (confirmedIds.has(`${needId}:${confirmId}`)) return copy(n);
+        confirmedIds.add(`${needId}:${confirmId}`);
+      }
       for (const [k, v] of Object.entries(received)) n.received[k as ItemType] = (n.received[k as ItemType] ?? 0) + (v ?? 0);
       n.version++;
       event(clock(), 'received', { needId, counts: received });
@@ -148,6 +159,15 @@ export function createFakeRepo(clock: () => Date = () => new Date()): FakeRepo {
       return over;
     },
 
+    async setNeedReview(needId, needsReview) {
+      const n = needs.get(needId);
+      if (!n) throw new NotFound(`need ${needId}`);
+      n.needsReview = needsReview; n.version++;
+      return copy(n);
+    },
+    async listExpiredHolds(now: Date) {
+      return [...claims.values()].filter((c) => c.status === 'held' && c.expiresAt < now.toISOString()).map(copy);
+    },
     async listOpenNeeds() { return [...needs.values()].filter((n) => n.status === 'open').map(copy); },
     async listStock() { return [...stocks.values()].map(copy); },
     async listClaimsForVolunteer(v) { return [...claims.values()].filter((c) => c.volunteerId === v).map(copy); },
