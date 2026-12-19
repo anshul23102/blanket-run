@@ -1,13 +1,14 @@
 import '../components/wave2.css';
+import '../a11y-extra.css';
 import { api, isDemo } from '../api';
 import { DataQualityStrip, GapTable, NightStrip, OutcomeTiles, StockCells } from '../components/BoardPanels';
 import { pointName } from '../data';
-import { Bi, translate, useI18n } from '../i18n';
+import { Bi, formatDate, formatTime, translate, useI18n } from '../i18n';
 import { Printer } from '../icons';
 import { unitsOf, unmetUnits, type NightSample } from '../lib/board';
 import { useLive } from '../live';
 import type { BoardView } from '../types';
-import { fmtDate, fmtTime, NetStrip, NightBanner, TopBar, useNow, useTheme } from '../ui';
+import { NetStrip, NightBanner, TopBar, useNow, useTheme } from '../ui';
 
 function loadSample(): NightSample | null {
   try {
@@ -32,12 +33,12 @@ export default function Report() {
     <div className="screen report-screen">
       <TopBar titleKey="report.title" theme={theme} onTheme={toggleTheme} onBack={() => (location.hash = '#/board')} />
       <NetStrip />
-      <main className="report">
+      <div className="report">
         <header className="report-head">
           <div>
-            <h1><Bi k="report.title" /></h1>
+            <h2 className="report-title"><Bi k="report.title" /></h2>
             <p className="muted" lang={lang}>
-              {fmtDate(new Date(now).toISOString())} · {t('report.made', { time: fmtTime(updatedAt ?? now) })}
+              {formatDate(lang, now)} · {t('report.made', { time: formatTime(lang, updatedAt ?? now) })}
               {demo && <> · <b>{t('report.demo')}</b></>}
             </p>
           </div>
@@ -75,7 +76,7 @@ export default function Report() {
               <h2 id="r-stock"><Bi k="report.stock_by_point" inline /></h2>
               <ul className="report-stock">
                 {data.stock.map((s) => (
-                  <li key={s.pointId}><span>{pointName(s.pointId)}</span><StockCells available={s.available} /></li>
+                  <li key={s.pointId}><span lang="en">{pointName(s.pointId)}</span><StockCells available={s.available} /></li>
                 ))}
               </ul>
             </section>
@@ -91,7 +92,7 @@ export default function Report() {
           <span lang="en">{translate('en', 'report.counts_only')}</span>
           <span lang="hi">{translate('hi', 'report.counts_only')}</span>
         </footer>
-      </main>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,6 @@
+/* Extra accessibility rules for Report, Replay, Board map, sign-in (owned by the route files, not styles.css). */
+.report-head .report-title { margin: 0; font-size: 1.6rem; }
+@media (max-width: 480px) { .report-head .report-title { font-size: 1.3rem; } }
+.gap-scroll:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.sp-opt[aria-pressed='true'] { background: var(--surface-2); }
+.signin-err, .signin-warn { scroll-margin: 1rem; }

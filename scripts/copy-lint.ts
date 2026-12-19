@@ -37,6 +37,11 @@ const HI_DRIFT: [RegExp, string][] = [
   [/Blanket Run/, 'use ब्लैंकेट रन in Hindi text'],
   [/स्वयंसेवक/, 'use वॉलंटियर (the role label); pick one word'],
   [/(?:बताइए|जाइए|भेजिए|कीजिए|दीजिए|देखिए|चुनिए|लीजिए|आइए)/, 'register: use the -एँ/-ें imperative (बताएँ, जाएँ) throughout'],
+  [/गर्म(?![ाी])/, 'write the adjective as गरम (गर्मी and गर्माहट keep their form)'],
+  [/औरत/, 'use महिला (औरत is colloquial and reads as less respectful)'],
+  [/कॉल करें/, 'use फ़ोन करें (one verb for calling, as the web app does)'],
+  [/सिम्युलेटेड/, 'use नकली (डेमो) or डेमो instead of the transliteration'],
+  [/(?:AM|PM)\s*बजे|बजे\s*(?:AM|PM)/, 'times: Hindi is "रात 9:00 बजे", English is "9:00 PM"; never mix them'],
 ];
 
 export function placeholders(s: string): string[] {
@@ -52,6 +57,7 @@ function common(key: string, s: string, o: Opts): V[] {
   if (/\s[,.;:!?।]/.test(s) && !/\s\.{2,}/.test(s)) out.push(mk(key, 'space-before-punct', 'space before punctuation', s));
   if (/\.\.\./.test(s)) out.push(mk(key, 'ascii-ellipsis', 'use the … character', s));
   if (!o.emoji && s.includes('✅')) out.push(mk(key, 'check-glyph', 'use ✔ (text glyph), not the ✅ emoji, so every confirmation looks the same', s));
+  if (/(?<![\w.])108(?![\w.])/.test(s)) out.push(mk(key, 'ambulance-108', 'say 112 (emergency) and 102 (Delhi ambulance service); 108 is not used anywhere', s));
   const bare = s.replace(/\{\w+\}/g, '');
   for (const { b, re } of BRAND_RES) {
     for (const m of bare.matchAll(re)) {
@@ -65,6 +71,12 @@ export function lintEn(key: string, s: string, o: Opts = {}): V[] {
   const out = common(key, s, o);
   const first = s.trimStart()[0] ?? '';
   if (/[a-z]/.test(first) && !EN_LOWERCASE_ALLOW.has(key)) out.push(mk(key, 'en-lowercase-start', 'English text starts in lowercase', s));
+  if (/(?<![\d:])\b\d{1,2}\s?(?:AM|PM)\b/.test(s)) out.push(mk(key, 'time-format', 'write times with minutes: "9:00 PM", not "9 PM"', s));
+  if (/\b\d+\s?h\b/.test(s)) out.push(mk(key, 'unit-hours', 'write "hours", not "h"', s));
+  if (/\b(?:e\.g\.|i\.e\.)/i.test(s)) out.push(mk(key, 'abbrev', 'write "for example" / "that is" in full', s));
+  if (/\breplay\b/i.test(s)) out.push(mk(key, 'en-term-drift', 'use "Recorded night" (one name for the replay feature)', s));
+  if (/\brain basera \(shelter\)/i.test(s)) out.push(mk(key, 'en-term-drift', 'write "Shelter (rain basera)", in that order', s));
+  if (/\b[A-Za-z]{3,}\.\s+[A-Za-z]/.test(s.replace(/\b(?:Mr|Dr|St)\./g, '')) && !/[.?!…✔)"”:]$/.test(s)) out.push(mk(key, 'missing-final-stop', 'a multi-sentence string must end with a full stop', s));
   const low = s.toLowerCase();
   for (const w of EN_MISSPELL) if (low.includes(w)) out.push(mk(key, 'misspelling', `known misspelling "${w.trim()}"`, s));
   return out;
@@ -75,6 +87,7 @@ export function lintHi(key: string, raw: string, o: Opts = {}): V[] {
   const out = common(key, s, o);
   const hasDeva = /[\u0900-\u097F]/.test(s);
   if (hasDeva) {
+    if (/।\s+\S/.test(s) && !/[।?!…✔)"”:]$/.test(s)) out.push(mk(key, 'missing-final-stop', 'a multi-sentence string must end with a danda (।)', s));
     if (/(?:[\u0900-\u097F)\]"'”’])\.(?:\s|$)/.test(s) || /\.\s+[\u0900-\u097F]/.test(s) || /[A-Za-z}]\.$/.test(s)) {
       out.push(mk(key, 'hi-latin-fullstop', 'Latin full stop where a danda (।) is expected', s));
     }
@@ -124,6 +137,8 @@ export async function lintAll(root: string): Promise<Violation[]> {
     ['web/src/i18n/{hi,en}.json', 'hi.json', 'en.json'],
     ['web/src/i18n/help.{hi,en}.json', 'help.hi.json', 'help.en.json'],
     ['web/src/i18n/wave2.{hi,en}.json', 'wave2.hi.json', 'wave2.en.json'],
+    ['web/src/i18n/ui.{hi,en}.json', 'ui.hi.json', 'ui.en.json'],
+    ['web/src/i18n/signin.{hi,en}.json', 'signin.hi.json', 'signin.en.json'],
   ];
   const data = pairs.map(([label, h, e]) => ({ label, hi: readJson(join(dir, h)), en: readJson(join(dir, e)) }));
   const out: Violation[] = [];

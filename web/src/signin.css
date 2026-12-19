@@ -1,18 +1,42 @@
 /* Sign-in overlay (auth-gate.tsx). Uses the app's theme variables. */
 .signin-veil {
-  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px;
-  background: rgb(7 12 22 / 0.78);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: var(--s-4);
+  overflow: auto;
+  background: var(--scrim);
 }
 .signin-card {
-  width: min(420px, 100%); background: var(--surface); color: var(--ink); border: 1px solid var(--line);
-  border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 20px; display: grid; gap: 12px;
+  width: min(440px, 100%);
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-2);
 }
-.signin-card h2 { margin: 0; font-size: 1.25rem; }
-.signin-card p { margin: 0; color: var(--ink-2); }
-.signin-card label { display: grid; gap: 4px; font-weight: 600; }
-.signin-card input {
-  font: inherit; padding: 12px; min-height: 48px; border-radius: var(--r); border: 1px solid var(--line);
-  background: var(--bg); color: var(--ink);
+.signin-card h2 { font-size: var(--fs-5); }
+.signin-card label { display: grid; gap: var(--s-2); }
+.signin-card label .bi-1 { font-size: var(--fs-2); }
+.signin-card input { width: 100%; background: var(--bg); }
+.signin-err,
+.signin-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border-radius: var(--r-lg);
+  font-weight: 600;
 }
-.signin-card .signin-err { color: var(--stop); font-weight: 600; }
-.signin-card .signin-actions { display: grid; gap: 8px; }
+.signin-err { background: var(--stop-bg); color: var(--stop); }
+.signin-warn { background: var(--warn-bg); color: var(--ink); }
+.signin-err .bi-2 { color: inherit; }
+.signin-actions,
+.signin-calls { display: grid; gap: var(--s-2); }
+.signin-note { color: var(--ink-2); font-size: var(--fs-2); }
+.signin-calls { padding-top: var(--s-3); border-top: 1px solid var(--line); }

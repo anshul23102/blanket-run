@@ -99,3 +99,112 @@ export function mapsLinks(p: LatLon, label?: string): { google: string; apple: s
     geo: clean ? `${geoBase}(${encodeURIComponent(clean)})` : geoBase,
   };
 }
+
+// ---------------------------------------------------------------------------------------------------
+// Real-world hand-offs (W3). Everything below is pure: no network, no storage, no device APIs. The
+// caller's location is an argument and is never returned inside any link, SMS body or log.
+// ---------------------------------------------------------------------------------------------------
+
+/** Numbers shown on every run card and cluster card. Order: ambulance, police, women, child. Checked against data/emergency.json by a test. */
+export const EVERY_RUN_HELPLINES = ['112', '102', '1091', '181', '1098'] as const;
+
+/** "011-2337 8789" -> "01123378789"; a leading + is kept. */
+export function telDigits(n: string): string {
+  return n.replace(/(?!^\+)[^0-9]/g, '');
+}
+
+/** A tel: link. null for anything that is not a plausible phone number (3 to 15 digits), so a bad record never becomes a dead button. */
+export function telUri(n: string | null | undefined): string | null {
+  if (!n) return null;
+  const first = n.split(/[;,/]/)[0]!.trim(); // OSM tags often hold "a; b"
+  const d = telDigits(first);
+  const count = d.replace(/\D/g, '').length;
+  return count >= 3 && count <= 15 ? `tel:${d}` : null;
+}
+
+/** sms: link with a prefilled body. `to` may be empty: the volunteer picks the recipient. Body is capped so it fits one to three SMS parts. */
+export function smsUri(to: string | null | undefined, body: string, maxLen = 450): string {
+  const text = body.length > maxLen ? `${body.slice(0, maxLen - 1)}…` : body;
+  const num = to ? telDigits(to) : '';
+  return `sms:${num}?&body=${encodeURIComponent(text)}`;
+}
+
+/** Plain-text place line for an SMS or WhatsApp message: a name and a maps link, never the volunteer's own position. */
+export function placeShareText(label: string, p: LatLon): string {
+  check(p);
+  return `${label.replace(/\s+/g, ' ').trim()}: https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
+}
+
+export type Confidence = 'confirmed' | 'unverified';
+
+/** "24/7" and its common spellings. Anything else (even "00:00-24:00" variants) is not treated as proof of 24x7. */
+export function is24x7(openingHours: string | null | undefined): boolean {
+  return !!openingHours && /^\s*(24\s*\/\s*7|24x7|24\s*hours?)\s*$/i.test(openingHours);
+}
+
+export interface HospitalRec extends Hospital {
+  id: string;
+  name: string;
+  kind?: string;
+  phone?: string | null;
+  openingHours?: string | null;
+}
+
+export interface HospitalCard<T> { place: WithKm<T>; emergency: Confidence; open24x7: boolean }
+
+/**
+ * Nearest hospitals that can plausibly take an emergency, nearest first within each group.
+ * Clinics, dispensaries and blood banks are never offered (kind must be 'hospital' or absent).
+ * Group 1: tagged emergency=yes. Group 2: tagged 24/7 but no emergency tag. Group 3: unknown. emergency=no is never returned.
+ * Only group 1 is "confirmed"; the UI must label the others "unverified".
+ */
+export function nearestEmergencyHospitals<T extends HospitalRec>(from: LatLon, hospitals: readonly T[], n = 3): HospitalCard<T>[] {
+  const pool = hospitals.filter((h) => (h.kind === undefined || h.kind === 'hospital') && h.emergency !== false);
+  const g1 = pool.filter((h) => h.emergency === true);
+  const g2 = pool.filter((h) => h.emergency !== true && is24x7(h.openingHours));
+  const g3 = pool.filter((h) => h.emergency !== true && !is24x7(h.openingHours));
+  const out: HospitalCard<T>[] = [];
+  for (const g of [g1, g2, g3]) {
+    if (out.length >= n) break;
+    for (const p of nearest(from, g, n - out.length)) {
+      out.push({ place: p, emergency: p.emergency === true ? 'confirmed' : 'unverified', open24x7: is24x7(p.openingHours) });
+    }
+  }
+  return out;
+}
+
+export type BedStatus = 'space' | 'full' | 'unknown';
+export interface ShelterRec extends ShelterLike { name: string; purpose?: string; locationKnown?: boolean }
+export interface ShelterCard<T> { place: ShelterNearby<T>; status: BedStatus }
+
+const bedStatus = (free: number | null): BedStatus => (free === null ? 'unknown' : free > 0 ? 'space' : 'full');
+
+/**
+ * Nearest shelters for a person who needs a bed tonight. Only general-purpose shelters (not de-addiction, children-only,
+ * etc.) and only ones with a known location. Shelters with free beds come first; if none, unknown ones; full ones last.
+ * freeBeds is an estimate from the last night count DUSIB reported, and may be late: always show asOf.
+ */
+export function nearestShelterWithSpace<T extends ShelterRec>(
+  from: LatLon,
+  shelters: readonly T[],
+  occupancy?: OccupancyLike | OccupancyByShelter | null,
+  n = 3,
+  opts: { purposes?: readonly string[] } = {},
+): ShelterCard<T>[] {
+  const purposes = opts.purposes ?? ['general', 'family', 'women'];
+  const pool = shelters.filter((s) => s.locationKnown !== false && (s.purpose === undefined || purposes.includes(s.purpose)));
+  const all = nearestShelters(from, pool, occupancy, pool.length).map((p) => ({ place: p, status: bedStatus(p.freeBeds) }));
+  const rank = { space: 0, unknown: 1, full: 2 } as const;
+  const sorted = all
+    .map((c, i) => ({ c, i }))
+    .sort((a, b) => rank[a.c.status] - rank[b.c.status] || a.c.place.km - b.c.place.km || a.i - b.i)
+    .map((x) => x.c);
+  return sorted.slice(0, Math.max(0, n));
+}
+
+/** "about 2 km" style: straight line, rounded up to something honest. Under 1 km shows metres to the nearest 100. */
+export function approxKm(km: number): { value: number; unit: 'm' | 'km' } {
+  if (!Number.isFinite(km) || km < 0) return { value: 0, unit: 'm' };
+  if (km < 1) return { value: Math.max(100, Math.round(km * 10) * 100), unit: 'm' };
+  return { value: Math.round(km * 10) / 10, unit: 'km' };
+}

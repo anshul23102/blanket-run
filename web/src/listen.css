@@ -1,0 +1,4 @@
+.listen-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; min-width: 48px; padding: 0 16px; font: inherit; font-weight: 700; font-size: 1.05rem; border-radius: 12px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.listen-btn:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.listen-btn[aria-pressed="true"] { background: rgba(0, 0, 0, 0.08); }
+.listen-btn svg { width: 22px; height: 22px; flex: none; }

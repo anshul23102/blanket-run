@@ -1,18 +1,24 @@
+import { AlertCentre } from './components/AlertCentre';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Bi, useI18n } from './i18n';
+import { Bi, formatDate, formatTime, useI18n, type Lang } from './i18n';
 import { getOutbox, isDemo } from './api';
 import { HELPLINES, type Claim, type ColdNight, type ItemType } from './types';
-import {
-  Alert, Back, Check, CloudOff, FlameBan, ItemIcon, Minus, Moon, Phone, Plus, Sun, Thermo,
-} from './icons';
+import { Icon, ItemIcon, type IconName } from './icons';
+import { temperatureCaption, temperatureReading } from './lib/temperature';
+import { CallButton, IconButton, IconLink, Sheet, SheetHead, stripGlyph, useMedia } from './components/ds';
+
+// The design-system primitives live in components/ds.tsx; screens import everything from here.
+export * from './components/ds';
 
 /* ---------- formatting: Latin digits everywhere ---------- */
 
-export function fmtTime(iso: string | number | Date): string {
-  return new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase();
+const currentLang = (): Lang => ((typeof localStorage !== 'undefined' && localStorage.getItem('br-lang')) === 'en' ? 'en' : 'hi');
+/** Per-language time ("9:00 PM" / "रात 9:00 बजे"). Pass `lang` when you have it; otherwise the saved choice is used. */
+export function fmtTime(iso: string | number | Date, lang: Lang = currentLang()): string {
+  return formatTime(lang, iso);
 }
-export function fmtDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+export function fmtDate(iso: string | number | Date, lang: Lang = currentLang()): string {
+  return formatDate(lang, iso);
 }
 export function minutesLeft(iso: string, now = Date.now()): number {
   return Math.max(0, Math.ceil((new Date(iso).getTime() - now) / 60_000));
@@ -29,19 +35,20 @@ export function useNow(ms = 15_000): number {
 /* ---------- theme: night for volunteers, light for caretakers, remembered ---------- */
 
 export type Theme = 'night' | 'day';
-export function useTheme(scope: string, fallback: Theme): [Theme, () => void] {
-  const key = `br-theme-${scope}`;
-  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem(key) as Theme) || fallback);
+const THEME_KEY = 'br-theme';
+/** One remembered choice for the whole app. `scope` only decides the first-visit default for a screen. */
+export function useTheme(_scope: string, fallback: Theme): [Theme, () => void] {
+  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem(THEME_KEY) as Theme) || fallback);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'night' ? '#0E1626' : '#F4F6F4');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'night' ? '#0B1220' : '#F4F5F1');
   }, [theme]);
   return [
     theme,
     () =>
       setTheme((t) => {
         const next = t === 'night' ? 'day' : 'night';
-        localStorage.setItem(key, next);
+        localStorage.setItem(THEME_KEY, next);
         return next;
       }),
   ];
@@ -51,7 +58,7 @@ export function useTheme(scope: string, fallback: Theme): [Theme, () => void] {
 
 export function Cell({ children, size = 'md', tone, label }: { children: ReactNode; size?: 'sm' | 'md' | 'lg' | 'xl'; tone?: 'warn' | 'stop' | 'clear'; label?: string }) {
   return (
-    <span className={`cell cell-${size}${tone ? ` cell-${tone}` : ''}`} aria-label={label}>
+    <span className={`cell cell-${size}${tone ? ` cell-${tone}` : ''}`} role={label ? 'img' : undefined} aria-label={label}>
       {children}
     </span>
   );
@@ -66,9 +73,16 @@ export function claimStatus(c: Claim): StatusKey {
   if (c.status === 'delivered') return 'delivered';
   return 'problem';
 }
+const STATUS_ICON: Record<StatusKey, IconName> = { open: 'open', claimed: 'hold', on_way: 'on_way', delivered: 'check_circle', problem: 'alert' };
+/** Colour + icon shape + word. The icon replaces the old text glyphs, so those are stripped from the word. */
 export function StatusTag({ s }: { s: StatusKey }) {
   const { t } = useI18n();
-  return <span className={`status status-${s}`}>{t(`status.${s}`)}</span>;
+  return (
+    <span className={`status status-${s}`}>
+      <Icon name={STATUS_ICON[s]} size={16} />
+      {stripGlyph(t(`status.${s}`))}
+    </span>
+  );
 }
 
 /* ---------- item label ---------- */
@@ -99,24 +113,24 @@ export function Stepper({
       </div>
       <div className="stepper-row">
         <button type="button" className="step-btn" onClick={() => set(value - 1)} disabled={value <= min} aria-label={`${name} −1`}>
-          <Minus size={28} />
+          <Icon name="minus" size={28} strokeWidth={2.6} />
         </button>
-        <output className="step-val" role="status" aria-live="polite" aria-label={`${name}: ${value}`}>
+        <output className="step-val" aria-live="off" aria-label={`${name}: ${value}`}>
           {value}
         </output>
         <button type="button" className="step-btn" onClick={() => set(value + 1)} disabled={value >= max} aria-label={`${name} +1`}>
-          <Plus size={28} />
+          <Icon name="plus" size={28} strokeWidth={2.6} />
         </button>
       </div>
       {chips.length > 0 && (
         <div className="chips">
           {chips.map((c) => (
-            <button key={c} type="button" className="chip" onClick={() => set(value + c)} aria-label={`${name} +${c}`}>
+            <button key={c} type="button" className="chip chip-num" onClick={() => set(value + c)} aria-label={`${name} +${c}`}>
               +{c}
             </button>
           ))}
           {value > 0 && (
-            <button type="button" className="chip chip-quiet" onClick={() => set(0)} aria-label={`${name} 0`}>
+            <button type="button" className="chip chip-num chip-quiet" onClick={() => set(0)} aria-label={`${name} 0`}>
               0
             </button>
           )}
@@ -133,50 +147,8 @@ export function Toggle({ on, onChange, labelKey, icon }: { on: boolean; onChange
     <button type="button" className={`toggle${on ? ' toggle-on' : ''}`} aria-pressed={on} onClick={() => onChange(!on)}>
       <span className="toggle-icon">{icon}</span>
       <Bi k={labelKey} />
-      <span className="toggle-mark" aria-hidden="true">{on ? <Check size={22} /> : null}</span>
+      <span className="toggle-mark" aria-hidden="true">{on ? <Icon name="check" size={22} strokeWidth={3} /> : null}</span>
     </button>
-  );
-}
-
-/* ---------- sheets ---------- */
-
-export function Sheet({ open, onClose, children, labelledBy, tone }: { open: boolean; onClose: () => void; children: ReactNode; labelledBy: string; tone?: 'alert' }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.activeElement as HTMLElement | null;
-    ref.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      prev?.focus?.();
-    };
-  }, [open, onClose]);
-  if (!open) return null;
-  return (
-    <div className="scrim" onClick={onClose}>
-      <div
-        className={`sheet${tone ? ` sheet-${tone}` : ''}`}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={labelledBy}
-        tabIndex={-1}
-        ref={ref}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {children}
-      </div>
-    </div>
-  );
-}
-
-export function CallButton({ number, labelKey, tone = 'go' }: { number: string; labelKey: string; tone?: 'go' | 'stop' }) {
-  return (
-    <a className={`btn btn-call btn-${tone}`} href={`tel:${number.replace(/[^0-9+]/g, '')}`}>
-      <Phone size={24} />
-      <Bi k={labelKey} />
-    </a>
   );
 }
 
@@ -185,16 +157,11 @@ export function CallButton({ number, labelKey, tone = 'go' }: { number: string; 
 export function HelpSheet({ open, onClose, startOnHypo = false }: { open: boolean; onClose: () => void; startOnHypo?: boolean }) {
   return (
     <Sheet open={open} onClose={onClose} labelledBy="help-title">
-      <div className="sheet-head">
-        <h2 id="help-title"><Bi k="help.title" /></h2>
-        <button type="button" className="icon-btn" onClick={onClose} aria-label="बंद करें / Close">
-          <Back size={22} style={{ transform: 'rotate(-90deg)' }} />
-        </button>
-      </div>
+      <SheetHead id="help-title" titleKey="help.title" onClose={onClose} />
       <div className="call-grid">
-        <CallButton number={HELPLINES.emergency} labelKey="help.call_emergency" tone="stop" />
-        <CallButton number={HELPLINES.dusib} labelKey="help.call_shelter_board" />
-        <CallButton number="108" labelKey="help.call_ambulance" />
+        <CallButton number={HELPLINES.emergency} tone="stop" />
+        <CallButton number={HELPLINES.dusib} />
+        <CallButton number="102" labelKey="help.call_ambulance" />
         <CallButton number={HELPLINES.controlRoom} labelKey="help.control_room" />
       </div>
       <HypoCheck defaultOpen={startOnHypo} />
@@ -211,14 +178,15 @@ export function HypoCheck({ defaultOpen = true }: { defaultOpen?: boolean }) {
   return (
     <details className="hypo" open={defaultOpen}>
       <summary>
-        <Thermo size={24} />
+        <Icon name="thermo" size={24} />
         <Bi k="safety.hypo_title" />
+        <Icon name="chevron_down" size={20} className="summary-caret" />
       </summary>
       <ul className="signs">
         {[1, 2, 3, 4, 5].map((i) => (
           <li key={i}>
             <button type="button" className={`sign${seen.includes(i) ? ' sign-on' : ''}`} aria-pressed={seen.includes(i)} onClick={() => toggle(i)}>
-              <span className="sign-box" aria-hidden="true">{seen.includes(i) ? <Check size={20} /> : null}</span>
+              <span className="sign-box" aria-hidden="true">{seen.includes(i) ? <Icon name="check" size={20} strokeWidth={3} /> : null}</span>
               <Bi k={`safety.sign${i}`} />
             </button>
           </li>
@@ -226,7 +194,7 @@ export function HypoCheck({ defaultOpen = true }: { defaultOpen?: boolean }) {
       </ul>
       {seen.length > 0 && (
         <div className="hypo-alert" role="alert">
-          <Alert size={22} />
+          <Icon name="alert" size={22} />
           <span>
             <strong>{t('safety.signs_seen', { n: seen.length })}</strong> · {t('safety.call_now')}
           </span>
@@ -234,8 +202,8 @@ export function HypoCheck({ defaultOpen = true }: { defaultOpen?: boolean }) {
       )}
       <p className="note note-stop"><Bi k="safety.hypo_worse" /></p>
       <div className="call-grid call-grid-2">
-        <CallButton number={HELPLINES.emergency} labelKey="help.call_emergency" tone="stop" />
-        <CallButton number={HELPLINES.dusib} labelKey="help.call_shelter_board" />
+        <CallButton number={HELPLINES.emergency} tone="stop" />
+        <CallButton number={HELPLINES.dusib} />
       </div>
       <p className="note"><Bi k="safety.hypo_do" /></p>
       <p className="note"><Bi k="safety.hypo_dont" /></p>
@@ -247,7 +215,7 @@ export function HypoCheck({ defaultOpen = true }: { defaultOpen?: boolean }) {
 export function FireWarning({ compact }: { compact?: boolean }) {
   return (
     <div className={`fire${compact ? ' fire-compact' : ''}`} role="note">
-      <FlameBan size={compact ? 26 : 32} />
+      <Icon name="fire_ban" size={compact ? 28 : 32} />
       <div>
         <Bi k="safety.fire_closed_room" />
         {!compact && (
@@ -296,7 +264,7 @@ export function NetStrip() {
   if (online && pending === 0) return null;
   return (
     <div className={`netstrip${online ? '' : ' netstrip-off'}`} role="status">
-      <CloudOff size={20} />
+      <Icon name={online ? 'refresh' : 'wifi_off'} size={20} />
       <span>{online ? t('net.pending', { n: pending }) : t('net.offline')}</span>
       {pending > 0 && <Cell size="sm">{pending}</Cell>}
     </div>
@@ -305,45 +273,75 @@ export function NetStrip() {
 
 /* ---------- top bar ---------- */
 
-export function TopBar({ titleKey, theme, onTheme, onBack, right, wrap }: { titleKey: string; theme?: Theme; onTheme?: () => void; onBack?: () => void; right?: ReactNode; wrap?: boolean }) {
-  const { lang, setLang, t } = useI18n();
+/** The name of a language in its own script: shown on the button that switches to it. */
+export const LANG_NAME = { hi: 'हिन्दी', en: 'English' } as const;
+
+export function LangButton() {
+  const { lang, setLang } = useI18n();
+  const target = lang === 'hi' ? 'en' : 'hi';
+  return (
+    <button type="button" className="pill" onClick={() => setLang(target)} lang={target}>
+      <Icon name="language" size={20} />
+      <span>{LANG_NAME[target]}</span>
+    </button>
+  );
+}
+
+/** A link to the Help page. Neutral colour and a life-ring: it opens a page, it does not place a call. */
+export function HelpLink({ compact }: { compact?: boolean }) {
+  const { lang, t } = useI18n();
+  const word = stripGlyph(t('help.button'));
+  return (
+    <a className={`help-link${compact ? ' help-link-compact' : ''}`} href="#/help">
+      <Icon name="help" size={22} />
+      <span lang={lang}>{word}</span>
+    </a>
+  );
+}
+
+export function DemoBadge() {
+  const { t } = useI18n();
+  return isDemo() ? <span className="demo-badge"><Icon name="info" size={16} />{t('ui.demo_badge')}</span> : null;
+}
+
+/**
+ * One sticky row: back, title, help. On a phone the language and theme controls sit in a quiet row
+ * under it (they scroll away); from 640 px up they join the main row. `right` is for a screen's own
+ * action (for example a call link) and sits before Help.
+ */
+export function TopBar({ titleKey, theme, onTheme, onBack, right }: { titleKey: string; theme?: Theme; onTheme?: () => void; onBack?: () => void; right?: ReactNode; wrap?: boolean }) {
+  const { lang, t } = useI18n();
+  const wide = useMedia('(min-width: 640px)');
+  const themeBtn = onTheme && (
+    <IconButton icon={theme === 'night' ? 'sun' : 'moon'} label={theme === 'night' ? t('gen.theme_day') : t('gen.theme_night')} onClick={onTheme} />
+  );
   return (
     <>
-      <header className={`topbar${wrap ? ' topbar-wrap' : ''}`}>
+      <header className="topbar" role="banner">
         {onBack ? (
-          <button type="button" className="icon-btn" onClick={onBack} aria-label={`${t('gen.back')}`}>
-            <Back size={24} />
-          </button>
+          <IconButton icon="back" label={t('gen.back')} onClick={onBack} />
         ) : (
-          <a className="icon-btn" href="#/" aria-label={t('home.title')}>
-            <Back size={24} />
-          </a>
+          <IconLink icon="back" label={lang === 'hi' ? 'होम' : 'Home'} href="#/" />
         )}
-        <h1 className="topbar-title"><Bi k={titleKey} /></h1>
-        {isDemo() && (
-          <span className="demo-badge wide-only" title="Demo data">
-            <span lang="hi">डेमो</span> <span lang="en">Demo</span>
-          </span>
+        <h1 className="topbar-title" lang={lang}>{t(titleKey)}</h1>
+        {wide && (
+          <>
+            <DemoBadge />
+            <LangButton />
+            {themeBtn}
+          </>
         )}
         {right}
-        <button type="button" className="pill" onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')} lang={lang === 'hi' ? 'en' : 'hi'} aria-label={t('gen.lang_toggle')}>
-          <span className="wide-only">{t('gen.lang_toggle')}</span>
-          <span className="narrow-only" aria-hidden="true">{t('gen.lang_short')}</span>
-        </button>
-        {onTheme && (
-          <button type="button" className="icon-btn" onClick={onTheme} aria-label={theme === 'night' ? t('gen.theme_day') : t('gen.theme_night')}>
-            {theme === 'night' ? <Sun size={22} /> : <Moon size={22} />}
-          </button>
-        )}
-        <a className="help-btn" href="#/help" aria-label={t('help.page_title')}>
-          <Phone size={20} />
-          <span lang={lang}>{t('help.button').replace('📞', '').trim()}</span>
-        </a>
+        <AlertCentre />
+        <HelpLink />
       </header>
-      {isDemo() && (
-        <p className="demo-strip narrow-only">
-          <span lang="hi">डेमो डेटा</span> · <span lang="en">Demo data</span>
-        </p>
+      {!wide && (
+        <div className="toolbar">
+          <DemoBadge />
+          <span className="toolbar-gap" />
+          <LangButton />
+          {themeBtn}
+        </div>
       )}
     </>
   );
@@ -357,36 +355,55 @@ export interface ToastMsg {
   vars?: Record<string, string | number>;
   tone?: 'ok' | 'warn' | 'stop';
   undo?: () => void;
+  /** Stops the auto-dismiss (hover or keyboard focus on the toast): the person keeps it until they close it. */
+  hold?: () => void;
 }
 export function useToast(): [ToastMsg | null, (m: Omit<ToastMsg, 'id'>) => void, () => void] {
   const [msg, setMsg] = useState<ToastMsg | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const show = (m: Omit<ToastMsg, 'id'>) => {
     clearTimeout(timer.current);
-    setMsg({ ...m, id: Date.now() });
-    timer.current = setTimeout(() => setMsg(null), m.undo ? 5000 : 4000);
+    setMsg({ ...m, id: Date.now(), hold: () => clearTimeout(timer.current) });
+    timer.current = setTimeout(() => setMsg(null), m.undo ? 10000 : 5000);
   };
   return [msg, show, () => setMsg(null)];
 }
+const TOAST_ICON = { ok: 'check_circle', warn: 'alert', stop: 'danger' } as const;
+/** A bottom sheet above the safe area and above the sticky action bar: it never covers the header or the card being acted on. */
 export function Toast({ msg, onClose }: { msg: ToastMsg | null; onClose: () => void }) {
-  if (!msg) return null;
+  const { t, lang } = useI18n();
+  const tone = msg?.tone ?? 'ok';
+  // A permanent, empty-at-first live region: screen readers only announce text added to a region that already exists.
+  const spoken = msg ? stripGlyph(t(msg.k, msg.vars)) : '';
   return (
-    <div className={`toast toast-${msg.tone ?? 'ok'}`} role="status" aria-live="polite" key={msg.id}>
-      <Bi k={msg.k} vars={msg.vars} />
-      {msg.undo && (
-        <button
-          type="button"
-          className="toast-undo"
-          onClick={() => {
-            msg.undo?.();
-            onClose();
-          }}
-        >
-          <Bi k="run.undo" />
-        </button>
+    <>
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true" lang={lang}>{spoken}</div>
+      {msg && (
+        <div className="toast-dock">
+          <div className={`toast toast-${tone}`} key={msg.id} onMouseEnter={msg.hold} onFocus={msg.hold}>
+            <Icon name={TOAST_ICON[tone]} size={24} />
+            <Bi k={msg.k} vars={msg.vars} />
+            {msg.undo && (
+              <button
+                type="button"
+                className="toast-undo"
+                onClick={() => {
+                  msg.undo?.();
+                  onClose();
+                }}
+              >
+                <Icon name="undo" size={20} />
+                <Bi k="run.undo" />
+              </button>
+            )}
+            <button type="button" className="toast-close" onClick={onClose} aria-label={t('gen.close')}>
+              <Icon name="x" size={20} />
+            </button>
+            {msg.undo && <span className="toast-timer" aria-hidden="true" />}
+          </div>
+        </div>
       )}
-      {msg.undo && <span className="toast-timer" aria-hidden="true" />}
-    </div>
+    </>
   );
 }
 
@@ -394,20 +411,27 @@ export function Toast({ msg, onClose }: { msg: ToastMsg | null; onClose: () => v
 
 export function NightBanner({ night, compact, past }: { night: ColdNight | null; compact?: boolean; past?: boolean }) {
   const { t, t2, lang, other } = useI18n();
+  const now = useNow(60_000);
   if (!night) return <div className="night night-loading" aria-busy="true" />;
   const level = t(`night.${night.level}`);
+  const reading = temperatureReading(night, { demo: isDemo(), past });
+  const cap = temperatureCaption(reading, now);
   const tone = night.level === 'severe_cold_wave' || night.level === 'cold_wave' ? 'stop' : night.level === 'cold' ? 'warn' : undefined;
   return (
     <div className={`night night-${night.level}${compact ? ' night-compact' : ''}`}>
-      <Thermo size={compact ? 20 : 26} />
+      <Icon name="thermo" size={compact ? 22 : 28} />
       <span className="night-text">
         <span lang={lang} className="bi-1">{t(past ? 'night.banner_past' : 'night.banner', { level })}</span>
         {!compact && <span lang={other} className="bi-2">{t2(past ? 'night.banner_past' : 'night.banner', { level: t2(`night.${night.level}`) })}</span>}
       </span>
-      <Cell size={compact ? 'sm' : 'md'} tone={tone} label={`${night.minTempC}°C`}>
-        {night.minTempC}°C
-      </Cell>
-      {night.wet && <span className="status status-problem">{t('night.wet')}</span>}
+      <span className="night-temp" style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-end', gap: 2 }} data-simulated={reading.simulated ? 'true' : 'false'}>
+        <Cell size={compact ? 'sm' : 'md'} tone={tone} label={`${reading.value}°C, ${cap[lang]}`}>
+          {reading.value}°C
+        </Cell>
+        <small className="night-src" lang={lang} style={{ fontSize: 12, lineHeight: 1.25, textAlign: 'right', maxWidth: compact ? 150 : 240, fontWeight: reading.simulated ? 700 : 400 }}>{cap[lang]}</small>
+        {!compact && <small className="night-src muted" lang={other} style={{ fontSize: 12, lineHeight: 1.25, textAlign: 'right', maxWidth: 240 }}>{cap[other]}</small>}
+      </span>
+      {night.wet && <span className="status status-problem"><Icon name="wet" size={16} />{t('night.wet')}</span>}
     </div>
   );
 }
@@ -415,8 +439,9 @@ export function NightBanner({ night, compact, past }: { night: ColdNight | null;
 export function Empty({ k }: { k: string }) {
   return (
     <p className="empty">
-      <Check size={22} />
+      <Icon name="check_circle" size={24} />
       <Bi k={k} />
     </p>
   );
 }
+

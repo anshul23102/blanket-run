@@ -109,3 +109,36 @@ export function useLive<T>(channel: string, load: () => Promise<T>, deps: unknow
   }, [channel, nonce, ...deps]);
   return { data, error, updatedAt, refresh: () => setNonce((n) => n + 1) };
 }
+
+const ANNOUNCED_KEY = 'br-alerts-announced';
+const readAnnounced = (): string[] => {
+  try { const v = JSON.parse(sessionStorage.getItem(ANNOUNCED_KEY) ?? '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []; } catch { return []; }
+};
+/** True when this alert id was already announced assertively (role=alert) in this browser session. */
+export function wasAnnounced(id: string): boolean { return readAnnounced().includes(id); }
+/** Remember that the alert was announced, so later mounts (route changes, language switch) stay quiet. */
+export function markAnnounced(id: string): void {
+  try { const a = readAnnounced(); if (!a.includes(id)) sessionStorage.setItem(ANNOUNCED_KEY, JSON.stringify([...a, id].slice(-50))); } catch { /* private mode: announce again, harmless */ }
+}
+
+/** Run `cb` once the browser says we are back online (same 0-5 s spread as polling). Returns unsubscribe. */
+export function onReconnect(cb: () => void, random: () => number = Math.random): () => void {
+  if (typeof window === 'undefined') return () => {};
+  let t: ReturnType<typeof setTimeout> | undefined;
+  const h = () => { clearTimeout(t); t = setTimeout(cb, onlineDelay(random)); };
+  window.addEventListener('online', h);
+  return () => { clearTimeout(t); window.removeEventListener('online', h); };
+}
+
+/** React helper: true while the browser believes it is online. */
+export function useOnline(): boolean {
+  const [on, setOn] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine));
+  useEffect(() => {
+    const up = () => setOn(true);
+    const down = () => setOn(false);
+    window.addEventListener('online', up);
+    window.addEventListener('offline', down);
+    return () => { window.removeEventListener('online', up); window.removeEventListener('offline', down); };
+  }, []);
+  return on;
+}

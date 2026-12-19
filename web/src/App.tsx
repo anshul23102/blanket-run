@@ -1,6 +1,7 @@
-import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
-import { I18nProvider } from './i18n';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { I18nProvider, useI18n } from './i18n';
 import { getOutbox } from './api';
+import { Crash } from './components/ErrorFallback';
 
 const Home = lazy(() => import('./routes/Home'));
 const Board = lazy(() => import('./routes/Board'));
@@ -13,6 +14,9 @@ const Replay = lazy(() => import('./routes/Replay'));
 const Help = lazy(() => import('./routes/Help'));
 const Onboarding = lazy(() => import('./routes/Onboarding'));
 const Report = lazy(() => import('./routes/Report'));
+const SlipPage = lazy(() => import('./routes/SlipPage'));
+import { InstallHint } from './components/InstallHint';
+import { OfflineBanner } from './components/AppStatus';
 
 function useHash(): string {
   const [hash, setHash] = useState(location.hash.replace(/^#/, '') || '/');
@@ -40,30 +44,68 @@ function Route({ path }: { path: string }) {
     case 'help': return <Help />;
     case 'onboarding': return <Onboarding />;
     case 'report': return <Report />;
+    case 'slip': return <SlipPage />;
     default: return <Home />;
   }
 }
 
-/** If anything breaks, still show the phone numbers and a way back. Plain text: no context needed. */
-class Crash extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    if (!this.state.failed) return this.props.children;
-    return (
-      <div className="crash" role="alert">
-        <p lang="hi"><b>कुछ गड़बड़ हुई। दोबारा दबाएँ</b></p>
-        <p lang="en">Something went wrong. Tap again</p>
-        <button type="button" className="btn btn-primary btn-block" onClick={() => location.reload()}>
-          <span lang="hi">दोबारा खोलें</span> · <span lang="en">Reload</span>
-        </button>
-        <a className="btn btn-stop btn-block" href="tel:112"><span lang="hi">इमरजेंसी 112</span> · <span lang="en">Emergency 112</span></a>
-        <a className="btn btn-go btn-block" href="tel:14461"><span lang="hi">रैन बसेरा हेल्पलाइन 14461</span> · <span lang="en">Shelter helpline 14461</span></a>
-      </div>
-    );
-  }
+/** Skip link, one <main> landmark, focus moved to it on every route change, and a per-screen document title. */
+function Shell({ path }: { path: string }) {
+  const { lang } = useI18n();
+  const main = useRef<HTMLElement>(null);
+  const lastPath = useRef(path);
+  useEffect(() => {
+    const node = main.current;
+    if (!node) return;
+    const setTitle = () => {
+      const t = node.querySelector('h1')?.textContent?.trim();
+      document.title = t ? `${t} · Blanket Run` : 'Blanket Run';
+    };
+    setTitle();
+    const mo = new MutationObserver(setTitle); // the screen loads lazily: keep the title in step with its h1
+    mo.observe(node, { childList: true, subtree: true, characterData: true });
+    return () => mo.disconnect();
+  }, []);
+  /** Focus the screen's h1 (not the whole <main>) so a screen reader starts at the title, below the header. */
+  const focusScreen = (scroll: boolean) => {
+    const h1 = main.current?.querySelector<HTMLElement>('h1');
+    const target = h1 ?? main.current;
+    if (h1 && !h1.hasAttribute('tabindex')) h1.tabIndex = -1;
+    target?.focus({ preventScroll: !scroll });
+    if (scroll) target?.scrollIntoView({ block: 'start' });
+  };
+  useEffect(() => {
+    if (lastPath.current === path) return; // first load (and StrictMode's second pass): leave focus alone so the skip link is the first Tab stop
+    lastPath.current = path;
+    focusScreen(false);
+  }, [path]);
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return;
+    const onMsg = (e: MessageEvent) => {
+      const d = e.data as { type?: string; kind?: string } | undefined;
+      if (d?.type !== 'br-notification-click') return;
+      if (d.kind === 'redirect') location.hash = '#/volunteer';
+      else if (d.kind === 'official') window.dispatchEvent(new Event('br-open-alerts'));
+    };
+    navigator.serviceWorker.addEventListener('message', onMsg);
+    return () => navigator.serviceWorker.removeEventListener('message', onMsg);
+  }, []);
+  return (
+    <>
+      <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); focusScreen(true); }} lang={lang}>
+        {lang === 'hi' ? 'मुख्य सामग्री पर जाएँ' : 'Skip to main content'}
+      </a>
+      <main id="main" tabIndex={-1} ref={main}>
+        <Crash>
+          <Suspense fallback={<div className="boot" aria-busy="true" />}>
+            <Route path={path} />
+          </Suspense>
+        </Crash>
+      </main>
+      <InstallHint />
+      <OfflineBanner />
+    </>
+  );
 }
 
 export default function App() {
@@ -73,11 +115,7 @@ export default function App() {
   }, []);
   return (
     <I18nProvider>
-      <Crash>
-        <Suspense fallback={<div className="boot" aria-busy="true" />}>
-          <Route path={path} />
-        </Suspense>
-      </Crash>
+      <Shell path={path} />
     </I18nProvider>
   );
 }

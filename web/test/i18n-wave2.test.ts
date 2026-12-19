@@ -26,7 +26,7 @@ describe('Wave 2 strings', () => {
     for (const v of [...Object.values(en), ...Object.values(hi)]) expect(/[\u0966-\u096F]/.test(v)).toBe(false);
   });
   it('the privacy line and the print line say what the brief says', () => {
-    expect(translate('en', 'home.privacy')).toBe('We count blankets, not people. No names, no faces, no ID, nothing shared with enforcement.');
+    expect(translate('en', 'home.privacy')).toBe('We count blankets, not people. No names, no faces, no ID. Nothing is shared with the police or any enforcement agency.');
     expect(translate('en', 'report.counts_only')).toBe('Counts only. Not an 80G certificate.');
   });
   it('every i18n file is valid JSON with string values', () => {

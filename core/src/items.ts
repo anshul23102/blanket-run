@@ -48,11 +48,11 @@ export const ITEM_META = {
   blanket: warm('Blanket', 'कंबल', true),
   ground_sheet: warm('Ground sheet', 'दरी', true),
   jacket_adult: warm('Adult jacket', 'बड़ों की जैकेट', true),
-  jacket_child: warm('Child jacket', 'बच्चों की जैकेट', true, 'children'),
+  jacket_child: warm("Child's jacket", 'बच्चों की जैकेट', true, 'children'),
   socks: warm('Socks', 'मोज़े', true),
   cap: warm('Woollen cap', 'टोपी', true),
   // Warmth
-  shawl: warm('Shawl or chadar', 'शॉल-चादर'),
+  shawl: warm('Shawl or chadar', 'शॉल या चादर'),
   gloves: warm('Gloves', 'दस्ताने'),
   sleeping_bag: warm('Sleeping bag', 'स्लीपिंग बैग'),
   sweater: warm('Sweater', 'स्वेटर'),
@@ -75,9 +75,9 @@ export const ITEM_GROUPS: readonly ItemGroup[] = ['warmth', 'food', 'hygiene', '
 
 export const GROUP_LABELS: Record<ItemGroup, { en: string; hi: string }> = {
   warmth: { en: 'Warmth', hi: 'गर्माहट' },
-  food: { en: 'Food and drink', hi: 'खाना और चाय' },
+  food: { en: 'Food and drink', hi: 'खाना-पीना' },
   hygiene: { en: 'Hygiene and health', hi: 'सफ़ाई और सेहत' },
-  children: { en: 'Children', hi: 'बच्चे' },
+  children: { en: 'For children', hi: 'बच्चों के लिए' },
 };
 
 /** Every item id, derived from ITEM_META (original six first). */

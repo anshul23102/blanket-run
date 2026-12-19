@@ -35,7 +35,7 @@ Delhi winter nights, 2–6 °C, fog, after-rain wet bedding, patchy 2G/3G. Real 
 ## Capabilities and Constraints
 
 - Item types exactly: blanket, ground_sheet, jacket_adult, jacket_child, socks, cap. Claim hold 45 minutes.
-- Hand-off numbers: DUSIB 14461, control room 011-23378789, emergency 112 (ambulance 108).
+- Hand-off numbers: DUSIB 14461, control room 011-23378789, emergency 112, Delhi ambulance service 102.
 - Store counts only: never names, phones, photos, Aadhaar or individual locations of homeless people.
 - Every simulated piece is labelled "Simulated" / "Demo data".
 - Works offline first (IndexedDB outbox), first load ≤ 200 KB JS gzip, system fonts only for Devanagari.

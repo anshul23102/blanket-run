@@ -1,0 +1,19 @@
+{
+  "signin.title": "Sign in",
+  "signin.new_title": "Choose a new password",
+  "signin.forbidden": "This account is not allowed on this page. Sign in with another account.",
+  "signin.email": "Email",
+  "signin.password": "Password",
+  "signin.new_password": "New password",
+  "signin.save": "Save",
+  "signin.go": "Sign in",
+  "signin.out": "Sign out",
+  "signin.later": "Not now",
+  "signin.note": "Accounts are created by a coordinator.",
+  "signin.err.wrong": "Wrong email or password.",
+  "signin.err.reset": "Password reset needed. Ask your coordinator.",
+  "signin.err.weak": "Password is too weak: at least 8 characters, a number, and upper and lower case.",
+  "signin.err.many": "Too many tries. Please wait a bit.",
+  "signin.err.network": "No network. Try again.",
+  "signin.err.generic": "Could not sign in."
+}

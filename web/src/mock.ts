@@ -9,6 +9,7 @@
  * blanket at once still produce exactly one winner.
  */
 import { coldLevel, haversineKm, rankRuns } from '@br/core';
+import { DEMO_TEMP_C } from './lib/temperature';
 import type { Claim, ColdNight, Counts, ItemType, Need, Stock } from '@br/core';
 import { CLUSTERS, POINTS, SHELTERS, SPOTS, shelterByToken, spot, tokenCode } from './data';
 import { sampleAlert } from './lib/alerts';
@@ -73,7 +74,7 @@ function atTonight(now: Date, h: number, m: number): string {
 
 export function seedState(now = new Date()): MockState {
   const rnd = prng(150126);
-  const minTempC = 3;
+  const minTempC = DEMO_TEMP_C; // simulated: shown as "Simulated / Demo" wherever it appears (lib/temperature.ts)
   const departureC = -4.1;
   const night: ColdNight = { date: now.toISOString().slice(0, 10), minTempC, departureC, wet: false, level: coldLevel(minTempC, departureC) };
 

@@ -6,10 +6,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { seedState } from '../mock';
 import { pointName, spot } from '../data';
-import { Bi, useI18n } from '../i18n';
+import { Bi, formatTime, useI18n, type Lang } from '../i18n';
 import { ItemIcon, Pause, Play } from '../icons';
 import { coldLevel } from '@br/core';
 import type { ColdNight, ItemType } from '../types';
+import '../a11y-extra.css';
 import { Cell, NightBanner, TopBar, useTheme } from '../ui';
 
 type EvType = 'need' | 'stock' | 'claim' | 'picked' | 'delivered' | 'reduce' | 'cover' | 'warning' | 'redirect';
@@ -39,11 +40,10 @@ function sampleEvents(): ReplayEvent[] {
   return ev.sort((a, b) => a.t - b.t);
 }
 
-function clock(t: number): string {
+/** The recorded clock: t seconds after 9 PM, written in the same time format as the rest of the app. */
+function clock(lang: Lang, t: number): string {
   const total = START_HOUR * 3600 + t;
-  const h = Math.floor(total / 3600) % 24;
-  const m = Math.floor((total % 3600) / 60);
-  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+  return formatTime(lang, new Date(2026, 0, 15, Math.floor(total / 3600) % 24, Math.floor((total % 3600) / 60)));
 }
 
 const SPEEDS = [10, 60, 300];
@@ -148,17 +148,16 @@ export default function Replay() {
     <div className="screen replay">
       <TopBar titleKey="replay.title" theme={theme} onTheme={toggleTheme} />
       <div className="pad replay-body">
-        <h2 className="replay-title"><Bi k="replay.title" /></h2>
         <p className="lede"><Bi k="replay.sub" /> <span className="tag">{t('demo.simulated')}</span></p>
         {isSample && <p className="note"><Bi k="replay.missing" /></p>}
         <NightBanner night={night} past />
 
         <div className="player">
-          <button type="button" className="btn btn-primary player-play" onClick={() => { if (pos >= end) setPos(0); setPlaying((p) => !p); }} aria-pressed={playing}>
+          <button type="button" className="btn btn-primary player-play" onClick={() => { if (pos >= end) setPos(0); setPlaying((p) => !p); }}>
             {playing ? <Pause size={26} /> : <Play size={26} />}
             <Bi k={playing ? 'replay.pause' : 'replay.play'} />
           </button>
-          <Cell size="lg" label="clock">{clock(pos)}</Cell>
+          <Cell size="lg" label={t('replay.clock')}>{clock(lang, pos)}</Cell>
           <input
             type="range"
             className="scrub"
@@ -167,11 +166,12 @@ export default function Replay() {
             step={30}
             value={pos}
             onChange={(e) => setPos(Number(e.target.value))}
-            aria-label="Time"
+            aria-label={t('replay.time')}
+            aria-valuetext={clock(lang, pos)}
           />
           <div className="seg" role="group" aria-label={t('replay.speed')}>
             {SPEEDS.map((s) => (
-              <button key={s} type="button" className={speed === s ? 'on' : ''} aria-pressed={speed === s} onClick={() => setSpeed(s)}>{s}×</button>
+              <button key={s} type="button" className={speed === s ? 'on' : ''} aria-pressed={speed === s} aria-label={`${s}× ${t('replay.speed')}`} onClick={() => setSpeed(s)}><span aria-hidden="true">{s}×</span></button>
             ))}
           </div>
         </div>
@@ -189,7 +189,7 @@ export default function Replay() {
             const tone = e.type === 'delivered' || e.type === 'cover' ? 'delivered' : e.type === 'reduce' || e.type === 'redirect' || e.type === 'warning' ? 'problem' : e.type === 'picked' ? 'on_way' : e.type === 'claim' ? 'claimed' : 'open';
             return (
               <li key={`${e.t}-${i}`} className={`feed-row feed-${e.type}`}>
-                <span className="feed-time">{clock(e.t)}</span>
+                <span className="feed-time">{clock(lang, e.t)}</span>
                 <span className={`status status-${tone}`} lang={lang}>{t(`replay.ev.${e.type}`)}</span>
                 {e.item && <ItemIcon item={e.item} size={24} />}
                 {e.qty !== undefined && <Cell size="sm">{String(e.qty)}</Cell>}

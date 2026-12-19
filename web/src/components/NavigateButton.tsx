@@ -13,7 +13,7 @@ export function NavigateButton({ lat, lon, label }: { lat: number; lon: number; 
   const share = routeShareText({ label: label ?? 'Blanket Run', lat, lng: lon }, 'hi');
   return (
     <div className="nav-btn">
-      <a className="btn btn-ghost btn-block" href={apple ? links.apple : links.google} target="_blank" rel="noreferrer">
+      <a className="btn btn-ghost btn-block btn-xl" href={apple ? links.apple : links.google} target="_blank" rel="noreferrer">
         <MapIcon size={22} />
         <Bi k="nav.go" />
       </a>
@@ -23,8 +23,8 @@ export function NavigateButton({ lat, lon, label }: { lat: number; lon: number; 
           <a className="btn btn-ghost btn-small" href={links.google} target="_blank" rel="noreferrer"><Bi k="nav.google" /></a>
           <a className="btn btn-ghost btn-small" href={links.apple} target="_blank" rel="noreferrer"><Bi k="nav.apple" /></a>
           <a className="btn btn-ghost btn-small" href={links.geo}><Bi k="nav.geo" /></a>
-          <a className="btn btn-ghost btn-small" href={waShareUrl(share)} target="_blank" rel="noreferrer">WhatsApp · <Bi k="nav.share_route" inline /></a>
-          <a className="btn btn-ghost btn-small" href={tgShareUrl(share, links.google)} target="_blank" rel="noreferrer">Telegram · <Bi k="nav.share_route" inline /></a>
+          <a className="btn btn-ghost btn-small" href={waShareUrl(share)} target="_blank" rel="noreferrer"><span lang="en">WhatsApp</span> · <Bi k="nav.share_route" inline /></a>
+          <a className="btn btn-ghost btn-small" href={tgShareUrl(share, links.google)} target="_blank" rel="noreferrer"><span lang="en">Telegram</span> · <Bi k="nav.share_route" inline /></a>
         </div>
       </details>
     </div>

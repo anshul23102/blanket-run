@@ -110,6 +110,16 @@ async function get<T>(path: string, role: Role | 'public'): Promise<T> {
   return r.body as T;
 }
 
+/** Fields /night adds beyond the core ColdNight (api/src/cold-check.ts); all optional. */
+export interface NightExtras { source?: string; fetchedAt?: string; stale?: boolean; forecastMinC?: number; officialAlert?: boolean }
+
+/** True when /feeds/current can succeed: demo (in-browser), a signed-in session, or a dev build using x-dev-* headers. */
+export async function canReadFeeds(): Promise<boolean> {
+  if (isDemo()) return true;
+  if (!auth) return import.meta.env.DEV;
+  try { return (await auth.idToken()) !== null; } catch { return false; }
+}
+
 /** The two feeds blocks as the API sends them (see lib/feeds.ts for what the screens use). */
 export interface FeedsReply {
   alerts?: unknown[];
@@ -177,7 +187,7 @@ export interface ClaimInput {
 /* ---------- the client ---------- */
 
 export const api = {
-  night: () => get<ColdNight>('/night', 'public'),
+  night: () => get<ColdNight & NightExtras>('/night', 'public'),
   board: () => get<unknown>('/board', 'coordinator').then(normalizeBoard),
   runs: (from?: { lat: number; lon: number }) =>
     get<RunsView | RunsView['runs']>(runsPath(from), 'volunteer').then(
@@ -193,8 +203,15 @@ export const api = {
     get<{ events: RedirectEvent[] }>(`/vol/${deviceId()}/events?since=${encodeURIComponent(since)}`, 'volunteer').then((r) => r.events).catch(() => [] as RedirectEvent[]),
   shelterView: (shelterId: string) =>
     get<ShelterView>(`/shelters/${shelterId}/view`, 'shelter').catch((): ShelterView => ({ need: null, incoming: [] })),
-  /** Official alerts, shelter occupancy and air quality (public, best effort). */
-  feeds: () => get<FeedsReply>('/feeds/current', 'public'),
+  /**
+   * Official alerts, shelter occupancy and air quality (best effort). The API wants a signed-in role, so with
+   * no session we do not call it at all (it would be a guaranteed 401 in the console): null, and the
+   * screens show "not available", never a made-up "no alerts".
+   */
+  async feeds(): Promise<FeedsReply | null> {
+    if (!(await canReadFeeds())) return null;
+    return get<FeedsReply>('/feeds/current', 'volunteer');
+  },
   /** The 13 winter rescue vans. Tolerates a bare array or { vans }. */
   rescueVans: () => get<RescueVan[] | { vans: RescueVan[] }>('/rescue-vans', 'public').then((r) => (Array.isArray(r) ? r : r.vans ?? [])),
   /** Delete this person's data on the server. true = done; false = could not reach it or not signed in (the phone copy is still cleared). */

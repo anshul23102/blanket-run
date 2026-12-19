@@ -1,0 +1,11 @@
+/* Offline banner and install hint. Night theme colours, 44px targets, no motion. */
+.offline-banner { margin: 8px 12px; padding: 12px 14px; border: 1px solid #F2B84B; border-radius: 12px; background: #1B2436; color: #F3F6FB; font-size: 16px; line-height: 1.5; }
+.offline-banner p { margin: 6px 0 0; }
+.offline-head { display: flex; align-items: center; gap: 8px; }
+.offline-queue { font-weight: 600; }
+.offline-banner-back { display: flex; align-items: center; gap: 8px; border-color: #4CC38A; }
+.install-hint { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 40; display: flex; gap: 12px; padding: 14px; border-radius: 14px; background: #1B2436; color: #F3F6FB; border: 1px solid #3A4A66; box-shadow: 0 6px 24px rgba(0,0,0,.5); font-size: 16px; line-height: 1.5; }
+.install-hint p, .install-hint ol { margin: 4px 0 0; }
+.install-hint ol { padding-left: 20px; }
+.install-hint-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.install-hint-actions .btn { min-height: 44px; min-width: 44px; }

@@ -124,5 +124,12 @@
 /* compact official alert on phone screens: two lines, the rest one tap away (the text is never reworded) */
 .alert-more summary { cursor: pointer; list-style: none; }
 .alert-more summary::-webkit-details-marker { display: none; }
-.alert-more:not([open]) .alert-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.alert-more:not([open]) .alert-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .alert-more .alert-text { font-size: 0.95rem; }
+.alert-more summary { min-height: 44px; }
+.alert-cue { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.25rem; font-weight: 700; text-decoration: underline; }
+.alert-cue .cue-less, .alert-more[open] .alert-cue .cue-more { display: none; }
+.alert-more[open] .alert-cue .cue-less { display: inline; }
+.alert-cue .cue-caret { display: inline-block; transition: transform 0.15s; }
+.alert-more[open] .alert-cue .cue-caret { transform: rotate(180deg); }
+.alert-more summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }

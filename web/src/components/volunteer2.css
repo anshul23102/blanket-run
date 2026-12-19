@@ -1,0 +1,50 @@
+/* Volunteer run flow: gloved, one-handed, night. Targets 64 px or more; no colour-only status. */
+.vol-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  padding: 0.6rem 0 max(0.6rem, env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--bg) 80%, transparent);
+  scroll-margin-bottom: 120px;
+}
+.vol-bar.has-undo { grid-template-columns: 1fr auto; }
+.vol-bar .btn { min-height: 72px; font-size: 1.25rem; }
+.vol-bar .btn-undo { min-width: 112px; }
+.next-step {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--primary, currentColor);
+  border-radius: 0.9rem;
+  margin: 0.6rem 0;
+}
+.next-step .next-label { font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.85; }
+.next-step .next-line { font-size: 1.2rem; font-weight: 700; }
+.hold { display: grid; gap: 0.35rem; margin: 0.5rem 0; }
+.hold-bar { height: 14px; border-radius: 7px; border: 2px solid currentColor; overflow: hidden; }
+.hold-fill { display: block; height: 100%; background: currentColor; transition: width 0.4s linear; }
+.hold-urgent .hold-bar, .hold-over .hold-bar { border-style: dashed; border-width: 3px; }
+.hold-cap { margin: 0; }
+.hold-warn { border: 3px solid var(--stop, currentColor); border-radius: 0.9rem; padding: 0.75rem; display: grid; gap: 0.5rem; }
+.hold-warn-title { margin: 0; font-weight: 800; font-size: 1.15rem; }
+.hold-warn-title::before { content: '\26A0\FE0E '; }
+.hold-warn-btns { display: grid; gap: 0.5rem; }
+.release .chips { display: grid; gap: 0.5rem; }
+.release .chip { min-height: 56px; justify-content: flex-start; text-align: start; }
+.night-safety { border: 2px solid currentColor; border-radius: 0.9rem; padding: 0.7rem 0.9rem; margin: 0.6rem 0; display: grid; gap: 0.4rem; }
+.night-safety p { margin: 0; }
+.night-title { display: flex; gap: 0.5rem; align-items: center; font-weight: 800; }
+.done-card { border: 3px solid var(--go, currentColor); border-radius: 1rem; padding: 1rem; display: grid; gap: 0.6rem; margin: 0.8rem 0; }
+.done-card h2 { margin: 0; }
+.done-people { font-size: 1.25rem; font-weight: 700; margin: 0; }
+.lowpower { margin: 0.6rem 0; display: grid; gap: 0.3rem; }
+/* Low-battery mode: nothing moves, nothing glows. */
+.volunteer.lowpower-on *, .volunteer.lowpower-on *::before, .volunteer.lowpower-on *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+  box-shadow: none !important;
+}

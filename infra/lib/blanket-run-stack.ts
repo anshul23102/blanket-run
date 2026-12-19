@@ -45,6 +45,10 @@ export const TELEGRAM_SECRET_PARAM = '/blanket-run/telegram-secret';
 export const TOKEN_KEY_PARAM = '/blanket-run/token-key';
 /** Pepper for hashed Telegram chat ids (SecureString, created by hand). */
 export const CHAT_KEY_PEPPER_PARAM = '/blanket-run/chat-key-pepper';
+/** Operator Telegram chat for alarms (SecureString/String, created by hand; the stack only gets the NAMES). */
+export const OPERATOR_TOKEN_PARAM = '/blanket-run/operator-bot-token';
+export const OPERATOR_CHAT_PARAM = '/blanket-run/operator-chat-id';
+export const ALERT_FORWARDER_ENTRY = 'infra/lib/alert-forwarder.ts';
 export const CLAIMS_SCHEDULE_GROUP = 'claims';
 /** Reference data copied next to the http and fanout bundles (read via DATA_DIR). */
 export const DATA_FILES = ['shelters.json', 'collection-points.json', 'clusters.json', 'rescue-vans.json'] as const;
@@ -55,6 +59,14 @@ export interface BlanketRunStackProps extends cdk.StackProps {
   readonly repoRoot: string;
   /** Email for the $20 budget and the DLQ alarm. From CDK context `budgetEmail`. */
   readonly budgetEmail?: string;
+  /**
+   * Forward alarms (DLQ, budget) to an operator Telegram chat. Default true. Context `operatorAlerts=false` turns it off.
+   * The chat id and bot token live in SSM; only the parameter names are configurable
+   * (props or context `operatorChatParam`, `operatorTokenParam`).
+   */
+  readonly operatorAlerts?: boolean;
+  readonly operatorChatParam?: string;
+  readonly operatorTokenParam?: string;
   /** SES-verified sender for Cognito email OTP. From CDK context `sesFromEmail`. */
   readonly sesFromEmail?: string;
   /** Bedrock region (default us-east-1) and plain model id (no inference profiles). */
@@ -83,6 +95,62 @@ export class BlanketRunStack extends cdk.Stack {
     // ---------- Alerts topic (DLQ alarm; emailed when budgetEmail is set) ----------
     const alertsTopic = new sns.Topic(this, 'AlertsTopic', { enforceSSL: true });
     if (props.budgetEmail) alertsTopic.addSubscription(new snsSubs.EmailSubscription(props.budgetEmail));
+
+    // ---------- Operator Telegram forwarder (so a failure reaches a phone, not only an inbox) ----------
+    const ctxStr = (k: string): string | undefined => {
+      const v = this.node.tryGetContext(k);
+      return typeof v === 'string' && v.length > 0 ? v : undefined;
+    };
+    const operatorAlerts = props.operatorAlerts ?? this.node.tryGetContext('operatorAlerts') !== 'false';
+    const operatorChatParam = props.operatorChatParam ?? ctxStr('operatorChatParam') ?? OPERATOR_CHAT_PARAM;
+    const operatorTokenParam = props.operatorTokenParam ?? ctxStr('operatorTokenParam') ?? OPERATOR_TOKEN_PARAM;
+    for (const [what, name] of [['operatorChatParam', operatorChatParam], ['operatorTokenParam', operatorTokenParam]] as const) {
+      if (!name.startsWith('/')) throw new Error(`${what} must be an SSM parameter name starting with "/"`);
+    }
+    let alertForwarderFn: lambda.Function | undefined;
+    if (operatorAlerts) {
+      const fnProps = {
+        runtime: lambda.Runtime.NODEJS_22_X,
+        architecture: lambda.Architecture.ARM_64,
+        memorySize: 128,
+        timeout: cdk.Duration.seconds(15),
+        description: 'Blanket Run operator alert forwarder (SNS to Telegram)',
+        environment: { OPERATOR_TOKEN_PARAM: operatorTokenParam, OPERATOR_CHAT_PARAM: operatorChatParam },
+        logGroup: new logs.LogGroup(this, 'AlertForwarderLogs', { retention: logs.RetentionDays.TWO_WEEKS, removalPolicy: cdk.RemovalPolicy.DESTROY }),
+      };
+      alertForwarderFn = bundle
+        ? new NodejsFunction(this, 'AlertForwarderFn', {
+            ...fnProps,
+            entry: join(props.repoRoot, ALERT_FORWARDER_ENTRY),
+            handler: 'handler',
+            projectRoot: props.repoRoot,
+            depsLockFilePath: join(props.repoRoot, 'package-lock.json'),
+            bundling: { format: OutputFormat.ESM, target: 'node22', minify: true, externalModules: ['@aws-sdk/*'] },
+          })
+        : new lambda.Function(this, 'AlertForwarderFn', {
+            ...fnProps,
+            handler: 'index.handler',
+            code: lambda.Code.fromInline('exports.handler = async () => {};'),
+          });
+      alertForwarderFn.addToRolePolicy(
+        new iam.PolicyStatement({
+          actions: ['ssm:GetParameter', 'ssm:GetParameters'],
+          resources: [operatorTokenParam, operatorChatParam].map((p) => `arn:${this.partition}:ssm:${this.region}:${this.account}:parameter${p}`),
+        }),
+      );
+      alertsTopic.addSubscription(new snsSubs.LambdaSubscription(alertForwarderFn));
+      // AWS Budgets publishes to the topic with its service principal.
+      alertsTopic.addToResourcePolicy(
+        new iam.PolicyStatement({
+          principals: [new iam.ServicePrincipal('budgets.amazonaws.com')],
+          actions: ['sns:Publish'],
+          resources: [alertsTopic.topicArn],
+          conditions: { StringEquals: { 'aws:SourceAccount': this.account } },
+        }),
+      );
+    } else if (!props.budgetEmail) {
+      cdk.Annotations.of(this).addWarningV2('blanket-run:no-alert-target', 'No operator Telegram forwarder and no budgetEmail: alarms reach nobody.');
+    }
 
     // ---------- DynamoDB single table ----------
     const table = new dynamodb.Table(this, 'Table', {
@@ -605,8 +673,11 @@ export class BlanketRunStack extends cdk.Stack {
     });
 
     // ---------- Budget: $20/month (context budgetEmail; never hard-coded) ----------
-    if (props.budgetEmail) {
-      const subscribers = [{ subscriptionType: 'EMAIL', address: props.budgetEmail }];
+    if (props.budgetEmail || alertForwarderFn) {
+      const subscribers = [
+        ...(props.budgetEmail ? [{ subscriptionType: 'EMAIL', address: props.budgetEmail }] : []),
+        ...(alertForwarderFn ? [{ subscriptionType: 'SNS', address: alertsTopic.topicArn }] : []),
+      ];
       new budgets.CfnBudget(this, 'Budget', {
         budget: {
           budgetName: 'blanket-run-20usd',
@@ -626,8 +697,27 @@ export class BlanketRunStack extends cdk.Stack {
         ],
       });
     } else {
-      console.warn('[blanket-run infra] WARNING: context budgetEmail not set; the $20 budget and alarm email are skipped.');
-      cdk.Annotations.of(this).addWarningV2('blanket-run:no-budget-email', 'Set -c budgetEmail=... to create the $20 budget.');
+      console.warn('[blanket-run infra] WARNING: no budgetEmail and operator alerts are off; the $20 budget is skipped.');
+      cdk.Annotations.of(this).addWarningV2('blanket-run:no-budget-email', 'Set -c budgetEmail=... or enable operator alerts to create the $20 budget.');
+    }
+    if (!props.budgetEmail && alertForwarderFn) {
+      cdk.Annotations.of(this).addInfoV2('blanket-run:no-budget-email', 'No budgetEmail: alarms and budget go to the operator Telegram chat only. Create the two SSM parameters (docs/ADMIN-ONBOARDING.md).');
+    }
+
+    // ---------- Error alarms on the Lambdas that move stock or talk to caretakers (same topic) ----------
+    // Two bad 5-minute windows in a row, so one cold-start blip does not wake anyone at night.
+    for (const name of ['sweeper', 'expiry', 'fanout', 'telegram'] as const) {
+      const fn = this.functions[name];
+      if (!fn) continue;
+      new cloudwatch.Alarm(this, `${cap(name)}ErrorsAlarm`, {
+        alarmDescription: `Blanket Run: the ${name} Lambda is failing (2 of 2 windows). Runbook: docs/ADMIN-ONBOARDING.md`,
+        metric: fn.metricErrors({ period: cdk.Duration.minutes(5), statistic: 'Sum' }),
+        threshold: 0,
+        comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
+        evaluationPeriods: 2,
+        datapointsToAlarm: 2,
+        treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
+      }).addAlarmAction(new cwActions.SnsAction(alertsTopic));
     }
 
     // ---------- Outputs ----------
@@ -640,6 +730,7 @@ export class BlanketRunStack extends cdk.Stack {
     new cdk.CfnOutput(this, 'TableName', { value: table.tableName });
     new cdk.CfnOutput(this, 'VoiceBucketName', { value: voiceBucket.bucketName });
     new cdk.CfnOutput(this, 'AnalyticsBucketName', { value: analyticsBucket.bucketName });
+    new cdk.CfnOutput(this, 'OperatorAlertParams', { value: alertForwarderFn ? `${operatorTokenParam} ${operatorChatParam}` : 'operator alerts off' });
     new cdk.CfnOutput(this, 'DlqUrl', { value: dlq.queueUrl });
     new cdk.CfnOutput(this, 'AmplifyAppId', { value: amplifyApp.attrAppId });
     new cdk.CfnOutput(this, 'AmplifyUrl', { value: `https://${amplifyBranch.branchName}.${amplifyApp.attrDefaultDomain}` });

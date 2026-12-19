@@ -8,7 +8,8 @@
   "osmBase": "2026-12-19T10:17:55Z",
   "endpoint": "saved raw response",
   "rawElements": 251,
-  "count": 208
+  "count": 208,
+  "cleaned": "0 nameHi values that were not Devanagari (English, Arabic, mixed script) were set to null on 2026-12-19"
  },
  "items": [
   {

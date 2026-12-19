@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { api, isDemo } from '../api';
 import { SHELTERS, shelterByToken, tokenCode } from '../data';
 import { Bi, useI18n } from '../i18n';
-import { Printer } from '../icons';
+import { Icon } from '../icons';
+import { ShelterPicker } from '../components/ShelterPicker';
+import { HELPLINES } from '../types';
 import { TokenCardA6, TokenPosterA4 } from '../print/TokenCard';
 import Shelter from './Shelter';
 import { TopBar, useTheme } from '../ui';
@@ -14,7 +16,8 @@ function tokenUrl(code: string) {
 }
 
 export default function Token() {
-  const [theme, toggleTheme] = useTheme('token', 'day');
+  const { t } = useI18n();
+  const [theme, toggleTheme] = useTheme('token', 'night');
   const [shelterId, setShelterId] = useState(() => localStorage.getItem('br-my-shelter') ?? 'S002');
   const [format, setFormat] = useState<'a6' | 'a4'>('a6');
   const s = SHELTERS.find((x) => x.id === shelterId) ?? SHELTERS[0]!;
@@ -40,17 +43,12 @@ export default function Token() {
         <TopBar titleKey="token.title" theme={theme} onTheme={toggleTheme} />
         <p className="lede pad"><Bi k="token.sub" /></p>
         <div className="token-controls pad">
-          <label className="picker">
-            <span className="picker-label"><Bi k="need.your_shelter" /></span>
-            <select value={shelterId} onChange={(e) => setShelterId(e.target.value)}>
-              {located.map((x) => <option key={x.id} value={x.id}>{x.name} · {x.district}</option>)}
-            </select>
-          </label>
-          <div className="seg" role="group" aria-label="Format">
+          <ShelterPicker options={located} value={shelterId} onChange={setShelterId} />
+          <div className="seg" role="group" aria-label={t('ui.format')}>
             <button type="button" className={format === 'a6' ? 'on' : ''} aria-pressed={format === 'a6'} onClick={() => setFormat('a6')}><Bi k="token.card_a6" /></button>
             <button type="button" className={format === 'a4' ? 'on' : ''} aria-pressed={format === 'a4'} onClick={() => setFormat('a4')}><Bi k="token.poster_a4" /></button>
           </div>
-          <button type="button" className="btn btn-primary" onClick={() => window.print()}><Printer size={22} /><Bi k="gen.print" /></button>
+          <button type="button" className="btn btn-primary" onClick={() => window.print()}><Icon name="printer" size={24} /><Bi k="gen.print" /></button>
         </div>
       </div>
       {live && !code && (
@@ -82,7 +80,16 @@ export function TokenLanding({ code }: { code: string }) {
     return (
       <div className="screen phone pad">
         <TopBar titleKey="token.title" />
-        <p className="empty"><Bi k="token.unknown" /> <span className="tk-code">{code}</span></p>
+        <div className="state" role="alert">
+          <span className="state-icon"><Icon name="search" size={32} /></span>
+          <p className="state-title"><Bi k="token.unknown" /></p>
+          <p className="state-body"><Bi k="token.unknown_next" /></p>
+          <code className="token-code-small">{code}</code>
+          <div className="state-calls">
+            <a className="btn btn-go btn-lg" href={`tel:${HELPLINES.dusib}`}><Icon name="phone" size={24} /><Bi k="token.unknown_call" /></a>
+            <a className="btn btn-secondary" href="#/help"><Icon name="help" size={24} /><Bi k="help.page_title" /></a>
+          </div>
+        </div>
       </div>
     );
   }

@@ -1,21 +1,29 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api, onSettled } from '../api';
 import { pointName, pointOf, spot } from '../data';
-import { Bi, useI18n } from '../i18n';
+import { Bi, formatTime, itemQty, translate, useI18n } from '../i18n';
 import { Arrow, Check, Cluster as ClusterIcon, Droplet, Eye, ItemIcon, MapIcon, Point, Refresh, Shelter as ShelterIcon, Sleep, Thermo, WomanVolunteer, WomenChildren } from '../icons';
 import { useLive } from '../live';
 import { metres } from '../mock';
-import type { Claim, Coverage, RedirectEvent, Run, Sighting } from '../types';
+import { recordRedirect } from '../notify';
+import { ListenButton } from '../components/ListenButton';
+import { runSentence } from '../lib/speak';
+import type { Claim, Coverage, ItemType, RedirectEvent, Run, Sighting } from '../types';
 import { AlertBanner } from '../components/AlertBanner';
 import { FieldCards } from '../components/FieldCards';
 import { NavigateButton } from '../components/NavigateButton';
+import { En, HoldMeter, PlaceLine, LowPowerSwitch, NightSafety, ReleaseSheet, UNDO_MS, Vx, peopleCovered, useLowPower, vt, type ReleaseReason } from '../components/RunFlow';
+import { routeShareText, waShareUrl } from '../lib/share';
+import { EveryRunHelplines, Tx } from '../components/NearbyHelp';
 import { HospitalHint, KindTag, SightingButtons, SightingLine } from '../components/Sightings';
 import { clusterKind, displayPoint } from '../lib/clusters';
 import { useFeeds } from '../lib/feeds';
-import { Cell, FireWarning, HelpSheet, minutesLeft, NetStrip, Sheet, Toast, TopBar, fmtTime, useNow, useTheme, useToast } from '../ui';
+import { Cell, FireWarning, HelpSheet, minutesLeft, NetStrip, Sheet, Toast, TopBar, useNow, useTheme, useToast } from '../ui';
 
 /** A claim as this phone remembers it. */
-type Mine = Claim & { spotId: string; local?: 'queued'; before?: Claim['status'] };
+type Mine = Claim & { spotId: string; km?: number; local?: 'queued'; before?: Claim['status'] };
+/** What was just delivered, kept for the thank-you card and its short undo window. */
+type Done = { id: string; item: ItemType; qty: number; counted?: number; undoUntil: number };
 const MINE_KEY = 'br-my-claims';
 const SINCE_KEY = 'br-vol-since';
 const SEEN_KEY = 'br-redirects-seen';
@@ -46,7 +54,7 @@ function nearbyCoverage(spotId: string, coverage: Coverage[] = [], now = Date.no
 }
 
 export default function Volunteer() {
-  useI18n(); // re-render on language change
+  const { t } = useI18n(); // also re-renders on language change
   const [theme, toggleTheme] = useTheme('volunteer', 'night');
   const [from, setFrom] = useState<{ lat: number; lon: number } | undefined>();
   const runsLive = useLive('/runs', () => api.runs(from), [from?.lat, from?.lon]);
@@ -54,11 +62,14 @@ export default function Volunteer() {
   const [toast, showToast, closeToast] = useToast();
   const [redirect, setRedirect] = useState<{ ev: RedirectEvent; old: Mine } | null>(null);
   const [confirmCover, setConfirmCover] = useState<{ run: Run; cov: Coverage & { dist: number } } | null>(null);
-  const [confirmDeliver, setConfirmDeliver] = useState(false);
+  const [released, setReleased] = useState(false);
   const [hypo, setHypo] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [highlight, setHighlight] = useState<string | null>(null);
-  const now = useNow(15_000);
+  const lp = useLowPower();
+  const now = useNow(lp.low ? 60_000 : 15_000);
+  const [releasing, setReleasing] = useState(false);
+  const [done, setDone] = useState<Done | null>(null);
 
   const setMine = useCallback((fn: (m: Mine[]) => Mine[]) => {
     setMineState((prev) => {
@@ -102,6 +113,7 @@ export default function Volunteer() {
         setMine((prev) => prev.map((m) => (m.id === ev.claimId ? { ...m, status: 'redirected', before: m.status } : m)));
         setRedirect({ ev, old: { ...old, before: old.before ?? old.status } });
         vibrate([200, 100, 200]);
+        recordRedirect(ev.claimId, ev.at);
       }
     }
     localStorage.setItem(SINCE_KEY, since.current);
@@ -127,11 +139,11 @@ export default function Volunteer() {
 
   /* Keep the screen awake while carrying items (Chrome Android). */
   useEffect(() => {
-    if (!active || !('wakeLock' in navigator)) return;
+    if (!active || lp.low || !('wakeLock' in navigator)) return;
     let lock: WakeLockSentinel | null = null;
     navigator.wakeLock.request('screen').then((l) => (lock = l)).catch(() => {});
     return () => void lock?.release().catch(() => {});
-  }, [active?.id]);
+  }, [active?.id, lp.low]);
 
   const coverage = runsLive.data?.coverage;
   const sightings = runsLive.data?.sightings;
@@ -161,11 +173,12 @@ export default function Volunteer() {
       const base: Claim = res.kind === 'ok'
         ? res.claim
         : { id: res.claimId, volunteerId: '', pointId: run.pointId, needId: run.needId, item: run.item, qty, status: 'held', createdAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 45 * 60_000).toISOString() };
-      setMine((prev) => [...prev.filter((m) => m.id !== base.id), { ...base, spotId: run.shelterId, local: res.kind === 'queued' ? 'queued' : undefined }]);
+      setReleased(false);
+    setMine((prev) => [...prev.filter((m) => m.id !== base.id), { ...base, spotId: run.shelterId, km: run.distanceKm, local: res.kind === 'queued' ? 'queued' : undefined }]);
       vibrate([40]);
       showToast({ k: res.kind === 'ok' ? 'run.claimed' : 'need.sent_offline' });
       if (carryPicked) void markPicked(base.id, true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: lp.low ? 'auto' : 'smooth' });
     } else if (res.kind === 'conflict') {
       vibrate([200, 100, 200]);
       showToast({ k: 'run.taken_full', tone: 'warn' });
@@ -177,8 +190,34 @@ export default function Volunteer() {
     }
   }
 
-  /** Picked up: local at once, sent after a 5 s undo window. */
-  const pendingPick = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  /** Picked up and Delivered: local at once, sent after a short undo window. A pending send is flushed if the page is hidden or closed. */
+  const pending = useRef<{ timer: ReturnType<typeof setTimeout>; send: () => void } | null>(null);
+  const [undoAt, setUndoAt] = useState<{ kind: 'pick' | 'deliver'; until: number } | null>(null);
+  const flush = useCallback(() => {
+    const p = pending.current;
+    if (!p) return;
+    clearTimeout(p.timer);
+    pending.current = null;
+    p.send();
+  }, []);
+  useEffect(() => {
+    const hide = () => { if (document.visibilityState === 'hidden') flush(); };
+    document.addEventListener('visibilitychange', hide);
+    window.addEventListener('pagehide', flush);
+    return () => { document.removeEventListener('visibilitychange', hide); window.removeEventListener('pagehide', flush); flush(); };
+  }, [flush]);
+  function defer(kind: 'pick' | 'deliver', send: () => void) {
+    flush();
+    const timer = setTimeout(() => { pending.current = null; setUndoAt(null); send(); }, UNDO_MS);
+    pending.current = { timer, send };
+    setUndoAt({ kind, until: Date.now() + UNDO_MS });
+  }
+  function cancelPending() {
+    if (pending.current) clearTimeout(pending.current.timer);
+    pending.current = null;
+    setUndoAt(null);
+  }
+
   async function markPicked(id: string, immediate = false) {
     setMine((prev) => prev.map((m) => (m.id === id ? { ...m, status: 'picked' } : m)));
     vibrate([40]);
@@ -186,25 +225,38 @@ export default function Volunteer() {
       void api.picked(id);
       return;
     }
-    clearTimeout(pendingPick.current);
-    pendingPick.current = setTimeout(() => void api.picked(id), 5000);
-    showToast({
-      k: 'run.picked_up',
-      undo: () => {
-        clearTimeout(pendingPick.current);
-        setMine((prev) => prev.map((m) => (m.id === id ? { ...m, status: 'held' } : m)));
-      },
-    });
+    defer('pick', () => void api.picked(id));
+    showToast({ k: 'run.picked_up', undo: undoPick(id) });
   }
+  const undoPick = (id: string) => () => {
+    cancelPending();
+    setMine((prev) => prev.map((m) => (m.id === id ? { ...m, status: 'held' } : m)));
+  };
 
-  async function markDelivered(c: Mine, quiet?: { asleep: number; woke: number }) {
-    setConfirmDeliver(false);
+  /** Delivered is one tap with a 6 s undo, not a question: the undo is the safety net. */
+  function markDelivered(c: Mine, quiet?: { asleep: number; woke: number }) {
     setMine((prev) => prev.map((m) => (m.id === c.id ? { ...m, status: 'delivered' } : m)));
     vibrate([40, 60, 40]);
-    const people = quiet ? quiet.asleep + quiet.woke : c.qty;
-    showToast({ k: 'run.thanks', vars: { n: people } });
-    await api.delivered(c.id, quiet ? { ...quiet, by: localStorage.getItem('br-group') ?? 'Volunteer (demo)' } : undefined);
-    runsLive.refresh();
+    const counted = quiet ? quiet.asleep + quiet.woke : undefined;
+    setDone({ id: c.id, item: c.item, qty: c.qty, counted, undoUntil: Date.now() + UNDO_MS });
+    defer('deliver', () => {
+      void api.delivered(c.id, quiet ? { ...quiet, by: localStorage.getItem('br-group') ?? translate('en', 'board.volunteer_demo') } : undefined).then(() => runsLive.refresh());
+    });
+  }
+  function undoDeliver() {
+    if (!done) return;
+    cancelPending();
+    setMine((prev) => prev.map((m) => (m.id === done.id ? { ...m, status: 'picked' } : m)));
+    setDone(null);
+  }
+
+  /** "I can't make it": there is no cancel endpoint, so this hands the run back on this phone only; the server hold ends by itself. */
+  function release(_reason: ReleaseReason) {
+    if (!active) return;
+    const id = active.id;
+    setReleasing(false);
+    setMine((prev) => prev.filter((m) => m.id !== id));
+    setReleased(true);
   }
 
   function nearMe() {
@@ -216,9 +268,10 @@ export default function Volunteer() {
   }
 
   return (
-    <div className="screen phone volunteer">
+    <div className={`screen phone volunteer${lp.low ? ' lowpower-on' : ''}`}>
       <TopBar titleKey="role.volunteer" theme={theme} onTheme={toggleTheme} />
       <NetStrip />
+      <LowPowerSwitch lp={lp} />
       {feeds.alerts.length > 0 && <AlertBanner alerts={feeds.alerts} demo={feeds.demo} compact />}
 
       {active && (
@@ -228,18 +281,25 @@ export default function Volunteer() {
           coverage={coverage}
           sightings={sightings}
           onPicked={() => markPicked(active.id)}
-          onDeliver={() => setConfirmDeliver(true)}
+          onDeliver={() => markDelivered(active)}
+          onRelease={() => setReleasing(true)}
+          undoAt={undoAt}
+          onUndo={() => (undoAt?.kind === 'deliver' ? undoDeliver() : undoPick(active.id)())}
           onQuietDone={(q) => markDelivered(active, q)}
         />
       )}
+
+      {released && !active && <p className="note" role="status"><Vx k="v2.released" /></p>}
+      {!active && done && <DoneCard d={done} undoable={undoAt?.kind === 'deliver'} onUndo={undoDeliver} onClose={() => setDone(null)} />}
 
       <section className="runs" aria-labelledby="runs-title">
         <div className="runs-head">
           <h2 id="runs-title" className="section-title"><Bi k="run.top" /></h2>
           <button type="button" className="btn btn-small" onClick={nearMe}><MapIcon size={20} /><Bi k="run.near_me" inline /></button>
-          <button type="button" className="icon-btn" onClick={runsLive.refresh} aria-label="Refresh"><Refresh size={22} /></button>
+          <button type="button" className="icon-btn" onClick={runsLive.refresh} aria-label={t('gen.refresh')}><Refresh size={22} /></button>
         </div>
         {runsLive.data && runs.length === 0 && <p className="empty"><Check size={22} /><Bi k="run.none" /></p>}
+        {active && runs.length > 0 && <p className="note" role="status"><Bi k="run.finish_first" /></p>}
         <ol className="run-list">
           {runs.map((r) => {
             const key = `${r.needId}-${r.item}`;
@@ -271,18 +331,7 @@ export default function Volunteer() {
 
       <HelpSheet open={hypo} onClose={() => setHypo(false)} startOnHypo />
 
-      {active && (
-        <Sheet open={confirmDeliver} onClose={() => setConfirmDeliver(false)} labelledBy="deliver-q">
-          <div className="confirm">
-            <ItemIcon item={active.item} size={72} />
-            <h2 id="deliver-q" className="confirm-q">
-              <Bi k="run.delivered_confirm" vars={{ n: active.qty }} keyVars={{ item: `item.${active.item}` }} />
-            </h2>
-            <button type="button" className="btn btn-primary btn-block" onClick={() => markDelivered(active)}><Check size={24} /><Bi k="gen.yes" /></button>
-            <button type="button" className="btn btn-ghost btn-block" onClick={() => setConfirmDeliver(false)}><Bi k="gen.no" /></button>
-          </div>
-        </Sheet>
-      )}
+      <ReleaseSheet open={releasing && !!active} mins={active ? minutesLeft(active.expiresAt, now) : 0} onClose={() => setReleasing(false)} onRelease={release} />
 
       <Sheet open={!!confirmCover} onClose={() => setConfirmCover(null)} labelledBy="cover-q" tone="alert">
         {confirmCover && (
@@ -290,7 +339,7 @@ export default function Volunteer() {
             <ClusterIcon size={56} />
             <h2 id="cover-q" className="confirm-q"><Bi k="run.already_covered" /></h2>
             <p className="lede">
-              <Bi k={confirmCover.cov.dist < 30 ? 'run.already_covered_here' : 'run.already_covered_q'} vars={{ by: confirmCover.cov.by, time: fmtTime(confirmCover.cov.at), dist: confirmCover.cov.dist }} />
+              <Bi k={confirmCover.cov.dist < 30 ? 'run.already_covered_here' : 'run.already_covered_q'} vars={{ by: confirmCover.cov.by, dist: confirmCover.cov.dist }} timeVars={{ time: confirmCover.cov.at }} />
             </p>
             <button type="button" className="btn btn-ghost btn-block" onClick={() => setConfirmCover(null)}><Bi k="run.pick_other" /></button>
             <button type="button" className="btn btn-warn btn-block" onClick={() => { const r = confirmCover.run; setConfirmCover(null); void doClaim(r, true); }}>
@@ -325,7 +374,7 @@ function Route({ pointId, spotId }: { pointId: string; spotId: string }) {
     <div className="route">
       <div className="route-leg">
         <Point size={22} />
-        <span className="route-place">{pointName(pointId)}</span>
+        <span className="route-place"><En>{pointName(pointId)}</En></span>
       </div>
       <Arrow size={20} className="route-arrow" />
       <div className="route-leg">
@@ -336,7 +385,7 @@ function Route({ pointId, spotId }: { pointId: string; spotId: string }) {
   );
 }
 
-function ClusterLines({ spotId, coverage, sightings }: { spotId: string; coverage?: Coverage[]; sightings?: Sighting[] }) {
+function ClusterLines({ spotId, item, coverage, sightings }: { spotId: string; item: ItemType; coverage?: Coverage[]; sightings?: Sighting[] }) {
   const { t, lang } = useI18n();
   const s = spot(spotId);
   if (s.kind !== 'cluster' || !s.approxPeople) return null;
@@ -350,21 +399,21 @@ function ClusterLines({ spotId, coverage, sightings }: { spotId: string; coverag
         <p className="sens-note" role="note"><WomenChildren size={22} /><span><Bi k="cluster.sensitive_note" /><span className="muted" lang={lang}> {t('cluster.sensitive_ask')}</span></span></p>
       )}
       <SightingLine sightings={sightings} clusterId={spotId} />
-      <p className="load" lang={lang}>{t('run.load', { n: s.approxPeople, m: Math.ceil(s.approxPeople * 1.1) })} · <span className="muted">{t('demo.cluster')}</span></p>
-      {cov && <p className="cov cov-yes" lang={lang}>{t('run.covered_tonight', { by: cov.by, time: fmtTime(cov.at) })}</p>}
+      <p className="load" lang={lang}>{t('run.load', { n: s.approxPeople, item: itemQty(item, Math.ceil(s.approxPeople * 1.1), lang) })} · <span className="muted">{t('demo.cluster')}</span></p>
+      {cov && <p className="cov cov-yes" lang={lang}>{t('run.covered_tonight', { by: cov.by, time: formatTime(lang, cov.at) })}</p>}
     </>
   );
 }
 
 function RunCard({ r, coverage, sightings, highlight, busy, disabled, onClaim }: { r: Run; coverage?: Coverage[]; sightings?: Sighting[]; highlight: boolean; busy: boolean; disabled: boolean; onClaim: () => void }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const s = spot(r.shelterId);
   return (
     <article className={`run${highlight ? ' run-next' : ''}`}>
       <div className="run-top">
         <ItemIcon item={r.item} size={52} />
         <div className="run-what">
-          <Cell size="lg" label={`${r.qty} ${t(`item.${r.item}`)}`}>{r.qty}</Cell>
+          <Cell size="lg" label={itemQty(r.item, r.qty, lang)}>{r.qty}</Cell>
           <Bi k={`item.${r.item}`} />
         </div>
         <div className="run-km">
@@ -373,9 +422,9 @@ function RunCard({ r, coverage, sightings, highlight, busy, disabled, onClaim }:
         </div>
       </div>
       <Route pointId={r.pointId} spotId={r.shelterId} />
-      <ClusterLines spotId={r.shelterId} coverage={coverage} sightings={sightings} />
+      <ClusterLines spotId={r.shelterId} item={r.item} coverage={coverage} sightings={sightings} />
       {(r.flags?.womanVolunteer || r.flags?.washShelterBlankets) && (
-        <ul className="flags" aria-label="Notes">
+        <ul className="flags" aria-label={t('run.notes')}>
           {r.flags.womanVolunteer && <li className="flag-chip"><WomanVolunteer size={20} /><Bi k="run.flag_woman" /></li>}
           {r.flags.washShelterBlankets && <li className="flag-chip"><Droplet size={20} /><Bi k="run.flag_wash" /></li>}
         </ul>
@@ -392,10 +441,11 @@ function RunCard({ r, coverage, sightings, highlight, busy, disabled, onClaim }:
   );
 }
 
-function ActiveRun({ c, now, coverage, sightings, onPicked, onDeliver, onQuietDone }: {
-  c: Mine; now: number; coverage?: Coverage[]; sightings?: Sighting[]; onPicked: () => void; onDeliver: () => void; onQuietDone: (q: { asleep: number; woke: number }) => void;
+function ActiveRun({ c, now, coverage, sightings, undoAt, onPicked, onDeliver, onRelease, onUndo, onQuietDone }: {
+  c: Mine; now: number; coverage?: Coverage[]; sightings?: Sighting[]; undoAt: { kind: 'pick' | 'deliver'; until: number } | null;
+  onPicked: () => void; onDeliver: () => void; onRelease: () => void; onUndo: () => void; onQuietDone: (q: { asleep: number; woke: number }) => void;
 }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const s = spot(c.spotId);
   const mins = minutesLeft(c.expiresAt, now);
   const p = pointOf(c.pointId);
@@ -404,6 +454,9 @@ function ActiveRun({ c, now, coverage, sightings, onPicked, onDeliver, onQuietDo
   const dest = c.status === 'held' ? p && { lat: p.lat, lon: p.lon } : pin ? { lat: pin.lat, lon: pin.lon } : null;
   const blurred = c.status !== 'held' && !!pin?.blurred;
   const isCluster = s.kind === 'cluster';
+  const share = dest ? waShareUrl(routeShareText({ label: s.name, lat: dest.lat, lng: dest.lon }, 'hi')) : undefined;
+  const undoSecs = useUndoSeconds(undoAt?.until);
+  const nextKey = c.status === 'held' ? 'v2.next_pick' : isCluster ? 'v2.next_quiet' : c.km ? 'v2.next_drop_km' : 'v2.next_drop';
   return (
     <section className="active" aria-labelledby="active-title">
       <h2 id="active-title" className="section-title"><Bi k="run.current" /></h2>
@@ -416,12 +469,20 @@ function ActiveRun({ c, now, coverage, sightings, onPicked, onDeliver, onQuietDo
           </div>
           {c.status === 'held' && (
             <div className="run-km">
-              <Cell size="sm" tone={mins <= 10 ? 'stop' : mins <= 20 ? 'warn' : undefined}>{mins}′</Cell>
+              <Cell size="sm" tone={mins <= 10 ? 'stop' : mins <= 20 ? 'warn' : undefined} label={t('run.hold_countdown', { n: mins })}>{mins}</Cell>
               <span className="muted">{t('run.hold_left')}</span>
             </div>
           )}
         </div>
-        <ol className="steps" aria-label="progress">
+        <HoldMeter mins={mins} status={c.status === 'picked' ? 'picked' : 'held'} onKeep={onPicked} onRelease={onRelease} />
+        <p className="next-step" aria-live="polite">
+          <span className="next-label"><Vx k="v2.next_label" /></span>
+          <span className="next-line">
+            <PlaceLine k={nextKey} nameEn={isCluster || c.status === 'picked' ? s.name : pointName(c.pointId)} nameHi={isCluster || c.status === 'picked' ? s.nameHi : null} v={{ n: c.qty, item: itemQty(c.item, c.qty, lang).replace(/^\d+\s*/, ''), km: c.km ?? '' }} />
+          </span>
+        </p>
+        <ListenButton text={runSentence({ [c.item]: c.qty }, s.nameHi ?? s.name)} lang={lang} />
+        <ol className="steps" aria-label={t('run.progress')}>
           <li className="step step-done"><Check size={18} /><Bi k="step.claimed" /></li>
           <li className={`step${c.status === 'picked' ? ' step-done' : ' step-now'}`}><Bi k="run.picked_up" /></li>
           <li className={`step${c.status === 'picked' ? ' step-now' : ''}`}><Bi k="run.delivered" /></li>
@@ -430,13 +491,21 @@ function ActiveRun({ c, now, coverage, sightings, onPicked, onDeliver, onQuietDo
           <Bi k={c.status === 'held' ? 'run.pickup_point' : 'run.drop_to'} />
         </p>
         <Route pointId={c.pointId} spotId={c.spotId} />
-        <ClusterLines spotId={c.spotId} coverage={coverage} sightings={sightings} />
+        <ClusterLines spotId={c.spotId} item={c.item} coverage={coverage} sightings={sightings} />
         {c.local === 'queued' && <p className="note"><Bi k="need.sent_offline" /></p>}
         {blurred && <p className="note"><Bi k="cluster.pin_blurred" inline /></p>}
-        {dest && <NavigateButton lat={dest.lat} lon={dest.lon} />}
+        {c.status === 'picked' && <NightSafety now={now} shareHref={share} />}
+        {dest && <NavigateButton lat={dest.lat} lon={dest.lon} label={s.name} />}
         {isCluster && <SightingButtons clusterId={c.spotId} />}
+        <details className="dq">
+          <summary><Tx k="nearby2.every_run" /></summary>
+          <EveryRunHelplines bare />
+        </details>
+        {c.status === 'held'
+          ? <button type="button" className="btn btn-ghost btn-block" onClick={onRelease}><Vx k="v2.cant_make" /></button>
+          : <p className="muted"><Vx k="v2.picked_cannot" /></p>}
       </div>
-      <div className="actionbar">
+      <div className={`vol-bar${undoAt ? ' has-undo' : ''}`}>
         {c.status === 'held' && (
           <button type="button" className="btn btn-primary btn-block btn-xl" onClick={onPicked}>
             <Bi k="run.picked_up" />
@@ -448,6 +517,40 @@ function ActiveRun({ c, now, coverage, sightings, onPicked, onDeliver, onQuietDo
           </button>
         )}
         {c.status === 'picked' && isCluster && <QuietMode max={c.qty} onDone={onQuietDone} />}
+        {undoAt?.kind === 'pick' && (
+          <button type="button" className="btn btn-ghost btn-undo btn-xl" onClick={onUndo}><Vx k="v2.undo_in" v={{ n: undoSecs }} /></button>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** Whole seconds left in an undo window, ticking once a second only while the window is open. */
+function useUndoSeconds(until?: number): number {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!until) return;
+    const tick = () => setN(Math.max(0, Math.ceil((until - Date.now()) / 1000)));
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [until]);
+  return n;
+}
+
+/** After "Delivered": plain words on what it covers, and the undo while it is still open. */
+function DoneCard({ d, undoable, onUndo, onClose }: { d: Done; undoable: boolean; onUndo: () => void; onClose: () => void }) {
+  const { lang } = useI18n();
+  const secs = useUndoSeconds(undoable ? d.undoUntil : undefined);
+  const n = peopleCovered(d.qty, d.counted);
+  return (
+    <section className="done-card" role="status" aria-labelledby="done-title">
+      <h2 id="done-title"><Vx k="v2.done_title" /></h2>
+      <p lang={lang}>{vt(lang, 'v2.done_items', { n: d.qty, item: itemQty(d.item, d.qty, lang).replace(/^\d+\s*/, '') })}</p>
+      <p className="done-people"><Vx k={d.counted !== undefined ? 'v2.done_counted' : 'v2.done_people'} v={{ n }} /></p>
+      <div className="vol-bar has-undo">
+        <button type="button" className="btn btn-primary btn-block btn-xl" onClick={onClose}><Check size={24} /><Vx k="v2.done_next" /></button>
+        {undoable && secs > 0 && <button type="button" className="btn btn-ghost btn-undo btn-xl" onClick={onUndo}><Vx k="v2.undo_in" v={{ n: secs }} /></button>}
       </div>
     </section>
   );
@@ -513,7 +616,7 @@ function RedirectCard({ ev, old, onAccept, onClose }: { ev: RedirectEvent; old: 
               <Cell size="sm">{ev.newRun.distanceKm}</Cell>
               <span className="muted">{t('run.km')}</span>
             </div>
-            {next.kind === 'cluster' && next.approxPeople && <p className="load" lang={lang}>{t('run.load', { n: next.approxPeople, m: Math.ceil(next.approxPeople * 1.1) })}</p>}
+            {next.kind === 'cluster' && next.approxPeople && <p className="load" lang={lang}>{t('run.load', { n: next.approxPeople, item: itemQty(ev.newRun.item, Math.ceil(next.approxPeople * 1.1), lang) })}</p>}
             <p className="lede"><Bi k="run.redirect_why" /></p>
             <button type="button" className="btn btn-primary btn-block btn-xl" onClick={onAccept}><Bi k="run.go_instead_btn" /></button>
           </>

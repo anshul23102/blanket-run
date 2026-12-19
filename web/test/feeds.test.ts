@@ -19,7 +19,7 @@ describe('normalizeFeeds', () => {
   });
   it('missing blocks stay null (unknown), never zero', () => {
     const v = normalizeFeeds({}, { demo: false, now });
-    expect(v).toEqual({ alerts: [], air: null, occupancy: null, demo: false });
+    expect(v).toEqual({ alerts: [], air: null, occupancy: null, demo: false, available: true });
     expect(normalizeFeeds({ air: { aqi: null, asOf: 'x' } }, { demo: false, now }).air).toEqual({ usAqi: null, pm25: null, time: 'x' });
     expect(normalizeFeeds(null, { demo: false, now }).alerts).toEqual([]);
   });

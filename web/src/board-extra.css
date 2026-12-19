@@ -1,0 +1,186 @@
+/*
+ * Coordinator board extras, the night report and every printable (token card, poster, how-to-ask poster).
+ * Owned by the board/print files so styles.css (W1) stays untouched. Imported by BoardPanels, BoardMap and print/*.
+ */
+
+/* ---------- what to do first ---------- */
+.next { margin: 0 var(--s-4); padding: var(--s-4); border: 2px solid var(--primary); border-radius: var(--r-xl); background: var(--surface); display: grid; gap: var(--s-3); }
+.next-title { margin: 0; font-size: var(--fs-4); }
+.next-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); counter-reset: nx; }
+.next-item { display: grid; grid-template-columns: minmax(8.5rem, 11rem) minmax(0, 1fr) auto; gap: var(--s-2) var(--s-3); align-items: center; padding: var(--s-3); border: 1.5px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface-2); }
+.next-first { border-width: 3px; border-color: var(--primary); }
+.next-first .next-text { font-size: var(--fs-4); font-weight: 700; }
+.next-expiring { border-color: var(--stop); }
+.next-kind { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; font-size: var(--fs-2); }
+.next-kind .bi { display: grid; gap: 0; }
+.next-text { margin: 0; font-size: var(--fs-3); line-height: 1.5; }
+.next-text .bi-2 { display: block; font-size: var(--fs-2); color: var(--ink-2); font-weight: 400; }
+.next-go { min-height: 44px; min-width: 44px; }
+.next-none, .next-note { margin: 0; }
+.next-note { font-size: var(--fs-1); }
+@media (max-width: 720px) {
+  .next { margin: 0 var(--s-2); padding: var(--s-3); }
+  .next-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .next-kind { grid-column: 1 / -1; }
+}
+
+/* ---------- filters ---------- */
+.bfilters { margin: 0 var(--s-4); display: grid; gap: var(--s-2); }
+.bf-title { margin: 0; font-size: var(--fs-2); color: var(--ink-2); }
+.bf-row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: end; }
+.bf-field { display: grid; gap: 0.25rem; min-width: min(100%, 14rem); flex: 1 1 14rem; max-width: 24rem; }
+.bf-label { font-weight: 700; font-size: var(--fs-2); }
+.bf-field select { min-height: 48px; width: 100%; font-size: var(--fs-2); }
+.bf-clear { min-height: 48px; }
+.bf-on { margin: 0; font-size: var(--fs-1); }
+@media (max-width: 720px) { .bfilters { margin: 0 var(--s-2); } }
+
+/* ---------- share status ---------- */
+.share, .printlinks { margin: var(--s-4); padding: var(--s-4); border: 1.5px solid var(--line); border-radius: var(--r-xl); background: var(--surface); display: grid; gap: var(--s-3); }
+.share > p, .share .col-title, .printlinks .col-title { margin: 0; }
+.share .col-title, .printlinks .col-title { position: static; padding: 0; background: transparent; }
+.share-label { font-weight: 700; }
+.share-text { width: 100%; min-height: 12rem; padding: var(--s-3); font: inherit; font-size: var(--fs-2); line-height: 1.55; white-space: pre-wrap; resize: vertical; }
+.share-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.share-actions .btn { min-height: 48px; }
+.share-msg { min-height: 1.5em; font-weight: 700; margin: 0; }
+.share-fail { color: var(--stop); }
+
+/* ---------- sortable gap table ---------- */
+.gap-sort, .gap-pick { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: inherit; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; cursor: pointer; font-weight: inherit; }
+.gap-pick { text-decoration: underline; text-underline-offset: 3px; }
+.gap-sort:focus-visible, .gap-pick:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.gap-arrow { font-size: 0.8em; min-width: 1em; }
+.gap-table thead th[aria-sort='ascending'], .gap-table thead th[aria-sort='descending'] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.gap-picked th, .gap-picked td { background: var(--surface-2); }
+.gap-hint { margin: 0 0 var(--s-2); font-size: var(--fs-1); }
+.gap-table .num .gap-sort { justify-content: flex-end; }
+
+/* ---------- map: legend, zoom target size, attribution ---------- */
+.map-wrap .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; font-size: 22px; }
+.map-wrap .leaflet-control-attribution a { display: inline-block; min-height: 24px; line-height: 24px; padding: 0 2px; }
+.map-wrap .leaflet-control-attribution { font-size: 12px; }
+.map-key { margin: 0; padding: 0.6rem 0.9rem 0; display: grid; gap: 0.25rem; }
+.map-key-title { margin: 0; font-weight: 700; font-size: var(--fs-2); }
+.map-key-note { margin: 0; font-size: var(--fs-1); color: var(--ink-2); }
+.legend { align-items: center; }
+.legend li { min-height: 28px; }
+
+/* ---------- token card: screen readability (audit 23) ---------- */
+@media screen {
+  .tk .tk-items { font-size: 0.8125rem; }
+  .tk .tk-foot { font-size: 0.8125rem; }
+}
+.tk .tk-item-en { font-size: 0.8em; color: #2a3446; }
+.tk .tk-shelter { font-weight: 700; color: #0e1626; }
+.tk .tk-fire span { display: grid; gap: 1mm; }
+.tk-a6 .tk-body .qr { width: 35mm; height: 35mm; }
+.tk-a4 .tk-poster-mid .qr { width: 74mm; height: 74mm; }
+
+/* ---------- "how to ask for a blanket" poster (A4, black and white) ---------- */
+.ask { width: 210mm; height: 297mm; box-sizing: border-box; padding: 9mm 12mm 8mm; display: flex; flex-direction: column; gap: 2.5mm; background: #fff; color: #000; font-family: var(--font); overflow: hidden; }
+.ask-head { display: flex; align-items: center; gap: 3mm; }
+.ask-brand { font-size: 15pt; font-weight: 700; }
+.ask-brand-en { font-size: 11pt; }
+.ask-title { margin: 0; font-size: 34pt; line-height: 1.3; }
+.ask-title-en { margin: 0; font-size: 16pt; font-weight: 700; line-height: 1.3; }
+.ask-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 3mm; }
+.ask-step { display: grid; grid-template-columns: 12mm 20mm minmax(0, 1fr); gap: 3.5mm; align-items: center; padding: 3mm 4mm; border: 0.8mm solid #000; border-radius: 3mm; break-inside: avoid; }
+.ask-num { display: grid; place-items: center; width: 12mm; height: 12mm; border-radius: 50%; background: #000; color: #fff; font: 700 19pt/1 var(--digits); }
+.ask-icon { display: grid; place-items: center; }
+.ask-icon svg { width: 19mm; height: 19mm; }
+.ask-words { display: grid; gap: 0.5mm; }
+.ask-hi { font-size: 17pt; font-weight: 700; line-height: 1.45; }
+.ask-en { font-size: 11.5pt; line-height: 1.3; }
+.ask-numbers { display: grid; gap: 2.5mm; }
+.ask-number { margin: 0; display: grid; grid-template-columns: 12mm auto 1fr; grid-template-rows: auto auto; column-gap: 4mm; align-items: center; padding: 2.2mm 4mm; border: 1.2mm solid #000; border-radius: 3mm; }
+.ask-number svg { grid-row: 1 / 3; width: 12mm; height: 12mm; }
+.ask-number b { grid-row: 1 / 3; font: 700 40pt/1 var(--digits); letter-spacing: 0.02em; }
+.ask-number span { font-size: 11.5pt; line-height: 1.3; }
+.ask-number span[lang='hi'] { font-weight: 700; }
+.ask-free { margin: 0; display: flex; align-items: center; gap: 3mm; font-size: 14pt; font-weight: 700; line-height: 1.4; }
+.ask-free svg { flex: none; width: 11mm; height: 11mm; }
+.ask-foot { margin-top: auto; display: grid; grid-template-columns: 40mm minmax(0, 1fr); gap: 2mm 5mm; align-items: center; padding-top: 2.5mm; border-top: 0.6mm solid #000; font-size: 11pt; line-height: 1.35; }
+.ask-foot .qr { width: 38mm; height: 38mm; grid-row: 1 / 3; }
+.ask-foot p { margin: 0; }
+.ask-safe { display: flex; align-items: center; gap: 3mm; font-weight: 700; }
+.ask-safe svg { flex: none; width: 9mm; height: 9mm; }
+.ask-screen .ask-bar { padding: var(--s-4); display: grid; gap: var(--s-3); }
+.print-ask { overflow-x: auto; padding: var(--s-4); }
+.print-ask .ask { margin-inline: auto; border: 1px solid var(--line-strong); }
+
+/* ---------- print: a basic black-and-white laser printer ---------- */
+@page ask { size: A4; margin: 0; }
+/* Chrome does not know the A6 keyword (it is not in CSS Paged Media), so the A6 card page fell back to Letter: spell the size out. */
+@page a6 { size: 105mm 148mm; margin: 0; }
+@page a4 { size: 210mm 297mm; margin: 0; }
+@media print {
+  *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  a { color: #000 !important; text-decoration: none; }
+  .print-ask { padding: 0; overflow: visible; }
+  .print-ask .ask { page: ask; border: 0; margin: 0; height: 296mm; break-after: avoid; }
+  .ask, .ask * { color: #000 !important; }
+  .ask-num { background: #000 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ask-num { color: #fff !important; }
+  .ask-bar, .ask-screen .topbar { display: none !important; }
+
+  /* token card and poster: pure black on white, no grey text that turns to dots on a laser */
+  .tk, .tk * { color: #000 !important; }
+  .tk .tk-perf { border-top: 0.5mm dashed #000; }
+  .tk .tk-help { border-top: 0.5mm solid #000; }
+  .tk .tk-safety { border: 0.8mm solid #000; }
+  .tk .tk-items { font-size: 8.5pt; }
+  .tk .tk-foot { font-size: 9pt; }
+  .tk .tk-en, .tk .tk-brand-en, .tk .tk-help [lang='en'] { font-size: 8.5pt; }
+    .tk-a6, .tk-a4 { break-inside: avoid; }
+  .tk-a4 { height: 296mm; min-height: 0; overflow: hidden; padding: 11mm 13mm; gap: 4mm; }
+  .tk-a4 .tk-items { font-size: 12pt; }
+  .tk-a4 .tk-en { font-size: 12pt; }
+
+  .skip-link, #auth-gate { display: none !important; }
+  /* one page means one page: the screens are 100dvh tall on a monitor, which pushed a blank second sheet out */
+  body, #root, .screen { min-height: 0 !important; height: auto !important; }
+
+  /* A6 card: tight enough for 148 mm on one page */
+  .tk-a6 { width: 105mm; height: 147mm; min-height: 0; padding: 5mm; gap: 1.8mm; overflow: hidden; }
+  .tk-a6 .tk-head svg { width: 9mm; height: 9mm; }
+  .tk-a6 .tk-brand { font-size: 12pt; }
+  .tk-a6 .tk-brand-en { font-size: 9pt; }
+  .tk-a6 .tk-code-row { padding: 1mm 3mm; }
+  .tk-a6 .tk-code { font-size: 20pt; }
+  .tk-a6 .tk-code-label { font-size: 9pt; }
+  .tk-a6 .tk-perf { margin: 0 -5mm; }
+  .tk-a6 .tk-body { gap: 3mm; }
+  .tk-a6 .tk-body .qr { width: 36mm; height: 36mm; }
+  .tk-a6 .tk-say { font-size: 9.5pt; gap: 1mm; line-height: 1.5; }
+  .tk-a6 .tk-big { font-size: 11.5pt; }
+  .tk-a6 .tk-items { grid-template-columns: repeat(7, 1fr); gap: 1mm; line-height: 1.2; }
+  .tk-a6 .tk-items svg { width: 9mm; height: 9mm; }
+  .tk-a6 .tk-noid { font-size: 9pt; margin: 0; line-height: 1.4; }
+  .tk-a6 .tk-help { gap: 0.8mm; padding-top: 1.5mm; font-size: 8.5pt; }
+  .tk-a6 .tk-help li { display: grid; grid-template-columns: 4mm 13mm 1fr; column-gap: 1.5mm; align-items: center; line-height: 1.25; }
+  .tk-a6 .tk-help li svg { grid-row: 1 / 3; }
+  .tk-a6 .tk-help li b { grid-row: 1 / 3; font-size: 11pt; min-width: 0; }
+  .tk-a6 .tk-help li span[lang='en'] { font-size: 8.5pt; }
+
+  /* the night report: one A4 sheet, 8 mm margin (most laser printers cannot print closer to the edge than 4 mm) */
+  @page { size: A4; margin: 8mm; }
+  html { font-size: 11.2px; }
+  .report { gap: 0.45rem !important; }
+  .report .tile, .report .strip, .report .dq, .report-nums li { border: 0.3mm solid #000 !important; }
+  .report, .report * { color: #000 !important; }
+  .report .tile { padding: 0.25rem 0.4rem !important; }
+  .report .tile p, .report .strip p, .report .dq p { line-height: 1.3; }
+  .report-foot { margin-top: 0.15rem; padding-top: 0.25rem; }
+  .report .gap-table thead { display: table-header-group; }
+  .report .gap-table tr, .report-stock li, .report .tile { break-inside: avoid; }
+  .gap-sort, .gap-pick { min-height: 0; padding: 0; text-decoration: none; font-weight: 700; }
+  .gap-arrow { display: none; }
+  .gap-hint, .share, .printlinks, .bfilters, .next { display: none !important; }
+  .report-foot { border-top: 0.5mm solid #000; }
+  .unknown { color: #000 !important; font-style: italic; }
+}
+
+/* sr-only text is absolutely positioned: keep it inside the scrolling table so it cannot widen the page. */
+.gap-scroll { position: relative; }

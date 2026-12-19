@@ -11,7 +11,7 @@ describe('lintEn', () => {
     expect(rules(lintEn('k', 'unknown'))).toContain('en-lowercase-start');
   });
   it('accepts digits, placeholders and quotes at the start', () => {
-    expect(lintEn('k', '24 h')).toEqual([]);
+    expect(lintEn('k', '24 hours')).toEqual([]);
     expect(lintEn('k', '{level} tonight')).toEqual([]);
     expect(lintEn('k', '"30 blankets"')).toEqual([]);
   });
@@ -114,5 +114,34 @@ describe('lintPair', () => {
 describe('placeholders in brand check', () => {
   it('does not treat {aqi} as a wrongly cased AQI', () => {
     expect(lintEn('k', 'Air is poor (AQI {aqi}).')).toEqual([]);
+  });
+});
+
+describe('rules added in the copy pass', () => {
+  it('flags the old ambulance number in either language', () => {
+    expect(rules(lintEn('k', 'Ambulance: 108'))).toContain('ambulance-108');
+    expect(rules(lintHi('k', 'एम्बुलेंस: 108'))).toContain('ambulance-108');
+    expect(lintEn('k', 'Call 112 (emergency) or 102 (Delhi ambulance service).')).toEqual([]);
+  });
+  it('flags hour-only times, "h" for hours, e.g. and the old replay name', () => {
+    expect(rules(lintEn('k', 'Covered before 11 PM'))).toContain('time-format');
+    expect(lintEn('k', 'Covered before 11:00 PM')).toEqual([]);
+    expect(rules(lintEn('k', 'Met within 24 h'))).toContain('unit-hours');
+    expect(rules(lintEn('k', 'Ask nearby, e.g. the guard.'))).toContain('abbrev');
+    expect(rules(lintEn('k', 'Replay of the night'))).toContain('en-term-drift');
+    expect(rules(lintEn('k', 'Your rain basera (shelter)'))).toContain('en-term-drift');
+  });
+  it('flags a multi-sentence string with no final stop, but not a short label', () => {
+    expect(rules(lintEn('k', 'We are here. Call us'))).toContain('missing-final-stop');
+    expect(lintEn('k', 'Call us')).toEqual([]);
+    expect(rules(lintHi('k', 'हम यहाँ हैं। फ़ोन करें'))).toContain('missing-final-stop');
+    expect(lintHi('k', 'हम यहाँ हैं। फ़ोन करें।')).toEqual([]);
+  });
+  it('flags mixed Hindi-English times and Hindi term drift (गर्म, औरत, कॉल करें)', () => {
+    expect(rules(lintHi('k', 'रात 9:00 PM बजे'))).toContain('hi-term-drift');
+    expect(rules(lintHi('k', 'गर्म चाय'))).toContain('hi-term-drift');
+    expect(lintHi('k', 'गरम चाय, गर्मी और गर्माहट')).toEqual([]);
+    expect(rules(lintHi('k', 'औरत को खतरा'))).toContain('hi-term-drift');
+    expect(rules(lintHi('k', '112 पर कॉल करें'))).toContain('hi-term-drift');
   });
 });

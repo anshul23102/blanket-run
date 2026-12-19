@@ -2,16 +2,17 @@ import { useState } from 'react';
 import '../help.css';
 import { AlertBanner, SmogNote } from '../components/AlertBanner';
 import { DonatePanel } from '../components/DonatePanel';
-import { EmergencySheet } from '../components/EmergencySheet';
 import { FieldCards, RescueRoutes } from '../components/FieldCards';
 import { GoonjList } from '../components/GoonjList';
 import { SosBuilder } from '../components/SosBuilder';
 import { Bi, useI18n } from '../i18n';
-import { Phone } from '../icons';
+import { HELPLINES } from '../types';
+import { CallRow, EmergencySheet } from '../components/EmergencySheet';
+import { NearbyHelp } from '../components/NearbyHelp';
 import { useFeeds } from '../lib/feeds';
 import { smogHint } from '../../../api/src/feeds/air-quality';
 import type { NgoPaymentProfile } from '../lib/donate';
-import { HypoCheck, NetStrip, TopBar, useTheme } from '../ui';
+import { Banner, HypoCheck, NetStrip, TopBar, useTheme } from '../ui';
 
 /** Clearly fake: the handle "@invalid" belongs to no UPI app, so a scan can never pay anyone. */
 const DEMO_NGO: NgoPaymentProfile = { name: 'Demo Relief Trust', vpa: 'demo.relief@invalid', has80G: true, darpanId: 'DL/0000/0000000' };
@@ -36,7 +37,14 @@ export default function Help() {
     <div className="screen phone help">
       <TopBar titleKey="help.page_title" theme={theme} onTheme={toggleTheme} onBack={() => (history.length > 1 ? history.back() : (location.hash = '#/'))} />
       <NetStrip />
-      <p className="help-rule" role="note"><Phone size={22} /><Bi k="help.not_call" /></p>
+      <section className="help-intro" aria-labelledby="h-quick">
+        <h2 id="h-quick" className="section-title"><Bi k="help.quick_title" /></h2>
+        <div className="quick">
+          <CallRow number={HELPLINES.emergency} tone="stop" />
+          <CallRow number={HELPLINES.dusib} tone="go" />
+        </div>
+        <Banner tone="info" word={false} className="help-rule"><Bi k="help.not_call" /></Banner>
+      </section>
 
       <label className="picker help-where">
         <span className="picker-label"><Bi k="help.where_label" /></span>
@@ -46,6 +54,8 @@ export default function Help() {
       <Block id="h-sit" titleKey="help.situations">
         <EmergencySheet where={where} />
       </Block>
+
+      <NearbyHelp />
 
       <Block id="h-routes" titleKey="help.routes_title">
         <RescueRoutes />
@@ -75,7 +85,7 @@ export default function Help() {
       </Block>
 
       <p className="help-foot">
-        <a className="btn btn-ghost btn-block" href="#/onboarding"><Bi k="help.volunteer_notice" /></a>
+        <a className="btn btn-secondary btn-block" href="#/onboarding"><Bi k="help.volunteer_notice" /></a>
       </p>
     </div>
   );

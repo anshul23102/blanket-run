@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { api, getMock, isDemo } from '../api';
 import { POINTS, pointName } from '../data';
-import { Bi } from '../i18n';
+import { Bi, useI18n } from '../i18n';
 import { ItemIcon } from '../icons';
 import { ITEM_ORDER, type Counts } from '../types';
 import { Cell, NetStrip, Stepper, Toast, TopBar, useTheme, useToast } from '../ui';
 
 export default function Point() {
+  const { t } = useI18n();
   const [theme, toggleTheme] = useTheme('point', 'day');
   const [pointId, setPointId] = useState(() => localStorage.getItem('br-my-point') ?? 'P1');
   const [counts, setCounts] = useState<Counts>({});
@@ -33,7 +34,7 @@ export default function Point() {
       <label className="picker">
         <span className="picker-label"><Bi k="point.choose" /></span>
         <select value={pointId} onChange={(e) => setPointId(e.target.value)}>
-          {POINTS.map((p) => <option key={p.id} value={p.id}>{pointName(p.id)} (demo)</option>)}
+          {POINTS.map((p) => <option key={p.id} value={p.id}>{pointName(p.id)} ({t('demo.tag')})</option>)}
         </select>
       </label>
       <form className="need-form" onSubmit={(e) => { e.preventDefault(); void save(); }}>

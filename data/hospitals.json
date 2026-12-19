@@ -8,13 +8,14 @@
   "osmBase": "2026-12-19T10:16:49Z",
   "endpoint": "saved raw response",
   "rawElements": 899,
-  "count": 845
+  "count": 845,
+  "cleaned": "4 nameHi values that were not Devanagari (English, Arabic, mixed script) were set to null on 2026-12-19"
  },
  "items": [
   {
    "id": "osm-node-249132373",
    "name": "Paras Hospital, Gurgaon",
-   "nameHi": "Paras Hospital зубной",
+   "nameHi": null,
    "lat": 28.4509689,
    "lon": 77.0875533,
    "kind": "hospital",
@@ -459,7 +460,7 @@
   {
    "id": "osm-node-4481183892",
    "name": "Gamca",
-   "nameHi": "Gamca",
+   "nameHi": null,
    "lat": 28.5703187,
    "lon": 77.2369366,
    "kind": "hospital",
@@ -472,7 +473,7 @@
   {
    "id": "osm-node-4493652690",
    "name": "السكن",
-   "nameHi": "السكن",
+   "nameHi": null,
    "lat": 28.4460767,
    "lon": 77.0615689,
    "kind": "hospital",
@@ -9870,7 +9871,7 @@
   {
    "id": "osm-way-1163845332",
    "name": "Palika Maternity Hospital",
-   "nameHi": "Maternity Hospitals",
+   "nameHi": null,
    "lat": 28.5838587,
    "lon": 77.221808,
    "kind": "clinic",

@@ -1,0 +1,125 @@
+/* Design tokens. One source for both themes; test/contrast.test.ts reads this file and fails
+   when a text pair drops below its target (7:1 night body, 4.5:1 elsewhere).
+
+   night = platform indicator board after dark (volunteers, coordinators)
+   day   = high-contrast chart paper (caretakers indoors, print) */
+
+:root {
+  /* ---- type ---- */
+  --font: 'Hind', 'Hind Fallback', 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --digits: 'Plex Mono', 'Plex Mono Fallback', 'IBM Plex Mono', ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+  /* scale, rem on a 16 px root: caption, secondary, body, label, heading, title, display */
+  --fs-1: 0.8125rem;  /* 13 */
+  --fs-2: 0.9375rem;  /* 15 */
+  --fs-3: 1.125rem;   /* 18 body */
+  --fs-4: 1.25rem;    /* 20 */
+  --fs-5: 1.5rem;     /* 24 */
+  --fs-6: 1.875rem;   /* 30 */
+  --fs-7: 2.375rem;   /* 38 */
+  --lh-latin: 1.5;
+  --lh-hindi: 1.6;    /* Devanagari matras need room: never below 1.6 */
+
+  /* ---- space: 4 px base, 8 px rhythm ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  /* ---- shape ---- */
+  --r-1: 4px;     /* indicator tiles, tags */
+  --r: 8px;       /* inputs, chips, small controls */
+  --r-lg: 12px;   /* buttons, cards */
+  --r-xl: 16px;   /* sheets, hero cards */
+  --r-pill: 999px;
+
+  /* ---- touch ---- */
+  --hit: 48px;        /* minimum target */
+  --hit-primary: 56px;
+  --hit-step: 64px;
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 140ms;
+
+  /* ---- layers ---- */
+  --z-bar: 20;
+  --z-sheet: 50;
+  --z-toast: 70;
+
+  /* the indicator slot keeps its own palette in both themes */
+  --slot: #070c16;
+  --slot-edge: #2c3d5f;
+  --slot-digit: #ffb23f;
+  --slot-stop: #ff7a6e;
+  --slot-clear: #46d993;
+  --slot-ink-2: #b4bfd3;
+}
+
+:root,
+[data-theme='night'] {
+  --bg: #0b1220;
+  --surface: #111b2f;
+  --surface-2: #182540;
+  --surface-3: #1f2f4e;
+  --line: #2c3d5f;           /* hairlines, decorative */
+  --line-strong: #5a6e96;    /* control borders: 3:1 against surface */
+  --ink: #f3f1ea;
+  --ink-2: #b4bfd3;
+  --ink-3: #94a1ba;          /* placeholder, disabled labels */
+  --primary: #ffb23f;
+  --primary-ink: #1b1204;
+  --primary-hover: #ffc266;
+  --go: #3fcf8a;
+  --go-ink: #04170d;
+  --stop: #ff7a6e;
+  --stop-ink: #1f0503;
+  --warn: #ffb23f;
+  --move: #6db4ff;
+  --idle: #a3afc6;
+  --stop-bg: #3a1418;
+  --go-bg: #0f2e22;
+  --warn-bg: #3a2a0e;
+  --move-bg: #102a4a;
+  --focus: #ffd38a;
+  --scrim: rgb(3 7 14 / 0.7);
+  --sh-1: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 6px 18px -10px rgb(0 0 0 / 0.7);
+  --sh-2: 0 18px 40px -14px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.4);
+  --shadow: var(--sh-2);
+  color-scheme: dark;
+}
+
+[data-theme='day'] {
+  --bg: #f4f5f1;
+  --surface: #ffffff;
+  --surface-2: #ebeef2;
+  --surface-3: #dde3ea;
+  --line: #cfd7e1;
+  --line-strong: #6b788d;
+  --ink: #0e1626;
+  --ink-2: #364358;
+  --ink-3: #566277;
+  --primary: #1d4e89;
+  --primary-ink: #ffffff;
+  --primary-hover: #163f70;
+  --go: #17703f;
+  --go-ink: #ffffff;
+  --stop: #b3261e;
+  --stop-ink: #ffffff;
+  --warn: #8a5300;
+  --move: #1d5fb0;
+  --idle: #566277;
+  --stop-bg: #fbe4e2;
+  --go-bg: #def2e6;
+  --warn-bg: #fdf0d8;
+  --move-bg: #e1ecfa;
+  --focus: #1d4e89;
+  --scrim: rgb(14 22 38 / 0.55);
+  --sh-1: 0 1px 2px rgb(14 22 38 / 0.08), 0 4px 14px -8px rgb(14 22 38 / 0.18);
+  --sh-2: 0 18px 40px -14px rgb(14 22 38 / 0.4), 0 2px 6px rgb(14 22 38 / 0.12);
+  --shadow: var(--sh-2);
+  color-scheme: light;
+}

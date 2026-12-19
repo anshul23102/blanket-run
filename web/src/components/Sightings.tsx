@@ -1,11 +1,10 @@
 import './wave2.css';
 import { useState } from 'react';
 import { api } from '../api';
-import { Bi, useI18n } from '../i18n';
+import { Bi, formatTime, useI18n } from '../i18n';
 import { Alert, Check, Flag, Hospital, Market, Cluster as StreetIcon, Station } from '../icons';
 import { clusterKind, coordinatorSightings, volunteerSighting } from '../lib/clusters';
 import type { ClusterKind, Sighting, SightingKind } from '../types';
-import { fmtTime } from '../ui';
 
 const KIND_ICON = { street: StreetIcon, hospital: Hospital, station: Station, market: Market } as const;
 
@@ -38,7 +37,7 @@ export function SightingLine({ sightings, clusterId }: { sightings?: Sighting[];
   return (
     <p className="sight-line" lang={lang}>
       <Flag size={18} />
-      <span>{t(s.kind === 'cleared' ? 'sighting.vol_cleared' : 'sighting.vol_moved', { time: fmtTime(s.at) })}</span>
+      <span>{t(s.kind === 'cleared' ? 'sighting.vol_cleared' : 'sighting.vol_moved', { time: formatTime(lang, s.at) })}</span>
       <span className="muted"> · {t('sighting.check_first')}</span>
     </p>
   );
@@ -54,7 +53,7 @@ export function CoordinatorSightings({ sightings, clusterId }: { sightings?: Sig
       {list.map((s) => (
         <li key={s.at + s.kind} className={s.kind === 'eviction' ? 'sight-evict' : ''}>
           {s.kind === 'eviction' ? <Alert size={16} /> : <Flag size={16} />}
-          <span lang={lang}>{t(`sighting.coord_${s.kind}`)} · {fmtTime(s.at)}</span>
+          <span lang={lang}>{t(`sighting.coord_${s.kind}`)} · {formatTime(lang, s.at)}</span>
         </li>
       ))}
     </ul>

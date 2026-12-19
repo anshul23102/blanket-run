@@ -1,63 +1,88 @@
 {
  "_meta": {
   "note": "Hand-off numbers only. Blanket Run never calls for anyone; the app shows tel: links the volunteer taps. Source: research/08-real-world-integrations.md section 3.1 (checked 19 Dec 2026). 'secondary' = reported by a secondary source, re-check before launch.",
-  "reviewed": "2026-12-19"
+  "reviewed": "2026-12-19",
+  "statusKey": "status: official = read on, or confirmed via, a government page on 19 Dec 2026 (see 'source'); secondary = only a news or social source, show with an 'unverified' label; unverified = could not confirm, show with an 'unverified' label and always beside a verified number.",
+  "notListed": {
+   "108": "Not listed on the Delhi CATS site (cats.delhi.gov.in lists 102 and four 72910000xx lines). Not used anywhere in the app. Do not add without a Delhi government source."
+  }
  },
  "numbers": {
   "112": {
-   "agency": "ERSS-112: police, fire, ambulance",
+   "agency": "112 (emergency): police, fire, ambulance (ERSS-112)",
    "source": "https://112.gov.in/",
-   "verified": "official; Android adds caller location"
+   "verified": "official (MHA ERSS-112, https://112.gov.in/); described as the pan-India single emergency number in MWCD/PIB material",
+   "status": "official"
   },
   "102": {
-   "agency": "CATS ambulance, Delhi",
+   "agency": "102 (Delhi ambulance service, CATS)",
    "source": "https://cats.delhi.gov.in/",
-   "verified": "official site lists 102"
+   "verified": "read on https://cats.delhi.gov.in/ on 19 Dec 2026: toll-free 102, round the clock",
+   "status": "official",
+   "altLines": [
+    "7291000071",
+    "7291000078",
+    "7291000093",
+    "7291000094"
+   ]
   },
   "1098": {
    "agency": "Childline",
    "source": "https://www.childlineindia.org/a/about/childline-india",
-   "verified": "official"
+   "verified": "official (Childline India; MWCD says 1098 is integrated with ERSS-112 and 181)",
+   "status": "official"
   },
   "1091": {
-   "agency": "Delhi Police women in distress",
-   "source": "https://delhipolice.gov.in/",
-   "verified": "official site lists 1091"
+   "agency": "Delhi Police: women in distress",
+   "source": "https://delhipolice.gov.in/telephonedirectory",
+   "verified": "listed in the Delhi Police telephone directory (https://delhipolice.gov.in/telephonedirectory)",
+   "status": "official"
   },
   "181": {
-   "agency": "Women Helpline",
-   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1910101",
-   "verified": "official (PIB)"
+   "agency": "Women helpline (national)",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1933794",
+   "verified": "official (MWCD 24x7 Women Helpline, integrated with 112 and 1098); PIB",
+   "status": "official"
   },
   "14567": {
    "agency": "Elderline",
-   "source": "https://www.instagram.com/p/DEbum5wS2OR/",
-   "verified": "secondary"
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314163",
+   "verified": "Ministry of Social Justice and Empowerment national helpline for senior citizens (PIB); Delhi social welfare dept minutes call it the Delhi senior helpline",
+   "status": "official"
   },
   "1291": {
-   "agency": "Delhi Police senior citizens",
-   "source": "https://www.gktoday.in/delhi-police-launches-mobile-app-senior-citizens/",
-   "verified": "secondary"
+   "agency": "Delhi Police: senior citizens",
+   "source": "https://delhipolice.gov.in/seniorcitizencell",
+   "verified": "listed on the Delhi Police senior citizen cell page as toll free, with 100 (https://delhipolice.gov.in/seniorcitizencell)",
+   "status": "official"
   },
   "14416": {
-   "agency": "Tele-MANAS mental health",
-   "source": "https://telemanas.mohfw.gov.in/home",
-   "verified": "official"
+   "agency": "Tele-MANAS (mental health)",
+   "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=1866498",
+   "verified": "Ministry of Health Tele-MANAS 24x7; alternate toll free 1-800-891-4416 (PIB release 1866498); official site telemanas.mohfw.gov.in did not open for a TLS error on 19 Dec 2026",
+   "status": "official",
+   "altLines": [
+    "1-800-891-4416"
+   ]
   },
   "14461": {
-   "agency": "DUSIB rain basera helpline",
+   "agency": "DUSIB helpline for shelters (rain basera)",
    "source": "https://delhishelterboard.in/",
-   "verified": "unverified this winter: also show landlines"
+   "verified": "DUSIB home page lists \"DUSIB Control Room - Toll Free Number: 14461 || WhatsApp Number: 9871013284\" (read 19 Dec 2026). Whether staff answer every night this winter is not confirmed: keep the landlines beside it",
+   "status": "official",
+   "whatsapp": "9871013284"
   },
   "011-23378789": {
    "agency": "DUSIB control room",
    "source": "https://delhishelterboard.in/",
-   "verified": "official DUSIB circular"
+   "verified": "NOT found on the DUSIB home page text on 19 Dec 2026; the 2025 circular is an image-only PDF with no text layer. Earlier research notes say they are in the circular of 14.11.2025. Show with an \"unverified\" label until a person reads the circular or rings them",
+   "status": "unverified"
   },
   "011-23370560": {
-   "agency": "DUSIB control room, second line",
+   "agency": "DUSIB control room (second line)",
    "source": "https://delhishelterboard.in/",
-   "verified": "official DUSIB circular"
+   "verified": "NOT found on the DUSIB home page text on 19 Dec 2026; the 2025 circular is an image-only PDF with no text layer. Earlier research notes say they are in the circular of 14.11.2025. Show with an \"unverified\" label until a person reads the circular or rings them",
+   "status": "unverified"
   }
  },
  "situations": [
@@ -130,5 +155,35 @@
   "play": "https://play.google.com/store/apps/details?id=com.dp.himmat",
   "package": "com.dp.himmat",
   "note": "Delhi Police app; SOS sends location to the control room. No API."
+ },
+ "everyRun": {
+  "_note": "Shown on every run card and cluster card in this order: ambulance, police, women, child. All status official.",
+  "numbers": [
+   "112",
+   "102",
+   "1091",
+   "181",
+   "1098"
+  ]
+ },
+ "escalation": {
+  "_note": "Two separate paths shown apart from the eight situations. Numbers must already exist in 'numbers' with status official; anything else is shown with an unverified label. Blanket Run never calls: the volunteer taps.",
+  "idRefused": {
+   "numbers": [
+    "14461"
+   ],
+   "whatsapp": "14461"
+  },
+  "rescueTonight": {
+   "numbers": [
+    "14461",
+    "112"
+   ],
+   "whatsapp": "14461"
+  },
+  "noIdRequiredClaim": {
+   "status": "unverified",
+   "note": "No DUSIB source in docs/research states that ID is not required. docs/research/11-ground-reality-deep.md item 4 only proposes the card as an [inference]; 16-gaps-and-wins.md and 06-ngo-operations.md document refusals (Down To Earth, IDR, Tribune) without a DUSIB rule. So the app does not say 'no ID is required'."
+  }
  }
 }

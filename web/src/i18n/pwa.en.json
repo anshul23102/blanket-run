@@ -1,0 +1,18 @@
+{
+  "pwa.install_title": "Add this to your phone",
+  "pwa.install_body": "Opens in one tap from the home screen and keeps working on a weak network.",
+  "pwa.install_btn": "Add",
+  "pwa.later": "Not now",
+  "pwa.ios_title": "On iPhone, add the app to get alerts",
+  "pwa.ios_step1": "In Safari, tap the Share button at the bottom.",
+  "pwa.ios_step2": "Choose \"Add to Home Screen\", then \"Add\".",
+  "pwa.ios_step3": "Open it from the home-screen icon. iPhone only delivers notifications that way.",
+  "pwa.off_title": "No internet. Keep working.",
+  "pwa.off_works": "Works: shelter list, nearby help, helpline numbers, the last board you saw.",
+  "pwa.off_not": "Does not work: a fresh board, new map tiles, new alerts. You see what you opened before.",
+  "pwa.off_queue_zero": "Nothing is waiting to be sent.",
+  "pwa.off_queue_one": "1 action is saved on this phone. It sends by itself when the network returns.",
+  "pwa.off_queue_many": "{n} actions are saved on this phone. They send by themselves when the network returns.",
+  "pwa.back_online": "Back online. Sending…",
+  "pwa.sw_note": "In an emergency, calls to 112 or DUSIB 14461 work directly, even without internet."
+}

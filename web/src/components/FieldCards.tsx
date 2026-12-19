@@ -122,7 +122,7 @@ export function RescueRoutes() {
           <ul className="van-list">
             {vans.map((v) => (
               <li key={v.id}>
-                <span className="van-label">{v.label}{v.ngo ? ` · ${v.ngo}` : ''}</span>
+                <span className="van-label" lang="en">{v.label}{v.ngo ? ` · ${v.ngo}` : ''}</span>
                 {v.verified && v.phone ? (
                   <a className="btn btn-ghost btn-small" href={telHref(v.phone)}><Phone size={18} />{v.phone}</a>
                 ) : (

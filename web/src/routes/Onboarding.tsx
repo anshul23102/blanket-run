@@ -2,7 +2,7 @@ import { useState } from 'react';
 import '../help.css';
 import { api } from '../api';
 import { Bi } from '../i18n';
-import { Alert, Check, Phone, Thermo, WomenChildren } from '../icons';
+import { Alert, Check, Lock, Phone, Thermo, WomenChildren } from '../icons';
 import { HELPLINES } from '../types';
 import { HIMMAT_PLUS_URL } from '../lib/emergency';
 import { RETENTION_DAYS, clearLocalData, hasConsented, saveConsent } from '../lib/privacy';
@@ -39,7 +39,7 @@ export function OnboardingScreen({ onDeleteMyData, onDone }: { onDeleteMyData: (
       <NetStrip />
       <p className="lede help-pad"><Bi k="onboard.lead" /></p>
 
-      <section className="help-block" aria-labelledby="dpdp">
+      <section className="help-block card" aria-labelledby="dpdp">
         <h2 id="dpdp" className="section-title"><Bi k="onboard.dpdp_title" /></h2>
         <ul className="dpdp">
           <li><Bi k="onboard.dpdp_1" /></li>
@@ -47,10 +47,10 @@ export function OnboardingScreen({ onDeleteMyData, onDone }: { onDeleteMyData: (
           <li><Bi k="onboard.dpdp_3" /></li>
         </ul>
         <p className="retention"><Check size={22} /><Bi k="onboard.retention" vars={{ days: RETENTION_DAYS }} /></p>
-        <Toggle on={agreed} onChange={setAgreed} labelKey="onboard.consent" icon={<Check size={26} />} />
+        <Toggle on={agreed} onChange={setAgreed} labelKey="onboard.consent" icon={<Lock size={26} />} />
       </section>
 
-      <section className="help-block" aria-labelledby="women">
+      <section className="help-block card" aria-labelledby="women">
         <h2 id="women" className="section-title"><Bi k="onboard.women_q" /></h2>
         <Toggle on={woman} onChange={setWoman} labelKey="gen.yes" icon={<WomenChildren size={26} />} />
         {woman && (
@@ -75,7 +75,7 @@ export function OnboardingScreen({ onDeleteMyData, onDone }: { onDeleteMyData: (
       <div className="actionbar">
         <button
           type="button"
-          className="btn btn-primary btn-block btn-xl"
+          className="btn btn-primary btn-block btn-lg"
           disabled={!agreed}
           onClick={() => { saveConsent(); onDone(); }}
         >
@@ -86,20 +86,20 @@ export function OnboardingScreen({ onDeleteMyData, onDone }: { onDeleteMyData: (
       <section className="help-block danger-zone" aria-labelledby="del">
         <h2 id="del" className="section-title"><Alert size={22} /><Bi k="onboard.delete" /></h2>
         {!confirm ? (
-          <button type="button" className="btn btn-stop-ghost btn-ghost btn-block" onClick={() => { setResult(null); setConfirm(true); }}>
+          <button type="button" className="btn btn-stop-ghost btn-secondary btn-block" onClick={() => { setResult(null); setConfirm(true); }}>
             <Bi k="onboard.delete" />
           </button>
         ) : (
           <div className="confirm" role="alertdialog" aria-labelledby="del-q">
             <p id="del-q" className="confirm-q"><Bi k="onboard.delete_confirm" /></p>
             <button type="button" className="btn btn-stop btn-block" onClick={() => void del()}><Bi k="onboard.delete_yes" /></button>
-            <button type="button" className="btn btn-ghost btn-block" onClick={() => setConfirm(false)}><Bi k="onboard.delete_no" /></button>
+            <button type="button" className="btn btn-secondary btn-block" onClick={() => setConfirm(false)}><Bi k="onboard.delete_no" /></button>
           </div>
         )}
         {result === 'done' && <p className="note" role="status"><Bi k="onboard.delete_done" /></p>}
         {result === 'local' && <p className="note" role="status"><Bi k="onboard.delete_done_local" /></p>}
         {result === 'failed' && <p className="note note-stop" role="alert"><Bi k="onboard.delete_failed" /></p>}
-        <p className="muted"><Phone size={16} /> <Bi k="onboard.skip_ok" inline /></p>
+        <p className="muted onb-step"><Phone size={20} /><Bi k="onboard.skip_ok" /></p>
       </section>
     </div>
   );

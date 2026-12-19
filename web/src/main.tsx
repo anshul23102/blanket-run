@@ -1,8 +1,12 @@
-import { StrictMode } from 'react';
+import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
-import AuthGate from './auth-gate';
 import './styles.css';
+import { captureInstallPrompt } from './lib/install';
+
+captureInstallPrompt();
+
+const AuthGate = lazy(() => import('./auth-gate'));
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -16,6 +20,8 @@ gate.id = 'auth-gate';
 document.body.appendChild(gate);
 createRoot(gate).render(
   <StrictMode>
-    <AuthGate />
+    <Suspense fallback={null}>
+      <AuthGate />
+    </Suspense>
   </StrictMode>,
 );

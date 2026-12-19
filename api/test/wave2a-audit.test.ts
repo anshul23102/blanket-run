@@ -210,8 +210,15 @@ describe('DynamoDB: events carry clientAt and live 400 days; coverage too', () =
     const date = new Date(now.getTime() + 330 * 60_000).toISOString().slice(0, 10);
     // read the raw event item to see its ttl
     const { QueryCommand } = await import('@aws-sdk/lib-dynamodb');
-    const r = await client.send(new QueryCommand({ TableName: TABLE_NAME, KeyConditionExpression: 'PK = :p', ExpressionAttributeValues: { ':p': `EVENT#${date}` } }));
-    const mine = r.Items!.find((i) => i.pointId === p)!;
+    // A day's audit log can exceed DynamoDB's 1 MB page limit after many test runs, so read every page.
+    let mine: Record<string, any> | undefined;
+    let startKey: Record<string, any> | undefined;
+    do {
+      const r = await client.send(new QueryCommand({ TableName: TABLE_NAME, KeyConditionExpression: 'PK = :p', ExpressionAttributeValues: { ':p': `EVENT#${date}` }, ExclusiveStartKey: startKey }));
+      mine = r.Items!.find((i) => i.pointId === p);
+      startKey = mine ? undefined : r.LastEvaluatedKey;
+    } while (!mine && startKey);
+    if (!mine) throw new Error('event item not found');
     const days = (mine.ttl - Math.floor(now.getTime() / 1000)) / 86_400;
     expect(days).toBeGreaterThan(399); expect(days).toBeLessThan(401);
 

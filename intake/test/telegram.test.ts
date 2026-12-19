@@ -101,11 +101,11 @@ describe('telegramHandler', () => {
     expect(h.sent.at(-1)!.text).toMatch(/कोड/);
   });
 
-  it('asks an unlinked chat to link first and does not call the model', async () => {
+  it('an unlinked chat gets a demo reply that says nothing was saved and how to link', async () => {
     const h = setup();
     await h.handler(ev(textUpdate('30 कंबल चाहिए')));
-    expect(h.converse.calls).toHaveLength(0);
     expect(h.sent.at(-1)!.text).toContain('/start');
+    expect(h.sent.at(-1)!.text).toMatch(/कुछ भी दर्ज नहीं/);
   });
 
   it('a text need gets a confirm card with ✅ हाँ / ✏️ बदलें', async () => {
@@ -131,7 +131,7 @@ describe('telegramHandler', () => {
     expect(h.saved).toHaveLength(1);
     expect(h.saved[0]).toMatchObject({ shelterId: 'S107', requested: { blanket: 40 }, peopleTonight: 60, source: 'telegram' });
     expect(h.saved[0]!.idempotencyKey).toMatch(/^tg-\d+$/);
-    expect(h.sent.at(-1)!.text).toContain('ज़रूरत हो तो 14461 पर कॉल करें');
+    expect(h.sent.at(-1)!.text).toContain('ज़रूरत हो तो 14461 पर फ़ोन करें।');
   });
 
   it('a double tap on ✅ (two update_ids) still creates one need', async () => {

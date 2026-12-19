@@ -72,7 +72,7 @@ describe('voice helpers', () => {
 
 describe('i18n', () => {
   it('has the helpline line', () => {
-    expect(HELPLINE_HI).toBe('ज़रूरत हो तो 14461 पर कॉल करें');
+    expect(HELPLINE_HI).toBe('ज़रूरत हो तो 14461 पर फ़ोन करें।');
     expect(savedText('hi')).toContain(HELPLINE_HI);
     expect(savedText('en')).toContain('14461');
   });

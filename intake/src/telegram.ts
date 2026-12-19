@@ -10,7 +10,7 @@ import type { APIGatewayProxyEventV2, APIGatewayProxyResultV2, SQSBatchResponse,
 import { Logger } from '@aws-lambda-powertools/logger';
 import type { Counts, Need, Shelter } from '@br/core';
 import type { ExtractResult } from './extract.js';
-import { confirmCard, detectLang, followUpFor, savedText, spokenCard, t, type Lang } from './i18n.js';
+import { confirmCard, demoCard, detectLang, followUpFor, savedText, spokenCard, t, type Lang } from './i18n.js';
 
 export interface SaveNeedInput {
   shelterId: string;
@@ -109,7 +109,7 @@ function logSafe(event: string, err?: unknown) {
   logger.warn(event, { errorName: err instanceof Error ? err.name : undefined });
 }
 
-interface TgMessage { message_id: number; chat: { id: number }; text?: string; voice?: { file_id: string; duration?: number }; from?: { language_code?: string } }
+interface TgMessage { message_id: number; chat: { id: number }; text?: string; voice?: { file_id: string; duration?: number }; photo?: unknown; document?: unknown; video?: unknown; video_note?: unknown; audio?: unknown; sticker?: unknown; animation?: unknown; location?: unknown; contact?: unknown; from?: { language_code?: string } }
 interface TgUpdate { update_id: number; message?: TgMessage; callback_query?: { id: string; data?: string; message?: { chat: { id: number } } } }
 
 const ok = (): APIGatewayProxyResultV2 => ({ statusCode: 200, body: 'ok' });
@@ -197,6 +197,11 @@ async function onMessage(deps: TelegramDeps, updateId: number, msg: TgMessage, f
     const bucket = `startfail:${hour}`;
     if ((await deps.store.getCount(key, bucket)) >= LIMITS.badStarts) return reply(deps, chatId, t.hi.too_many_tries);
     const token = text.split(/\s+/)[1] ?? '';
+    // A bare /start (the chat opened without the QR code): explain the steps, not an error. Linked chats get the help text.
+    if (!token) {
+      if (await deps.store.getShelter(key)) return reply(deps, chatId, `${t.hi.steps}\n${t.hi.emergency}\n${t.hi.helpline}`);
+      return reply(deps, chatId, `${t.hi.start_no_code}\n${t.hi.emergency}\n${t.hi.helpline}`);
+    }
     const shelterId = token ? await deps.resolveShelterToken(token) : null;
     if (!shelterId) {
       await deps.store.addCount(key, bucket, 2 * HOUR_S);
@@ -204,12 +209,18 @@ async function onMessage(deps: TelegramDeps, updateId: number, msg: TgMessage, f
     }
     await deps.store.setShelter(key, shelterId);
     await deps.store.setSession(key, null);
-    return reply(deps, chatId, `${t.hi.linked}\n${t.hi.emergency}\n${t.hi.helpline}`);
+    return reply(deps, chatId, `${t.hi.linked}\n${t.hi.steps}\n${t.hi.emergency}\n${t.hi.helpline}`);
   }
-  if (text === '/help') return reply(deps, chatId, `${t.hi.help}\n${t.hi.emergency}\n${t.hi.helpline}`);
+  if (/^\/help(@\w+)?$/i.test(text)) return reply(deps, chatId, `${t.hi.help}\n${t.hi.steps}\n${t.hi.emergency}\n${t.hi.helpline}`);
 
   const shelterId = await deps.store.getShelter(key);
-  if (!shelterId) return reply(deps, chatId, t.hi.not_linked);
+  const unsupported = !msg.voice && !text && !!(msg.photo || msg.document || msg.video || msg.video_note || msg.audio || msg.sticker || msg.animation || msg.location || msg.contact);
+  if (!shelterId) {
+    if (unsupported) return reply(deps, chatId, t.hi.unsupported_unlinked);
+    if (!text || msg.voice) return reply(deps, chatId, t.hi.not_linked);
+    return demoReply(deps, chatId, text.slice(0, MAX_TEXT));
+  }
+  if (unsupported) return reply(deps, chatId, t.hi.unsupported);
 
   let body = text;
   let source: 'telegram' | 'voice' = 'telegram';
@@ -274,6 +285,27 @@ async function onMessage(deps: TelegramDeps, updateId: number, msg: TgMessage, f
       logSafe('speak_failed', e);
     }
   }
+}
+
+/**
+ * Demo for a chat that is not linked (a judge trying the bot without a token card): the same extraction
+ * and number checks as a real need, a reply of what was understood, and NO write of any kind
+ * (no need, no session, no link). Only the usual per-chat hourly counter has been touched.
+ */
+async function demoReply(deps: TelegramDeps, chatId: number, body: string) {
+  const lang: Lang = detectLang(body);
+  let r: ExtractResult;
+  try {
+    r = await deps.extract(body, { lang });
+  } catch (e) {
+    logSafe('demo_extract_failed', e);
+    return reply(deps, chatId, `${t[lang].error}\n${t.hi.not_linked}`);
+  }
+  if (!r.ok) {
+    const q = r.item ? followUpFor(r.item, lang) : r.followUp;
+    return reply(deps, chatId, `${t.hi.demo_title.split(':')[0]}\n${q}\n${t[lang].ask_hint}\n${t.hi.demo_ask_note}\n${t.en.demo_ask_note}`);
+  }
+  return reply(deps, chatId, demoCard(r, lang));
 }
 
 async function onCallback(deps: TelegramDeps, update: TgUpdate) {

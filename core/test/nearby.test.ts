@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { nearest, nearestHospitals, nearestPolice, nearestShelters, mapsLinks, type OccupancyEntry } from '../src/nearby.js';
+import { readFileSync } from 'node:fs';
+import { EVERY_RUN_HELPLINES, telUri, telDigits, smsUri, placeShareText, is24x7, nearestEmergencyHospitals, nearestShelterWithSpace, approxKm } from '../src/nearby.js';
 
 const here = { lat: 28.6563, lon: 77.241 }; // Jama Masjid
 const at = (dLat: number, extra: { id?: string | number } = {}): { lat: number; lon: number; id?: string | number } => ({ lat: here.lat + dLat, lon: here.lon, ...extra });
@@ -120,5 +122,120 @@ describe('mapsLinks', () => {
   });
   it('rejects invalid coordinates', () => {
     expect(() => mapsLinks({ lat: 91, lon: 0 })).toThrow(RangeError);
+  });
+});
+
+const dataFile = (n: string) => JSON.parse(readFileSync(new URL(`../../data/${n}.json`, import.meta.url), 'utf8'));
+
+describe('tel and sms hand-offs', () => {
+  it('telUri keeps digits and a leading +, takes the first of several numbers, rejects junk', () => {
+    expect(telUri('011-2337 8789')).toBe('tel:01123378789');
+    expect(telUri('+91 98765 43210')).toBe('tel:+919876543210');
+    expect(telUri('011-111111; 011-222222')).toBe('tel:011111111');
+    expect(telUri('112')).toBe('tel:112');
+    expect(telUri('12')).toBeNull();
+    expect(telUri('call us')).toBeNull();
+    expect(telUri(null)).toBeNull();
+    expect(telUri('1234567890123456789')).toBeNull();
+    expect(telDigits('(011) 23-37')).toBe('0112337');
+  });
+  it('smsUri encodes the body, caps its length, and allows no recipient', () => {
+    const u = smsUri(null, 'Near AIIMS & gate 2: 3 people\nसर्दी');
+    expect(u.startsWith('sms:?&body=')).toBe(true);
+    expect(decodeURIComponent(u.split('body=')[1]!)).toBe('Near AIIMS & gate 2: 3 people\nसर्दी');
+    expect(smsUri('98765 43210', 'x').startsWith('sms:9876543210?&body=')).toBe(true);
+    expect(decodeURIComponent(smsUri(null, 'a'.repeat(900)).split('body=')[1]!).length).toBe(450);
+  });
+  it('placeShareText never contains anything but the place', () => {
+    const t = placeShareText('  AIIMS \n Emergency ', { lat: 28.5672, lon: 77.21 });
+    expect(t).toBe('AIIMS Emergency: https://www.google.com/maps/search/?api=1&query=28.5672,77.21');
+    expect(() => placeShareText('x', { lat: 99, lon: 0 })).toThrow(RangeError);
+  });
+});
+
+describe('nearestEmergencyHospitals', () => {
+  const hs = [
+    { id: 'clinic', lat: here.lat + 0.001, lon: here.lon, kind: 'clinic', emergency: true },
+    { id: 'no', lat: here.lat + 0.002, lon: here.lon, kind: 'hospital', emergency: false },
+    { id: 'unk-near', lat: here.lat + 0.005, lon: here.lon, kind: 'hospital', emergency: null },
+    { id: '24h', lat: here.lat + 0.02, lon: here.lon, kind: 'hospital', emergency: null, openingHours: '24/7' },
+    { id: 'yes-far', lat: here.lat + 0.05, lon: here.lon, kind: 'hospital', emergency: true },
+  ];
+  it('orders confirmed, then 24/7, then unknown; drops clinics and emergency=no', () => {
+    const r = nearestEmergencyHospitals(here, hs, 5);
+    expect(r.map((c) => c.place.id)).toEqual(['yes-far', '24h', 'unk-near']);
+    expect(r.map((c) => c.emergency)).toEqual(['confirmed', 'unverified', 'unverified']);
+    expect(r[1]!.open24x7).toBe(true);
+  });
+  it('is24x7 is strict', () => {
+    expect(is24x7('24/7')).toBe(true);
+    expect(is24x7('Mo-Fr 08:30-16:00')).toBe(false);
+    expect(is24x7(null)).toBe(false);
+  });
+  it('works on the real file and flags non-confirmed hospitals unverified', () => {
+    const items = dataFile('hospitals').items;
+    const r = nearestEmergencyHospitals({ lat: 28.6139, lon: 77.209 }, items, 3);
+    expect(r).toHaveLength(3);
+    for (const c of r) {
+      expect(c.place.emergency).not.toBe(false);
+      expect(c.emergency === 'confirmed').toBe(c.place.emergency === true);
+    }
+  });
+});
+
+describe('nearestShelterWithSpace', () => {
+  const sh = [
+    { id: 'S001', name: 'full', lat: here.lat + 0.01, lon: here.lon, capacity: 50, purpose: 'general' },
+    { id: 'S002', name: 'unknown', lat: here.lat + 0.02, lon: here.lon, capacity: 50, purpose: 'general' },
+    { id: 'S003', name: 'space-far', lat: here.lat + 0.05, lon: here.lon, capacity: 50, purpose: 'general' },
+    { id: 'S004', name: 'rehab', lat: here.lat + 0.001, lon: here.lon, capacity: 50, purpose: 'deaddiction' },
+    { id: 'S005', name: 'nolocation', lat: here.lat, lon: here.lon, capacity: 50, purpose: 'general', locationKnown: false },
+  ];
+  const occ = { asOf: '2026-12-18', byShelter: { '001': { capacity: 50, dayCount: 50, nightCount: 50 }, '003': { capacity: 50, dayCount: 10, nightCount: 20 } } };
+  it('space first, then unknown, then full; skips rehab and unlocated', () => {
+    const r = nearestShelterWithSpace(here, sh, occ, 5);
+    expect(r.map((c) => [c.place.id, c.status])).toEqual([['S003', 'space'], ['S002', 'unknown'], ['S001', 'full']]);
+    expect(r[0]!.place.freeBeds).toBe(30);
+    expect(r[0]!.place.asOf).toBe('2026-12-18');
+  });
+  it('without occupancy nothing is called "space" or "full"', () => {
+    expect(nearestShelterWithSpace(here, sh, null, 5).every((c) => c.status === 'unknown')).toBe(true);
+  });
+});
+
+describe('approxKm', () => {
+  it('rounds honestly', () => {
+    expect(approxKm(0.04)).toEqual({ value: 100, unit: 'm' });
+    expect(approxKm(0.37)).toEqual({ value: 400, unit: 'm' });
+    expect(approxKm(2.26)).toEqual({ value: 2.3, unit: 'km' });
+    expect(approxKm(NaN)).toEqual({ value: 0, unit: 'm' });
+  });
+});
+
+describe('data/emergency.json', () => {
+  const em = dataFile('emergency');
+  it('every-run helplines match the data file, are official, and have tel links', () => {
+    expect([...EVERY_RUN_HELPLINES]).toEqual(em.everyRun.numbers);
+    for (const n of EVERY_RUN_HELPLINES) {
+      expect(em.numbers[n].status, n).toBe('official');
+      expect(telUri(n)).toBe(`tel:${n}`);
+    }
+  });
+  it('every number has a status and a source, and 108 is not invented', () => {
+    for (const [n, v] of Object.entries<any>(em.numbers)) {
+      expect(['official', 'secondary', 'unverified'], n).toContain(v.status);
+      expect(v.source, n).toMatch(/^https:\/\//);
+    }
+    expect(em.numbers['108']).toBeUndefined();
+    expect(JSON.stringify(em.situations)).not.toContain('"108"');
+  });
+  it('the DUSIB landlines are flagged unverified', () => {
+    expect(em.numbers['011-23378789'].status).toBe('unverified');
+    expect(em.numbers['011-23370560'].status).toBe('unverified');
+  });
+  it('hospital and police files contain no non-Devanagari Hindi names', () => {
+    for (const f of ['hospitals', 'police-stations']) {
+      for (const x of dataFile(f).items) if (x.nameHi) expect(x.nameHi).toMatch(/[\u0900-\u097F]/);
+    }
   });
 });
