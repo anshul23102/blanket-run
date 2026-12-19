@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import { officialOccupancy, pointName, SHELTERS, spot } from '../data';
 import { Bi, useI18n } from '../i18n';
-import { Check, Elderly, ItemIcon, People, Scooter, WomenChildren, Wet } from '../icons';
+import { Check, Droplet, Elderly, ItemIcon, People, Scooter, WomanVolunteer, WomenChildren, Wet } from '../icons';
 import { useLive } from '../live';
-import { ITEM_ORDER, type Counts, type ItemType, type NeedInput } from '../types';
+import { ITEM_ORDER, type Counts, type ItemType, type NeedFlags, type NeedInput } from '../types';
 import { Cell, FireWarning, NetStrip, Sheet, StatusTag, Stepper, Toast, Toggle, TopBar, claimStatus, fmtDate, fmtTime, useTheme, useToast } from '../ui';
 
 const MY_SHELTER = 'br-my-shelter';
+const NO_FLAGS: NeedFlags = { womenChildren: false, elderly: false, wetNight: false, womanVolunteer: false, washShelterBlankets: false };
 const located = SHELTERS.filter((s) => s.locationKnown).sort((a, b) => a.name.localeCompare(b.name));
 
 export default function Shelter({ someoneElse = false, presetShelter }: { someoneElse?: boolean; presetShelter?: string }) {
@@ -17,7 +18,7 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
   const view = useLive(`/shelters/${shelterId}`, () => api.shelterView(shelterId), [shelterId]);
   const [counts, setCounts] = useState<Counts>({});
   const [people, setPeople] = useState(0);
-  const [flags, setFlags] = useState({ womenChildren: false, elderly: false, wetNight: false });
+  const [flags, setFlags] = useState<NeedFlags>(NO_FLAGS);
   const [prefilled, setPrefilled] = useState<string | null>(null);
   const [recvOpen, setRecvOpen] = useState(false);
   const [toast, showToast, closeToast] = useToast();
@@ -34,11 +35,11 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
     if (need && need.status === 'open') {
       setCounts({ ...need.requested });
       setPeople(need.peopleTonight);
-      setFlags(need.flags);
+      setFlags({ ...NO_FLAGS, ...need.flags });
     } else {
       setCounts({});
       setPeople(0);
-      setFlags({ womenChildren: false, elderly: false, wetNight: false });
+      setFlags(NO_FLAGS);
     }
     setPrefilled(shelterId);
   }, [view.data, shelterId, someoneElse, prefilled]);
@@ -154,6 +155,8 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
           <Toggle on={flags.womenChildren} onChange={(v) => setFlags((f) => ({ ...f, womenChildren: v }))} labelKey="need.women_children" icon={<WomenChildren size={34} />} />
           <Toggle on={flags.elderly} onChange={(v) => setFlags((f) => ({ ...f, elderly: v }))} labelKey="need.elderly" icon={<Elderly size={34} />} />
           <Toggle on={flags.wetNight} onChange={(v) => setFlags((f) => ({ ...f, wetNight: v }))} labelKey="need.wet" icon={<Wet size={34} />} />
+          <Toggle on={!!flags.washShelterBlankets} onChange={(v) => setFlags((f) => ({ ...f, washShelterBlankets: v }))} labelKey="need.wash" icon={<Droplet size={34} />} />
+          <Toggle on={!!flags.womanVolunteer} onChange={(v) => setFlags((f) => ({ ...f, womanVolunteer: v }))} labelKey="need.woman_volunteer" icon={<WomanVolunteer size={34} />} />
         </div>
 
         <Stepper labelKey="need.people_tonight" icon={<People size={40} />} value={people} onChange={setPeople} chips={[10, 50]} max={3000} />

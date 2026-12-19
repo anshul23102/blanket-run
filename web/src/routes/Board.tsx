@@ -1,16 +1,32 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { priority } from '@br/core';
 import { api } from '../api';
 import { officialOccupancy, pointName, spot, SPOTS } from '../data';
 import { Bi, useI18n } from '../i18n';
-import { ChevronDown, Phone, Cluster as ClusterIcon, Elderly, ItemIcon, MapIcon, Shelter as ShelterIcon, WomenChildren, Wet } from '../icons';
+import { AlertBanner } from '../components/AlertBanner';
+import { DataQualityStrip, GapTable, NightStrip, OutcomeTiles } from '../components/BoardPanels';
+import { CoordinatorSightings, HospitalHint, KindTag } from '../components/Sightings';
+import { ChevronDown, Doc, Phone, Cluster as ClusterIcon, Elderly, ItemIcon, MapIcon, Shelter as ShelterIcon, WomenChildren, WomanVolunteer, Droplet, Wet } from '../icons';
+import { recordSample, unmetUnits, type NightSample } from '../lib/board';
+import { clusterKind } from '../lib/clusters';
+import { useFeeds } from '../lib/feeds';
 import { useLive } from '../live';
-import { HELPLINES, ITEM_ORDER, type BoardNeed, type BoardView, type Claim, type Coverage } from '../types';
+import { HELPLINES, ITEM_ORDER, type BoardNeed, type BoardView, type Claim, type Coverage, type Sighting } from '../types';
+import { isDemo } from '../api';
 import {
   CallButton, Cell, claimStatus, Empty, fmtDate, fmtTime, minutesLeft, NetStrip, NightBanner, StatusTag, TopBar, useNow, useTheme,
 } from '../ui';
 
 const BoardMap = lazy(() => import('./BoardMap'));
+
+const SAMPLE_KEY = 'br-board-sample';
+function loadSample(): NightSample | null {
+  try {
+    return JSON.parse(localStorage.getItem(SAMPLE_KEY) ?? 'null') as NightSample | null;
+  } catch {
+    return null;
+  }
+}
 
 const unmet = (n: BoardNeed) => ITEM_ORDER.reduce((s, k) => s + Math.max(0, n.remaining[k] ?? 0), 0);
 
@@ -23,6 +39,16 @@ export default function Board() {
   const { data, updatedAt } = useLive<BoardView>('/board', api.board);
   const [allGood, setAllGood] = useState(false);
   const now = useNow(15_000);
+  const feeds = useFeeds();
+  const [sample, setSample] = useState<NightSample | null>(loadSample);
+
+  /* No server snapshots yet? This device keeps its own first reading near 9 PM and 11 PM. */
+  useEffect(() => {
+    if (!data) return;
+    const next = recordSample(loadSample(), new Date(), unmetUnits(data.needs));
+    localStorage.setItem(SAMPLE_KEY, JSON.stringify(next));
+    setSample(next);
+  }, [data]);
 
   const ranked = useMemo(() => {
     if (!data) return [];
@@ -44,6 +70,7 @@ export default function Board() {
         right={
           <>
             <span className="board-call wide-only"><CallButton number={HELPLINES.dusib} labelKey="help.call_dusib" /></span>
+            <a className="btn btn-ghost btn-small wide-only" href="#/report"><Doc size={20} /><Bi k="board.report_link" inline /></a>
             <a className="call-mini narrow-only" href={`tel:${HELPLINES.dusib}`} aria-label="DUSIB 14461"><Phone size={18} />{HELPLINES.dusib}</a>
           </>
         }
@@ -51,7 +78,7 @@ export default function Board() {
       <NetStrip />
       <div className="board-top">
         <NightBanner night={data?.night ?? null} />
-        {data?.outcomes && <Outcomes o={data.outcomes} />}
+        {data && updatedAt && <OutcomeTiles data={data} asOf={updatedAt} now={now} />}
         {updatedAt && (
           <span className="updated" aria-live="off">
             <span lang="en">Updated {fmtTime(updatedAt)}</span>
@@ -59,12 +86,15 @@ export default function Board() {
         )}
       </div>
 
+      {feeds.alerts.length > 0 && <div className="board-alerts"><AlertBanner alerts={feeds.alerts} demo={feeds.demo} /></div>}
+      {data && <NightStrip data={data} sample={sample} />}
+
       <div className={`board-cols${allGood ? ' board-cols-allgood' : ''}`}>
         <section className="col" aria-labelledby="col-needs">
           <h2 id="col-needs" className="col-title"><Bi k="board.needs_now" /><Cell size="sm">{ranked.length}</Cell></h2>
           <ol className="col-list">
             {ranked.map(({ need, score }) => (
-              <li key={need.id}><NeedCard need={need} score={score} coverage={data?.coverage} /></li>
+              <li key={need.id}><NeedCard need={need} score={score} coverage={data?.coverage} sightings={data?.sightings} /></li>
             ))}
           </ol>
           {data && ranked.length === 0 && <Empty k="board.no_needs" />}
@@ -122,12 +152,16 @@ export default function Board() {
         </section>
       </div>
 
+      {data && <GapTable data={data} />}
+
       <section className="board-map" aria-labelledby="map-title">
         <h2 id="map-title" className="col-title"><MapIcon size={20} /><Bi k="board.map" /></h2>
         <Suspense fallback={<div className="map-wait"><Bi k="gen.loading" /></div>}>
           {data ? <BoardMap data={data} /> : <div className="map-wait"><Bi k="gen.loading" /></div>}
         </Suspense>
       </section>
+      {data && <DataQualityStrip data={data} demo={isDemo()} />}
+      <p className="board-report-link narrow-only"><a className="btn btn-ghost btn-block" href="#/report"><Doc size={20} /><Bi k="board.report_link" inline /></a></p>
     </div>
   );
 }
@@ -137,26 +171,7 @@ function spotLabel(id: string): string {
   return s.name;
 }
 
-function Outcomes({ o }: { o: NonNullable<BoardView['outcomes']> }) {
-  const { t, lang } = useI18n();
-  return (
-    <ul className="outcomes" aria-label="Outcomes">
-      <li>
-        <Cell size="md">{o.clustersCoveredBefore11}/{o.clustersTotal}</Cell>
-        <span>
-          <Bi k="board.outcome_clusters" />
-          {o.coldWave && <span className="muted" lang={lang}>{t('board.outcome_clusters_sub')}</span>}
-        </span>
-      </li>
-      <li>
-        <Cell size="md">{o.requestsMet24h}/{o.requestsTotal}</Cell>
-        <Bi k="board.outcome_requests" />
-      </li>
-    </ul>
-  );
-}
-
-function NeedCard({ need, score, coverage }: { need: BoardNeed; score: number; coverage?: Coverage[] }) {
+function NeedCard({ need, score, coverage, sightings }: { need: BoardNeed; score: number; coverage?: Coverage[]; sightings?: Sighting[] }) {
   const { t, lang } = useI18n();
   const s = spot(need.shelterId);
   const official = s.kind === 'shelter' ? officialOccupancy(s.id) : null;
@@ -180,8 +195,12 @@ function NeedCard({ need, score, coverage }: { need: BoardNeed; score: number; c
         {need.flags.womenChildren && <span className="flag" title={t('need.women_children')}><WomenChildren size={20} /><span className="sr-only">{t('need.women_children')}</span></span>}
         {need.flags.elderly && <span className="flag" title={t('need.elderly')}><Elderly size={20} /><span className="sr-only">{t('need.elderly')}</span></span>}
         {need.flags.wetNight && <span className="flag flag-wet" title={t('need.wet')}><Wet size={20} /><span className="sr-only">{t('need.wet')}</span></span>}
+        {need.flags.womanVolunteer && <span className="flag" title={t('need.woman_volunteer')}><WomanVolunteer size={20} /><span className="sr-only">{t('need.woman_volunteer')}</span></span>}
+        {need.flags.washShelterBlankets && <span className="flag" title={t('need.wash')}><Droplet size={20} /><span className="sr-only">{t('need.wash')}</span></span>}
         <span className="muted src">{need.source}</span>
       </div>
+      {s.kind === 'cluster' && s.clusterKind && s.clusterKind !== 'street' && <p className="need-kind"><KindTag kind={s.clusterKind} /></p>}
+      {s.kind === 'cluster' && clusterKind({ kind: s.clusterKind }) === 'hospital' && <HospitalHint />}
       <ul className="need-items">
         {ITEM_ORDER.filter((k) => (need.remaining[k] ?? 0) > 0).map((k) => (
           <li key={k}>
@@ -203,6 +222,7 @@ function NeedCard({ need, score, coverage }: { need: BoardNeed; score: number; c
           </div>
         </dl>
       )}
+      {s.kind === 'cluster' && <CoordinatorSightings sightings={sightings} clusterId={s.id} />}
       {s.kind === 'cluster' && (
         <p className={`cov${cov ? ' cov-yes' : ''}`} lang={lang}>
           {cov ? t('run.covered_tonight', { by: cov.by, time: fmtTime(cov.at) }) : `${t('board.covered')}: ${t('board.not_covered')}`}

@@ -32,6 +32,8 @@ export const LAMBDA_ENTRIES = {
   expiry: 'api/src/expiry.ts',
   sweeper: 'api/src/sweeper.ts',
   coldCheck: 'api/src/cold-check.ts',
+  feeds: 'api/src/feeds/handler.ts',
+  closeNight: 'api/src/close-night.ts',
   telegram: 'intake/src/telegram.ts',
 } as const;
 export type LambdaName = keyof typeof LAMBDA_ENTRIES;
@@ -45,7 +47,7 @@ export const TOKEN_KEY_PARAM = '/blanket-run/token-key';
 export const CHAT_KEY_PEPPER_PARAM = '/blanket-run/chat-key-pepper';
 export const CLAIMS_SCHEDULE_GROUP = 'claims';
 /** Reference data copied next to the http and fanout bundles (read via DATA_DIR). */
-export const DATA_FILES = ['shelters.json', 'collection-points.json', 'clusters.json'] as const;
+export const DATA_FILES = ['shelters.json', 'collection-points.json', 'clusters.json', 'rescue-vans.json'] as const;
 export const LAMBDA_DATA_DIR = '/var/task/data';
 
 export interface BlanketRunStackProps extends cdk.StackProps {
@@ -131,6 +133,20 @@ export class BlanketRunStack extends cdk.Stack {
       lifecycleRules: [
         { id: 'expire-voice-7d', expiration: cdk.Duration.days(7), abortIncompleteMultipartUploadAfter: cdk.Duration.days(1) },
       ],
+      removalPolicy: cdk.RemovalPolicy.RETAIN,
+    });
+
+    // ---------- S3 analytics archive (nightly seal: summary.json, events.jsonl, district CSVs) ----------
+    // Counts and opaque ids only. Versioned with a governance-mode Object Lock so a sealed night cannot be
+    // quietly rewritten (the hash chain in DAILY# items is the second check). Never public; open data goes out
+    // as the suppressed district-open.csv through the API or a later CloudFront, not by opening this bucket.
+    const analyticsBucket = new s3.Bucket(this, 'AnalyticsBucket', {
+      blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
+      encryption: s3.BucketEncryption.S3_MANAGED,
+      enforceSSL: true,
+      versioned: true,
+      objectLockEnabled: true,
+      objectLockDefaultRetention: s3.ObjectLockRetention.governance(cdk.Duration.days(400)),
       removalPolicy: cdk.RemovalPolicy.RETAIN,
     });
 
@@ -312,7 +328,10 @@ export class BlanketRunStack extends cdk.Stack {
         ...(expiryFn ? { SCHEDULER_TARGET_ARN: expiryFn.functionArn } : {}),
       },
     });
-    const coldCheckFn = makeFn('coldCheck', { timeout: 60 });
+    const closeNightFn = makeFn('closeNight', { timeout: 120, data: true, env: { ANALYTICS_BUCKET: analyticsBucket.bucketName } });
+    const coldCheckFn = makeFn('coldCheck', { timeout: 60, data: true }); // data: shelter districts for the hourly snapshot
+    // Official feeds (SACHET, DUSIB occupancy, air quality): public GETs out, counts and official text in.
+    const feedsFn = makeFn('feeds', { timeout: 60 });
     const telegramFn = makeFn('telegram', {
       timeout: 120, // voice: Transcribe job + Bedrock + Polly
       memory: 1024,
@@ -427,6 +446,54 @@ export class BlanketRunStack extends cdk.Stack {
       });
     }
 
+    // feeds: SACHET every 15 min, DUSIB occupancy 11:30 and 23:00 IST (after the morning and night counts), air hourly
+    if (feedsFn) {
+      table.grantReadWriteData(feedsFn); // feed items, and a read + raise of tonight's NIGHT# item after a SACHET poll
+      feedsFn.configureAsyncInvoke({ retryAttempts: 2, onFailure: new SqsDestination(dlq) });
+      const feedTarget = (job: 'sachet' | 'occupancy' | 'air') => new schedulerTargets.LambdaInvoke(feedsFn, {
+        role: schedulerRole,
+        deadLetterQueue: dlq,
+        retryAttempts: 2,
+        input: scheduler.ScheduleTargetInput.fromObject({ job }),
+      });
+      new scheduler.Schedule(this, 'FeedSachet15Min', {
+        description: 'Blanket Run: poll the official SACHET (NDMA) alert feed for Delhi',
+        schedule: scheduler.ScheduleExpression.rate(cdk.Duration.minutes(15)),
+        target: feedTarget('sachet'),
+      });
+      for (const [name, hour, minute] of [['Morning', '11', '30'], ['Night', '23', '0']] as const) {
+        new scheduler.Schedule(this, `FeedOccupancy${name}`, {
+          description: `Blanket Run: DUSIB occupancy report (${hour}:${minute.padStart(2, '0')} IST)`,
+          schedule: scheduler.ScheduleExpression.cron({ minute, hour, timeZone: cdk.TimeZone.ASIA_KOLKATA }),
+          target: feedTarget('occupancy'),
+        });
+      }
+      new scheduler.Schedule(this, 'FeedAirHourly', {
+        description: 'Blanket Run: hourly Open-Meteo air quality for Delhi',
+        schedule: scheduler.ScheduleExpression.cron({ minute: '20', timeZone: cdk.TimeZone.ASIA_KOLKATA }),
+        target: feedTarget('air'),
+      });
+    }
+
+    // close-night: 09:00 IST, seals the night that just ended (DAILY# item + S3 objects + hash chain)
+    if (closeNightFn) {
+      table.grantReadWriteData(closeNightFn);
+      closeNightFn.addToRolePolicy(new iam.PolicyStatement({
+        sid: 'WriteNightArchive', actions: ['s3:PutObject'], resources: [analyticsBucket.arnForObjects('nights/*')],
+      }));
+      closeNightFn.configureAsyncInvoke({ retryAttempts: 2, onFailure: new SqsDestination(dlq) });
+      new scheduler.Schedule(this, 'CloseNightDaily', {
+        description: 'Blanket Run: close and seal the night that ended at 09:00 IST',
+        schedule: scheduler.ScheduleExpression.cron({ minute: '0', hour: '9', timeZone: cdk.TimeZone.ASIA_KOLKATA }),
+        target: new schedulerTargets.LambdaInvoke(closeNightFn, {
+          role: schedulerRole,
+          deadLetterQueue: dlq,
+          retryAttempts: 3,
+          input: scheduler.ScheduleTargetInput.fromObject({ source: 'close-night-0900-ist' }),
+        }),
+      });
+    }
+
     // telegram: function URL (auth NONE; X-Telegram-Bot-Api-Secret-Token checked in code)
     let telegramUrl: lambda.FunctionUrl | undefined;
     if (telegramFn) {
@@ -477,8 +544,8 @@ export class BlanketRunStack extends cdk.Stack {
       createDefaultStage: false,
       corsPreflight: {
         allowOrigins: ['*'], // bearer-token API, no cookies
-        allowMethods: [apigw.CorsHttpMethod.GET, apigw.CorsHttpMethod.POST, apigw.CorsHttpMethod.OPTIONS],
-        allowHeaders: ['authorization', 'content-type', 'idempotency-key'],
+        allowMethods: [apigw.CorsHttpMethod.GET, apigw.CorsHttpMethod.POST, apigw.CorsHttpMethod.DELETE, apigw.CorsHttpMethod.OPTIONS],
+        allowHeaders: ['authorization', 'content-type', 'idempotency-key', 'x-client-at'],
         exposeHeaders: ['retry-after', 'etag'], // the web outbox reads Retry-After from a 503
         maxAge: cdk.Duration.hours(1),
       },
@@ -499,7 +566,7 @@ export class BlanketRunStack extends cdk.Stack {
       httpApi.addRoutes({ path: '/claims', methods: [apigw.HttpMethod.POST], integration, authorizer });
       httpApi.addRoutes({ path: '/board', methods: [apigw.HttpMethod.GET], integration, authorizer });
       // Everything else needs a Cognito JWT; the handler checks cognito:groups per route.
-      httpApi.addRoutes({ path: '/{proxy+}', methods: [apigw.HttpMethod.GET, apigw.HttpMethod.POST], integration, authorizer });
+      httpApi.addRoutes({ path: '/{proxy+}', methods: [apigw.HttpMethod.GET, apigw.HttpMethod.POST, apigw.HttpMethod.DELETE], integration, authorizer });
     }
 
     if (httpFn) {
@@ -569,6 +636,7 @@ export class BlanketRunStack extends cdk.Stack {
     new cdk.CfnOutput(this, 'TelegramUrl', { value: telegramUrl?.url ?? 'not-built (intake/src/telegram.ts missing at synth)' });
     new cdk.CfnOutput(this, 'TableName', { value: table.tableName });
     new cdk.CfnOutput(this, 'VoiceBucketName', { value: voiceBucket.bucketName });
+    new cdk.CfnOutput(this, 'AnalyticsBucketName', { value: analyticsBucket.bucketName });
     new cdk.CfnOutput(this, 'DlqUrl', { value: dlq.queueUrl });
     new cdk.CfnOutput(this, 'AmplifyAppId', { value: amplifyApp.attrAppId });
     new cdk.CfnOutput(this, 'AmplifyUrl', { value: `https://${amplifyBranch.branchName}.${amplifyApp.attrDefaultDomain}` });

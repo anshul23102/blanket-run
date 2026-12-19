@@ -26,7 +26,7 @@ describe('demo clusters', () => {
       expect(c.lon).toBeGreaterThan(76.8);
       expect(c.lon).toBeLessThan(77.4);
       expect(Number.isInteger(c.approxPeople)).toBe(true);
-      expect(Object.keys(c).sort()).toEqual(['approxPeople', 'id', 'label', 'lat', 'lon', 'name']);
+      expect(Object.keys(c).filter((k) => k !== 'kind' && k !== 'sensitive').sort()).toEqual(['approxPeople', 'id', 'label', 'lat', 'lon', 'name']);
     }
   });
 });

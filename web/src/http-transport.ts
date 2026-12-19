@@ -7,7 +7,7 @@ import type { Role } from './types';
 
 export interface Reply { status: number; body: unknown; retryAfterMs?: number }
 export interface SendMeta { idemKey?: string }
-export type Transport = (method: 'GET' | 'POST', path: string, body: unknown, role: Role | 'public', meta?: SendMeta) => Promise<Reply>;
+export type Transport = (method: 'GET' | 'POST' | 'DELETE', path: string, body: unknown, role: Role | 'public', meta?: SendMeta) => Promise<Reply>;
 
 export interface AuthLike {
   idToken(): Promise<string | null>;

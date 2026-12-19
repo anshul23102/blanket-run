@@ -17,6 +17,7 @@ export interface FanoutFakeRepo extends Repo {
   stock: Map<string, Stock>;
   claims: Map<string, FakeClaim>;
   calls: { reduceNeed: Array<{ needId: string; totals: Counts }>; expire: string[] };
+  logged: Array<{ type: string; at: string; [k: string]: unknown }>;
 }
 
 const notUsed = (name: string) => () => { throw new Error(`fanout-fake-repo: ${name} not implemented`); };
@@ -25,6 +26,7 @@ export function createFanoutFakeRepo(): FanoutFakeRepo {
   const needs = new Map<string, NeedRecord & { claimIds: Set<string> }>();
   const stock = new Map<string, Stock>();
   const claims = new Map<string, FakeClaim>();
+  const logged: FanoutFakeRepo['logged'] = [];
   const calls = { reduceNeed: [] as Array<{ needId: string; totals: Counts }>, expire: [] as string[] };
   const clone = <T>(x: T): T => structuredClone(x);
 
@@ -138,5 +140,8 @@ export function createFanoutFakeRepo(): FanoutFakeRepo {
     listStock: async () => [...stock.values()].map((s) => clone(s)),
     listClaimsForVolunteer: async (v) => [...claims.values()].filter((c) => c.volunteerId === v).map((c) => clone(c)),
     events: notUsed('events'),
+    logged,
+    logEvent: async (type, data, now) => { logged.push({ type, at: now.toISOString(), ...data }); },
+    anonymiseVolunteer: async () => ({ claims: 0 }),
   };
 }

@@ -1,33 +1,42 @@
-// Client side of the feeds job (api/src/feeds): official alerts and air quality. Best effort and silent on
-// failure: a missing feed shows nothing, never a wrong number. The read route is added with the API
-// in a later wave; until then real mode simply finds nothing and demo mode shows labelled real samples.
+// Client side of the feeds job (api/src/feeds): official alerts, shelter occupancy and air quality, from
+// GET /feeds/current. Best effort and silent on failure: a missing feed shows nothing, never a wrong number.
+// Demo mode shows labelled real samples served by the in-browser demo backend.
 import { useEffect, useState } from 'react';
-import { API_URL, isDemo } from '../api';
-import { sampleAlert, type OfficialAlert } from './alerts';
+import { api, isDemo, type FeedsReply } from '../api';
+import { activeOnly, sampleAlert, type OfficialAlert } from './alerts';
 
 export interface AirView { usAqi: number | null; pm25: number | null; time: string }
-export interface FeedsView { alerts: OfficialAlert[]; air: AirView | null; demo: boolean }
+export interface OccupancyView { asOf: string | null; reporting: number; total: number }
+export interface FeedsView { alerts: OfficialAlert[]; air: AirView | null; occupancy: OccupancyView | null; demo: boolean }
 
-/** The real Open-Meteo reading captured on 19 Dec 2026 09:30 IST (test fixture). Demo only. */
-const SAMPLE_AIR: AirView = { usAqi: 164, pm25: 101, time: '2026-12-19T09:30' };
+/** Real mode drops expired alerts; demo keeps its (old, real) sample so the banner can be seen, labelled "Demo". */
+export function normalizeFeeds(raw: FeedsReply | null | undefined, o: { demo: boolean; now?: Date }): FeedsView {
+  const r = raw ?? {};
+  const all = Array.isArray(r.alerts) ? (r.alerts as OfficialAlert[]) : [];
+  const occ = r.occupancy;
+  return {
+    alerts: o.demo ? all : activeOnly(all, o.now),
+    air: r.air ? { usAqi: typeof r.air.aqi === 'number' ? r.air.aqi : null, pm25: null, time: r.air.asOf } : null,
+    occupancy: occ && typeof occ.reporting === 'number' && typeof occ.total === 'number' ? { asOf: occ.asOf ?? null, reporting: occ.reporting, total: occ.total } : null,
+    demo: o.demo,
+  };
+}
+
+const EMPTY = (demo: boolean): FeedsView => ({ alerts: [], air: null, occupancy: null, demo });
 
 export function useFeeds(): FeedsView {
   const demo = isDemo();
-  const [view, setView] = useState<FeedsView>({ alerts: [], air: null, demo });
+  const [view, setView] = useState<FeedsView>(() => EMPTY(demo));
   useEffect(() => {
-    if (demo) {
-      setView({ alerts: [sampleAlert], air: SAMPLE_AIR, demo: true });
-      return;
-    }
-    if (!API_URL) return;
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 6000);
-    fetch(`${API_URL}/feeds/current`, { signal: ctl.signal })
-      .then((r) => (r.ok ? (r.json() as Promise<{ alerts?: OfficialAlert[]; air?: AirView | null }>) : null))
-      .then((j) => j && setView({ alerts: j.alerts ?? [], air: j.air ?? null, demo: false }))
-      .catch(() => {})
-      .finally(() => clearTimeout(timer));
-    return () => { clearTimeout(timer); ctl.abort(); };
+    let alive = true;
+    const timer = new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000));
+    Promise.race([api.feeds(), timer])
+      .then((j) => alive && setView(normalizeFeeds(j, { demo })))
+      .catch(() => {
+        // Demo with no reply: the labelled sample, so the screens can still be shown. Real: nothing.
+        if (alive && demo) setView(normalizeFeeds({ alerts: [sampleAlert] }, { demo }));
+      });
+    return () => { alive = false; };
   }, [demo]);
   return view;
 }

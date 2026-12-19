@@ -1,10 +1,12 @@
+import '../help.css';
+import './wave2.css';
 import { Bi, useI18n } from '../i18n';
 import { Alert } from '../icons';
 import { pickHeadline, smogKey, type OfficialAlert, type SmogHintLike } from '../lib/alerts';
 import { fmtTime } from '../ui';
 
 /** Official NDMA SACHET text, verbatim, with the source link. We never reword an alert. */
-export function AlertBanner({ alerts, demo }: { alerts: OfficialAlert[]; demo?: boolean }) {
+export function AlertBanner({ alerts, demo, compact }: { alerts: OfficialAlert[]; demo?: boolean; compact?: boolean }) {
   const { t, lang } = useI18n();
   if (alerts.length === 0) {
     return (
@@ -26,12 +28,22 @@ export function AlertBanner({ alerts, demo }: { alerts: OfficialAlert[]; demo?: 
               <span className="tag">{a.event}</span>
               <span className="tag">{t('alert.until', { time: fmtTime(a.expiresAt) })}</span>
             </header>
-            <p className="alert-text" lang={h.lang}>{h.text}</p>
-            <p className="alert-meta muted" lang={lang}>
-              {t('alert.areas', { areas: a.districts.join(', ') })} · {a.sender}
-            </p>
+            {compact ? (
+              <details className="alert-more">
+                <summary><span className="alert-text" lang={h.lang}>{h.text}</span></summary>
+                <p className="alert-meta muted" lang={lang}>{t('alert.areas', { areas: a.districts.join(', ') })} · {a.sender}</p>
+                <a className="alert-link" href={a.sourceUrl} target="_blank" rel="noreferrer">{t('alert.source')} ↗</a>
+              </details>
+            ) : (
+              <>
+                <p className="alert-text" lang={h.lang}>{h.text}</p>
+                <p className="alert-meta muted" lang={lang}>
+                  {t('alert.areas', { areas: a.districts.join(', ') })} · {a.sender}
+                </p>
+                <a className="alert-link" href={a.sourceUrl} target="_blank" rel="noreferrer">{t('alert.source')} ↗</a>
+              </>
+            )}
             {demo && <p className="alert-demo"><Bi k="alert.demo" /></p>}
-            <a className="alert-link" href={a.sourceUrl} target="_blank" rel="noreferrer">{t('alert.source')} ↗</a>
           </article>
         );
       })}

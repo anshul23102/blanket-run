@@ -1,7 +1,7 @@
 import sheltersJson from '../../data/shelters.json';
 import pointsJson from '../../data/collection-points.json';
 import clustersJson from '../../data/clusters.json';
-import type { Cluster, CollectionPoint, Shelter, SpotKind } from './types';
+import type { Cluster, ClusterKind, CollectionPoint, Shelter, SpotKind } from './types';
 
 export const SHELTERS = sheltersJson as Shelter[];
 export const POINTS = pointsJson as CollectionPoint[];
@@ -22,8 +22,23 @@ const CLUSTER_HI: Record<string, string> = {
   K09: 'हनुमान मंदिर, कनॉट प्लेस',
   K10: 'पुरानी दिल्ली रेलवे स्टेशन',
 };
-export const CLUSTERS: Cluster[] = (clustersJson as Omit<Cluster, 'nameHi'>[]).map((c) => ({
+/**
+ * Kind and sensitivity for the demo clusters until data/clusters.json carries them (the server's Cluster has
+ * `kind` and `sensitive`; a value in the JSON wins over this table). AIIMS and Safdarjung are hospital subways.
+ * Jama Masjid (women's and family shelters) and Safdarjung (families of patients) are the women/children clusters.
+ */
+const CLUSTER_META: Record<string, { kind?: ClusterKind; sensitive?: boolean }> = {
+  K01: { kind: 'hospital' },
+  K02: { kind: 'hospital', sensitive: true },
+  K03: { sensitive: true },
+  K04: { kind: 'station' },
+  K07: { kind: 'station' },
+  K10: { kind: 'station' },
+};
+export const CLUSTERS: Cluster[] = (clustersJson as (Omit<Cluster, 'nameHi'>)[]).map((c) => ({
   id: c.id, name: c.name, nameHi: CLUSTER_HI[c.id] ?? c.name, lat: c.lat, lon: c.lon, approxPeople: c.approxPeople,
+  kind: c.kind ?? CLUSTER_META[c.id]?.kind ?? 'street',
+  sensitive: c.sensitive ?? CLUSTER_META[c.id]?.sensitive ?? false,
 }));
 
 const shelterById = new Map(SHELTERS.map((s) => [s.id, s]));
@@ -49,11 +64,13 @@ export interface SpotInfo {
   approxPeople?: number;
   capacity?: number;
   purpose?: Shelter['purpose'];
+  clusterKind?: ClusterKind;
+  sensitive?: boolean;
 }
 
 export function spot(id: string): SpotInfo {
   const c = clusterById.get(id);
-  if (c) return { id, kind: 'cluster', name: c.name, nameHi: c.nameHi, district: 'Street cluster', lat: c.lat, lon: c.lon, locationKnown: true, approxPeople: c.approxPeople };
+  if (c) return { id, kind: 'cluster', name: c.name, nameHi: c.nameHi, district: 'Street cluster', lat: c.lat, lon: c.lon, locationKnown: true, approxPeople: c.approxPeople, clusterKind: c.kind ?? 'street', sensitive: !!c.sensitive };
   const s = shelterById.get(id);
   if (s) return { id, kind: 'shelter', name: s.name, district: s.district, lat: s.lat, lon: s.lon, locationKnown: s.locationKnown, capacity: s.capacity, purpose: s.purpose };
   return { id, kind: 'shelter', name: id, district: '', lat: null, lon: null, locationKnown: false };
@@ -100,4 +117,37 @@ export function officialOccupancy(shelterId: string): { count: number; reported:
   let h = 7;
   for (const ch of s.id) h = (h * 31 + ch.charCodeAt(0)) % 997;
   return { count: Math.max(10, Math.round(s.capacity * (0.8 + (h % 40) / 100))), reported: '2026-12-18' };
+}
+
+/**
+ * The district a collection point sits in: the district of the nearest shelter with a known location.
+ * Points carry no district of their own, so the board labels this "(nearest shelter)".
+ */
+const districtOfPointCache = new Map<string, string>();
+export function districtOfPoint(pointId: string): string {
+  const hit = districtOfPointCache.get(pointId);
+  if (hit !== undefined) return hit;
+  const p = pointById.get(pointId);
+  const d = p ? nearestShelterDistrict(p.lat, p.lon) : '';
+  districtOfPointCache.set(pointId, d);
+  return d;
+}
+
+/** District of the nearest shelter with a known location, to a point. Used for points and street clusters, which have none of their own. */
+function nearestShelterDistrict(lat: number, lon: number): string {
+  let best = '';
+  let bestD = Infinity;
+  for (const s of SHELTERS) {
+    if (!s.locationKnown || s.lat === null || s.lon === null || !s.district) continue;
+    const d = (s.lat - lat) ** 2 + (s.lon - lon) ** 2;
+    if (d < bestD) { bestD = d; best = s.district; }
+  }
+  return best;
+}
+
+/** District of a need's spot: a shelter's DUSIB district; a street cluster takes the district of the nearest shelter. */
+export function districtOfSpot(spotId: string): string {
+  const c = clusterById.get(spotId);
+  if (c) return nearestShelterDistrict(c.lat, c.lon);
+  return spot(spotId).district;
 }

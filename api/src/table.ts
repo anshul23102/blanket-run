@@ -8,10 +8,12 @@
 //   VOLACTIVE#<volunteerId> / META        active claim counter (cap of 3, in the claim transaction)
 //   TOKEN#<code>   / META                 revoked token card (tokens.ts)
 //   EVENT#yyyy-mm-dd / <iso>#<uuid>       audit log (date is the Delhi/IST date)
+//   SNAP#<night>   / <HH>                 hourly unmet-need snapshot (IST hour), counts only; ttl 400 days (snapshot.ts)
 //   NIGHT#date     / META                 GSI1PK NIGHTS         GSI1SK <date>        (cold-check.ts)
 //   CLUSTER#id     / META                 GSI1PK CLUSTERS       GSI1SK <id>          (cluster-store.ts)
 //   COVER#<night>  / <clusterId>#<coverageId>   coverage logged at a street cluster (counts only)
 //   COVERID#<coverageId> / META           idempotency guard for a coverage record
+//   SIGHT#<night>  / <clusterId>#<sightingId>   a sighting (eviction/moved/cleared); counts only, no author
 //
 // GSI2 is sparse: only claims that are still en route carry GSI2PK, so "active claims" is one
 // query over a handful of items instead of a scan.
@@ -27,6 +29,8 @@ export const TABLE_NAME = process.env.TABLE_NAME ?? 'BlanketRun';
 export const GSI1 = 'GSI1';
 export const GSI2 = 'GSI2';
 export const ACTIVE_CLAIMS_PK = 'CLAIMS#active';
+/** Audit events, coverage and snapshots live a whole winter (15 Nov - 15 Mar is 120 nights) and then some. */
+export const EVENT_TTL_DAYS = 400;
 
 export const keys = {
   shelter: (id: string) => ({ PK: `SHELTER#${id}`, SK: 'META' }),
@@ -39,6 +43,7 @@ export const keys = {
   cluster: (id: string) => ({ PK: `CLUSTER#${id}`, SK: 'META' }),
   coverPk: (night: string) => `COVER#${night}`,
   coverSk: (clusterId: string, coverageId: string) => `${clusterId}#${coverageId}`,
+  sightPk: (night: string) => `SIGHT#${night}`,
   coverGuard: (coverageId: string) => ({ PK: `COVERID#${coverageId}`, SK: 'META' }),
 };
 

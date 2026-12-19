@@ -515,6 +515,7 @@ button:disabled {
 }
 .home-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 0.9rem;
 }
@@ -523,7 +524,8 @@ button:disabled {
   flex: none;
 }
 .home-name {
-  flex: 1;
+  flex: 1 1 12rem;
+  min-width: 0;
 }
 .home-name h1 {
   font-size: 1.9rem;

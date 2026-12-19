@@ -2,11 +2,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api, onSettled } from '../api';
 import { pointName, pointOf, spot } from '../data';
 import { Bi, useI18n } from '../i18n';
-import { Arrow, Check, Cluster as ClusterIcon, Eye, ItemIcon, MapIcon, Point, Refresh, Shelter as ShelterIcon, Sleep, Thermo, WomenChildren } from '../icons';
+import { Arrow, Check, Cluster as ClusterIcon, Droplet, Eye, ItemIcon, MapIcon, Point, Refresh, Shelter as ShelterIcon, Sleep, Thermo, WomanVolunteer, WomenChildren } from '../icons';
 import { useLive } from '../live';
 import { metres } from '../mock';
-import type { Claim, Coverage, RedirectEvent, Run } from '../types';
+import type { Claim, Coverage, RedirectEvent, Run, Sighting } from '../types';
+import { AlertBanner } from '../components/AlertBanner';
+import { FieldCards } from '../components/FieldCards';
 import { NavigateButton } from '../components/NavigateButton';
+import { HospitalHint, KindTag, SightingButtons, SightingLine } from '../components/Sightings';
+import { clusterKind, displayPoint } from '../lib/clusters';
+import { useFeeds } from '../lib/feeds';
 import { Cell, FireWarning, HelpSheet, minutesLeft, NetStrip, Sheet, Toast, TopBar, fmtTime, useNow, useTheme, useToast } from '../ui';
 
 /** A claim as this phone remembers it. */
@@ -129,6 +134,8 @@ export default function Volunteer() {
   }, [active?.id]);
 
   const coverage = runsLive.data?.coverage;
+  const sightings = runsLive.data?.sightings;
+  const feeds = useFeeds();
   const runs = useMemo(() => {
     const list = runsLive.data?.runs ?? [];
     // Five distinct destinations: the best run for each need (its other items show once it is claimed).
@@ -212,12 +219,14 @@ export default function Volunteer() {
     <div className="screen phone volunteer">
       <TopBar titleKey="role.volunteer" theme={theme} onTheme={toggleTheme} />
       <NetStrip />
+      {feeds.alerts.length > 0 && <AlertBanner alerts={feeds.alerts} demo={feeds.demo} compact />}
 
       {active && (
         <ActiveRun
           c={active}
           now={now}
           coverage={coverage}
+          sightings={sightings}
           onPicked={() => markPicked(active.id)}
           onDeliver={() => setConfirmDeliver(true)}
           onQuietDone={(q) => markDelivered(active, q)}
@@ -239,6 +248,7 @@ export default function Volunteer() {
                 <RunCard
                   r={r}
                   coverage={coverage}
+                  sightings={sightings}
                   highlight={highlight === key}
                   busy={busy === key}
                   disabled={!!active}
@@ -256,6 +266,8 @@ export default function Volunteer() {
         </button>
         <FireWarning compact />
       </section>
+
+      <FieldCards fire={false} shelterId={active && spot(active.spotId).kind === 'shelter' ? active.spotId : null} />
 
       <HelpSheet open={hypo} onClose={() => setHypo(false)} startOnHypo />
 
@@ -324,20 +336,27 @@ function Route({ pointId, spotId }: { pointId: string; spotId: string }) {
   );
 }
 
-function ClusterLines({ spotId, coverage }: { spotId: string; coverage?: Coverage[] }) {
+function ClusterLines({ spotId, coverage, sightings }: { spotId: string; coverage?: Coverage[]; sightings?: Sighting[] }) {
   const { t, lang } = useI18n();
   const s = spot(spotId);
   if (s.kind !== 'cluster' || !s.approxPeople) return null;
   const cov = coverage?.filter((c) => c.spotId === spotId).sort((a, b) => b.at.localeCompare(a.at))[0];
+  const kind = clusterKind({ kind: s.clusterKind });
   return (
     <>
+      {kind !== 'street' && <p className="need-kind"><KindTag kind={kind} /></p>}
+      {kind === 'hospital' && <HospitalHint />}
+      {s.sensitive && (
+        <p className="sens-note" role="note"><WomenChildren size={22} /><span><Bi k="cluster.sensitive_note" /><span className="muted" lang={lang}> {t('cluster.sensitive_ask')}</span></span></p>
+      )}
+      <SightingLine sightings={sightings} clusterId={spotId} />
       <p className="load" lang={lang}>{t('run.load', { n: s.approxPeople, m: Math.ceil(s.approxPeople * 1.1) })} · <span className="muted">{t('demo.cluster')}</span></p>
       {cov && <p className="cov cov-yes" lang={lang}>{t('run.covered_tonight', { by: cov.by, time: fmtTime(cov.at) })}</p>}
     </>
   );
 }
 
-function RunCard({ r, coverage, highlight, busy, disabled, onClaim }: { r: Run; coverage?: Coverage[]; highlight: boolean; busy: boolean; disabled: boolean; onClaim: () => void }) {
+function RunCard({ r, coverage, sightings, highlight, busy, disabled, onClaim }: { r: Run; coverage?: Coverage[]; sightings?: Sighting[]; highlight: boolean; busy: boolean; disabled: boolean; onClaim: () => void }) {
   const { t } = useI18n();
   const s = spot(r.shelterId);
   return (
@@ -354,7 +373,14 @@ function RunCard({ r, coverage, highlight, busy, disabled, onClaim }: { r: Run; 
         </div>
       </div>
       <Route pointId={r.pointId} spotId={r.shelterId} />
-      <ClusterLines spotId={r.shelterId} coverage={coverage} />
+      <ClusterLines spotId={r.shelterId} coverage={coverage} sightings={sightings} />
+      {(r.flags?.womanVolunteer || r.flags?.washShelterBlankets) && (
+        <ul className="flags" aria-label="Notes">
+          {r.flags.womanVolunteer && <li className="flag-chip"><WomanVolunteer size={20} /><Bi k="run.flag_woman" /></li>}
+          {r.flags.washShelterBlankets && <li className="flag-chip"><Droplet size={20} /><Bi k="run.flag_wash" /></li>}
+        </ul>
+      )}
+      {s.kind === 'cluster' && <SightingButtons clusterId={r.shelterId} />}
       <div className="run-foot">
         <span className="tag" title={t('run.priority')}>{t('run.priority')} {r.priority}</span>
         {s.purpose === 'family' || s.purpose === 'women' ? <WomenChildren size={20} /> : null}
@@ -366,14 +392,17 @@ function RunCard({ r, coverage, highlight, busy, disabled, onClaim }: { r: Run; 
   );
 }
 
-function ActiveRun({ c, now, coverage, onPicked, onDeliver, onQuietDone }: {
-  c: Mine; now: number; coverage?: Coverage[]; onPicked: () => void; onDeliver: () => void; onQuietDone: (q: { asleep: number; woke: number }) => void;
+function ActiveRun({ c, now, coverage, sightings, onPicked, onDeliver, onQuietDone }: {
+  c: Mine; now: number; coverage?: Coverage[]; sightings?: Sighting[]; onPicked: () => void; onDeliver: () => void; onQuietDone: (q: { asleep: number; woke: number }) => void;
 }) {
   const { t } = useI18n();
   const s = spot(c.spotId);
   const mins = minutesLeft(c.expiresAt, now);
   const p = pointOf(c.pointId);
-  const dest = c.status === 'held' ? p && { lat: p.lat, lon: p.lon } : s.lat !== null ? { lat: s.lat, lon: s.lon! } : null;
+  // A women/children cluster is only ever pointed to by area (2 decimals, about 1 km) for a volunteer.
+  const pin = s.lat !== null ? displayPoint({ lat: s.lat, lon: s.lon! }, s.sensitive, 'volunteer') : null;
+  const dest = c.status === 'held' ? p && { lat: p.lat, lon: p.lon } : pin ? { lat: pin.lat, lon: pin.lon } : null;
+  const blurred = c.status !== 'held' && !!pin?.blurred;
   const isCluster = s.kind === 'cluster';
   return (
     <section className="active" aria-labelledby="active-title">
@@ -401,9 +430,11 @@ function ActiveRun({ c, now, coverage, onPicked, onDeliver, onQuietDone }: {
           <Bi k={c.status === 'held' ? 'run.pickup_point' : 'run.drop_to'} />
         </p>
         <Route pointId={c.pointId} spotId={c.spotId} />
-        <ClusterLines spotId={c.spotId} coverage={coverage} />
+        <ClusterLines spotId={c.spotId} coverage={coverage} sightings={sightings} />
         {c.local === 'queued' && <p className="note"><Bi k="need.sent_offline" /></p>}
+        {blurred && <p className="note"><Bi k="cluster.pin_blurred" inline /></p>}
         {dest && <NavigateButton lat={dest.lat} lon={dest.lon} />}
+        {isCluster && <SightingButtons clusterId={c.spotId} />}
       </div>
       <div className="actionbar">
         {c.status === 'held' && (

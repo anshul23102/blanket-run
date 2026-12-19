@@ -1,0 +1,136 @@
+{
+ "_meta": {
+  "note": "PLACEHOLDERS. DUSIB's 2026-27 rescue-team list (13 vans, clusters 3-16, run by 7 shelter-management NGOs) was published as a phone-scanned PDF with no text layer. Van-specific fields (cluster, area, operator, vehicle, phone) are NOT filled in: enter them by hand from the PDF and set verified to true per van. Until then phone is null and the app falls back to the DUSIB control room and 14461 (see _meta). The API never sends a phone for an unverified van.",
+  "source": "https://delhishelterboard.in/main/wp-content/uploads/2026/11/Rescue-Teams-2026-27.pdf",
+  "controlRoom": [
+   "011-23378789",
+   "011-23370560"
+  ],
+  "helpline": "14461",
+  "fallback": [
+   "14461",
+   "112"
+  ],
+  "verified": false,
+  "reviewed": "2026-12-19"
+ },
+ "vans": [
+  {
+   "id": "V01",
+   "label": "Rescue van 1",
+   "ngo": null,
+   "phone": null,
+   "cluster": null,
+   "area": null,
+   "verified": false
+  },
+  {
+   "id": "V02",
+   "label": "Rescue van 2",
+   "ngo": null,
+   "phone": null,
+   "cluster": null,
+   "area": null,
+   "verified": false
+  },
+  {
+   "id": "V03",
+   "label": "Rescue van 3",
+   "ngo": null,
+   "phone": null,
+   "cluster": null,
+   "area": null,
+   "verified": false
+  },
+  {
+   "id": "V04",
+   "label": "Rescue van 4",
+   "ngo": null,
+   "phone": null,
+   "cluster": null,
+   "area": null,
+   "verified": false
+  },
+  {
+   "id": "V05",
+   "label": "Rescue van 5",
+   "ngo": null,
+   "phone": null,
+   "cluster": null,
+   "area": null,
+   "verified": false
+  },
+  {
+   "id": "V06",
+   "label": "Rescue van 6",
+   "ngo": null,
+   "phone": null,
+   "cluster": null,
+   "area": null,
+   "verified": false
+  },
+  {
+   "id": "V07",
+   "label": "Rescue van 7",
+   "ngo": null,
+   "phone": null,
+   "cluster": null,
+   "area": null,
+   "verified": false
+  },
+  {
+   "id": "V08",
+   "label": "Rescue van 8",
+   "ngo": null,
+   "phone": null,
+   "cluster": null,
+   "area": null,
+   "verified": false
+  },
+  {
+   "id": "V09",
+   "label": "Rescue van 9",
+   "ngo": null,
+   "phone": null,
+   "cluster": null,
+   "area": null,
+   "verified": false
+  },
+  {
+   "id": "V10",
+   "label": "Rescue van 10",
+   "ngo": null,
+   "phone": null,
+   "cluster": null,
+   "area": null,
+   "verified": false
+  },
+  {
+   "id": "V11",
+   "label": "Rescue van 11",
+   "ngo": null,
+   "phone": null,
+   "cluster": null,
+   "area": null,
+   "verified": false
+  },
+  {
+   "id": "V12",
+   "label": "Rescue van 12",
+   "ngo": null,
+   "phone": null,
+   "cluster": null,
+   "area": null,
+   "verified": false
+  },
+  {
+   "id": "V13",
+   "label": "Rescue van 13",
+   "ngo": null,
+   "phone": null,
+   "cluster": null,
+   "area": null,
+   "verified": false
+  }
+ ]
+}

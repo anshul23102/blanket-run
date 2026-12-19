@@ -22,7 +22,13 @@ export interface Need {
   shelterId: string;
   remaining: Counts;
   requested: Counts;
-  flags: { womenChildren: boolean; elderly: boolean; wetNight: boolean };
+  flags: {
+    womenChildren: boolean; elderly: boolean; wetNight: boolean;
+    /** The shelter asks for a woman volunteer for this run. */
+    womanVolunteer?: boolean;
+    /** The shelter's own blankets need washing or replacing (not a request for new stock only). */
+    washShelterBlankets?: boolean;
+  };
   peopleTonight: number;
   status: 'open' | 'closed';
   version: number;
@@ -30,6 +36,22 @@ export interface Need {
   source: 'app' | 'telegram' | 'voice' | 'token';
   /** Counts far above the shelter's capacity: shown on the board, not ranked for volunteers until a coordinator approves. */
   needsReview?: boolean;
+}
+
+export type ClusterKind = 'street' | 'hospital' | 'station' | 'market';
+
+/** A street cluster: a landmark and an approximate head count. Never individuals. */
+export interface Cluster {
+  id: string;
+  landmark: string;
+  lat: number;
+  lon: number;
+  approxCount: number;
+  simulated: boolean;
+  /** What sort of place it is. Default 'street'. */
+  kind?: ClusterKind;
+  /** Women/children cluster: non-coordinators get coordinates rounded to 2 decimals (about 1 km). */
+  sensitive?: boolean;
 }
 
 export interface Stock { pointId: string; available: Counts; version: number; }

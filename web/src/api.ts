@@ -15,8 +15,9 @@ import { authConfigFromEnv, createAuth, type Auth } from './auth';
 import { createHttpTransport, type Reply, type Transport } from './http-transport';
 import { runsPath } from './paths';
 import { createMock, type Mock } from './mock';
+import { normalizeBoard } from './lib/board';
 import type {
-  BoardNeed, BoardView, Claim, ClaimReason, ColdNight, Coverage, NeedInput, RedirectEvent, Role, RunsView, ShelterView, Stock, TokenView,
+  BoardNeed, Claim, ClaimReason, ColdNight, Coverage, NeedInput, RedirectEvent, RescueVan, Role, RunsView, ShelterView, SightingKind, Stock, TokenView,
 } from './types';
 
 export const API_URL: string | undefined = import.meta.env.VITE_API_URL || undefined;
@@ -109,10 +110,18 @@ async function get<T>(path: string, role: Role | 'public'): Promise<T> {
   return r.body as T;
 }
 
+/** The two feeds blocks as the API sends them (see lib/feeds.ts for what the screens use). */
+export interface FeedsReply {
+  alerts?: unknown[];
+  occupancy?: { asOf: string | null; reporting: number; total: number; byShelter?: Record<string, number | null> } | null;
+  air?: { aqi: number | null; asOf: string } | null;
+}
+
 /* ---------- writes: through the outbox ---------- */
 
 const ROLE_FOR_KIND: Record<string, Role> = {
   claim: 'volunteer', picked: 'volunteer', delivered: 'volunteer', need: 'shelter', confirm: 'shelter', close: 'shelter', stock: 'point',
+  sighting: 'volunteer', refusal: 'volunteer',
 };
 
 async function send(req: OutboxRequest): Promise<SendResult> {
@@ -169,7 +178,7 @@ export interface ClaimInput {
 
 export const api = {
   night: () => get<ColdNight>('/night', 'public'),
-  board: () => get<BoardView>('/board', 'coordinator'),
+  board: () => get<unknown>('/board', 'coordinator').then(normalizeBoard),
   runs: (from?: { lat: number; lon: number }) =>
     get<RunsView | RunsView['runs']>(runsPath(from), 'volunteer').then(
       (r): RunsView => (Array.isArray(r) ? { runs: r } : r),
@@ -184,6 +193,19 @@ export const api = {
     get<{ events: RedirectEvent[] }>(`/vol/${deviceId()}/events?since=${encodeURIComponent(since)}`, 'volunteer').then((r) => r.events).catch(() => [] as RedirectEvent[]),
   shelterView: (shelterId: string) =>
     get<ShelterView>(`/shelters/${shelterId}/view`, 'shelter').catch((): ShelterView => ({ need: null, incoming: [] })),
+  /** Official alerts, shelter occupancy and air quality (public, best effort). */
+  feeds: () => get<FeedsReply>('/feeds/current', 'public'),
+  /** The 13 winter rescue vans. Tolerates a bare array or { vans }. */
+  rescueVans: () => get<RescueVan[] | { vans: RescueVan[] }>('/rescue-vans', 'public').then((r) => (Array.isArray(r) ? r : r.vans ?? [])),
+  /** Delete this person's data on the server. true = done; false = could not reach it or not signed in (the phone copy is still cleared). */
+  async deleteMe(): Promise<boolean> {
+    try {
+      const r = await transport('DELETE', '/me', undefined, 'volunteer');
+      return r.status >= 200 && r.status < 300;
+    } catch {
+      return false;
+    }
+  },
   coverage: () => get<{ coverage: Coverage[] }>('/coverage', 'volunteer').then((r) => r.coverage).catch(() => [] as Coverage[]),
 
   async claim(input: ClaimInput, claimId = uuid()): Promise<ClaimOutcome> {
@@ -200,6 +222,10 @@ export const api = {
   confirm: (needId: string, received: Counts) => write('confirm', `/needs/${needId}/confirm`, { received }),
   close: (needId: string, reason?: string) => write('close', `/needs/${needId}/close`, reason ? { reason } : {}),
   putStock: (pointId: string, counts: Counts) => write('stock', `/stock/${pointId}`, { counts }),
+  /** "Eviction seen here / moved / cleared": a kind and a time, nothing else. Saved on the phone first. */
+  sighting: (clusterId: string, kind: SightingKind) => write('sighting', `/clusters/${encodeURIComponent(clusterId)}/sighting`, { kind }),
+  /** "A shelter asked for ID": one tap, counts only. No who, no which ID. */
+  idRefusal: (shelterId: string | null) => write('refusal', '/refusals', shelterId ? { shelterId } : {}),
 };
 
 export type { BoardNeed, Stock };

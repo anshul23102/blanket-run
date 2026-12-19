@@ -196,7 +196,16 @@ export async function redirectClaims(
     );
     const msg: RedirectMessage = { type: 'redirect', claimId: fresh.id, fromNeedId: fresh.needId, reason, newRun: runs[0] ?? null, at: now.toISOString() };
     await deps.publish(`/vol/${fresh.volunteerId}`, msg);
-    if (deps.markRedirected) await deps.markRedirected(fresh, now);
+    const marked = deps.markRedirected ? await deps.markRedirected(fresh, now) : true;
+    if (marked) {
+      // Counts and ids of things only, never the volunteer. A failed audit write must not undo the redirect.
+      try {
+        await deps.repo.logEvent('redirected', {
+          claimId: fresh.id, fromNeedId: fresh.needId, toNeedId: msg.newRun?.needId ?? null,
+          pointId: fresh.pointId, item: fresh.item, qty: fresh.qty, reason,
+        }, now);
+      } catch { /* audit only */ }
+    }
     redirects.push({ claimId: fresh.id, volunteerId: fresh.volunteerId });
   }
   return redirects;

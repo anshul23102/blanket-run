@@ -3,6 +3,8 @@ import { api, getMock, isDemo, setDemo } from '../api';
 import { Bi, useI18n } from '../i18n';
 import { Arrow, Cluster, Mark, Phone, Play, Point, Printer, Scooter, Shelter } from '../icons';
 import type { ColdNight } from '../types';
+import { AlertBanner } from '../components/AlertBanner';
+import { useFeeds } from '../lib/feeds';
 import { NightBanner, useTheme } from '../ui';
 
 const ROLES = [
@@ -16,6 +18,7 @@ export default function Home() {
   const { lang, setLang, t } = useI18n();
   const [theme] = useTheme('home', 'night');
   const [night, setNight] = useState<ColdNight | null>(null);
+  const feeds = useFeeds();
   useEffect(() => {
     api.night().then(setNight).catch(() => setNight(null));
   }, []);
@@ -41,6 +44,7 @@ export default function Home() {
       </header>
 
       <NightBanner night={night} />
+      {feeds.alerts.length > 0 && <div className="home-alerts"><AlertBanner alerts={feeds.alerts} demo={feeds.demo} compact /></div>}
 
       <section className="home-roles" aria-labelledby="who">
         <h2 id="who" className="section-title"><Bi k="home.who" /></h2>

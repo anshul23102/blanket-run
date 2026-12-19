@@ -14,6 +14,11 @@
 //   GET  /night                        public                tonight's ColdNight
 //   GET  /clusters                     volunteer, coordinator street clusters + tonight's coverage (DESIGN 9b)
 //   POST /clusters/{id}/coverage       volunteer, coordinator log "covered tonight" (quiet mode)
+//   POST /clusters/{id}/sighting       volunteer, coordinator "eviction / moved / cleared seen here" (counts only)
+//   GET  /feeds/current                any signed-in role    official SACHET alerts, DUSIB occupancy, air quality
+//   GET  /rescue-vans                  any signed-in role    DUSIB rescue-van directory (hand-entered, see data/rescue-vans.json)
+//   POST /refusals                     volunteer, shelter, coordinator   "ID not required" refusal log (a count per night)
+//   DELETE /me                         volunteer, shelter, coordinator   "delete my data" (claims anonymised)
 //
 // Privacy: bodies are validated with strict zod schemas, so a name, phone number or photo
 // field is rejected rather than stored. Logs carry method, route template, status and timing
@@ -22,14 +27,17 @@ import { createHash, randomUUID } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import type { APIGatewayProxyEventV2, APIGatewayProxyStructuredResultV2 } from 'aws-lambda';
 import { z } from 'zod';
-import type { Claim, CollectionPoint, ColdNight, Counts, ItemType, Shelter, Stock } from '../../core/src/types.js';
+import type { Claim, CollectionPoint, ColdNight, Counts, ItemType, Need, Shelter, Stock } from '../../core/src/types.js';
 import { ITEM_TYPES } from '../../core/src/types.js';
 import { haversineKm } from '../../core/src/geo.js';
-import { priority, rankRuns, type Run } from '../../core/src/rank.js';
+import { blurCluster } from '../../core/src/privacy.js';
+import { priority, rankRuns, type Run, type RunFlags } from '../../core/src/rank.js';
 import type { Repo, NeedRecord, AuditEvent } from './repo.js';
 import { principalFrom, hasAnyRole, type Principal, type Role } from './auth.js';
 import { Logger } from '@aws-lambda-powertools/logger';
-import { type Cluster, type Coverage, type ClusterStore, NEARBY_KM } from './cluster-store.js';
+import { type Cluster, type Coverage, type ClusterStore, type Sighting, SIGHTING_KINDS, NEARBY_KM } from './cluster-store.js';
+import type { Snapshot } from './snapshot.js';
+import { EMPTY_FEEDS, type FeedReader, type FeedsCurrent } from './feeds/reader.js';
 import { nightKey } from './night.js';
 import { tokenForShelter, normaliseToken, createTokenResolver, createDynamoTokenStore, loadTokenKey, type TokenStore } from './tokens.js';
 
@@ -65,6 +73,12 @@ export interface Deps {
   tokens?: TokenStore;
   /** In-container read cache for open needs, stock and the audit window (ms; 0/unset = off). */
   cacheMs?: number;
+  /** Official feeds (SACHET, DUSIB occupancy, air). Absent = empty. */
+  feeds?: FeedReader;
+  /** data/rescue-vans.json, served as is ({ _meta, vans }). */
+  rescueVans?: { vans: unknown[]; [k: string]: unknown };
+  /** Hourly unmet-need snapshots of a night (for the board's 9 PM / 11 PM comparison). Absent = none. */
+  snapshots?: (night: string) => Promise<Snapshot[]>;
 }
 
 type Handler = (event: APIGatewayProxyEventV2) => Promise<APIGatewayProxyStructuredResultV2>;
@@ -80,6 +94,8 @@ const before11pm = (at: Date) => new Date(at.getTime() + IST_OFFSET_MS - 12 * HO
 // ---------------------------------------------------------------- validation
 
 const idStr = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
+/** The phone's clock, for actions taken offline. */
+const clientAtStr = z.iso.datetime({ offset: true });
 const count = z.number().int().min(0).max(10_000);
 const countsSchema = z.strictObject(
   Object.fromEntries(ITEM_TYPES.map((t) => [t, count.optional()])) as Record<ItemType, z.ZodOptional<typeof count>>,
@@ -92,12 +108,16 @@ const schemas = {
     claimId: idStr, pointId: idStr, needId: idStr,
     item: z.enum(ITEM_TYPES as [ItemType, ...ItemType[]]),
     qty: z.number().int().min(1).max(MAX_CLAIM_QTY),
+    clientAt: clientAtStr.optional(),
   }),
   need: z.strictObject({
     id: idStr.optional(),
     shelterId: idStr,
     counts: nonEmptyCounts,
-    flags: z.strictObject({ womenChildren: z.boolean(), elderly: z.boolean(), wetNight: z.boolean() }),
+    flags: z.strictObject({
+      womenChildren: z.boolean(), elderly: z.boolean(), wetNight: z.boolean(),
+      womanVolunteer: z.boolean().optional(), washShelterBlankets: z.boolean().optional(),
+    }),
     peopleTonight: z.number().int().min(0).max(5000),
     source: z.enum(['app', 'token']).default('app'),
   }),
@@ -110,7 +130,12 @@ const schemas = {
     items: nonEmptyCounts,
     asleep: z.number().int().min(0).max(1000),
     wokeForTheft: z.boolean(),
+    /** false = the volunteer saw the 200 m warning and skipped; true = saw it and went ahead; absent = older client. */
+    proceed: z.boolean().optional(),
+    clientAt: clientAtStr.optional(),
   }),
+  refusal: z.strictObject({ shelterId: idStr.optional() }),
+  sighting: z.strictObject({ kind: z.enum(SIGHTING_KINDS), clientAt: clientAtStr.optional() }),
   runsQuery: z.object({
     lat: z.coerce.number().min(-90).max(90).optional(),
     lon: z.coerce.number().min(-180).max(180).optional(),
@@ -182,7 +207,7 @@ interface Ctx {
   header: (name: string) => string | undefined;
 }
 interface Route {
-  method: 'GET' | 'POST';
+  method: 'GET' | 'POST' | 'DELETE';
   path: string;
   roles: readonly Role[] | 'public';
   run: (c: Ctx) => Promise<[number, unknown]>;
@@ -236,6 +261,11 @@ const routes: Route[] = [
   { method: 'GET', path: '/tokens', roles: ['coordinator'], run: listTokens },
   { method: 'GET', path: '/clusters', roles: ['volunteer', 'coordinator'], run: listClusters },
   { method: 'POST', path: '/clusters/{id}/coverage', roles: ['volunteer', 'coordinator'], run: postCoverage },
+  { method: 'POST', path: '/clusters/{id}/sighting', roles: ['volunteer', 'coordinator'], run: postSighting },
+  { method: 'POST', path: '/refusals', roles: ['volunteer', 'shelter', 'coordinator'], run: postRefusal },
+  { method: 'GET', path: '/feeds/current', roles: ['volunteer', 'shelter', 'point', 'coordinator'], run: feedsCurrent },
+  { method: 'GET', path: '/rescue-vans', roles: ['volunteer', 'shelter', 'point', 'coordinator'], run: rescueVans },
+  { method: 'DELETE', path: '/me', roles: ['volunteer', 'shelter', 'coordinator'], run: deleteMe },
 ];
 
 export function createHandler(deps: Deps): Handler {
@@ -307,7 +337,7 @@ function lowerHeaders(h: APIGatewayProxyEventV2['headers'] | undefined): Record<
 // Short in-container cache of the shared reads (open needs + stock, and the audit window).
 // Stale reads are safe: every claim is guarded by DynamoDB conditions, never by what the board showed.
 interface Slot<T> { at: number; value: Promise<T> }
-interface ReadCache { open?: Slot<[NeedRecord[], Stock[]]>; events?: Slot<AuditEvent[]> }
+interface ReadCache { open?: Slot<[NeedRecord[], Stock[]]>; events?: Slot<AuditEvent[]>; feeds?: Slot<FeedsCurrent> }
 const caches = new WeakMap<Deps, ReadCache>();
 
 function invalidateCache(deps: Deps) { caches.delete(deps); }
@@ -341,10 +371,22 @@ function publicShelter(s: Shelter) {
   return { id: s.id, name: s.name, district: s.district, purpose: s.purpose, capacity: s.capacity, lat: s.lat, lon: s.lon, locationKnown: s.locationKnown };
 }
 
-function decorateRuns(deps: Deps, list: Run[]) {
+function runFlags(n: Need | undefined): RunFlags {
+  const f = n?.flags;
+  return {
+    womenChildren: f?.womenChildren === true, elderly: f?.elderly === true, wetNight: f?.wetNight === true,
+    womanVolunteer: f?.womanVolunteer === true, washShelterBlankets: f?.washShelterBlankets === true,
+  };
+}
+
+function decorateRuns(deps: Deps, list: Run[], needs: Need[] = []) {
   const sh = shelterIndex(deps);
   const pt = new Map(deps.points.map((p) => [p.id, p]));
-  return list.map((r) => ({ ...r, shelterName: sh.get(r.shelterId)?.name ?? null, pointName: pt.get(r.pointId)?.name ?? null }));
+  const byNeed = new Map(needs.map((n) => [n.id, n]));
+  return list.map((r) => ({
+    ...r, flags: runFlags(byNeed.get(r.needId)),
+    shelterName: sh.get(r.shelterId)?.name ?? null, pointName: pt.get(r.pointId)?.name ?? null,
+  }));
 }
 
 async function computeRuns(deps: Deps, now: Date, night: ColdNight, from?: { lat: number; lon: number }) {
@@ -416,15 +458,58 @@ function coverageSummary(list: Coverage[]) {
 }
 
 
+/** Feed snapshot, cached like the other shared reads; a failing feed read never breaks a page. */
+async function currentFeeds(deps: Deps, now: Date): Promise<FeedsCurrent> {
+  if (!deps.feeds) return EMPTY_FEEDS;
+  const feeds = deps.feeds;
+  try { return await cachedRead(deps, 'feeds', now, () => feeds.current(now)); } catch { return EMPTY_FEEDS; }
+}
+
+/** A sighting fades from view after this long. */
+export const SIGHTING_FADE_MS = 18 * HOUR;
+const hhmm = (iso: string) => new Date(Date.parse(iso) + IST_OFFSET_MS).toISOString().slice(11, 16);
+
+async function liveSightings(deps: Deps, now: Date): Promise<Sighting[]> {
+  const nights = [...new Set([nightKey(now), nightKey(new Date(now.getTime() - 24 * HOUR))])];
+  const t = now.getTime();
+  return (await deps.clusters.sightingsForNights(nights))
+    .filter((s) => { const age = t - Date.parse(s.seenAt); return age >= 0 && age < SIGHTING_FADE_MS; })
+    .sort((a, b) => b.seenAt.localeCompare(a.seenAt));
+}
+
+/**
+ * What a volunteer may know: per cluster, the latest report, only as "moved" or "cleared" and a clock time.
+ * An eviction report reads as "moved" and carries no detail.
+ */
+function volunteerSightings(list: Sighting[]) {
+  const seen = new Set<string>();
+  const out: Array<{ clusterId: string; kind: 'moved' | 'cleared'; at: string }> = [];
+  for (const s of list) { // newest first
+    if (seen.has(s.clusterId)) continue;
+    seen.add(s.clusterId);
+    out.push({ clusterId: s.clusterId, kind: s.kind === 'cleared' ? 'cleared' : 'moved', at: hhmm(s.seenAt) });
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- handlers
+
+function pickSnap(list: Snapshot[], hour: string) {
+  const s = list.find((x) => x.hour === hour);
+  return s ? { at: s.at, unmetByItem: s.unmetByItem, openNeeds: s.openNeeds, activeClaims: s.activeClaims, clustersCovered: s.clustersCovered } : null;
+}
 
 async function board({ deps, now }: Ctx): Promise<[number, unknown]> {
   const night = await deps.getNight(now);
-  const [{ needs, stock, runs: ranked }, events, clusters, coverage] = await Promise.all([
+  const [{ needs, stock, runs: ranked }, events, clusters, coverage, feeds, sightings, idRefusals, snaps] = await Promise.all([
     computeRuns(deps, now, night),
     recentEvents(deps, now),
     deps.clusters.listClusters(),
     deps.clusters.coverageForNight(nightKey(now)),
+    currentFeeds(deps, now),
+    liveSightings(deps, now),
+    deps.clusters.refusalsForNight(nightKey(now)),
+    deps.snapshots ? deps.snapshots(nightKey(now)).catch(() => [] as Snapshot[]) : Promise.resolve([] as Snapshot[]),
   ]);
   const sh = shelterIndex(deps);
   const decoratedNeeds = needs
@@ -444,18 +529,40 @@ async function board({ deps, now }: Ctx): Promise<[number, unknown]> {
   const coveredIds = new Set(coverage.filter((c) => known.has(c.clusterId)).map((c) => c.clusterId));
   const coveredEarly = new Set(coverage.filter((c) => known.has(c.clusterId) && before11pm(new Date(c.at))).map((c) => c.clusterId));
 
+  const coldWaveNight = night.level === 'cold_wave' || night.level === 'severe_cold_wave';
+  const met = needsMetWithin24h(events);
+  const byId = new Map(clusters.map((c) => [c.id, c]));
+  const occ = feeds.occupancy;
   return [200, {
     night,
     needs: decoratedNeeds,
     stock,
-    runs: decorateRuns(deps, ranked.slice(0, 50)),
+    runs: decorateRuns(deps, ranked.slice(0, 50), needs),
     activeClaims: await activeClaims(deps, events),
+    // The board's four outcome numbers. `metrics` is the old name, kept for one release.
+    outcomes: { clustersCoveredBefore11: coveredEarly.size, clustersTotal: clusters.length, needsMetWithin24h: met, coldWaveNight },
     metrics: {
-      coldWaveNight: night.level === 'cold_wave' || night.level === 'severe_cold_wave',
+      coldWaveNight,
       clustersCoveredBefore11pm: coveredEarly.size,
       clustersCoveredTonight: coveredIds.size,
       clustersTotal: clusters.length,
-      needsMetWithin24h: needsMetWithin24h(events),
+      needsMetWithin24h: met,
+    },
+    // Tonight's drops in the shape the web board draws (counts only; `by` is a short opaque hash).
+    coverage: coverage.flatMap((c) => {
+      const k = byId.get(c.clusterId);
+      if (!k) return [];
+      return [{
+        id: c.id, spotId: c.clusterId, lat: k.lat, lon: k.lon, at: c.at, by: createHash('sha1').update(c.by).digest('hex').slice(0, 6),
+        items: Object.values(c.items).reduce<number>((a, v) => a + (v ?? 0), 0), asleep: c.asleep, woke: c.wokeForTheft ? 1 : 0,
+      }];
+    }),
+    sightings: sightings.map((x) => ({ clusterId: x.clusterId, kind: x.kind, seenAt: x.seenAt })),
+    idRefusals,
+    ...(deps.snapshots ? { snapshots: { nine: pickSnap(snaps, '21'), eleven: pickSnap(snaps, '23') } } : {}),
+    dataQuality: {
+      officialAsOf: occ?.asOf ?? null,
+      shelterReporting: occ ? { reporting: occ.reporting, total: occ.total } : null,
     },
   }];
 }
@@ -464,25 +571,38 @@ async function runs({ deps, now, query }: Ctx): Promise<[number, unknown]> {
   const q = schemas.runsQuery.parse({ lat: query.lat, lon: query.lon });
   const night = await deps.getNight(now);
   const from = q.lat !== undefined && q.lon !== undefined ? { lat: q.lat, lon: q.lon } : undefined;
-  const { runs: ranked } = await computeRuns(deps, now, night, from);
-  return [200, { night, runs: decorateRuns(deps, ranked.slice(0, 20)) }];
+  const { runs: ranked, needs } = await computeRuns(deps, now, night, from);
+  const seen = await liveSightings(deps, now);
+  return [200, { night, runs: decorateRuns(deps, ranked.slice(0, 20), needs), sightings: volunteerSightings(seen) }];
 }
 
-async function claim({ deps, now, who, body }: Ctx): Promise<[number, unknown]> {
-  const b = schemas.claim.parse(body());
-  const r = await deps.repo.claim({ ...b, volunteerId: who!.sub, now, maxActive: MAX_ACTIVE_CLAIMS });
+async function claim(c: Ctx): Promise<[number, unknown]> {
+  const { deps, now, who, body } = c;
+  const { clientAt: bodyAt, ...b } = schemas.claim.parse(body());
+  const clientAt = clientAtOf(c, bodyAt);
+  const r = await deps.repo.claim({ ...b, volunteerId: who!.sub, now, maxActive: MAX_ACTIVE_CLAIMS, ...(clientAt ? { clientAt } : {}) });
   if (!r.ok) return [409, { error: 'claim_failed', reason: r.reason }];
   return [201, { claim: r.claim }];
 }
 
-async function picked({ deps, now, who, params, body }: Ctx): Promise<[number, unknown]> {
+async function picked(c: Ctx): Promise<[number, unknown]> {
+  const { deps, now, who, params, body } = c;
   schemas.empty.parse(body());
-  return [200, { claim: await deps.repo.markPicked(params.id!, who!.sub, now) }];
+  return [200, { claim: await deps.repo.markPicked(params.id!, who!.sub, now, clientAtOf(c)) }];
 }
 
-async function delivered({ deps, now, who, params, body }: Ctx): Promise<[number, unknown]> {
+async function delivered(c: Ctx): Promise<[number, unknown]> {
+  const { deps, now, who, params, body } = c;
   schemas.empty.parse(body());
-  return [200, { claim: await deps.repo.deliver(params.id!, who!.sub, now) }];
+  return [200, { claim: await deps.repo.deliver(params.id!, who!.sub, now, clientAtOf(c)) }];
+}
+
+/** The phone's time for an offline action: body field first, then the x-client-at header; an unreadable header is ignored. */
+function clientAtOf({ header }: Ctx, fromBody?: string): string | undefined {
+  if (fromBody) return new Date(fromBody).toISOString();
+  const raw = header('x-client-at');
+  const t = raw ? Date.parse(raw) : NaN;
+  return Number.isFinite(t) ? new Date(t).toISOString() : undefined;
 }
 
 /** The retry key of a write, if the client sent one (a valid id), else undefined. */
@@ -521,7 +641,8 @@ async function postNeed(c: Ctx): Promise<[number, unknown]> {
     ...(needsReview ? { needsReview: true } : {}),
   };
   const score = priority({ ...draft, id: b.id ?? 'new', status: 'open', version: 0, createdAt: now.toISOString() }, shelter, night);
-  const need = await deps.repo.upsertNeed({ ...draft, ...(b.id ? { id: b.id } : {}), priority: score });
+  const clientAt = clientAtOf(c);
+  const need = await deps.repo.upsertNeed({ ...draft, ...(b.id ? { id: b.id } : {}), priority: score, ...(clientAt ? { clientAt } : {}) });
   return [201, { need: { ...need, priority: score } }];
 }
 
@@ -531,7 +652,7 @@ async function confirmNeed(c: Ctx): Promise<[number, unknown]> {
   const key = idemKey(c);
   const need = await needOr404(deps, params.id!);
   if (!ownsShelter(who, need.shelterId)) throw forbidden();
-  return [200, { need: await deps.repo.confirmByShelter(need.id, b.received, key) }];
+  return [200, { need: await deps.repo.confirmByShelter(need.id, b.received, key, clientAtOf(c)) }];
 }
 
 async function approveNeed({ deps, params, body }: Ctx): Promise<[number, unknown]> {
@@ -550,13 +671,14 @@ async function closeNeed({ deps, who, params, body }: Ctx): Promise<[number, unk
   return [200, { need: await deps.repo.closeNeed(need.id, b.reason) }];
 }
 
-async function postStock({ deps, who, params, body }: Ctx): Promise<[number, unknown]> {
+async function postStock(c: Ctx): Promise<[number, unknown]> {
+  const { deps, now, who, params, body } = c;
   const b = schemas.stock.parse(body());
   const pointId = params.pointId!;
   const isCoordinator = who!.roles.includes('coordinator');
   if (!isCoordinator && !(who!.roles.includes('point') && who!.pointId === pointId)) throw forbidden();
   if (!deps.points.some((p) => p.id === pointId)) throw notFound('point_not_found');
-  return [200, { stock: await deps.repo.putStock(pointId, b.counts) }];
+  return [200, { stock: await deps.repo.putStock(pointId, b.counts, now, clientAtOf(c)) }];
 }
 
 const resolvers = new WeakMap<Deps, ReturnType<typeof createTokenResolver>>();
@@ -608,7 +730,7 @@ async function volEvents({ deps, now, who, params, query }: Ctx): Promise<[numbe
       [{ pointId: c.pointId, available: { [c.item]: c.qty }, version: 0 }], deps.points, night,
       point ? { lat: point.lat, lon: point.lon } : undefined,
     );
-    return { type: 'redirect' as const, claimId: c.id, newRun: run ? decorateRuns(deps, [run])[0]! : null, at: c.redirectedAt! };
+    return { type: 'redirect' as const, claimId: c.id, newRun: run ? decorateRuns(deps, [run], needs)[0]! : null, at: c.redirectedAt! };
   });
   return [200, { events }];
 }
@@ -631,44 +753,132 @@ async function coverageList({ deps, now }: Ctx): Promise<[number, unknown]> {
   return [200, { coverage: list.map(({ by: _by, ...rest }) => rest) }];
 }
 
-async function listClusters({ deps, now }: Ctx): Promise<[number, unknown]> {
-  const [clusters, coverage] = await Promise.all([deps.clusters.listClusters(), deps.clusters.coverageForNight(nightKey(now))]);
+async function listClusters({ deps, now, who }: Ctx): Promise<[number, unknown]> {
+  const isCoordinator = who!.roles.includes('coordinator');
+  const [clusters, coverage, sightings] = await Promise.all([
+    deps.clusters.listClusters(), deps.clusters.coverageForNight(nightKey(now)), liveSightings(deps, now),
+  ]);
   const byCluster = new Map<string, Coverage[]>();
   for (const c of coverage) byCluster.set(c.clusterId, [...(byCluster.get(c.clusterId) ?? []), c]);
   const covered = clusters.filter((c) => byCluster.has(c.id));
   return [200, {
     night: nightKey(now),
-    clusters: clusters.map((c) => ({
-      ...c,
-      load: Math.ceil(c.approxCount * 1.1),
-      coveredTonight: coverageSummary(byCluster.get(c.id) ?? []),
-      nearbyCoveredTonight: covered.some((o) => haversineKm(c, o) <= NEARBY_KM),
-    })),
+    clusters: clusters.map((c) => {
+      const mine = sightings.filter((s) => s.clusterId === c.id);
+      // Volunteers only learn that a spot was reported moved or cleared (an eviction reads as moved), and when.
+      const note = volunteerSightings(mine)[0];
+      return {
+        ...blurCluster(c, isCoordinator),
+        kind: c.kind ?? 'street',
+        sensitive: c.sensitive === true,
+        load: Math.ceil(c.approxCount * 1.1),
+        coveredTonight: coverageSummary(byCluster.get(c.id) ?? []),
+        nearbyCoveredTonight: covered.some((o) => haversineKm(c, o) <= NEARBY_KM),
+        reported: note ? { kind: note.kind, at: note.at } : null,
+        ...(isCoordinator ? { sightings: mine.map((s) => ({ id: s.id, kind: s.kind, seenAt: s.seenAt })) } : {}),
+      };
+    }),
   }];
 }
 
-async function postCoverage({ deps, now, who, params, body }: Ctx): Promise<[number, unknown]> {
-  const b = schemas.coverage.parse(body());
+async function postCoverage(c: Ctx): Promise<[number, unknown]> {
+  const { deps, now, who, params, body } = c;
+  const { proceed, clientAt: bodyAt, ...b } = schemas.coverage.parse(body());
+  const clientAt = clientAtOf(c, bodyAt);
   const cluster = await deps.clusters.getCluster(params.id!);
   if (!cluster) throw notFound('cluster_not_found');
   const night = nightKey(now);
   const id = b.coverageId ?? randomUUID();
   const [all, tonight] = await Promise.all([deps.clusters.listClusters(), deps.clusters.coverageForNight(night)]);
-  const { coverage } = await deps.clusters.addCoverage({
+
+  // The 200 m "already covered" check runs BEFORE anything is saved, so the volunteer's answer to it is on record.
+  const byId = new Map(all.map((k) => [k.id, k]));
+  const nearby = tonight
+    .filter((x) => x.id !== id)
+    .map((x) => ({ x, other: byId.get(x.clusterId) }))
+    .filter((r): r is { x: Coverage; other: Cluster } => !!r.other && haversineKm(cluster, r.other) <= NEARBY_KM)
+    .map(({ x, other }) => ({
+      clusterId: other.id, landmark: other.landmark,
+      // A women/children spot's exact distance would let a volunteer triangulate it: round to 100 m.
+      distanceM: other.sensitive && !who!.roles.includes('coordinator')
+        ? Math.round(haversineKm(cluster, other) * 10) * 100 : Math.round(haversineKm(cluster, other) * 1000),
+      at: x.at, items: x.items,
+    }));
+  const warn = { clusterId: cluster.id, nearby: nearby.length, nearestM: Math.min(...nearby.map((n) => n.distanceM)) };
+
+  if (nearby.length > 0 && proceed === false) {
+    // Saw the warning and chose not to log a second drop here: nothing is saved, the choice is.
+    await deps.repo.logEvent('dup_warning', warn, now, clientAt);
+    await deps.repo.logEvent('dup_skipped', { clusterId: cluster.id }, now, clientAt);
+    return [200, { skipped: true, alreadyCovered: true, nearby }];
+  }
+
+  const { coverage, created } = await deps.clusters.addCoverage({
     id, clusterId: cluster.id, night, at: now.toISOString(),
     items: b.items, asleep: b.asleep, wokeForTheft: b.wokeForTheft, by: who!.sub,
     ...(b.groupId ? { groupId: b.groupId } : {}),
   });
-  const byId = new Map(all.map((c) => [c.id, c]));
-  const nearby = tonight
-    .filter((c) => c.id !== coverage.id)
-    .map((c) => ({ c, other: byId.get(c.clusterId) }))
-    .filter((x): x is { c: Coverage; other: Cluster } => !!x.other && haversineKm(cluster, x.other) <= NEARBY_KM)
-    .map(({ c, other }) => ({
-      clusterId: other.id, landmark: other.landmark,
-      distanceM: Math.round(haversineKm(cluster, other) * 1000), at: c.at, items: c.items,
-    }));
+  if (created) { // a retried coverageId logs nothing a second time
+    // Counts and the cluster id only: no author.
+    await deps.repo.logEvent('coverage', {
+      clusterId: cluster.id, coverageId: coverage.id, items: b.items, asleep: b.asleep, wokeForTheft: b.wokeForTheft,
+      ...(b.groupId ? { groupId: b.groupId } : {}),
+    }, now, clientAt);
+    if (nearby.length > 0) {
+      await deps.repo.logEvent('dup_warning', warn, now, clientAt);
+      await deps.repo.logEvent('dup_overridden', { clusterId: cluster.id, confirmed: proceed === true }, now, clientAt);
+    }
+  }
   return [201, { coverage, alreadyCovered: nearby.length > 0, nearby }];
+}
+
+async function postSighting(c: Ctx): Promise<[number, unknown]> {
+  const { deps, now, params, body } = c;
+  const { clientAt: bodyAt, ...b } = schemas.sighting.parse(body());
+  const key = idemKey(c);
+  const cluster = await deps.clusters.getCluster(params.id!);
+  if (!cluster) throw notFound('cluster_not_found');
+  const { sighting, created } = await deps.clusters.addSighting({
+    id: key ?? randomUUID(), clusterId: cluster.id, kind: b.kind, night: nightKey(now), seenAt: now.toISOString(),
+  });
+  // Counts only: which cluster and what kind. No author, no description of anyone.
+  if (created) await deps.repo.logEvent('sighting', { clusterId: cluster.id, kind: b.kind }, now, clientAtOf(c, bodyAt));
+  return [201, { sighting: { id: sighting.id, clusterId: sighting.clusterId, kind: sighting.kind, seenAt: sighting.seenAt } }];
+}
+
+async function feedsCurrent({ deps, now }: Ctx): Promise<[number, unknown]> {
+  return [200, await currentFeeds(deps, now)];
+}
+
+/** Vans as {id, label, ngo, phone, verified}; an unverified van never shows a phone number. */
+async function rescueVans({ deps }: Ctx): Promise<[number, unknown]> {
+  const file = deps.rescueVans ?? { vans: [] };
+  const vans = file.vans.map((v) => {
+    const x = v as Record<string, unknown>;
+    const verified = x.verified === true;
+    return { ...x, label: x.label ?? x.id, ngo: x.ngo ?? x.operator ?? null, verified, phone: verified ? (x.phone ?? null) : null };
+  });
+  return [200, { ...file, vans }];
+}
+
+/** "ID not required" refusal: one more for tonight, a count and the time. No who, no where beyond an optional shelter. */
+async function postRefusal({ deps, now, body }: Ctx): Promise<[number, unknown]> {
+  const b = schemas.refusal.parse(body());
+  await deps.clusters.addRefusal(nightKey(now), now.toISOString());
+  await deps.repo.logEvent('id_refusal', b.shelterId ? { shelterId: b.shelterId } : {}, now);
+  return [201, { ok: true }];
+}
+
+/** Seasons last about 120 nights; look a little further back than that. */
+const DELETE_LOOKBACK_NIGHTS = 130;
+
+/** "Delete my data". Claim history stays (stock must reconcile) but no longer points at a person. */
+async function deleteMe({ deps, now, who }: Ctx): Promise<[number, unknown]> {
+  const sub = who!.sub;
+  const nights = Array.from({ length: DELETE_LOOKBACK_NIGHTS }, (_, i) => nightKey(new Date(now.getTime() - i * 24 * HOUR)));
+  const [{ claims }, coverage] = await Promise.all([deps.repo.anonymiseVolunteer(sub), deps.clusters.anonymiseUser(sub, nights)]);
+  await deps.repo.logEvent('user_deleted', { claims, coverage }, now); // counts only
+  return [200, { deleted: true }];
 }
 
 // ---------------------------------------------------------------- logging
@@ -698,14 +908,16 @@ let lambdaHandler: Promise<Handler> | undefined;
  * when nothing is stored), bundled shelter/point data.
  */
 export async function defaultDeps(overrides: Partial<Deps> = {}): Promise<Deps> {
-  const [{ createRepo }, { makeDocClient, TABLE_NAME }, { createDynamoClusterStore }, { createNightStore }, { createGetNight }, shelters, points] = await Promise.all([
+  const [{ createRepo }, { makeDocClient, TABLE_NAME }, { createDynamoClusterStore }, { createNightStore }, { createGetNight }, { createDynamoFeedReader }, shelters, points, rescueVansFile] = await Promise.all([
     import('./repo.js'),
     import('./table.js'),
     import('./cluster-store.js'),
     import('./cold-check.js'),
     import('./night.js'),
+    import('./feeds/reader.js'),
     import('../../data/shelters.json', { with: { type: 'json' } }).then((m) => m.default as Shelter[]),
     import('../../data/collection-points.json', { with: { type: 'json' } }).then((m) => m.default as CollectionPoint[]),
+    import('../../data/rescue-vans.json', { with: { type: 'json' } }).then((m) => m.default as { vans: unknown[] }),
   ]);
   const client = makeDocClient();
   // The HMAC key for token cards comes from SSM in Lambda (TOKEN_KEY is for dev and tests).
@@ -717,6 +929,12 @@ export async function defaultDeps(overrides: Partial<Deps> = {}): Promise<Deps> 
     repo: overrides.repo ?? createRepo(client, TABLE_NAME),
     shelters,
     points,
+    rescueVans: rescueVansFile as { vans: unknown[] },
+    feeds: overrides.feeds ?? createDynamoFeedReader(client, TABLE_NAME),
+    snapshots: overrides.snapshots ?? (async (night) => {
+      const { QueryCommand } = await import('@aws-sdk/lib-dynamodb');
+      return ((await client.send(new QueryCommand({ TableName: TABLE_NAME, KeyConditionExpression: 'PK = :p', ExpressionAttributeValues: { ':p': `SNAP#${night}` } }))).Items ?? []) as unknown as Snapshot[];
+    }),
     clusters: overrides.clusters ?? createDynamoClusterStore(client, TABLE_NAME),
     getNight: overrides.getNight ?? createGetNight(createNightStore(client, TABLE_NAME)),
     logger: overrides.logger ?? await makeLogger(),

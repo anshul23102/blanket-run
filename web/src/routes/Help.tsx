@@ -3,6 +3,7 @@ import '../help.css';
 import { AlertBanner, SmogNote } from '../components/AlertBanner';
 import { DonatePanel } from '../components/DonatePanel';
 import { EmergencySheet } from '../components/EmergencySheet';
+import { FieldCards, RescueRoutes } from '../components/FieldCards';
 import { GoonjList } from '../components/GoonjList';
 import { SosBuilder } from '../components/SosBuilder';
 import { Bi, useI18n } from '../i18n';
@@ -45,6 +46,12 @@ export default function Help() {
       <Block id="h-sit" titleKey="help.situations">
         <EmergencySheet where={where} />
       </Block>
+
+      <Block id="h-routes" titleKey="help.routes_title">
+        <RescueRoutes />
+      </Block>
+
+      <FieldCards />
 
       <Block id="h-alerts" titleKey="alert.official">
         <AlertBanner alerts={feeds.alerts} demo={feeds.demo} />

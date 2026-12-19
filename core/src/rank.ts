@@ -45,6 +45,12 @@ export interface Run {
   qty: number;
   priority: number;
   distanceKm: number;
+  /** The need's flags, added by the API (decorateRuns) so a volunteer sees why a run matters. */
+  flags?: RunFlags;
+}
+
+export interface RunFlags {
+  womenChildren: boolean; elderly: boolean; wetNight: boolean; womanVolunteer: boolean; washShelterBlankets: boolean;
 }
 
 function unmetCount(need: Need): number {

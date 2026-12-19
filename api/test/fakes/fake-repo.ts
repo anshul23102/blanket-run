@@ -31,10 +31,11 @@ export function createFakeRepo(clock: () => Date = () => new Date()): FakeRepo {
   const repo: FakeRepo = {
     stocks, needs, claims, log,
 
-    async putStock(pointId, counts) {
+    async putStock(pointId, counts, now = clock(), clientAt) {
       const prev = stocks.get(pointId);
       const s: Stock = { pointId, available: { ...counts }, version: (prev?.version ?? 0) + 1 };
       stocks.set(pointId, s);
+      event(now, 'stock_set', { pointId, before: { ...(prev?.available ?? {}) }, after: { ...counts }, ...(clientAt ? { clientAt } : {}) });
       return copy(s);
     },
     async getStock(pointId) { const s = stocks.get(pointId); return s ? copy(s) : null; },
@@ -51,7 +52,7 @@ export function createFakeRepo(clock: () => Date = () => new Date()): FakeRepo {
           ...(input.needsReview ? { needsReview: true } : {}),
         };
         needs.set(id, n);
-        event(now, 'need_created', { needId: id, shelterId: input.shelterId, counts: input.remaining, source: input.source });
+        event(now, 'need_created', { needId: id, shelterId: input.shelterId, counts: input.remaining, source: input.source, ...(input.clientAt ? { clientAt: input.clientAt } : {}) });
         return copy(n);
       }
       Object.assign(existing, {
@@ -96,22 +97,23 @@ export function createFakeRepo(clock: () => Date = () => new Date()): FakeRepo {
         createdAt: now.toISOString(), expiresAt: new Date(now.getTime() + CLAIM_HOLD_MINUTES * 60_000).toISOString(),
       };
       claims.set(claimId, c);
-      event(now, 'claimed', { claimId, pointId, needId, item, qty });
+      event(now, 'claimed', { claimId, pointId, needId, item, qty, ...(input.clientAt ? { clientAt: input.clientAt } : {}) });
       return { ok: true, claim: copy(c) };
     },
     async getClaim(id) { const c = claims.get(id); return c ? copy(c) : null; },
 
-    async markPicked(claimId, volunteerId) {
+    async markPicked(claimId, volunteerId, now = clock(), clientAt) {
       const c = claims.get(claimId);
       if (!c) throw new NotFound(`claim ${claimId}`);
       if (c.volunteerId !== volunteerId) throw new Forbidden('not your claim');
       if (c.status === 'picked') return copy(c);
       if (c.status !== 'held') throw new Conflict(`claim is ${c.status}`);
       c.status = 'picked';
+      event(now, 'picked', { claimId, pointId: c.pointId, needId: c.needId, item: c.item, qty: c.qty, ...(clientAt ? { clientAt } : {}) });
       return copy(c);
     },
 
-    async deliver(claimId, volunteerId, now) {
+    async deliver(claimId, volunteerId, now, clientAt) {
       const c = claims.get(claimId);
       if (!c) throw new NotFound(`claim ${claimId}`);
       if (c.volunteerId !== volunteerId) throw new Forbidden('not your claim');
@@ -120,11 +122,11 @@ export function createFakeRepo(clock: () => Date = () => new Date()): FakeRepo {
       c.status = 'delivered';
       const n = needs.get(c.needId);
       if (n) n.delivered[c.item] = (n.delivered[c.item] ?? 0) + c.qty;
-      event(now, 'delivered', { claimId, pointId: c.pointId, needId: c.needId, item: c.item, qty: c.qty, overCommitted: false });
+      event(now, 'delivered', { claimId, pointId: c.pointId, needId: c.needId, item: c.item, qty: c.qty, overCommitted: false, ...(clientAt ? { clientAt } : {}) });
       return copy(c);
     },
 
-    async confirmByShelter(needId, received: Counts, confirmId?: string) {
+    async confirmByShelter(needId, received: Counts, confirmId?: string, clientAt?: string) {
       const n = needs.get(needId);
       if (!n) throw new NotFound(`need ${needId}`);
       if (confirmId) {
@@ -133,7 +135,7 @@ export function createFakeRepo(clock: () => Date = () => new Date()): FakeRepo {
       }
       for (const [k, v] of Object.entries(received)) n.received[k as ItemType] = (n.received[k as ItemType] ?? 0) + (v ?? 0);
       n.version++;
-      event(clock(), 'received', { needId, counts: received });
+      event(clock(), 'received', { needId, counts: received, ...(clientAt ? { clientAt } : {}) });
       return copy(n);
     },
 
@@ -171,6 +173,12 @@ export function createFakeRepo(clock: () => Date = () => new Date()): FakeRepo {
     async listOpenNeeds() { return [...needs.values()].filter((n) => n.status === 'open').map(copy); },
     async listStock() { return [...stocks.values()].map(copy); },
     async listClaimsForVolunteer(v) { return [...claims.values()].filter((c) => c.volunteerId === v).map(copy); },
+    async logEvent(type, data, now, clientAt) { event(now, type, { ...data, ...(clientAt ? { clientAt } : {}) }); },
+    async anonymiseVolunteer(volunteerId) {
+      let n = 0;
+      for (const c of claims.values()) if (c.volunteerId === volunteerId) { c.volunteerId = 'deleted-user'; n++; }
+      return { claims: n };
+    },
     async events(date) { return log.filter((e) => istDate(new Date(e.at)) === date).map(copy); },
   };
   return repo;

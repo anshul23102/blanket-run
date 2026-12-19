@@ -3,8 +3,10 @@
 //   CLUSTER#<id>   / META                        GSI1PK CLUSTERS  GSI1SK <id>
 //       landmark, lat, lon, approxCount, simulated          (a landmark and a head count, never people)
 //   COVER#<night>  / <clusterId>#<coverageId>
-//       items (counts), asleep (count), wokeForTheft, at, by (opaque sub), groupId?   ttl 60 days
+//       items (counts), asleep (count), wokeForTheft, at, by (opaque sub), groupId?   ttl 400 days
 //   COVERID#<coverageId> / META                  idempotency guard -> the COVER item's key
+//   SIGHT#<night>  / <clusterId>#<sightingId>
+//       kind (eviction|moved|cleared), seenAt                  counts only, no identifier of who reported; ttl 30 days
 //
 // Privacy: counts only. No photo, no name, no phone, no description of a person.
 // Clusters are seeded from data/clusters.json (if present) on first use, merged into any
@@ -14,20 +16,27 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import type { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
-import { GetCommand, QueryCommand, TransactWriteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
-import type { Counts } from '../../core/src/types.js';
+import { GetCommand, PutCommand, QueryCommand, TransactWriteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
+import type { Cluster, ClusterKind, Counts } from '../../core/src/types.js';
 import { haversineKm } from '../../core/src/geo.js';
-import { keys, gsi, GSI1 } from './table.js';
+import { keys, gsi, GSI1, EVENT_TTL_DAYS } from './table.js';
 
-/** A street cluster: a landmark and an approximate head count. Never individuals. */
-export interface Cluster {
+export type { Cluster };
+
+export const SIGHTING_KINDS = ['eviction', 'moved', 'cleared'] as const;
+export type SightingKind = (typeof SIGHTING_KINDS)[number];
+
+/** "Something happened here": counted, never attributed. No author, no description of anyone. */
+export interface Sighting {
   id: string;
-  landmark: string;
-  lat: number;
-  lon: number;
-  approxCount: number;
-  simulated: boolean;
+  clusterId: string;
+  kind: SightingKind;
+  night: string;
+  seenAt: string;
 }
+const CLUSTER_KINDS: readonly ClusterKind[] = ['street', 'hospital', 'station', 'market'];
+const SIGHT_TTL_S = 30 * 86_400;
+export const DELETED_USER = 'deleted-user';
 
 /** "Covered tonight" at a cluster. Counts only: no photo, no name. */
 export interface Coverage {
@@ -51,12 +60,21 @@ export interface ClusterStore {
   /** Idempotent on coverage.id: a retry returns the stored record with created=false. */
   addCoverage(c: Coverage): Promise<{ coverage: Coverage; created: boolean }>;
   coverageForNight(night: string): Promise<Coverage[]>;
+  /** Idempotent on sighting.id. */
+  addSighting(s: Sighting): Promise<{ sighting: Sighting; created: boolean }>;
+  /** Sightings in the given night partitions (callers filter by time). */
+  sightingsForNights(nights: string[]): Promise<Sighting[]>;
+  /** "ID not required" refusal seen: one more for the night. A count and nothing else. */
+  addRefusal(night: string, at: string): Promise<void>;
+  refusalsForNight(night: string): Promise<number>;
+  /** Replaces `by` with "deleted-user" on coverage logged by this user in the given nights. Returns how many. */
+  anonymiseUser(sub: string, nights: string[]): Promise<number>;
   /** Coverage logged tonight at any cluster within `radiusKm` (default 0.2 = 200 m) of a point. */
   coveredWithin?(point: { lat: number; lon: number }, night: string, radiusKm?: number): Promise<Array<Coverage & { distanceM: number }>>;
 }
 
 export const NEARBY_KM = 0.2;
-const COVER_TTL_S = 60 * 86_400;
+const COVER_TTL_S = EVENT_TTL_DAYS * 86_400;
 
 const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
@@ -70,7 +88,12 @@ export function normaliseCluster(raw: Record<string, unknown>): Cluster | null {
   if (typeof id !== 'string' || !ID_RE.test(id) || typeof landmark !== 'string' || !landmark) return null;
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(count) || count < 0) return null;
   const simulated = typeof raw.simulated === 'boolean' ? raw.simulated : /demo|simulated/i.test(String(raw.label ?? 'demo'));
-  return { id, landmark, lat, lon, approxCount: Math.round(count), simulated };
+  const kind = CLUSTER_KINDS.find((k) => k === raw.kind);
+  return {
+    id, landmark, lat, lon, approxCount: Math.round(count), simulated,
+    ...(kind ? { kind } : {}),
+    ...(raw.sensitive === true ? { sensitive: true } : {}),
+  };
 }
 
 /** Data directory: DATA_DIR (Lambda bundle) or the repo's data/ folder. */
@@ -124,14 +147,31 @@ export function createDynamoClusterStore(client: DynamoDBDocumentClient, table: 
   const ensureSeeded = () => (seeded ??= (async () => {
     const fromFile = await seedSource();
     if (!fromFile) { seeded = undefined; return; } // file not there yet: try again next call
-    const have = new Set((await queryClusters()).map((c) => c.id));
+    const existing = new Map((await queryClusters()).map((c) => [c.id, c]));
+    const have = new Set(existing.keys());
+    // Already indexed, but the file now says what kind of place it is (or that it is sensitive): sync just those two.
+    for (const c of fromFile.filter((x) => have.has(x.id))) {
+      const e = existing.get(c.id)!;
+      if ((e.kind ?? 'street') === (c.kind ?? 'street') && !!e.sensitive === !!c.sensitive) continue;
+      await client.send(new UpdateCommand({
+        TableName: table, Key: keys.cluster(c.id),
+        UpdateExpression: 'SET #k = :k, #sens = :s',
+        ExpressionAttributeNames: { '#k': 'kind', '#sens': 'sensitive' },
+        ExpressionAttributeValues: { ':k': c.kind ?? 'street', ':s': c.sensitive === true },
+      }));
+    }
     for (const c of fromFile.filter((x) => !have.has(x.id))) {
       await client.send(new UpdateCommand({
         TableName: table, Key: keys.cluster(c.id),
         UpdateExpression: 'SET GSI1PK = :g1, GSI1SK = :g2, entity = :e, id = :id, landmark = if_not_exists(landmark, :l), ' +
           'lat = if_not_exists(lat, :lat), lon = if_not_exists(lon, :lon), approxCount = if_not_exists(approxCount, :n), ' +
-          'simulated = if_not_exists(simulated, :s)',
+          'simulated = if_not_exists(simulated, :s)' +
+          (c.kind ? ', #k = if_not_exists(#k, :k)' : '') + (c.sensitive ? ', #sens = if_not_exists(#sens, :sens)' : ''),
+        ...(c.kind || c.sensitive ? { ExpressionAttributeNames: {
+          ...(c.kind ? { '#k': 'kind' } : {}), ...(c.sensitive ? { '#sens': 'sensitive' } : {}),
+        } } : {}),
         ExpressionAttributeValues: {
+          ...(c.kind ? { ':k': c.kind } : {}), ...(c.sensitive ? { ':sens': true } : {}),
           ':g1': gsi.cluster(c.id).GSI1PK, ':g2': gsi.cluster(c.id).GSI1SK, ':e': 'cluster', ':id': c.id,
           ':l': c.landmark, ':lat': c.lat, ':lon': c.lon, ':n': c.approxCount, ':s': c.simulated,
         },
@@ -143,6 +183,10 @@ export function createDynamoClusterStore(client: DynamoDBDocumentClient, table: 
     const { PK: _p, SK: _s, entity: _e, ttl: _t, ...rest } = i;
     return rest as unknown as Coverage;
   };
+
+  const fromSightItem = (i: Record<string, unknown>): Sighting => ({
+    id: i.id as string, clusterId: i.clusterId as string, kind: i.kind as SightingKind, night: i.night as string, seenAt: i.seenAt as string,
+  });
 
   const coverageForNight = async (night: string): Promise<Coverage[]> => {
     const out: Coverage[] = [];
@@ -203,6 +247,64 @@ export function createDynamoClusterStore(client: DynamoDBDocumentClient, table: 
 
     coverageForNight,
 
+    async addSighting(sg) {
+      const item = {
+        PK: keys.sightPk(sg.night), SK: keys.coverSk(sg.clusterId, sg.id), entity: 'sighting',
+        id: sg.id, clusterId: sg.clusterId, kind: sg.kind, night: sg.night, seenAt: sg.seenAt,
+        ttl: Math.floor(Date.parse(sg.seenAt) / 1000) + SIGHT_TTL_S,
+      };
+      try {
+        await client.send(new PutCommand({ TableName: table, Item: item, ConditionExpression: 'attribute_not_exists(PK)' }));
+        return { sighting: sg, created: true };
+      } catch (e) {
+        if ((e as Error).name !== 'ConditionalCheckFailedException') throw e;
+        const stored = (await client.send(new GetCommand({ TableName: table, Key: { PK: item.PK, SK: item.SK }, ConsistentRead: true }))).Item;
+        return { sighting: stored ? fromSightItem(stored) : sg, created: false };
+      }
+    },
+
+    async sightingsForNights(nights) {
+      const out: Sighting[] = [];
+      for (const n of nights) {
+        const r = await client.send(new QueryCommand({
+          TableName: table, KeyConditionExpression: 'PK = :p', ExpressionAttributeValues: { ':p': keys.sightPk(n) }, ConsistentRead: true,
+        }));
+        out.push(...(r.Items ?? []).map(fromSightItem));
+      }
+      return out;
+    },
+
+    async addRefusal(night, at) {
+      await client.send(new UpdateCommand({
+        TableName: table, Key: { PK: `REFUSE#${night}`, SK: 'COUNT' },
+        UpdateExpression: 'SET entity = :e, #t = :ttl ADD #n :one',
+        ExpressionAttributeNames: { '#n': 'count', '#t': 'ttl' },
+        ExpressionAttributeValues: { ':e': 'refusals', ':one': 1, ':ttl': Math.floor(Date.parse(at) / 1000) + COVER_TTL_S },
+      }));
+    },
+    async refusalsForNight(night) {
+      const r = await client.send(new GetCommand({ TableName: table, Key: { PK: `REFUSE#${night}`, SK: 'COUNT' }, ConsistentRead: true }));
+      return Number(r.Item?.count ?? 0);
+    },
+
+    async anonymiseUser(sub, nights) {
+      let n = 0;
+      for (const night of nights) {
+        const r = await client.send(new QueryCommand({
+          TableName: table, KeyConditionExpression: 'PK = :p', FilterExpression: '#by = :sub',
+          ExpressionAttributeNames: { '#by': 'by' }, ExpressionAttributeValues: { ':p': keys.coverPk(night), ':sub': sub },
+        }));
+        for (const i of r.Items ?? []) {
+          await client.send(new UpdateCommand({
+            TableName: table, Key: { PK: i.PK, SK: i.SK }, UpdateExpression: 'SET #by = :d',
+            ExpressionAttributeNames: { '#by': 'by' }, ExpressionAttributeValues: { ':d': DELETED_USER },
+          }));
+          n++;
+        }
+      }
+      return n;
+    },
+
     async coveredWithin(point, night, radiusKm = NEARBY_KM) {
       const [clusters, coverage] = await Promise.all([store.listClusters(), coverageForNight(night)]);
       return nearby(clusters, coverage, point, radiusKm);
@@ -215,6 +317,8 @@ export function createDynamoClusterStore(client: DynamoDBDocumentClient, table: 
 export function createMemoryClusterStore(clusters: Cluster[]): ClusterStore {
   const list = clusters.map((c) => ({ ...c }));
   const coverage = new Map<string, Coverage>();
+  const sightings = new Map<string, Sighting>();
+  const refusals = new Map<string, number>();
   const store: ClusterStore = {
     async listClusters() { return list.map((c) => ({ ...c })); },
     async getCluster(id) { const c = list.find((x) => x.id === id); return c ? { ...c } : null; },
@@ -225,6 +329,20 @@ export function createMemoryClusterStore(clusters: Cluster[]): ClusterStore {
       return { coverage: structuredClone(c), created: true };
     },
     async coverageForNight(night) { return [...coverage.values()].filter((c) => c.night === night).map((c) => structuredClone(c)); },
+    async addSighting(sg) {
+      const existing = sightings.get(sg.id);
+      if (existing) return { sighting: { ...existing }, created: false };
+      sightings.set(sg.id, { ...sg });
+      return { sighting: { ...sg }, created: true };
+    },
+    async sightingsForNights(nights) { return [...sightings.values()].filter((s) => nights.includes(s.night)).map((s) => ({ ...s })); },
+    async addRefusal(night) { refusals.set(night, (refusals.get(night) ?? 0) + 1); },
+    async refusalsForNight(night) { return refusals.get(night) ?? 0; },
+    async anonymiseUser(sub, nights) {
+      let n = 0;
+      for (const c of coverage.values()) if (c.by === sub && nights.includes(c.night)) { c.by = DELETED_USER; n++; }
+      return n;
+    },
     async coveredWithin(point, night, radiusKm = NEARBY_KM) {
       return nearby(list, await store.coverageForNight(night), point, radiusKm);
     },

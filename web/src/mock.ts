@@ -9,9 +9,10 @@
  * blanket at once still produce exactly one winner.
  */
 import { coldLevel, haversineKm, rankRuns } from '@br/core';
-import type { Claim, ColdNight, Counts, ItemType, Need, Run, Stock } from '@br/core';
+import type { Claim, ColdNight, Counts, ItemType, Need, Stock } from '@br/core';
 import { CLUSTERS, POINTS, SHELTERS, SPOTS, shelterByToken, spot, tokenCode } from './data';
-import type { BoardNeed, BoardView, Coverage, Outcomes, RedirectEvent, Role, ShelterView } from './types';
+import { sampleAlert } from './lib/alerts';
+import type { BoardNeed, BoardView, Coverage, NightSnapshots, Run, Outcomes, RedirectEvent, RescueVan, Role, ShelterView, Sighting, SightingKind } from './types';
 import { CLAIM_HOLD_MINUTES, ITEM_ORDER } from './types';
 
 export interface MockState {
@@ -23,6 +24,11 @@ export interface MockState {
   coverage: Coverage[];
   events: Record<string, RedirectEvent[]>;
   seq: number;
+  /** Wave 2 (optional so a state saved by an older build still loads). */
+  sightings?: Sighting[];
+  refusals?: { shelterId: string | null; at: string }[];
+  snapshots?: NightSnapshots;
+  deleted?: string[];
 }
 
 export interface KV {
@@ -32,7 +38,7 @@ export interface KV {
 }
 
 export interface MockRequest {
-  method: 'GET' | 'POST';
+  method: 'GET' | 'POST' | 'DELETE';
   path: string;
   body?: unknown;
   role: Role | 'public';
@@ -105,7 +111,7 @@ export function seedState(now = new Date()): MockState {
     if (rnd() > 0.6) req.socks = 10 + Math.round(rnd() * 2) * 10;
     if (rnd() > 0.7) req.cap = 10;
     const people = Math.round(s.capacity * (1 + rnd() * 0.9));
-    needs.push(mk(s.id, req, { womenChildren: fam, elderly: rnd() > 0.6, wetNight: i % 4 === 1 }, people, i % 3 === 0 ? 'telegram' : i % 5 === 1 ? 'voice' : 'app', 20 + i * 11));
+    needs.push(mk(s.id, req, { womenChildren: fam, elderly: rnd() > 0.6, wetNight: i % 4 === 1, womanVolunteer: fam && i % 2 === 0, washShelterBlankets: i === 0 || i === 5 }, people, i % 3 === 0 ? 'telegram' : i % 5 === 1 ? 'voice' : 'app', 20 + i * 11));
   });
 
   // Five street clusters: load = people + 10% (design 9b).
@@ -147,7 +153,14 @@ export function seedState(now = new Date()): MockState {
     { id: 'cov-2', spotId: CLUSTERS[6]!.id, lat: CLUSTERS[6]!.lat, lon: CLUSTERS[6]!.lon, at: atTonight(now, 21, 55), by: 'NSS DU (demo)', items: 33, asleep: 25, woke: 4 },
   ];
 
-  return { v: 3, night, stock, needs, claims, coverage, events: {}, seq: 100 };
+  // Demo snapshots: what was still unmet at 9 PM and 11 PM (the real API takes hourly snapshots).
+  const openUnits = needs.filter((n) => n.status === 'open').reduce((t, n) => t + ITEM_ORDER.reduce((a, k) => a + Math.max(0, (n.remaining[k] ?? 0)), 0), 0);
+  const snapshots: NightSnapshots = { nine: Math.round(openUnits * 1.5), eleven: Math.round(openUnits * 1.2) };
+
+  // One sighting already reported tonight so the card shows what a volunteer and a coordinator see.
+  const sightings: Sighting[] = [{ clusterId: CLUSTERS[3]!.id, kind: 'eviction', at: atTonight(now, 22, 5) }];
+
+  return { v: 3, night, stock, needs, claims, coverage, events: {}, seq: 100, sightings, refusals: [], snapshots, deleted: [] };
 }
 
 const sum = (c: Counts) => ITEM_ORDER.reduce((n, k) => n + Math.max(0, c[k] ?? 0), 0);
@@ -164,9 +177,8 @@ export function computeOutcomes(s: MockState, now = new Date()): Outcomes {
   return {
     clustersCoveredBefore11: covered.size,
     clustersTotal: CLUSTERS.length,
-    requestsMet24h: met.length,
-    requestsTotal: shelterNeeds.length,
-    coldWave: s.night.level === 'cold_wave' || s.night.level === 'severe_cold_wave',
+    needsMetWithin24h: { met: met.length, total: shelterNeeds.length },
+    coldWaveNight: s.night.level === 'cold_wave' || s.night.level === 'severe_cold_wave',
   };
 }
 
@@ -223,7 +235,41 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
 
   function runs(s: MockState, from?: { lat: number; lon: number }): Run[] {
     const open = s.needs.filter((n) => n.status === 'open');
-    return rankRuns(open, SPOTS, s.stock, POINTS, s.night, from);
+    const byId = new Map(open.map((n) => [n.id, n]));
+    return rankRuns(open as never, SPOTS, s.stock, POINTS, s.night, from).map((r): Run => {
+      // Same shape as the server: every run carries all five flags.
+      const f = byId.get(r.needId)?.flags;
+      return {
+        ...r,
+        flags: {
+          womenChildren: !!f?.womenChildren,
+          elderly: !!f?.elderly,
+          wetNight: !!f?.wetNight,
+          womanVolunteer: !!f?.womanVolunteer,
+          washShelterBlankets: !!f?.washShelterBlankets,
+        },
+      };
+    });
+  }
+
+  /** Volunteers see only "moved/cleared at HH:MM" per cluster: eviction is flattened to moved and nothing else is sent. */
+  function volunteerSightings(s: MockState): Sighting[] {
+    const latest = new Map<string, Sighting>();
+    for (const x of [...(s.sightings ?? [])].sort((a, b) => a.at.localeCompare(b.at))) latest.set(x.clusterId, x);
+    return [...latest.values()].map((x) => ({ clusterId: x.clusterId, kind: x.kind === 'cleared' ? 'cleared' : 'moved', at: x.at }));
+  }
+
+  function feeds(): { alerts: unknown[]; occupancy: unknown; air: unknown } {
+    return {
+      alerts: [sampleAlert],
+      occupancy: { asOf: '2026-12-18T10:01:00+05:30', reporting: 254, total: 383, byShelter: {} },
+      air: { aqi: 164, asOf: '2026-12-19T09:30' },
+    };
+  }
+
+  /** 13 winter rescue vans (clusters 3 to 16). The list is a scanned PDF: names and phones are unverified, so none are shown as facts. */
+  function rescueVans(): RescueVan[] {
+    return Array.from({ length: 13 }, (_, i) => ({ id: `RV${String(i + 3).padStart(2, '0')}`, label: `Cluster ${i + 3}`, ngo: null, phone: null, verified: false }));
   }
 
   function board(s: MockState): BoardView {
@@ -235,6 +281,10 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
       activeClaims: s.claims.filter((c) => c.status === 'held' || c.status === 'picked'),
       coverage: s.coverage,
       outcomes: computeOutcomes(s, now()),
+      dataQuality: { officialAsOf: '2026-12-18T10:01:00+05:30', shelterReporting: { reporting: 254, total: 383 } },
+      snapshots: s.snapshots,
+      sightings: s.sightings ?? [],
+      idRefusals: (s.refusals ?? []).length,
     };
   }
 
@@ -351,7 +401,7 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
         const lat = Number(q.get('lat'));
         const lon = Number(q.get('lon'));
         const from = q.get('lat') && Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon } : undefined;
-        return need(['volunteer']) ?? { status: 200, body: { runs: runs(s, from), coverage: s.coverage } };
+        return need(['volunteer']) ?? { status: 200, body: { runs: runs(s, from), coverage: s.coverage, sightings: volunteerSightings(s) } };
       }
       if (p[0] === 'claims' && p[1] === 'mine') {
         return { status: 200, body: { claims: s.claims.filter((c) => c.volunteerId === req.userId && c.status !== 'expired') } };
@@ -370,8 +420,38 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
         return sh ? { status: 200, body: { code: tokenCode(sh.id), shelterId: sh.id } } : { status: 404, body: { error: 'not_found' } };
       }
       if (p[0] === 'coverage') return { status: 200, body: { coverage: s.coverage } };
+      if (p[0] === 'feeds' && p[1] === 'current') return { status: 200, body: feeds() };
+      if (p[0] === 'rescue-vans') return { status: 200, body: { vans: rescueVans() } };
+    }
+    if (req.method === 'DELETE' && p[0] === 'me') {
+      if (req.role === 'public') return { status: 401, body: { error: 'auth_required' } };
+      // Forget this person's claims and redirects; the counts they made stay (they were never about a person).
+      for (const c of s.claims) if (c.volunteerId === req.userId) c.volunteerId = 'deleted';
+      delete s.events[req.userId];
+      (s.deleted ??= []).push(req.userId);
+      return { status: 200, body: { ok: true } };
     }
     if (req.method === 'POST') {
+      if (p[0] === 'clusters' && p[2] === 'sighting') {
+        if (req.role === 'public') return { status: 401, body: { error: 'auth_required' } };
+        const kind = b.kind as SightingKind;
+        if (!CLUSTERS.some((c) => c.id === p[1])) return { status: 404, body: { error: 'not_found' } };
+        if (!['eviction', 'moved', 'cleared'].includes(kind)) return { status: 400, body: { error: 'bad_kind' } };
+        const t = now();
+        const list = (s.sightings ??= []);
+        // The same report within 5 minutes is a repeat tap, not a new sighting.
+        if (!list.some((x) => x.clusterId === p[1] && x.kind === kind && t.getTime() - Date.parse(x.at) < 5 * 60_000)) {
+          list.push({ clusterId: p[1]!, kind, at: t.toISOString() });
+        }
+        return { status: 200, body: { ok: true } };
+      }
+      if (p[0] === 'refusals') {
+        // "A shelter asked for ID": one tap, a time and (optionally) a shelter. Never who, never what ID.
+        if (req.role === 'public') return { status: 401, body: { error: 'auth_required' } };
+        const sid = typeof b.shelterId === 'string' && SPOTS.has(b.shelterId) ? b.shelterId : null;
+        (s.refusals ??= []).push({ shelterId: sid, at: now().toISOString() });
+        return { status: 200, body: { ok: true } };
+      }
       if (p[0] === 'claims' && p.length === 1) return need(['volunteer']) ?? claim(s, req.userId, b as never);
       if (p[0] === 'claims' && p[2] === 'picked') {
         const c = s.claims.find((x) => x.id === p[1]);
@@ -415,7 +495,7 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
         const s = load();
         const expired = expire(s);
         const res = route(s, req);
-        if (req.method === 'POST' && res.status < 300) save(s);
+        if ((req.method === 'POST' || req.method === 'DELETE') && res.status < 300) save(s);
         else if (expired) save(s);
         return JSON.parse(JSON.stringify(res)) as MockResponse;
       });

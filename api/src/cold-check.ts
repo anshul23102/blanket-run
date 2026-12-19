@@ -15,19 +15,25 @@
 //       code 45/48) on <date> or the following morning.
 // level = coldLevel(minTempC, null) with IMD plains rules (departure from normal is unknown here).
 //
+// An official SACHET alert (api/src/feeds/sachet.ts alertImpact/applyImpact) can raise the level (and wet),
+// never lower it. The raised night is marked officialAlert:true. The feeds job also raises tonight's stored
+// night right after each 15-minute SACHET poll (raiseStoredNight), so the app does not wait for the hourly run.
+//
 // If the fetch fails or the response is malformed, the last stored night is returned with
 // stale:true (that date if stored, else the most recent). The result is stored as NIGHT#<date>.
 import type { DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
 import { GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import type { ColdNight } from '../../core/src/types.js';
 import { coldLevel } from '../../core/src/cold.js';
+import { alertImpact, applyImpact } from './feeds/sachet.js';
+import type { SachetAlert } from './feeds/types.js';
 
 export const DELHI = { lat: 28.58, lon: 77.2 } as const;
 export const WARM_BIAS_C = 3;
 export const WET_PRECIP_MM = 0.5;
 const FOG_CODES = new Set([45, 48]);
 
-export type NightResult = ColdNight & { stale?: boolean; source: 'open-meteo'; forecastMinC?: number; fetchedAt?: string };
+export type NightResult = ColdNight & { stale?: boolean; source: 'open-meteo'; forecastMinC?: number; fetchedAt?: string; officialAlert?: boolean };
 
 export type FetchFn = (url: string, init?: { signal?: AbortSignal }) =>
   Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>;
@@ -129,20 +135,74 @@ export function createNightStore(client: DynamoDBDocumentClient, table: string):
   };
 }
 
-/** Hourly job: fetch, store when fresh, return the night. */
-export async function runColdCheck(deps: { fetchFn: FetchFn; store: NightStore; now?: () => Date }): Promise<NightResult> {
+/** Raises `night` with the official alerts; marks officialAlert only when something actually went up. */
+export function withOfficialAlerts<T extends NightResult>(night: T, alerts: SachetAlert[]): T {
+  const raised = applyImpact(night, alertImpact(alerts));
+  return raised.level !== night.level || raised.wet !== night.wet ? { ...raised, officialAlert: true } : night;
+}
+
+/**
+ * After a SACHET poll: raise tonight's stored night if an alert says it is worse. Returns the new night,
+ * or null when there was nothing stored or nothing to raise. Never lowers.
+ */
+export async function raiseStoredNight(store: NightStore, alerts: SachetAlert[], now: Date): Promise<NightResult | null> {
+  const stored = await store.get(nightDate(now));
+  if (!stored) return null;
+  const raised = withOfficialAlerts(stored, alerts);
+  if (raised === stored) return null;
+  await store.put(raised);
+  return raised;
+}
+
+export interface ColdCheckDeps {
+  fetchFn: FetchFn;
+  store: NightStore;
+  now?: () => Date;
+  /** Current official alerts. A failure here never blocks the forecast. */
+  alerts?: () => Promise<SachetAlert[]>;
+}
+
+/** Hourly job: fetch, raise by official alerts, store when fresh, return the night. */
+export async function runColdCheck(deps: ColdCheckDeps): Promise<NightResult> {
   const date = nightDate((deps.now ?? (() => new Date()))());
-  const night = await fetchNight(date, deps.fetchFn, deps.store);
-  if (!night.stale) await deps.store.put(night);
+  let night = await fetchNight(date, deps.fetchFn, deps.store);
+  if (!night.stale) {
+    if (deps.alerts) {
+      try { night = withOfficialAlerts(night, await deps.alerts()); } catch { /* the forecast alone is still right */ }
+    }
+    await deps.store.put(night);
+  }
   return night;
 }
 
-let lambdaStore: Promise<NightStore> | undefined;
-/** Lambda entry for the hourly Scheduler cron. */
+interface LambdaParts {
+  store: NightStore;
+  feeds: import('./feeds/reader.js').FeedReader;
+  snapshot: (night: NightResult, now: Date) => Promise<boolean>;
+}
+let lambdaParts: Promise<LambdaParts> | undefined;
+
+/** Lambda entry for the hourly Scheduler cron: weather + official alerts, then the hourly unmet-need snapshot. */
 export async function handler() {
-  lambdaStore ??= (async () => {
-    const { makeDocClient, TABLE_NAME } = await import('./table.js');
-    return createNightStore(makeDocClient(), TABLE_NAME);
+  lambdaParts ??= (async (): Promise<LambdaParts> => {
+    const [{ makeDocClient, TABLE_NAME }, { createDynamoFeedReader }, { createRepo }, { createDynamoClusterStore }, { runHourlySnapshot, writeSnapshot }, shelters] = await Promise.all([
+      import('./table.js'), import('./feeds/reader.js'), import('./repo.js'), import('./cluster-store.js'), import('./snapshot.js'),
+      import('../../data/shelters.json', { with: { type: 'json' } }).then((m) => m.default as import('../../core/src/types.js').Shelter[]),
+    ]);
+    const client = makeDocClient();
+    const repo = createRepo(client, TABLE_NAME);
+    const clusters = createDynamoClusterStore(client, TABLE_NAME);
+    return {
+      store: createNightStore(client, TABLE_NAME),
+      feeds: createDynamoFeedReader(client, TABLE_NAME),
+      snapshot: (night, now) => runHourlySnapshot({ repo, shelters, clusters, night, now, write: (s) => writeSnapshot(client, TABLE_NAME, s) }),
+    };
   })();
-  return runColdCheck({ fetchFn: globalThis.fetch as unknown as FetchFn, store: await lambdaStore });
+  const parts = await lambdaParts;
+  const night = await runColdCheck({
+    fetchFn: globalThis.fetch as unknown as FetchFn, store: parts.store,
+    alerts: async () => (await parts.feeds.current()).alerts,
+  });
+  await parts.snapshot(night, new Date()); // never throws; a failed snapshot is only a gap in the history
+  return night;
 }

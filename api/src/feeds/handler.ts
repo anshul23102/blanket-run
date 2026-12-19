@@ -7,7 +7,7 @@
 import { fetchSachet } from './sachet.js';
 import { fetchOccupancy } from './dusib-occupancy.js';
 import { fetchAirQuality } from './air-quality.js';
-import type { FeedStore, TextFetch } from './types.js';
+import type { FeedStore, SachetAlert, TextFetch } from './types.js';
 
 export type FeedJob = 'sachet' | 'occupancy' | 'air';
 export interface FeedEvent { job?: FeedJob | 'all' }
@@ -15,7 +15,11 @@ export interface JobResult { job: FeedJob; ok: boolean; count?: number; error?: 
 
 export async function runFeeds(
   job: FeedJob | 'all',
-  deps: { fetchFn: TextFetch; store: FeedStore; now?: () => Date },
+  deps: {
+    fetchFn: TextFetch; store: FeedStore; now?: () => Date;
+    /** Called with the fresh alerts after they are stored (raises tonight's night). Its failure is logged, not a feed failure. */
+    onAlerts?: (alerts: SachetAlert[]) => Promise<unknown>;
+  },
 ): Promise<JobResult[]> {
   const now = deps.now ?? (() => new Date());
   const jobs: FeedJob[] = job === 'all' ? ['sachet', 'occupancy', 'air'] : [job];
@@ -26,6 +30,7 @@ export async function runFeeds(
         const r = await fetchSachet(deps.fetchFn, { now: now() });
         await deps.store.putAlerts(r.alerts, r.fetchedAt);
         out.push({ job: j, ok: true, count: r.alerts.length });
+        try { await deps.onAlerts?.(r.alerts); } catch (e) { console.error(JSON.stringify({ feed: 'sachet', onAlerts: e instanceof Error ? e.name : 'error' })); }
       } else if (j === 'occupancy') {
         const snap = await fetchOccupancy(deps.fetchFn, { now: now() });
         await deps.store.putOccupancy(snap);
@@ -49,7 +54,13 @@ export async function handler(event: FeedEvent = {}): Promise<JobResult[]> {
     return createDynamoFeedStore(makeDocClient(), TABLE_NAME);
   })();
   const fetchFn: TextFetch = (url, init) => globalThis.fetch(url, { ...init, signal: init?.signal ?? AbortSignal.timeout(25_000) });
-  const results = await runFeeds(event.job ?? 'all', { fetchFn, store: await lambdaStore });
+  const { makeDocClient, TABLE_NAME } = await import('../table.js');
+  const { createNightStore, raiseStoredNight } = await import('../cold-check.js');
+  const nights = createNightStore(makeDocClient(), TABLE_NAME);
+  const results = await runFeeds(event.job ?? 'all', {
+    fetchFn, store: await lambdaStore,
+    onAlerts: (alerts) => raiseStoredNight(nights, alerts, new Date()),
+  });
   for (const r of results) if (!r.ok) console.error(JSON.stringify({ feed: r.job, error: r.error }));
   return results;
 }

@@ -94,11 +94,11 @@ describe('BlanketRun stack', () => {
     });
   });
 
-  it('Lambdas: 6 x Node 22 arm64 with X-Ray (http, fanout, expiry, sweeper, cold-check, telegram)', () => {
+  it('Lambdas: 8 x Node 22 arm64 with X-Ray (http, fanout, expiry, sweeper, cold-check, feeds, close-night, telegram)', () => {
     const fns = t.findResources('AWS::Lambda::Function', {
       Properties: { Runtime: 'nodejs22.x', Architectures: ['arm64'], TracingConfig: { Mode: 'Active' } },
     });
-    expect(Object.keys(fns)).toHaveLength(6);
+    expect(Object.keys(fns)).toHaveLength(8);
   });
 
   it('stream mapping: bisect, 3 retries, DLQ, partial batch failures', () => {

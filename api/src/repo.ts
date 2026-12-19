@@ -18,12 +18,11 @@
 import { randomUUID } from 'node:crypto';
 import {
   type DynamoDBDocumentClient,
-  GetCommand, QueryCommand, UpdateCommand, PutCommand, TransactWriteCommand, BatchGetCommand,
+  GetCommand, QueryCommand, UpdateCommand, PutCommand, DeleteCommand, TransactWriteCommand, BatchGetCommand,
 } from '@aws-sdk/lib-dynamodb';
-import { ConditionalCheckFailedException } from '@aws-sdk/client-dynamodb';
 import type { Claim, Counts, ItemType, Need, Stock } from '../../core/src/types.js';
 import { ITEM_TYPES, CLAIM_HOLD_MINUTES } from '../../core/src/types.js';
-import { keys, gsi, strip, istDate, GSI1, GSI2, ACTIVE_CLAIMS_PK } from './table.js';
+import { keys, gsi, strip, istDate, GSI1, GSI2, ACTIVE_CLAIMS_PK, EVENT_TTL_DAYS } from './table.js';
 
 export class Forbidden extends Error { override name = 'Forbidden'; }
 export class NotFound extends Error { override name = 'NotFound'; }
@@ -37,23 +36,26 @@ export interface ClaimInput {
   claimId: string; volunteerId: string; pointId: string; needId: string; item: ItemType; qty: number; now: Date;
   /** Refuse (reason too_many_active) when the volunteer already has this many claims en route. */
   maxActive?: number;
+  /** The phone's clock when the volunteer tapped (offline actions), stored next to the server time. */
+  clientAt?: string;
 }
-export type NeedInput = Omit<Need, 'id' | 'version' | 'createdAt' | 'status'> & { id?: string; priority?: number; needsReview?: boolean };
+export type NeedInput = Omit<Need, 'id' | 'version' | 'createdAt' | 'status'> & { id?: string; priority?: number; needsReview?: boolean; clientAt?: string };
 export type NeedRecord = Need & { delivered: Counts; received: Counts; closedReason?: string };
 export interface AuditEvent { at: string; type: string; [k: string]: unknown }
 
 export interface Repo {
-  putStock(pointId: string, counts: Counts): Promise<Stock>;
+  /** Absolute stock for a point. Logs stock_set with before/after. */
+  putStock(pointId: string, counts: Counts, now?: Date, clientAt?: string): Promise<Stock>;
   getStock(pointId: string): Promise<Stock | null>;
   upsertNeed(need: NeedInput): Promise<NeedRecord>;
   getNeed(needId: string): Promise<NeedRecord | null>;
   closeNeed(needId: string, reason?: string): Promise<NeedRecord>;
   claim(input: ClaimInput): Promise<ClaimResult>;
   getClaim(claimId: string): Promise<Claim | null>;
-  markPicked(claimId: string, volunteerId: string, now?: Date): Promise<Claim>;
-  deliver(claimId: string, volunteerId: string, now: Date): Promise<Claim>;
+  markPicked(claimId: string, volunteerId: string, now?: Date, clientAt?: string): Promise<Claim>;
+  deliver(claimId: string, volunteerId: string, now: Date, clientAt?: string): Promise<Claim>;
   /** `confirmId` makes a retry a no-op: the same id never adds `received` twice. */
-  confirmByShelter(needId: string, receivedCounts: Counts, confirmId?: string): Promise<NeedRecord>;
+  confirmByShelter(needId: string, receivedCounts: Counts, confirmId?: string, clientAt?: string): Promise<NeedRecord>;
   setNeedReview(needId: string, needsReview: boolean): Promise<NeedRecord>;
   expire(claimId: string, now: Date): Promise<boolean>;
   reduceNeed(needId: string, newRemaining: Counts): Promise<Claim[]>;
@@ -61,7 +63,14 @@ export interface Repo {
   listStock(): Promise<Stock[]>;
   listClaimsForVolunteer(volunteerId: string): Promise<Claim[]>;
   events(date: string): Promise<AuditEvent[]>;
+  /** Appends one audit event (counts and opaque ids only). `clientAt` is the phone's clock for offline actions. */
+  logEvent(type: string, data: Record<string, unknown>, now: Date, clientAt?: string): Promise<void>;
+  /** "Delete my data": claims become "deleted-user" and leave the volunteer index; the active-claim counter goes. */
+  anonymiseVolunteer(volunteerId: string): Promise<{ claims: number }>;
 }
+
+/** Stands in for a deleted volunteer in claim history. */
+export const DELETED_USER = 'deleted-user';
 
 /** The DynamoDB repo adds an index-backed list of claims still en route. */
 export interface DynamoRepo extends Repo {
@@ -136,25 +145,33 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
     },
   });
 
-  const eventPut = (now: Date, type: string, data: Record<string, unknown>) => ({
+  const eventPut = (now: Date, type: string, data: Record<string, unknown>, clientAt?: string) => ({
     Put: {
       TableName: table,
       Item: {
         PK: keys.eventPk(istDate(now)), SK: `${now.toISOString()}#${randomUUID()}`,
-        entity: 'event', type, at: now.toISOString(), ...data, ttl: epoch(now) + 90 * DAY_S,
+        entity: 'event', type, at: now.toISOString(), ...data, ...(clientAt ? { clientAt } : {}), ttl: epoch(now) + EVENT_TTL_DAYS * DAY_S,
       },
     },
   });
 
   // -------- stock --------
-  async function putStock(pointId: string, counts: Counts): Promise<Stock> {
-    const r = await client.send(new UpdateCommand({
-      TableName: table, Key: keys.stock(pointId),
-      UpdateExpression: 'SET available = :c, version = if_not_exists(version, :zero) + :one, pointId = :p, entity = :e, GSI1PK = :g1, GSI1SK = :g2',
-      ExpressionAttributeValues: { ':c': cleanCounts(counts), ':zero': 0, ':one': 1, ':p': pointId, ':e': 'stock', ':g1': gsi.stock(pointId).GSI1PK, ':g2': gsi.stock(pointId).GSI1SK },
-      ReturnValues: 'ALL_NEW',
+  async function putStock(pointId: string, counts: Counts, now: Date = new Date(), clientAt?: string): Promise<Stock> {
+    const after = cleanCounts(counts);
+    const before = ((await get(keys.stock(pointId)))?.available ?? {}) as Counts; // as read: claims may move it a moment later
+    await client.send(new TransactWriteCommand({
+      TransactItems: [
+        {
+          Update: {
+            TableName: table, Key: keys.stock(pointId),
+            UpdateExpression: 'SET available = :c, version = if_not_exists(version, :zero) + :one, pointId = :p, entity = :e, GSI1PK = :g1, GSI1SK = :g2',
+            ExpressionAttributeValues: { ':c': after, ':zero': 0, ':one': 1, ':p': pointId, ':e': 'stock', ':g1': gsi.stock(pointId).GSI1PK, ':g2': gsi.stock(pointId).GSI1SK },
+          },
+        },
+        eventPut(now, 'stock_set', { pointId, before, after }, clientAt),
+      ],
     }));
-    return toStock(r.Attributes!);
+    return toStock((await get(keys.stock(pointId)))!);
   }
   async function getStock(pointId: string) { const r = await get(keys.stock(pointId)); return r ? toStock(r) : null; }
 
@@ -179,7 +196,7 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
         await client.send(new TransactWriteCommand({
           TransactItems: [
             { Put: { TableName: table, Item: item, ConditionExpression: 'attribute_not_exists(PK)' } },
-            eventPut(now, 'need_created', { needId: id, shelterId: input.shelterId, counts: remaining, source: input.source }),
+            eventPut(now, 'need_created', { needId: id, shelterId: input.shelterId, counts: remaining, source: input.source }, input.clientAt),
           ],
         }));
         return toNeed(item);
@@ -228,7 +245,7 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
     return (await getNeed(needId))!;
   }
 
-  async function confirmByShelter(needId: string, receivedCounts: Counts, confirmId?: string): Promise<NeedRecord> {
+  async function confirmByShelter(needId: string, receivedCounts: Counts, confirmId?: string, clientAt?: string): Promise<NeedRecord> {
     const counts = cleanCounts(receivedCounts);
     const names: Record<string, string> = {};
     const values: Record<string, unknown> = { ':zero': 0, ':one': 1 };
@@ -253,7 +270,7 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
               ExpressionAttributeValues: confirmId ? { ...values, ':cidv': confirmId } : values,
             },
           },
-          eventPut(now, 'received', { needId, counts }),
+          eventPut(now, 'received', { needId, counts }, clientAt),
         ],
       }));
     } catch (e) {
@@ -336,7 +353,7 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
       { // 2: claim
         Put: { TableName: table, Item: claimItem, ConditionExpression: 'attribute_not_exists(PK)' },
       },
-      eventPut(now, 'claimed', { claimId, pointId, needId, item, qty }), // 3: audit
+      eventPut(now, 'claimed', { claimId, pointId, needId, item, qty }, input.clientAt), // 3: audit
       { // 4: the volunteer's active-claim counter (the cap is enforced here, inside the transaction)
         Update: {
           TableName: table, Key: keys.volActive(volunteerId),
@@ -396,24 +413,32 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
     }
   }
 
-  async function markPicked(claimId: string, volunteerId: string, now: Date = new Date()): Promise<Claim> {
+  async function markPicked(claimId: string, volunteerId: string, now: Date = new Date(), clientAt?: string): Promise<Claim> {
     const c = await getClaimRaw(claimId);
     if (!c) throw new NotFound(`claim ${claimId}`);
     if (c.volunteerId !== volunteerId) throw new Forbidden('not your claim');
     if (c.status === 'picked') return toClaim(c);
     if (c.status !== 'held') throw new Conflict(`claim is ${c.status}`);
     try {
-      const r = await client.send(new UpdateCommand({
-        TableName: table, Key: keys.claim(claimId),
-        UpdateExpression: 'SET #status = :picked, pickedAt = :now',
-        ConditionExpression: '#status = :held AND volunteerId = :me',
-        ExpressionAttributeNames: { '#status': 'status' },
-        ExpressionAttributeValues: { ':picked': 'picked', ':held': 'held', ':me': volunteerId, ':now': now.toISOString() },
-        ReturnValues: 'ALL_NEW',
+      // The status change and its audit event are one transaction: a retry that loses the race logs nothing twice.
+      await client.send(new TransactWriteCommand({
+        TransactItems: [
+          {
+            Update: {
+              TableName: table, Key: keys.claim(claimId),
+              UpdateExpression: 'SET #status = :picked, pickedAt = :now',
+              ConditionExpression: '#status = :held AND volunteerId = :me',
+              ExpressionAttributeNames: { '#status': 'status' },
+              ExpressionAttributeValues: { ':picked': 'picked', ':held': 'held', ':me': volunteerId, ':now': now.toISOString() },
+            },
+          },
+          eventPut(now, 'picked', { claimId, pointId: c.pointId, needId: c.needId, item: c.item, qty: c.qty }, clientAt),
+        ],
       }));
-      return toClaim(r.Attributes!);
+      return toClaim({ ...c, status: 'picked', pickedAt: now.toISOString() });
     } catch (e) {
-      if (e instanceof ConditionalCheckFailedException || (e as Error).name === 'ConditionalCheckFailedException') {
+      const rs = cancelReasons(e);
+      if (rs && failedAt(rs, 0)) {
         const again = await getClaimRaw(claimId);
         if (again?.status === 'picked') return toClaim(again);
         throw new Conflict(`claim is ${again?.status}`);
@@ -422,7 +447,7 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
     }
   }
 
-  async function deliver(claimId: string, volunteerId: string, now: Date): Promise<Claim> {
+  async function deliver(claimId: string, volunteerId: string, now: Date, clientAt?: string): Promise<Claim> {
     const deadline = Date.now() + claimBudgetMs;
     for (let attempt = 0; ; attempt++) {
       if (attempt > 0 && Date.now() >= deadline) throw new Retryable('deliver: busy, try again');
@@ -452,7 +477,7 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
                 ExpressionAttributeValues: { ':zero': 0, ':q': c.qty, ':one': 1 },
               },
             },
-            eventPut(now, 'delivered', { claimId, pointId: c.pointId, needId: c.needId, item: c.item, qty: c.qty, overCommitted: c.detached === true }),
+            eventPut(now, 'delivered', { claimId, pointId: c.pointId, needId: c.needId, item: c.item, qty: c.qty, overCommitted: c.detached === true }, clientAt),
             releaseActive(c.volunteerId),
           ],
         }));
@@ -503,7 +528,7 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
         });
       }
       TransactItems.push(eventPut(now, 'expired', { claimId, pointId: c.pointId, needId: c.needId, item: c.item, qty: c.qty }));
-      TransactItems.push(releaseActive(c.volunteerId));
+      if (c.volunteerId !== DELETED_USER) TransactItems.push(releaseActive(c.volunteerId));
       try {
         await client.send(new TransactWriteCommand({ TransactItems }));
         return true;
@@ -619,6 +644,26 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
       // '~' sorts after every id character, so `<now~` includes claims expiring at this exact instant.
       ExpressionAttributeValues: { ':p': ACTIVE_CLAIMS_PK, ':now': `${now.toISOString()}~`, ':held': 'held' },
     })).map(toClaim);
+  async function logEvent(type: string, data: Record<string, unknown>, now: Date, clientAt?: string): Promise<void> {
+    const put = eventPut(now, type, { ...data, ...(clientAt ? { clientAt } : {}) }).Put;
+    await client.send(new PutCommand(put));
+  }
+
+  async function anonymiseVolunteer(volunteerId: string): Promise<{ claims: number }> {
+    const mine = await queryAll({ IndexName: GSI1, KeyConditionExpression: 'GSI1PK = :p', ExpressionAttributeValues: { ':p': `VOL#${volunteerId}` } });
+    for (const c of mine) {
+      // Same claim, no person: stock and need accounting is untouched, the volunteer index entry is dropped.
+      await client.send(new UpdateCommand({
+        TableName: table, Key: keys.claim(c.id as string),
+        UpdateExpression: 'SET volunteerId = :d REMOVE GSI1PK, GSI1SK',
+        ConditionExpression: 'volunteerId = :v',
+        ExpressionAttributeValues: { ':d': DELETED_USER, ':v': volunteerId },
+      })).catch((e) => { if ((e as Error).name !== 'ConditionalCheckFailedException') throw e; });
+    }
+    await client.send(new DeleteCommand({ TableName: table, Key: keys.volActive(volunteerId) }));
+    return { claims: mine.length };
+  }
+
   const events = async (date: string) =>
     (await queryAll({ KeyConditionExpression: 'PK = :p', ExpressionAttributeValues: { ':p': keys.eventPk(date) }, ConsistentRead: true }))
       .map((e) => strip<AuditEvent>(e));
@@ -626,5 +671,6 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
   return {
     putStock, getStock, upsertNeed, getNeed, closeNeed, claim, getClaim, markPicked, deliver,
     confirmByShelter, setNeedReview, expire, reduceNeed, listOpenNeeds, listStock, listClaimsForVolunteer, listActiveClaims, listExpiredHolds, events,
+    logEvent, anonymiseVolunteer,
   };
 }

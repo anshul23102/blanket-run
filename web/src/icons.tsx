@@ -219,6 +219,90 @@ export const Minus = (p: P) => (<Svg {...p}><path {...line} strokeWidth={2.6} d=
 export const Refresh = (p: P) => (<Svg {...p}><path {...line} d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></Svg>);
 
 /** The mark: a folded blanket on an indicator-board slot. */
+/* ---------- Wave 2 (line) ---------- */
+
+/** Hospital: a building with a cross. */
+export const Hospital = (p: P) => (
+  <Svg {...p}>
+    <path {...line} d="M4.5 20.5V6.5l7.5-3 7.5 3v14M2.5 20.5h19" />
+    <path {...line} d="M12 8.5v5M9.5 11h5" />
+    <path {...line} d="M10 20.5v-3.5h4v3.5" />
+  </Svg>
+);
+/** Station: a train front. */
+export const Station = (p: P) => (
+  <Svg {...p}>
+    <rect {...line} x="5.5" y="3.5" width="13" height="13" rx="3" />
+    <path {...line} d="M5.5 11h13M9 20.5l1.5-4M15 20.5l-1.5-4" />
+    <circle cx="9" cy="13.8" r="0.9" fill="currentColor" />
+    <circle cx="15" cy="13.8" r="0.9" fill="currentColor" />
+  </Svg>
+);
+/** Market: a stall with an awning. */
+export const Market = (p: P) => (
+  <Svg {...p}>
+    <path {...line} d="M3.5 9.5 5 4.5h14l1.5 5a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.2 0 2.7 2.7 0 0 1-5.3 0Z" />
+    <path {...line} d="M5.5 12.5v8h13v-8M9.5 20.5v-4h5v4" />
+  </Svg>
+);
+/** An ID card with a bar across it: no ID needed. */
+export const NoId = (p: P) => (
+  <Svg {...p}>
+    <rect {...line} x="2.5" y="5.5" width="19" height="13" rx="2.2" />
+    <circle {...line} cx="8.5" cy="10.8" r="1.8" />
+    <path {...line} d="M5.5 15.5c.5-1.6 1.6-2.3 3-2.3s2.5.7 3 2.3M14 10h4.5M14 13h3" />
+    <path {...line} stroke="var(--stop, #b3261e)" strokeWidth={2.4} d="M3.5 3.5l17 17" />
+  </Svg>
+);
+/** A cup of hot tea with steam. */
+export const Tea = (p: P) => (
+  <Svg {...p}>
+    <path {...line} d="M4.5 10.5h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5v-4ZM16.5 11.5h1.8a2.2 2.2 0 0 1 0 4.4h-2M8 3.5c-1 1.2 1 2 0 3.3M12 3.5c-1 1.2 1 2 0 3.3" />
+  </Svg>
+);
+/** Lungs: the TB referral card. */
+export const Lungs = (p: P) => (
+  <Svg {...p}>
+    <path {...line} d="M12 4v8M12 8.5c-1.2 1-1.8 2-3.8 2.5M12 8.5c1.2 1 1.8 2 3.8 2.5" />
+    <path {...line} d="M10 8C6.5 8 4 13 3.5 17.5c-.2 1.8 1.2 2.7 2.6 2.4 1.7-.4 3.9-1.6 3.9-4.4V8ZM14 8c3.5 0 6 5 6.5 9.5.2 1.8-1.2 2.7-2.6 2.4-1.7-.4-3.9-1.6-3.9-4.4V8Z" />
+  </Svg>
+);
+/** A rescue van. */
+export const Van = (p: P) => (
+  <Svg {...p}>
+    <path {...line} d="M2.5 16.5V7.5a1 1 0 0 1 1-1h10.5v10M14 9.5h4l3.5 3.5v3.5h-7.5" />
+    <circle {...line} cx="7" cy="17.5" r="2" />
+    <circle {...line} cx="17.5" cy="17.5" r="2" />
+    <path {...line} d="M7.5 9v4M5.5 11h4" />
+  </Svg>
+);
+/** A water drop: wash the blankets. */
+export const Droplet = (p: P) => (
+  <Svg {...p}>
+    <path {...line} d="M12 3.5c3 3.8 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.7 6-10.5Z" />
+    <path {...line} d="M9 14.5a3 3 0 0 0 3 3" />
+  </Svg>
+);
+/** A woman: person with a long-hair outline. */
+export const WomanVolunteer = (p: P) => (
+  <Svg {...p}>
+    <circle {...line} cx="12" cy="6.5" r="3" />
+    <path {...line} d="M12 9.5 7 20.5h10L12 9.5Z" />
+  </Svg>
+);
+/** A printable page. */
+export const Doc = (p: P) => (
+  <Svg {...p}>
+    <path {...line} d="M6 3.5h8l4 4v13H6v-17ZM14 3.5v4h4M9 12h6M9 15.5h6" />
+  </Svg>
+);
+/** A flag: report a sighting. */
+export const Flag = (p: P) => (
+  <Svg {...p}>
+    <path {...line} d="M6 21V4M6 4.5h11l-2.2 3.5L17 11.5H6" />
+  </Svg>
+);
+
 export function Mark(p: P) {
   return (
     <Svg viewBox="0 0 32 32" {...p}>

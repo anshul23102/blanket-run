@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import '../help.css';
+import { api } from '../api';
 import { Bi } from '../i18n';
 import { Alert, Check, Phone, Thermo, WomenChildren } from '../icons';
 import { HELPLINES } from '../types';
@@ -104,14 +105,15 @@ export function OnboardingScreen({ onDeleteMyData, onDone }: { onDeleteMyData: (
   );
 }
 
-/** Route wrapper: until the API has a delete route, "delete" clears this phone and says the server request is pending. */
+/** Route wrapper: "delete" asks the server (DELETE /me) and always clears this phone; if the server could not be reached it says so. */
 export default function Onboarding() {
   return (
     <OnboardingScreen
       onDone={() => { location.hash = '#/volunteer'; }}
       onDeleteMyData={async () => {
+        const server = await api.deleteMe();
         clearLocalData();
-        return { server: false };
+        return { server };
       }}
     />
   );

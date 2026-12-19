@@ -4,10 +4,12 @@ import hi from './i18n/hi.json';
 import en from './i18n/en.json';
 import helpHi from './i18n/help.hi.json';
 import helpEn from './i18n/help.en.json';
+import wave2Hi from './i18n/wave2.hi.json';
+import wave2En from './i18n/wave2.en.json';
 
 export type Lang = 'hi' | 'en';
 type Dict = Record<string, string>;
-const DICTS: Record<Lang, Dict> = { hi: { ...hi, ...helpHi }, en: { ...en, ...helpEn } };
+const DICTS: Record<Lang, Dict> = { hi: { ...hi, ...helpHi, ...wave2Hi }, en: { ...en, ...helpEn, ...wave2En } };
 export type Vars = Record<string, string | number>;
 
 function fill(s: string, vars?: Vars): string {

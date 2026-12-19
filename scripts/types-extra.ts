@@ -16,6 +16,10 @@ export interface Cluster {
   approxPeople: number;
   /** Always "Demo cluster" for the hand-picked demo set. */
   label: 'Demo cluster';
+  /** Hospital, station or market spots are not ordinary streets. Default street. */
+  kind?: 'street' | 'hospital' | 'station' | 'market';
+  /** Women/children cluster: coordinates are blurred for everyone but coordinators. */
+  sensitive?: boolean;
 }
 
 /** Seconds since 21:00 IST on the replayed night. */
