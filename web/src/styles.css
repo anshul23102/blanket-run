@@ -2115,3 +2115,7 @@ button:disabled {
   font-size: 1.5rem;
   line-height: 1.3;
 }
+
+/* "More items" on the shelter screen (Wave B; the design wave restyles) */
+.more-items-toggle { margin-top: 12px; }
+.item-group-title { font-size: 1.1rem; margin: 20px 0 8px; }

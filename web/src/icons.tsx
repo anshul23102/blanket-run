@@ -5,6 +5,7 @@
  * each icon carries the meaning for screen readers.
  */
 import type { ReactElement, SVGProps } from 'react';
+import { ITEM_META, type ItemGroup } from './items';
 import type { ItemType } from './types';
 
 type P = SVGProps<SVGSVGElement> & { size?: number };
@@ -89,11 +90,64 @@ export function Cap(p: P) {
   );
 }
 
-const ITEM_ICONS: Record<ItemType, (p: P) => ReactElement> = {
+/**
+ * TEMPORARY pictures for the items that have no drawing yet: one generic glyph per group, with the id
+ * "item-generic-<group>" in data-icon so the design wave can find and replace them.
+ */
+function GenericWarmth(p: P) {
+  return (
+    <Svg viewBox="0 0 32 32" data-icon="item-generic-warmth" {...p}>
+      <path d="M16 3c1 5 7 8 7 15a7 7 0 0 1-14 0c0-3 1.6-5 3-6.5.5 2 1.5 3 2.5 3.5C14.5 12 14 7 16 3Z" fill="#D9663A" />
+      <path d="M16 15c.8 2 3 3 3 6a3 3 0 0 1-6 0c0-2 1.6-3 3-6Z" fill="#F5C26B" />
+    </Svg>
+  );
+}
+function GenericFood(p: P) {
+  return (
+    <Svg viewBox="0 0 32 32" data-icon="item-generic-food" {...p}>
+      <path d="M7 14h16v6a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-6Z" fill="#C97B3C" />
+      <path d="M23 15.5h2.5a3 3 0 0 1 0 6H23" fill="none" stroke="#C97B3C" strokeWidth="2.2" />
+      <path d="M12 4c-1.5 2 1.5 3.5 0 6M17 4c-1.5 2 1.5 3.5 0 6" fill="none" stroke="#9A8F86" strokeWidth="1.8" strokeLinecap="round" />
+    </Svg>
+  );
+}
+function GenericHygiene(p: P) {
+  return (
+    <Svg viewBox="0 0 32 32" data-icon="item-generic-hygiene" {...p}>
+      <rect x="6" y="11" width="20" height="14" rx="4" fill="#4C8FA8" />
+      <path d="M11 11V8.5A2.5 2.5 0 0 1 13.5 6h5A2.5 2.5 0 0 1 21 8.5V11" fill="none" stroke="#2F6F86" strokeWidth="2" />
+      <path d="M16 14.5v7M12.5 18h7" stroke="#F4FAFC" strokeWidth="2.4" strokeLinecap="round" />
+    </Svg>
+  );
+}
+function GenericChildren(p: P) {
+  return (
+    <Svg viewBox="0 0 32 32" data-icon="item-generic-children" {...p}>
+      <circle cx="16" cy="9" r="4" fill="#E0A23A" />
+      <path d="M16 15c-4 0-6.5 3-6.5 7V27h13v-5c0-4-2.5-7-6.5-7Z" fill="#E0A23A" />
+    </Svg>
+  );
+}
+
+const GENERIC_BY_GROUP: Record<ItemGroup, (p: P) => ReactElement> = {
+  warmth: GenericWarmth, food: GenericFood, hygiene: GenericHygiene, children: GenericChildren,
+};
+
+/** The pictures drawn so far. Every other item falls back to its group's generic glyph. */
+const DRAWN_ICONS: Partial<Record<ItemType, (p: P) => ReactElement>> = {
   blanket: Blanket, ground_sheet: GroundSheet, jacket_adult: JacketAdult, jacket_child: JacketChild, socks: Socks, cap: Cap,
 };
+
+/** The one place that decides which picture an item gets. The design wave swaps pictures here. */
+export function iconFor(item: ItemType): (p: P) => ReactElement {
+  return DRAWN_ICONS[item] ?? GENERIC_BY_GROUP[ITEM_META[item].group];
+}
+/** The icon id of an item: its own id when drawn, else "item-generic-<group>". */
+export function iconIdFor(item: ItemType): string {
+  return DRAWN_ICONS[item] ? item : `item-generic-${ITEM_META[item].group}`;
+}
 export function ItemIcon({ item, ...p }: P & { item: ItemType }) {
-  const I = ITEM_ICONS[item];
+  const I = iconFor(item);
   return <I {...p} />;
 }
 

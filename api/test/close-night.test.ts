@@ -122,15 +122,15 @@ describe('suppressCell and districtCsv', () => {
   it('internal CSV has exact counts, a header and one row per district', () => {
     const csv = districtCsv(districtTable(events, shelters), { open: false });
     const lines = csv.trim().split('\n');
-    expect(lines[0]).toBe('district,blanket,ground_sheet,jacket_adult,jacket_child,socks,cap');
-    expect(lines).toContain('Central,12,0,0,0,3,0');
-    expect(lines).toContain('South,3,0,0,0,0,0');
+    expect(lines[0]).toBe('district,blanket,ground_sheet,jacket_adult,jacket_child,socks,cap,shawl,gloves,sleeping_bag,sweater,hot_tea,hot_meal,biscuits,mask,sanitary_pads,soap,child_blanket');
+    expect(lines).toContain('Central,12,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0');
+    expect(lines).toContain('South,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0');
   });
   it('open CSV suppresses 1-4, rounds to 5 and publishes no totals', () => {
     const csv = districtCsv(districtTable(events, shelters), { open: true });
     const lines = csv.trim().split('\n');
-    expect(lines).toContain('Central,10,0,0,0,<5,0');
-    expect(lines).toContain('South,<5,0,0,0,0,0');
+    expect(lines).toContain('Central,10,0,0,0,<5,0,0,0,0,0,0,0,0,0,0,0,0');
+    expect(lines).toContain('South,<5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0');
     expect(csv).not.toMatch(/total/i);
     expect(csv).not.toContain('12');
   });
@@ -265,7 +265,7 @@ describe('closeNight orchestration', () => {
     expect(summary.claims.delivered).toBe(1);
     expect(objects.get('nights/night=2026-12-18/events.jsonl')!.body.trim().split('\n')).toHaveLength(4);
     expect(objects.get('nights/night=2026-12-18/district.csv')!.type).toBe('text/csv; charset=utf-8');
-    expect(objects.get('nights/night=2026-12-18/district-open.csv')!.body).toContain('Central,10,0,0,0,0,0');
+    expect(objects.get('nights/night=2026-12-18/district-open.csv')!.body).toContain('Central,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0');
     // the sealed root really is the chain over exactly the stored events
     const stored = objects.get('nights/night=2026-12-18/events.jsonl')!.body.trim().split('\n').map((l) => JSON.parse(l));
     expect(sealNight('2026-12-18', GENESIS, stored).root).toBe(item.root);

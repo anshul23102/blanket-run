@@ -21,7 +21,7 @@ import {
   GetCommand, QueryCommand, UpdateCommand, PutCommand, DeleteCommand, TransactWriteCommand, BatchGetCommand,
 } from '@aws-sdk/lib-dynamodb';
 import type { Claim, Counts, ItemType, Need, Stock } from '../../core/src/types.js';
-import { ITEM_TYPES, CLAIM_HOLD_MINUTES } from '../../core/src/types.js';
+import { ITEM_TYPES, holdMinutesFor } from '../../core/src/types.js';
 import { keys, gsi, strip, istDate, GSI1, GSI2, ACTIVE_CLAIMS_PK, EVENT_TTL_DAYS } from './table.js';
 
 export class Forbidden extends Error { override name = 'Forbidden'; }
@@ -325,7 +325,7 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
     if (!claimId || claimId.length > 64) throw new RangeError('bad claimId');
 
     const createdAt = now.toISOString();
-    const expiresAt = new Date(now.getTime() + CLAIM_HOLD_MINUTES * 60_000).toISOString();
+    const expiresAt = new Date(now.getTime() + holdMinutesFor(item) * 60_000).toISOString();
     const claimItem = {
       ...keys.claim(claimId), ...gsi.volunteer(volunteerId, createdAt, claimId), ...gsi.activeClaim(expiresAt, claimId), entity: 'claim',
       id: claimId, volunteerId, pointId, needId, item, qty, status: 'held' as const, expiresAt, createdAt,

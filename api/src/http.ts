@@ -28,7 +28,7 @@ import { gzipSync } from 'node:zlib';
 import type { APIGatewayProxyEventV2, APIGatewayProxyStructuredResultV2 } from 'aws-lambda';
 import { z } from 'zod';
 import type { Claim, CollectionPoint, ColdNight, Counts, ItemType, Need, Shelter, Stock } from '../../core/src/types.js';
-import { ITEM_TYPES } from '../../core/src/types.js';
+import { ITEM_TYPES, MAX_SERVINGS_QTY, maxClaimQty } from '../../core/src/types.js';
 import { haversineKm } from '../../core/src/geo.js';
 import { blurCluster } from '../../core/src/privacy.js';
 import { priority, rankRuns, type Run, type RunFlags } from '../../core/src/rank.js';
@@ -47,8 +47,8 @@ export { tokenForShelter } from './tokens.js';
 
 /** Most claims one volunteer may hold at once (held or picked), enforced inside the claim transaction. */
 export const MAX_ACTIVE_CLAIMS = 3;
-/** What one person can carry. */
-export const MAX_CLAIM_QTY = 50;
+/** What one person can carry: 50 pieces or packs, 200 servings of tea or food (core maxClaimQty). */
+export { MAX_CLAIM_QTY, MAX_SERVINGS_QTY, maxClaimQty } from '../../core/src/types.js';
 
 // ---------------------------------------------------------------- types
 
@@ -107,9 +107,9 @@ const schemas = {
   claim: z.strictObject({
     claimId: idStr, pointId: idStr, needId: idStr,
     item: z.enum(ITEM_TYPES as [ItemType, ...ItemType[]]),
-    qty: z.number().int().min(1).max(MAX_CLAIM_QTY),
+    qty: z.number().int().min(1).max(MAX_SERVINGS_QTY),
     clientAt: clientAtStr.optional(),
-  }),
+  }).refine((c) => c.qty <= maxClaimQty(c.item), { path: ['qty'], message: 'qty is above the most one claim of this item may take' }),
   need: z.strictObject({
     id: idStr.optional(),
     shelterId: idStr,

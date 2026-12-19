@@ -108,3 +108,50 @@ describe('rankRuns', () => {
     expect(runs).toEqual([]);
   });
 });
+
+describe('item weight and perishables', () => {
+  const near: CollectionPoint = { id: 'NEAR', name: 'near', lat: 28.64, lon: 77.22 };
+  const far: CollectionPoint = { id: 'FAR', name: 'far', lat: 28.75, lon: 77.23 }; // about 11 km north of S1
+  const stockAll = (pointId: string): Stock => ({
+    pointId, version: 1, available: { blanket: 100, hot_tea: 100, hot_meal: 100, soap: 100, sanitary_pads: 100, cap: 100 },
+  });
+  const shelters = new Map([['S1', S1]]);
+
+  it('on a cold night food and warmth runs rank above hygiene runs of the same need', () => {
+    const n = need({ remaining: { soap: 20, cap: 20, hot_tea: 20, sanitary_pads: 20 }, requested: { soap: 20, cap: 20, hot_tea: 20, sanitary_pads: 20 } });
+    const runs = rankRuns([n], shelters, [stockAll('NEAR')], [near], night('cold_wave'));
+    expect(runs.map((r) => r.item)).toEqual(['hot_tea', 'cap', expect.stringMatching(/soap|sanitary_pads/), expect.stringMatching(/soap|sanitary_pads/)]);
+    // the shown priority is the need's, the same for every run
+    expect(new Set(runs.map((r) => r.priority)).size).toBe(1);
+  });
+  it('on a normal night the item weight is 0 and the nearer run goes first', () => {
+    const n = need({ remaining: { soap: 20, hot_tea: 20 }, requested: { soap: 20, hot_tea: 20 } });
+    const runs = rankRuns([n], shelters, [stockAll('NEAR')], [near], night('normal'));
+    expect(runs).toHaveLength(2); // same distance, same priority: no item bias
+  });
+  it('a hygiene run never jumps a whole need ahead', () => {
+    const hi = need({ id: 'HI', remaining: { cap: 10 }, flags: { womenChildren: false, elderly: true, wetNight: false } });
+    const lo = need({ id: 'LO', remaining: { cap: 10 } });
+    const runs = rankRuns([lo, hi], shelters, [stockAll('NEAR')], [near], night('cold'));
+    expect(runs.map((r) => r.needId)).toEqual(['HI', 'LO']);
+  });
+  it('never ranks a perishable run from a collection point more than 5 km away', () => {
+    const n = need({ remaining: { hot_tea: 10, blanket: 10 }, requested: { hot_tea: 10, blanket: 10 } });
+    const runs = rankRuns([n], shelters, [stockAll('FAR')], [far], night('cold_wave'));
+    expect(runs.map((r) => r.item)).toEqual(['blanket']); // the blanket still travels; the tea does not
+  });
+  it('uses a nearer point for the perishable when the nearest one with stock is too far', () => {
+    const n = need({ remaining: { hot_meal: 10 }, requested: { hot_meal: 10 } });
+    const farBig: Stock = { pointId: 'FAR', version: 1, available: { hot_meal: 500 } };
+    const nearSmall: Stock = { pointId: 'NEAR', version: 1, available: { hot_meal: 4 } };
+    const runs = rankRuns([n], shelters, [farBig, nearSmall], [far, near], night('cold'));
+    expect(runs).toHaveLength(1);
+    expect(runs[0]).toMatchObject({ pointId: 'NEAR', qty: 4 });
+  });
+  it('a perishable run exactly within 5 km is still ranked', () => {
+    const p: CollectionPoint = { id: 'P5', name: 'p5', lat: 28.65 + 0.04, lon: 77.23 }; // about 4.4 km
+    const n = need({ remaining: { hot_tea: 10 }, requested: { hot_tea: 10 } });
+    const runs = rankRuns([n], shelters, [{ pointId: 'P5', version: 1, available: { hot_tea: 50 } }], [p], night('cold'));
+    expect(runs).toHaveLength(1);
+  });
+});

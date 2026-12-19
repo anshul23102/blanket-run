@@ -6,6 +6,7 @@ import helpHi from './i18n/help.hi.json';
 import helpEn from './i18n/help.en.json';
 import wave2Hi from './i18n/wave2.hi.json';
 import wave2En from './i18n/wave2.en.json';
+import { catalogueText } from './items';
 
 export type Lang = 'hi' | 'en';
 type Dict = Record<string, string>;
@@ -18,7 +19,7 @@ function fill(s: string, vars?: Vars): string {
 }
 
 export function translate(lang: Lang, key: string, vars?: Vars): string {
-  return fill(DICTS[lang][key] ?? DICTS.en[key] ?? key, vars);
+  return fill(catalogueText(key, lang) ?? DICTS[lang][key] ?? DICTS.en[key] ?? key, vars);
 }
 
 type I18n = I18nValue;

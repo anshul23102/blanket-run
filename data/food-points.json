@@ -1,0 +1,55 @@
+{
+ "_meta": {
+  "note": "Free-food points from OpenStreetMap: food_sharing, soup_kitchen, food_bank, plus names matching Atal/Jan Ahaar/langar. Opening hours are UNVERIFIED and meal times change; treat as leads to confirm, not promises.",
+  "source": "OpenStreetMap contributors (ODbL)",
+  "licence": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+  "bbox": "28.40,76.84,28.88,77.35",
+  "fetchedAt": "2026-12-19T10:17:55Z",
+  "osmBase": "2026-12-19T10:17:55Z",
+  "endpoint": "saved raw response",
+  "rawElements": 16,
+  "count": 4
+ },
+ "items": [
+  {
+   "id": "osm-node-11786927047",
+   "name": "Atal Canteen",
+   "lat": 28.6954727,
+   "lon": 77.2131405,
+   "kind": "named_scheme",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-488558528",
+   "name": "Langar Hall",
+   "lat": 28.6263044,
+   "lon": 77.209836,
+   "kind": "langar",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-924892126",
+   "name": "Gurudwara Singh Sabha - Langar Hall (Free Kitchen Area)",
+   "lat": 28.6315965,
+   "lon": 77.1008422,
+   "kind": "langar",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1192825787",
+   "name": "Baal Rasoi",
+   "lat": 28.7552513,
+   "lon": 77.1603175,
+   "kind": "soup_kitchen",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  }
+ ]
+}

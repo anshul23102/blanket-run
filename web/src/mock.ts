@@ -13,7 +13,8 @@ import type { Claim, ColdNight, Counts, ItemType, Need, Stock } from '@br/core';
 import { CLUSTERS, POINTS, SHELTERS, SPOTS, shelterByToken, spot, tokenCode } from './data';
 import { sampleAlert } from './lib/alerts';
 import type { BoardNeed, BoardView, Coverage, NightSnapshots, Run, Outcomes, RedirectEvent, RescueVan, Role, ShelterView, Sighting, SightingKind } from './types';
-import { CLAIM_HOLD_MINUTES, ITEM_ORDER } from './types';
+import { ITEM_ORDER } from './types';
+import { holdMinutesFor } from './items';
 
 export interface MockState {
   v: 3;
@@ -85,6 +86,10 @@ export function seedState(now = new Date()): MockState {
     P5: { blanket: 70, jacket_child: 12, socks: 30, cap: 25 },
     P6: { blanket: 0, socks: 0 },
   };
+  // Demo food and hygiene stock (simulated, like everything here): tea and meals are cooked near the shelters they serve.
+  Object.assign(stockPlan.P1!, { hot_tea: 120, biscuits: 60, mask: 100 });
+  Object.assign(stockPlan.P3!, { hot_meal: 80, soap: 40, sanitary_pads: 30 });
+  Object.assign(stockPlan.P5!, { shawl: 20, gloves: 30, sleeping_bag: 10, child_blanket: 15 });
   const stock: Stock[] = POINTS.map((p) => ({ pointId: p.id, available: { ...(stockPlan[p.id] ?? {}) }, version: 1 }));
 
   // Ten real DUSIB shelters with known locations, chosen spread across districts.
@@ -114,6 +119,18 @@ export function seedState(now = new Date()): MockState {
     needs.push(mk(s.id, req, { womenChildren: fam, elderly: rnd() > 0.6, wetNight: i % 4 === 1, womanVolunteer: fam && i % 2 === 0, washShelterBlankets: i === 0 || i === 5 }, people, i % 3 === 0 ? 'telegram' : i % 5 === 1 ? 'voice' : 'app', 20 + i * 11));
   });
 
+  // Demo food and hygiene needs on top of the blankets (fixed numbers, so the seeded random draws above do not move).
+  const addDemoNeed = (i: number, extra: Counts) => {
+    const n = needs[i];
+    if (!n) return;
+    Object.assign(n.requested, extra);
+    Object.assign(n.remaining, extra);
+  };
+  addDemoNeed(0, { hot_tea: 40, biscuits: 20 });
+  addDemoNeed(1, { hot_meal: 30 });
+  addDemoNeed(2, { sanitary_pads: 12, soap: 15 });
+  addDemoNeed(3, { mask: 25, shawl: 8 });
+
   // Five street clusters: load = people + 10% (design 9b).
   CLUSTERS.slice(0, 5).forEach((c, i) => {
     const load = Math.ceil(c.approxPeople * 1.1);
@@ -138,7 +155,7 @@ export function seedState(now = new Date()): MockState {
   const onRoad = (needIdx: number, pointId: string, qty: number, status: Claim['status'], minsAgo: number, vol: string) => {
     const need = needs[needIdx]!;
     const created = new Date(now.getTime() - minsAgo * 60_000);
-    const c: Claim = { id: `demo-claim-${needIdx}`, volunteerId: vol, pointId, needId: need.id, item: 'blanket', qty, status, createdAt: created.toISOString(), expiresAt: new Date(created.getTime() + CLAIM_HOLD_MINUTES * 60_000).toISOString() };
+    const c: Claim = { id: `demo-claim-${needIdx}`, volunteerId: vol, pointId, needId: need.id, item: 'blanket', qty, status, createdAt: created.toISOString(), expiresAt: new Date(created.getTime() + holdMinutesFor('blanket') * 60_000).toISOString() };
     need.remaining.blanket = (need.remaining.blanket ?? 0) - qty;
     stock.find((s) => s.pointId === pointId)!.available.blanket! -= qty;
     claims.push(c);
@@ -303,7 +320,7 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
     const created = now();
     const c: Claim = {
       id: b.claimId, volunteerId: userId, pointId: b.pointId, needId: b.needId, item: b.item, qty: b.qty, status: 'held',
-      createdAt: created.toISOString(), expiresAt: new Date(created.getTime() + CLAIM_HOLD_MINUTES * 60_000).toISOString(),
+      createdAt: created.toISOString(), expiresAt: new Date(created.getTime() + holdMinutesFor(b.item) * 60_000).toISOString(),
     };
     s.claims.push(c);
     return { status: 200, body: { ok: true, claim: c } };

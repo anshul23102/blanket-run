@@ -7,7 +7,8 @@ import qrcode from 'qrcode-generator';
 import { useMemo } from 'react';
 import { translate } from '../i18n';
 import { FlameBan, ItemIcon, Mark, Phone } from '../icons';
-import { HELPLINES, ITEM_ORDER } from '../types';
+import { POPULAR_ITEMS } from '../items';
+import { HELPLINES } from '../types';
 
 export function QR({ text, size = 160 }: { text: string; size?: number }) {
   const path = useMemo(() => {
@@ -43,7 +44,7 @@ function Helplines() {
 function Items() {
   return (
     <ul className="tk-items">
-      {ITEM_ORDER.map((k) => (
+      {POPULAR_ITEMS.map((k) => (
         <li key={k}>
           <ItemIcon item={k} size={34} />
           <span lang="hi">{hi(`item.${k}`)}</span>

@@ -1,6 +1,7 @@
 import './wave2.css';
 import { Bi, useI18n } from '../i18n';
 import { Alert, ItemIcon } from '../icons';
+import { ITEM_TYPES } from '../items';
 import { dataQualityParts, districtGaps, fmtRatio, holdsExpiringSoon, nightStrip, unmetUnits, type NightSample } from '../lib/board';
 import { districtOfPoint, districtOfSpot } from '../data';
 import { Cell, fmtTime } from '../ui';
@@ -163,7 +164,7 @@ export function DataQualityStrip({ data, demo, defaultOpen = true }: { data: Boa
 
 /** Used by the report: stock units per item at one point. */
 export function StockCells({ available }: { available: Record<string, number | undefined> }) {
-  const keys = (['blanket', 'ground_sheet', 'jacket_adult', 'jacket_child', 'socks', 'cap'] as const).filter((k) => available[k] !== undefined);
+  const keys = ITEM_TYPES.filter((k) => available[k] !== undefined);
   return (
     <span className="stock-cells">
       {keys.map((k) => (

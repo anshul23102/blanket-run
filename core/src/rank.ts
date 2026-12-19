@@ -10,7 +10,20 @@
  *   5. Wet night (rain, fog-soaked bedding)   +7   (need flag, or the night itself is wet)
  *
  * The maximum is 55 + 20 + 10 + 8 + 7 = 100. A closed need scores 0.
- * The score is rounded to a whole number.
+ * The score is rounded to a whole number. It belongs to the need, not to one item: every run of a
+ * need shows the same priority.
+ *
+ * Item weight (only decides the ORDER of runs, never the shown priority):
+ * on any night that is not "normal", a run is sorted by priority + ITEM_GROUP_BONUS[group of the item]:
+ *   food +4 (tea and meals go cold and nobody serves food after 9:30 PM),
+ *   warmth +3, children +3, hygiene +0.
+ * So on a cold night a cap run beats a soap run for the same need, and a tea run for a need
+ * 3 points lower can still go first, but a hygiene run never jumps a whole need ahead. On a
+ * normal night the bonus is 0 and runs sort by need priority alone.
+ *
+ * Perishable items (hot tea, hot meal) are never ranked from a collection point more than
+ * PERISHABLE_MAX_KM (5 km) from the shelter: the food would be cold on arrival. Another point
+ * within 5 km is used if there is one; otherwise no run is proposed.
  *
  * rankRuns turns open needs into proposed runs: one per (need, item), taken
  * from the best collection point that has that item. "Best" means the nearest
@@ -20,7 +33,7 @@
  * Runs are sorted by priority (high first), then by distance (short first).
  */
 import type { CollectionPoint, ColdNight, ItemType, Need, Shelter, Stock } from './types.js';
-import { ITEM_TYPES } from './types.js';
+import { ITEM_META, ITEM_TYPES, PERISHABLE_MAX_KM, type ItemGroup } from './types.js';
 import { haversineKm, type LatLon } from './geo.js';
 
 export const COLD_POINTS: Record<ColdNight['level'], number> = {
@@ -34,6 +47,12 @@ export const UNMET_POINTS_MAX = 20;
 export const WOMEN_CHILDREN_POINTS = 10;
 export const ELDERLY_POINTS = 8;
 export const WET_POINTS = 7;
+
+/** Sort bonus per item group on a night that is not "normal". See the header comment. */
+export const ITEM_GROUP_BONUS: Record<ItemGroup, number> = { food: 4, warmth: 3, children: 3, hygiene: 0 };
+export function itemBonus(item: ItemType, night: ColdNight): number {
+  return night.level === 'normal' ? 0 : ITEM_GROUP_BONUS[ITEM_META[item].group];
+}
 
 const WOMEN_CHILDREN_SHELTERS: ReadonlySet<Shelter['purpose']> = new Set(['women', 'children', 'family']);
 
@@ -100,6 +119,7 @@ export function rankRuns(
         if (!point || have <= 0) continue;
         const qty = Math.min(have, wanted);
         const leg = haversineKm(point, dest);
+        if (ITEM_META[item].perishable && leg > PERISHABLE_MAX_KM) continue;
         const distanceKm = from ? haversineKm(from, point) + leg : leg;
         const cand = { pointId: s.pointId, qty, covers: qty === wanted, distanceKm };
         if (!best || better(cand, best)) best = cand;
@@ -118,7 +138,8 @@ export function rankRuns(
     }
   }
 
-  return runs.sort((a, b) => b.priority - a.priority || a.distanceKm - b.distanceKm);
+  const key = (r: Run) => r.priority + itemBonus(r.item, night);
+  return runs.sort((a, b) => key(b) - key(a) || a.distanceKm - b.distanceKm);
 }
 
 type Candidate = { qty: number; covers: boolean; distanceKm: number };

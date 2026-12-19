@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import { officialOccupancy, pointName, SHELTERS, spot } from '../data';
 import { Bi, useI18n } from '../i18n';
+import { ITEM_META, moreItemsByGroup, POPULAR_ITEMS } from '../items';
 import { Check, Droplet, Elderly, ItemIcon, People, Scooter, WomanVolunteer, WomenChildren, Wet } from '../icons';
 import { useLive } from '../live';
 import { ITEM_ORDER, type Counts, type ItemType, type NeedFlags, type NeedInput } from '../types';
@@ -45,6 +46,21 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
   }, [view.data, shelterId, someoneElse, prefilled]);
 
   const total = ITEM_ORDER.reduce((s, k) => s + (counts[k] ?? 0), 0);
+  /* Popular items first; everything else sits under "More items", open by itself when it already holds a count. */
+  const moreGroups = useMemo(() => moreItemsByGroup(), []);
+  const moreCount = moreGroups.reduce((n, g) => n + g.items.filter((i) => (counts[i] ?? 0) > 0).length, 0);
+  const [moreOpen, setMoreOpen] = useState(false);
+  useEffect(() => { if (moreCount > 0) setMoreOpen(true); }, [moreCount]);
+  const stepper = (item: ItemType) => (
+    <Stepper
+      key={item}
+      labelKey={`item.${item}`}
+      icon={<ItemIcon item={item} size={44} />}
+      value={counts[item] ?? 0}
+      {...(ITEM_META[item].unit === 'servings' ? { chips: [10, 50] } : {})}
+      onChange={(n) => setCounts((c) => ({ ...c, [item]: n }))}
+    />
+  );
   const need = view.data?.need ?? null;
   const incoming = view.data?.incoming ?? [];
   const official = officialOccupancy(shelterId);
@@ -140,16 +156,24 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
       <form className="need-form" onSubmit={(e) => { e.preventDefault(); void send(); }}>
         <h2 className="form-title"><Bi k="need.title" /></h2>
         <div className="steppers">
-          {ITEM_ORDER.map((item: ItemType) => (
-            <Stepper
-              key={item}
-              labelKey={`item.${item}`}
-              icon={<ItemIcon item={item} size={44} />}
-              value={counts[item] ?? 0}
-              onChange={(n) => setCounts((c) => ({ ...c, [item]: n }))}
-            />
-          ))}
+          {POPULAR_ITEMS.map((item: ItemType) => stepper(item))}
         </div>
+        <button
+          type="button" className="btn btn-ghost btn-block more-items-toggle"
+          aria-expanded={moreOpen} aria-controls="more-items" onClick={() => setMoreOpen((o) => !o)}
+        >
+          <Bi k={moreOpen ? 'need.fewer_items' : 'need.more_items'} />{!moreOpen && moreCount > 0 && <span className="muted"> ({moreCount})</span>}
+        </button>
+        {moreOpen && (
+          <div id="more-items" className="more-items">
+            {moreGroups.map(({ group, items }) => (
+              <section key={group} className="item-group" aria-labelledby={`grp-${group}`}>
+                <h3 id={`grp-${group}`} className="item-group-title"><Bi k={`group.${group}`} /></h3>
+                <div className="steppers">{items.map((item: ItemType) => stepper(item))}</div>
+              </section>
+            ))}
+          </div>
+        )}
 
         <div className="toggles">
           <Toggle on={flags.womenChildren} onChange={(v) => setFlags((f) => ({ ...f, womenChildren: v }))} labelKey="need.women_children" icon={<WomenChildren size={34} />} />

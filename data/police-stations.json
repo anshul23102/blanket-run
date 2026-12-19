@@ -1,0 +1,2101 @@
+{
+ "_meta": {
+  "note": "Police stations from OpenStreetMap. Coverage of Delhi Police stations in OSM is incomplete and phones are rarely tagged; always show 112 and 1091. Replace with the official Delhi Police station list before launch.",
+  "source": "OpenStreetMap contributors (ODbL)",
+  "licence": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+  "bbox": "28.40,76.84,28.88,77.35",
+  "fetchedAt": "2026-12-19T10:17:55Z",
+  "osmBase": "2026-12-19T10:17:55Z",
+  "endpoint": "saved raw response",
+  "rawElements": 251,
+  "count": 208
+ },
+ "items": [
+  {
+   "id": "osm-node-332066848",
+   "name": "Police Station Sadar",
+   "lat": 28.4291623,
+   "lon": 77.0375117,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-332066849",
+   "name": "Sadar Police Station",
+   "lat": 28.4640597,
+   "lon": 77.0360665,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-332066852",
+   "name": "Sushant Lok Police Station",
+   "lat": 28.462993,
+   "lon": 77.0728175,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-332066861",
+   "name": "Sector 18 Police Station",
+   "lat": 28.4863642,
+   "lon": 77.0660949,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-484649692",
+   "name": "Police Station Sector 56",
+   "lat": 28.4248272,
+   "lon": 77.1031506,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-496712261",
+   "name": "Thana Kundli",
+   "lat": 28.8638535,
+   "lon": 77.1233526,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-762031782",
+   "name": "Bawana Police station",
+   "lat": 28.8055119,
+   "lon": 77.0256424,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-1014270982",
+   "name": "Shalimar Bagh Police Station",
+   "lat": 28.7170924,
+   "lon": 77.1571367,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-1157203547",
+   "name": "Delhi Police",
+   "lat": 28.6345193,
+   "lon": 77.1810077,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-1179280491",
+   "name": "Vikas Puri",
+   "lat": 28.6301441,
+   "lon": 77.0682683,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-1355995275",
+   "name": "Police Post Kaushambi, Police Station Indirapuram",
+   "lat": 28.6421878,
+   "lon": 77.3270651,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-1402109581",
+   "name": "Ashok Vihar Police Station",
+   "lat": 28.6925224,
+   "lon": 77.1739049,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-1764309442",
+   "name": "Najafgarh Police Thana",
+   "lat": 28.6098145,
+   "lon": 76.9828316,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-1776071592",
+   "name": "Police Chowki",
+   "lat": 28.6126106,
+   "lon": 76.9867433,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-1810069059",
+   "name": "Jaffar Pur Police Station",
+   "lat": 28.5958543,
+   "lon": 76.9151778,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-2004001910",
+   "name": "Police Station Malviya Nagar",
+   "lat": 28.5306718,
+   "lon": 77.2045562,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": "+91 11 2669 1861",
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-2136306864",
+   "name": "Hari Nagar Police Station",
+   "lat": 28.6097133,
+   "lon": 77.0997911,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-2165822105",
+   "name": "Prasad Nagar Police Station",
+   "lat": 28.6478735,
+   "lon": 77.180705,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": "+91 11 2572 5652",
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-2408446621",
+   "name": "Dwarka Police Station",
+   "lat": 28.5649687,
+   "lon": 77.0584523,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-2443108933",
+   "name": "Police Booth",
+   "lat": 28.6702484,
+   "lon": 77.1336893,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-2445916782",
+   "name": "Punjabi Bagh Police Station",
+   "lat": 28.6741463,
+   "lon": 77.1322843,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-2446007658",
+   "name": "Rajendra Nagar Police Station",
+   "lat": 28.634698,
+   "lon": 77.1826937,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-2446008279",
+   "name": "Police Residential Complex",
+   "lat": 28.6349617,
+   "lon": 77.1837505,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-2465428862",
+   "name": "New Ashok Nagar Police Station",
+   "lat": 28.5983359,
+   "lon": 77.3112386,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-2529065771",
+   "name": "Baba Haridas Nagar Police Station",
+   "lat": 28.6289362,
+   "lon": 76.9666822,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-2677421751",
+   "name": "Subroto Park Police Station",
+   "lat": 28.5942138,
+   "lon": 77.1651188,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-2708360300",
+   "name": "Delhi Police",
+   "lat": 28.6499571,
+   "lon": 77.1219621,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-2722843601",
+   "name": "Delhi Police",
+   "lat": 28.6499319,
+   "lon": 77.2432349,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-3245667203",
+   "name": "Lahori Gate Police Station",
+   "lat": 28.6558358,
+   "lon": 77.2190161,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-3245702263",
+   "name": "Kotwali Police Station",
+   "lat": 28.6585978,
+   "lon": 77.2310844,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-3245702592",
+   "name": "Jama Masjid Police Station",
+   "lat": 28.6524641,
+   "lon": 77.2337052,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-3249140375",
+   "name": "Cycle Market Police Post",
+   "lat": 28.6559206,
+   "lon": 77.2347384,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-3386751338",
+   "name": "Police Station",
+   "lat": 28.5246843,
+   "lon": 77.2543284,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-4052699977",
+   "name": "police station",
+   "lat": 28.5820097,
+   "lon": 77.195299,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-4226396264",
+   "name": "Police Chowki",
+   "lat": 28.8638951,
+   "lon": 77.2854276,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-4618648390",
+   "name": "Police Post Sanjay Colony",
+   "lat": 28.4300428,
+   "lon": 77.2261104,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": "+91 11 2665 2562",
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-4847265399",
+   "name": "Police Staion",
+   "lat": 28.4651874,
+   "lon": 77.0172873,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-5419777007",
+   "name": "Assistant Commisioner of Police",
+   "lat": 28.6891306,
+   "lon": 77.2217498,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-5531803884",
+   "name": "Police station Surya nagar",
+   "lat": 28.66921,
+   "lon": 77.331314,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-5906571700",
+   "name": "Police Station Hazrat Nizamudin Railway station",
+   "lat": 28.5879796,
+   "lon": 77.2536138,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-5978068724",
+   "name": "Police Station Karol Bagh",
+   "lat": 28.652398,
+   "lon": 77.1930248,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": "+91 11 2872 6870",
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-6134779778",
+   "name": "Police Station New Delhi Railway Station",
+   "lat": 28.6437003,
+   "lon": 77.2189266,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-6148020512",
+   "name": "Police Post",
+   "lat": 28.635912,
+   "lon": 77.2222854,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-6223284349",
+   "name": "Police Post Majnu ka Tila",
+   "lat": 28.6965167,
+   "lon": 77.2270376,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-6274319087",
+   "name": "Police Station Pul Prahladpur",
+   "lat": 28.5019105,
+   "lon": 77.2907092,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-6385735816",
+   "name": "Police Station Khyala",
+   "lat": 28.6517663,
+   "lon": 77.0963462,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-6395824654",
+   "name": "Delhi Police",
+   "lat": 28.613379,
+   "lon": 77.3171717,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-6403596410",
+   "name": "Durga Puri Police Station",
+   "lat": 28.6894132,
+   "lon": 77.2915327,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-6404449719",
+   "name": "Police Post PSRI Hospital",
+   "lat": 28.5318943,
+   "lon": 77.2252646,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-6412016786",
+   "name": "Police Chowki",
+   "lat": 28.6862014,
+   "lon": 77.2920281,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-6466294306",
+   "name": "Police Station Dabri",
+   "nameHi": "थाना दाबड़ी",
+   "lat": 28.6131514,
+   "lon": 77.0860753,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-6825092921",
+   "name": "Police Station Old Delhi Railway Station",
+   "lat": 28.6603874,
+   "lon": 77.2293263,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-7099818528",
+   "name": "Police Station Badarpur",
+   "lat": 28.4937527,
+   "lon": 77.3037682,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-7132999875",
+   "name": "Kirti Nagar Police Station",
+   "lat": 28.6402677,
+   "lon": 77.135379,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-8044577607",
+   "name": "Bhajgera Police Station",
+   "lat": 28.5205858,
+   "lon": 77.0235407,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-8401532287",
+   "name": "Vivek Vihar",
+   "lat": 28.667016,
+   "lon": 77.3062943,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-8985323158",
+   "name": "Bharat Nagar Police station",
+   "lat": 28.6807121,
+   "lon": 77.178135,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-9401715337",
+   "name": "Teela Mod Police Station",
+   "lat": 28.7258687,
+   "lon": 77.3346234,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-9681610048",
+   "name": "Sector 18 Police Station",
+   "lat": 28.487675,
+   "lon": 77.0660455,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-10603883007",
+   "name": "Women Facilitation Booth",
+   "lat": 28.7283053,
+   "lon": 77.1699161,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-10778055208",
+   "name": "Police Post, Khan Market",
+   "lat": 28.6003274,
+   "lon": 77.2262488,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-10781607598",
+   "name": "Police Station, DLF Phase 2",
+   "lat": 28.4873346,
+   "lon": 77.0910642,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-10869883005",
+   "name": "No entry for foreigners going towards the government buildings",
+   "lat": 28.6153345,
+   "lon": 77.2093428,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-10869921208",
+   "name": "Gate 35, No entry for foreigners",
+   "lat": 28.6176525,
+   "lon": 77.1985707,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-10869921306",
+   "name": "Delhi Police",
+   "lat": 28.617356,
+   "lon": 77.2020072,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-10880690826",
+   "name": "POLICE CHOWLI SIKANDARAPUR",
+   "lat": 28.6949996,
+   "lon": 77.3392139,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-10904526570",
+   "name": "Traffic Police Station, RK Puram, Sector-4",
+   "lat": 28.560194,
+   "lon": 77.1811399,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-10908515322",
+   "name": "Delhi Police Post (Babarpur)",
+   "lat": 28.6892958,
+   "lon": 77.2787079,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-10914007064",
+   "name": "Delhi Police",
+   "lat": 28.7541865,
+   "lon": 77.1627448,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-10916618084",
+   "name": "Police Station Sushant Lok",
+   "lat": 28.460703,
+   "lon": 77.080971,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11075045128",
+   "name": "Railway Police Force Station",
+   "lat": 28.6452469,
+   "lon": 77.2188823,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11097129910",
+   "name": "Delhi Police",
+   "lat": 28.6304085,
+   "lon": 77.2774333,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11204948058",
+   "name": "Police Station Barakhamba Road",
+   "lat": 28.6308823,
+   "lon": 77.2253541,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11212294876",
+   "name": "Police station",
+   "lat": 28.5006344,
+   "lon": 77.3163336,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11220187302",
+   "name": "All Women police assistance booth",
+   "lat": 28.549942,
+   "lon": 77.2507374,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11223339246",
+   "name": "DCP Residence",
+   "lat": 28.6274655,
+   "lon": 77.232869,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11276492167",
+   "name": "Police check point",
+   "lat": 28.5617873,
+   "lon": 77.2877917,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11559262683",
+   "name": "Police assistance booth",
+   "lat": 28.6012604,
+   "lon": 77.2273752,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11637350872",
+   "name": "Gandhi Nagar Police Station",
+   "lat": 28.6599766,
+   "lon": 77.2671907,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11792933573",
+   "name": "Delhi Police",
+   "lat": 28.5956693,
+   "lon": 77.1683104,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11802071662",
+   "name": "Bara Hindu Rao Police Station",
+   "nameHi": "बारा हिंदू राव थाना",
+   "lat": 28.6657245,
+   "lon": 77.2080538,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11802099070",
+   "name": "Sabzi Mandi Police Station",
+   "lat": 28.6689322,
+   "lon": 77.2073279,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11802099071",
+   "name": "Crime Against Women Cell",
+   "lat": 28.6694195,
+   "lon": 77.2073751,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11873060516",
+   "name": "Police Chauki",
+   "lat": 28.401589,
+   "lon": 77.0053949,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11949219743",
+   "name": "Delhi Police — Mehrauli",
+   "lat": 28.5262044,
+   "lon": 77.1779413,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11951522168",
+   "name": "Keshavpur Sabzi Mandi",
+   "lat": 28.6515928,
+   "lon": 77.0881006,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11959823423",
+   "name": "Police Station Mandawali",
+   "lat": 28.6250464,
+   "lon": 77.3061809,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11959842021",
+   "name": "Police Station Madhu Vihar",
+   "lat": 28.6250657,
+   "lon": 77.3062871,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-11989736451",
+   "name": "Pink Booth",
+   "lat": 28.5966453,
+   "lon": 77.1332471,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12028883564",
+   "name": "Facilitation Kiosk",
+   "lat": 28.5758546,
+   "lon": 77.1973707,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12030756373",
+   "name": "Police Booth",
+   "lat": 28.5757026,
+   "lon": 77.195241,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12098409831",
+   "name": "Prepaid Auto Service",
+   "lat": 28.6316262,
+   "lon": 77.219012,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12237600451",
+   "name": "Tourist Police Booth",
+   "lat": 28.6420284,
+   "lon": 77.2182954,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12352516057",
+   "name": "Delhi Police",
+   "lat": 28.6487676,
+   "lon": 77.3161693,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12352750273",
+   "name": "G.R.P Police Station Anand Vihar",
+   "lat": 28.6480027,
+   "lon": 77.314937,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12397835719",
+   "name": "Police Station Rithala Metro",
+   "lat": 28.7198672,
+   "lon": 77.1077634,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12441175891",
+   "name": "Office Of The Deputy Commissioner Of Police Central District",
+   "lat": 28.6415133,
+   "lon": 77.2409554,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12592616012",
+   "name": "Delhi Police",
+   "lat": 28.6494703,
+   "lon": 77.2265741,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12596150465",
+   "name": "shalimar garden police chowki",
+   "lat": 28.6883392,
+   "lon": 77.3404923,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12596382943",
+   "name": "DCP Shahdara District Office",
+   "lat": 28.6653684,
+   "lon": 77.2867347,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12596574171",
+   "name": "Delhi Police Dog Squad",
+   "lat": 28.6554103,
+   "lon": 77.298339,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12647182937",
+   "name": "Delhi Police",
+   "lat": 28.591667,
+   "lon": 77.0417182,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12676184098",
+   "name": "Integrated Facilitation Booth",
+   "lat": 28.6050112,
+   "lon": 77.1269382,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": "09:00-17:00"
+  },
+  {
+   "id": "osm-node-12678192778",
+   "name": "Integrated Facilitation Booth",
+   "lat": 28.5892018,
+   "lon": 77.1691272,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12787777886",
+   "name": "South Campus Police Station",
+   "lat": 28.5796397,
+   "lon": 77.1760286,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12800053826",
+   "name": "Kailash Colony Market Integrated Facilitation Booth",
+   "lat": 28.5528334,
+   "lon": 77.2411483,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": "15:00-17:00"
+  },
+  {
+   "id": "osm-node-12861895296",
+   "name": "Welcome Metro Station Integrated Facilitation Booth",
+   "lat": 28.6725287,
+   "lon": 77.2761129,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-12865040843",
+   "name": "Swami Dayanand Hospital Police Booth",
+   "lat": 28.6778818,
+   "lon": 77.3032989,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13042692772",
+   "name": "Integrated police booth, Model Town",
+   "lat": 28.7078384,
+   "lon": 77.1800256,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13070389741",
+   "name": "Police Station Pandav Nagar",
+   "lat": 28.6201262,
+   "lon": 77.3027366,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13146724912",
+   "name": "Bharola Police Post",
+   "lat": 28.7159166,
+   "lon": 77.1705927,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13146724917",
+   "name": "Integrated Police Booth",
+   "lat": 28.7225762,
+   "lon": 77.1649585,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13201813044",
+   "name": "Kotla Mubarakpur Police Station",
+   "lat": 28.5759348,
+   "lon": 77.2251127,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13230731602",
+   "name": "Jaitpur Thana",
+   "lat": 28.5037996,
+   "lon": 77.3193324,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13246779351",
+   "name": "Assistant Comissioner of Police DLF Subdivision Gurugram",
+   "lat": 28.4513374,
+   "lon": 77.0954743,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13410640338",
+   "name": "Adarsh Nagar Police Station",
+   "lat": 28.7098594,
+   "lon": 77.1752464,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13472563750",
+   "name": "Delhi Police Headquarters",
+   "lat": 28.6253997,
+   "lon": 77.212071,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13514326623",
+   "name": "Civil Lines Police Station",
+   "lat": 28.6890673,
+   "lon": 77.2215343,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13516692301",
+   "name": "Metro Walk",
+   "lat": 28.721911,
+   "lon": 77.1111954,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13536444801",
+   "name": "CYBER POLICE STATION, EAST DISTRICT",
+   "lat": 28.6129295,
+   "lon": 77.3098433,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13566119052",
+   "name": "Police Booth Model Town",
+   "lat": 28.7062721,
+   "lon": 77.1905813,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13568774327",
+   "name": "Integrated Facilitation Booth",
+   "lat": 28.573737,
+   "lon": 77.2096762,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13594808142",
+   "name": "Police Station Rani Bagh",
+   "lat": 28.697606,
+   "lon": 77.1192353,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13595492907",
+   "name": "Integrated Police Facility",
+   "lat": 28.5684153,
+   "lon": 77.2206958,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13640908020",
+   "name": "Public Facilitation Booth",
+   "lat": 28.6331466,
+   "lon": 77.2195152,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13644854468",
+   "name": "Moti Nagar Police Station",
+   "lat": 28.6604512,
+   "lon": 77.1467439,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13647468660",
+   "name": "Suvidha Seva",
+   "lat": 28.5732388,
+   "lon": 77.2090211,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13677018516",
+   "name": "Mayapuri Police Station",
+   "lat": 28.6267109,
+   "lon": 77.1215572,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13726811986",
+   "name": "Police Post ISBT",
+   "lat": 28.6694198,
+   "lon": 77.2323235,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13923706562",
+   "name": "Police Chowki, Batra Complex, Mukherjee Nagar",
+   "lat": 28.7112625,
+   "lon": 77.2150326,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13931385558",
+   "name": "Police Chowki, Mukherjee Nagar Bandh",
+   "nameHi": "पुलिस चौकी, मुखर्जी नगर बाँध",
+   "lat": 28.715409,
+   "lon": 77.2159937,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-13950440367",
+   "name": "Dr. Mukherjee Nagar Police Station",
+   "lat": 28.7000529,
+   "lon": 77.2088208,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm-node-14016820472",
+   "name": "Delhi Police Seva Kendra",
+   "lat": 28.5819346,
+   "lon": 77.2146901,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-14031040405",
+   "name": "Delhi Police",
+   "lat": 28.6509253,
+   "lon": 77.2360244,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-14041377343",
+   "name": "Pink Booth",
+   "lat": 28.56817,
+   "lon": 77.2419945,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": "Mo-Su 10:00-16:00"
+  },
+  {
+   "id": "osm-node-14094459861",
+   "name": "Office of the Joint Commissioner of Police, Licencing Unit",
+   "lat": 28.5652358,
+   "lon": 77.2322376,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-14107314026",
+   "name": "Police Assistant Booth",
+   "lat": 28.6987079,
+   "lon": 77.2044914,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-14107314078",
+   "name": "Police Booth",
+   "lat": 28.694882,
+   "lon": 77.2038687,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-14107845801",
+   "name": "Police Station Sector-17",
+   "lat": 28.742204,
+   "lon": 77.119652,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-14162787047",
+   "name": "Police Booth",
+   "lat": 28.5690975,
+   "lon": 77.2201569,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-14177904477",
+   "name": "Police Booth",
+   "lat": 28.7093553,
+   "lon": 77.1852427,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-14177978334",
+   "name": "Police Station Azadpur Metro",
+   "lat": 28.7074066,
+   "lon": 77.1797838,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-14412247764",
+   "name": "Police Station Sarojini Nagar",
+   "lat": 28.5744056,
+   "lon": 77.1994777,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-14437163752",
+   "name": "Integrated Facilitation Booth",
+   "lat": 28.5783693,
+   "lon": 77.1760874,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-14443672904",
+   "name": "Integrated Police Booth",
+   "lat": 28.6420034,
+   "lon": 77.1753073,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-node-14501410901",
+   "name": "Amar Colony Police Station",
+   "lat": 28.559298,
+   "lon": 77.2406362,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-relation-5229329",
+   "name": "Sector 29 Police Station",
+   "lat": 28.4629003,
+   "lon": 77.0730897,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-relation-5238229",
+   "name": "Palam Vihar Police Station",
+   "lat": 28.5012077,
+   "lon": 77.0633624,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-relation-6184741",
+   "name": "Police Station Sec 51",
+   "lat": 28.4281672,
+   "lon": 77.0598854,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-relation-19233789",
+   "name": "Lodhi Colony Police Station",
+   "lat": 28.587959,
+   "lon": 77.2264833,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-relation-20445762",
+   "name": "Indira Gandhi International Airport Police Station",
+   "lat": 28.5536542,
+   "lon": 77.0915377,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-relation-20668047",
+   "name": "Lajpat Nagar Police Station",
+   "lat": 28.5681923,
+   "lon": 77.2403322,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-relation-20819300",
+   "name": "Police Station, Defence Colony",
+   "lat": 28.5648051,
+   "lon": 77.2328255,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-133485168",
+   "name": "Police Stn (Sec-40)",
+   "lat": 28.4499365,
+   "lon": 77.0588707,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-143045336",
+   "name": "Maangar Police Chowki",
+   "lat": 28.4068907,
+   "lon": 77.1923715,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-153157987",
+   "name": "Nehru Place Police Station",
+   "lat": 28.5497122,
+   "lon": 77.2553709,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-154712258",
+   "name": "CR Park Police Station",
+   "lat": 28.5367835,
+   "lon": 77.2495134,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-157808427",
+   "name": "Police Station Sector-12",
+   "lat": 28.5932105,
+   "lon": 77.3407466,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-239641074",
+   "name": "Saket Police Station",
+   "lat": 28.5233652,
+   "lon": 77.2083829,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-258246547",
+   "name": "New Friends Colony PS",
+   "lat": 28.5625518,
+   "lon": 77.2674314,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-259036535",
+   "name": "Roop Nagar Police Station",
+   "lat": 28.6850138,
+   "lon": 77.2021834,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-266768715",
+   "name": "Daryaganj Police Station",
+   "lat": 28.6417309,
+   "lon": 77.2413386,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-277949819",
+   "name": "Nishkam Seva Bhawan",
+   "lat": 28.6566706,
+   "lon": 77.1220336,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-287500331",
+   "name": "DCP Shahdara District Office",
+   "lat": 28.6645906,
+   "lon": 77.286262,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-290136040",
+   "name": "Police Station Timarpur",
+   "lat": 28.7069717,
+   "lon": 77.2244338,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-293526551",
+   "name": "Police Station Paharganj",
+   "lat": 28.6454252,
+   "lon": 77.2090042,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-294235756",
+   "name": "Hazrat Nizamuddin Police Station",
+   "lat": 28.5922683,
+   "lon": 77.243758,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-348459728",
+   "name": "Police Station Chankyapuri",
+   "lat": 28.6028019,
+   "lon": 77.1960131,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-349993829",
+   "name": "Police Station South Rohini",
+   "lat": 28.7023381,
+   "lon": 77.1153645,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-350501897",
+   "name": "Police station sec 9A",
+   "lat": 28.4702303,
+   "lon": 76.9951919,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-351053579",
+   "name": "Keshav Puram Police Station",
+   "lat": 28.6838899,
+   "lon": 77.1595646,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-351080768",
+   "name": "Mukherjee Nagar Police Station (Guru Tegh Bahadur Nagar)",
+   "lat": 28.7002567,
+   "lon": 77.2092837,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-351374286",
+   "name": "Police Station Connaught Place",
+   "lat": 28.6298552,
+   "lon": 77.2141861,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": "+91 11 2374 7100",
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-351420294",
+   "name": "Welcome Police Station",
+   "lat": 28.6818244,
+   "lon": 77.2785179,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-351603877",
+   "name": "Police Station Tilak Marg",
+   "lat": 28.6178784,
+   "lon": 77.235502,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": "+91 11 2338 5571",
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-353149198",
+   "name": "Saket Police Station",
+   "lat": 28.5263479,
+   "lon": 77.2170694,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-354461865",
+   "name": "Deputy Commissioner of Police Station South West District",
+   "lat": 28.5580159,
+   "lon": 77.1689932,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-408878239",
+   "name": "Police Station Greater Kailash - 1",
+   "lat": 28.5543372,
+   "lon": 77.2322875,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-680043237",
+   "name": "Commissioner Of Police",
+   "nameHi": "पुलिस आयुक्त कार्यालय",
+   "lat": 28.4551679,
+   "lon": 77.0299492,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-692373019",
+   "name": "Jyoti Nagar Police Station",
+   "lat": 28.6963877,
+   "lon": 77.2911742,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1065558129",
+   "name": "Police Station New Ashok Nagar",
+   "lat": 28.6037632,
+   "lon": 77.323488,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1094967420",
+   "name": "Shakarpur Police Station",
+   "lat": 28.63741,
+   "lon": 77.270736,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1136674906",
+   "name": "Police Station Jahangirpuri",
+   "lat": 28.7337106,
+   "lon": 77.1752915,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": "+91 11 2763 1600",
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1172450749",
+   "name": "Aman Vihar Police Station",
+   "lat": 28.7178412,
+   "lon": 77.0649921,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1173263684",
+   "name": "Crime Branch",
+   "lat": 28.7408079,
+   "lon": 77.1324661,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1195536865",
+   "name": "Preet Vihar Police Station",
+   "lat": 28.6392583,
+   "lon": 77.2954152,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1256779404",
+   "name": "kalindi kunj pollice station",
+   "lat": 28.5306599,
+   "lon": 77.3188121,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1270331109",
+   "name": "Police Station Greater Kailash 1",
+   "lat": 28.546192,
+   "lon": 77.2431308,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1273260496",
+   "name": "Delhi Cantt Police Station",
+   "nameHi": "दिल्ली कैंट पुलिस स्टेशन",
+   "lat": 28.5989741,
+   "lon": 77.1240103,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm-way-1296770202",
+   "name": "Central Reserve Police Force Transit Camp",
+   "lat": 28.6409752,
+   "lon": 77.2244936,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1324325340",
+   "name": "Police Station Model Town",
+   "lat": 28.7021524,
+   "lon": 77.1936257,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1359931143",
+   "name": "Police Station Hauz Qazi",
+   "lat": 28.6498177,
+   "lon": 77.225785,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1362943960",
+   "name": "Police Station Rajiv Chowk Metro",
+   "lat": 28.6498297,
+   "lon": 77.2268232,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": "+91 11 2327 9036",
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1386958459",
+   "name": "Economic Offences Wing",
+   "lat": 28.6391352,
+   "lon": 77.2030923,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1387015781",
+   "name": "Mandir Marg Police Station",
+   "lat": 28.6383443,
+   "lon": 77.2025704,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm-way-1387015785",
+   "name": "Mandir Marg Police Station Complex",
+   "lat": 28.6387794,
+   "lon": 77.2026667,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": "24/7"
+  },
+  {
+   "id": "osm-way-1396535758",
+   "name": "Maurice Nagar Police Station",
+   "lat": 28.6926981,
+   "lon": 77.2066803,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1417035696",
+   "name": "Police Chowki, Sector 18",
+   "lat": 28.5710129,
+   "lon": 77.3238501,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1417036996",
+   "name": "Police Chowki, Sector 18",
+   "lat": 28.5710129,
+   "lon": 77.3238501,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1435150048",
+   "name": "Sector 53 Police Station",
+   "lat": 28.4463631,
+   "lon": 77.0980752,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1443260714",
+   "name": "Prashant Vihar Police Station",
+   "lat": 28.7178108,
+   "lon": 77.1272171,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1443588122",
+   "name": "Cyber Crime Police Station Gurugram",
+   "lat": 28.4513188,
+   "lon": 77.0954546,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1462322808",
+   "name": "New Ashoka Nagar Police Station Office",
+   "lat": 28.6028971,
+   "lon": 77.3128469,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1482217677",
+   "name": "Integrated Police Booth",
+   "lat": 28.6886321,
+   "lon": 77.2097179,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": "Mo-Fr 11:00-14:00,17:00-21:00"
+  },
+  {
+   "id": "osm-way-1487166545",
+   "name": "Pink Booth",
+   "lat": 28.6918014,
+   "lon": 77.2084096,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1497161284",
+   "name": "Police Post",
+   "nameHi": "पुलिस सहायता केंन्द्र",
+   "lat": 28.723857,
+   "lon": 77.1756171,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1530653132",
+   "name": "Mukherjee Nagar Police Station (Guru Tegh Bahadur Nagar)",
+   "lat": 28.7000917,
+   "lon": 77.2092654,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  },
+  {
+   "id": "osm-way-1582413870",
+   "name": "K.N. Katju Marg Police Station",
+   "lat": 28.7308726,
+   "lon": 77.1216096,
+   "kind": "police",
+   "source": "OpenStreetMap contributors (ODbL)",
+   "phone": null,
+   "openingHours": null
+  }
+ ]
+}

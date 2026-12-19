@@ -116,7 +116,17 @@ const ITEM_WORDS = set(`kambal kambalon kambl kmbal kmbl kammal kambals kamble b
   dari dariyan darri chatai chataai chataiyan mat mats tirpal tarpal tarpaulin tarpaulins tarp plastic sheet sheets groundsheet groundsheets ground
   jacket jackets jaket jakit jackt sweater sweaters swetar sweter sweatar sveter coat coats hoodie hoodies
   moze moje moza moja mojey mozey jurab jurabe jurabein socks sock topi topiyan topiya topiyaan cap caps beanie monkeycap
-  कंबल कम्बल कंबलों रजाई दरी दरियां चटाई चटाइयां तिरपाल प्लास्टिक शीट जैकेट जेकेट स्वेटर कोट मोज़े मोजे मोजा मोज़ा जुराब जुराबें टोपी टोपियां टोपियाँ`);
+  shawl shawls shaal shal shaul chadar chaddar chadder chadre chadaren chaadar chaadaren chadars
+  gloves glove dastane dastana dastaane dastaney dastaaney dasstane
+  sleeping sleepingbag sleepingbags
+  chai chaay chay tea chaiy
+  khana khaana khane bhojan meal meals food dinner lunch
+  biscuit biscuits biskut biskit biscut biscits parle
+  mask masks maask maaskh
+  sanitary sanitry pad pads napkin napkins sanitarypad sanitarypads
+  sabun saabun sabbun soap soaps
+  कंबल कम्बल कंबलों रजाई दरी दरियां चटाई चटाइयां तिरपाल प्लास्टिक शीट जैकेट जेकेट स्वेटर कोट मोज़े मोजे मोजा मोज़ा जुराब जुराबें टोपी टोपियां टोपियाँ
+  शॉल शाल शौल चादर चादरें चद्दर दस्ताने दस्ताना स्लीपिंग चाय खाना खाने भोजन बिस्कुट बिस्किट बिस्कुट्स मास्क सैनिटरी पैड पैड्स नैपकिन साबुन`);
 const PEOPLE_WORDS = set(`log logon logo aadmi admi aadmiyon mard purush aurat auratein auraten auraton aurton aurtein mahila mahilayen mahilayein mahilaon
   bachche bachcha bachchon bachhe bacche bache bacchon bachon bachchiyan ladkiyan ladke buzurg bujurg buzurgon bujurgon budhe boodhe
   people persons person men women children kids child elderly elders seniors families family parivar sadasya members inmates
@@ -125,7 +135,9 @@ const OTHER_WORDS = set(`baje bje baj degree degrees c celsius km rs rupaye rupe
   december dec january jan minute minat ghante ghanta hour hours bed beds bistar phone mobile pm am
   बजे डिग्री किमी रुपये रुपए साल वर्ष उम्र नंबर तारीख दिसंबर जनवरी मिनट घंटे बेड बिस्तर फोन`);
 const FILLERS = set(`aur more extra garam garm warm mote mota moti thick bade bada badi big large chhote chote chhota small naye naya new achhe ache good
-  jodi joda jode pair pairs piece pieces pcs pc nag adad x और गरम गर्म मोटे बड़े छोटे नए नये जोड़ी जोड़े पीस`);
+  jodi joda jode pair pairs piece pieces pcs pc nag adad x और गरम गर्म मोटे बड़े छोटे नए नये जोड़ी जोड़े पीस
+  hot packet packets pkt pack packs box dabba cup cups glass glasses gilas gillas plate plates thali thaali serving servings portion portions
+  कप गिलास पैकेट प्लेट थाली गरमागरम`);
 const BACK_FILLERS = set(`chahiye chaiye chahie chahiyen chaahiye chahia chaahie needed need required req hai hain he h ke ki ka liye lie for total kul
   चाहिए चाहिये है हैं के की का लिए लिये कुल`);
 
@@ -263,9 +275,19 @@ const ITEM_OF_WORD = new Map<string, ItemType>();
 for (const [item, list] of Object.entries({
   blanket: 'kambal kambalon kambl kmbal kmbl kammal kambals kamble blanket blankets blankt blankts blanktes rajai razai rajaai rajaiyan quilt quilts कंबल कम्बल कंबलों रजाई',
   ground_sheet: 'dari dariyan darri chatai chataai chataiyan mat mats tirpal tarpal tarpaulin tarpaulins tarp plastic sheet sheets groundsheet groundsheets ground दरी दरियां चटाई चटाइयां तिरपाल प्लास्टिक शीट',
-  jacket_adult: 'jacket jackets jaket jakit jackt sweater sweaters swetar sweter sweatar sveter coat coats hoodie hoodies जैकेट जेकेट स्वेटर कोट',
+  jacket_adult: 'jacket jackets jaket jakit jackt coat coats hoodie hoodies जैकेट जेकेट कोट',
   socks: 'moze moje moza moja mojey mozey jurab jurabe jurabein socks sock मोज़े मोजे मोजा मोज़ा जुराब जुराबें',
   cap: 'topi topiyan topiya topiyaan cap caps beanie monkeycap टोपी टोपियां टोपियाँ',
+  shawl: 'shawl shawls shaal shal shaul chadar chaddar chadder chadre chadaren chaadar chaadaren chadars शॉल शाल शौल चादर चादरें चद्दर',
+  gloves: 'gloves glove dastane dastana dastaane dastaney dastaaney dasstane दस्ताने दस्ताना',
+  sleeping_bag: 'sleeping sleepingbag sleepingbags स्लीपिंग',
+  sweater: 'sweater sweaters swetar sweter sweatar sveter स्वेटर',
+  hot_tea: 'chai chaay chay tea chaiy चाय',
+  hot_meal: 'khana khaana khane bhojan meal meals food dinner lunch खाना खाने भोजन',
+  biscuits: 'biscuit biscuits biskut biskit biscut biscits parle बिस्कुट बिस्किट बिस्कुट्स',
+  mask: 'mask masks maask maaskh मास्क',
+  sanitary_pads: 'sanitary sanitry pad pads napkin napkins sanitarypad sanitarypads सैनिटरी पैड पैड्स नैपकिन',
+  soap: 'sabun saabun sabbun soap soaps साबुन',
 }) as [ItemType, string][]) for (const w of words(list)) ITEM_OF_WORD.set(w, item);
 
 /**
@@ -293,4 +315,21 @@ export function itemMentions(text: string): { items: { item: ItemType; value: nu
     if (item) items.push({ item, value: m.value });
   }
   return { items, people };
+}
+
+/** Every item the text names, in any spelling (with or without a number). */
+export function itemsNamedIn(text: string): Set<ItemType> {
+  const out = new Set<ItemType>();
+  for (const k of tokenize(text ?? '')) {
+    if (k.t === 'word') { const item = ITEM_OF_WORD.get(k.w); if (item) out.add(item); }
+  }
+  return out;
+}
+
+/** The item named first in the text (any spelling), or null. Used to ask the right follow-up question. */
+export function firstItemIn(text: string): ItemType | null {
+  for (const k of tokenize(text ?? '')) {
+    if (k.t === 'word') { const item = ITEM_OF_WORD.get(k.w); if (item) return item; }
+  }
+  return null;
 }

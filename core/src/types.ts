@@ -1,5 +1,5 @@
-export type ItemType = 'blanket' | 'ground_sheet' | 'jacket_adult' | 'jacket_child' | 'socks' | 'cap';
-export const ITEM_TYPES: readonly ItemType[] = ['blanket', 'ground_sheet', 'jacket_adult', 'jacket_child', 'socks', 'cap'];
+import type { ItemType } from './items.js';
+export * from './items.js';
 export type Counts = Partial<Record<ItemType, number>>;
 
 export type ShelterPurpose = 'general' | 'women' | 'family' | 'children' | 'disabled' | 'deaddiction' | 'recovery' | 'other';
@@ -76,9 +76,4 @@ export interface ColdNight {
   level: 'normal' | 'cold' | 'cold_wave' | 'severe_cold_wave';
 }
 
-/** How long a claim holds stock. Env CLAIM_HOLD_MINUTES overrides it (server side; tests of expiry). */
-export const CLAIM_HOLD_MINUTES: number = (() => {
-  const raw = typeof process !== 'undefined' ? Number(process.env?.CLAIM_HOLD_MINUTES) : NaN;
-  return Number.isFinite(raw) && raw > 0 ? raw : 45;
-})();
 export const HELPLINES = { dusib: '14461', controlRoom: '011-23378789', emergency: '112' } as const;

@@ -1,11 +1,6 @@
 {
-  "item.blanket": "कंबल",
-  "item.ground_sheet": "दरी",
-  "item.ground_sheet.full": "नीचे बिछाने की दरी / तिरपाल",
-  "item.jacket_adult": "बड़ों की जैकेट",
-  "item.jacket_child": "बच्चों की जैकेट",
-  "item.socks": "मोज़े",
-  "item.cap": "टोपी",
+  "need.more_items": "और चीज़ें",
+  "need.fewer_items": "और चीज़ें छिपाएँ",
   "need.title": "आज रात क्या चाहिए?",
   "need.people_tonight": "आज रात कितने लोग हैं?",
   "need.women_children": "यहाँ औरतें और बच्चे हैं",

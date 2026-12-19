@@ -16,7 +16,7 @@ Built solo by TeamBreezy for AWS Winter Hacks (WeMakeDevs × AWS), 17–20 Dec 2
 
 **Who it is for.** Rukhsana, a coordinator at a small Delhi NGO (a composite; the night is real). It is 9 PM on a cold-wave night. She has **40 volunteers** in a WhatsApp group, about **300 blankets** in three places, and **12 shelters** calling. She is working out who is out *tonight* from phone calls and memory.
 
-**What it does.** Shelter needs are ranked by tonight's cold, by what is still missing, and by who is there (women, children, elderly). A volunteer claims a run, and the database makes sure two volunteers cannot take the same blanket. If a shelter's need is met while a volunteer is driving, the volunteer's phone sends them to the next-highest need. A shelter caretaker can also ask through a Telegram bot, in Hindi or Hinglish. Counts only: no names, faces or ID.
+**What it does.** Shelter needs are ranked by tonight's cold, by what is still missing, and by who is there (women, children, elderly). A volunteer claims a run, and the database makes sure two volunteers cannot take the same blanket. If a shelter's need is met while a volunteer is driving, the volunteer's phone sends them to the next-highest need. A shelter caretaker can also ask through a Telegram bot, in Hindi or Hinglish. Counts only: no names, faces or ID. Beyond blankets, a shelter can ask for 17 winter-survival items in four groups (warmth, food and drink, hygiene and health, children): see [`docs/ITEMS.md`](docs/ITEMS.md).
 
 **Proof that claims cannot overbook** (50 volunteers, 10 blankets, run against the deployed AWS database in Sydney, `scripts/race-aws.ts`):
 

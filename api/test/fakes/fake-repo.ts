@@ -2,7 +2,7 @@
 // for routing and authorisation tests; the real atomicity is tested in repo/race tests.
 import { randomUUID } from 'node:crypto';
 import type { Claim, Counts, ItemType, Stock } from '../../../core/src/types.js';
-import { CLAIM_HOLD_MINUTES } from '../../../core/src/types.js';
+import { holdMinutesFor } from '../../../core/src/types.js';
 import {
   Forbidden, NotFound, Conflict,
   type Repo, type NeedInput, type NeedRecord, type ClaimInput, type ClaimResult, type AuditEvent,
@@ -94,7 +94,7 @@ export function createFakeRepo(clock: () => Date = () => new Date()): FakeRepo {
       n.remaining[item] = (n.remaining[item] ?? 0) - qty; n.version++;
       const c: Claim = {
         id: claimId, volunteerId, pointId, needId, item, qty, status: 'held',
-        createdAt: now.toISOString(), expiresAt: new Date(now.getTime() + CLAIM_HOLD_MINUTES * 60_000).toISOString(),
+        createdAt: now.toISOString(), expiresAt: new Date(now.getTime() + holdMinutesFor(input.item) * 60_000).toISOString(),
       };
       claims.set(claimId, c);
       event(now, 'claimed', { claimId, pointId, needId, item, qty, ...(input.clientAt ? { clientAt: input.clientAt } : {}) });

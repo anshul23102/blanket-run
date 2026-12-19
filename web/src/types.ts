@@ -2,6 +2,7 @@ import type { Claim, ColdNight, Counts, ItemType, Need, Run as CoreRun, Stock } 
 
 export type { Claim, ColdNight, Counts, ItemType, Need, Stock, Shelter, CollectionPoint } from '@br/core';
 export { ITEM_TYPES, HELPLINES, CLAIM_HOLD_MINUTES } from '@br/core';
+import { ITEM_TYPES } from '@br/core';
 
 /**
  * A street cluster: a landmark plus an approximate head count, never individuals.
@@ -135,4 +136,5 @@ export type NeedInput = {
   source: Need['source'];
 };
 
-export const ITEM_ORDER: ItemType[] = ['blanket', 'ground_sheet', 'jacket_adult', 'jacket_child', 'socks', 'cap'];
+/** Every item, in catalogue order (the original six first). Read item metadata from ./items. */
+export const ITEM_ORDER: ItemType[] = [...ITEM_TYPES];

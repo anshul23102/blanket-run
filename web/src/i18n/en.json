@@ -1,11 +1,6 @@
 {
-  "item.blanket": "Blanket",
-  "item.ground_sheet": "Ground sheet",
-  "item.ground_sheet.full": "Ground sheet / mat",
-  "item.jacket_adult": "Adult jacket",
-  "item.jacket_child": "Child jacket",
-  "item.socks": "Socks",
-  "item.cap": "Woollen cap",
+  "need.more_items": "More items",
+  "need.fewer_items": "Hide more items",
   "need.title": "What do you need tonight?",
   "need.people_tonight": "How many people tonight?",
   "need.women_children": "Women and children are here",
