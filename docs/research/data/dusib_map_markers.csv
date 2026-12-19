@@ -1,0 +1,1234 @@
+ns_code,name,type,group,revenue_district,purpose,capacity,lat,lon,coord_ok
+001,Delhi Gate  GF -Handicapped   FF   SF -Children Drug Rehabilitation Centre,Rcc Building,Cluster-1,Central,Drug Addicts,150,28.642341758139,77.238889375174,yes
+002,Katra Maula Bux  Roshanara Road,Rcc Building,Cluster-4,Central,General,310,28.67036955,77.2009162,yes
+003,Kabool Nagar Shahdra,Rcc Building,Cluster-10,North East,General,60,28.6773037,77.2894055,yes
+004,Sarai Pipal Thala  1st Floor  Adarsh Nagar,Rcc Building,Cluster-16,North,General,200,28.71963,77.1672,yes
+005,Shahzada Bagh,Rcc Building,Cluster-4,Central,General,220,28.72668568,77.16776549,yes
+006,S P  Mukharjee Market,Rcc Building,Cluster-4,Central,General,70,28.65216355,77.20389757,yes
+007,Lahori Gate,Rcc Building,Cluster-10,Central,General,350,28.65771,77.2181,yes
+008,Raja Garden-08,Rcc Building,Cluster-7,West,General,130,28.6548,77.12438,yes
+009,R - Block Mangolpuri,Rcc Building,Cluster-16,North West,General,190,28.692429999999,77.085566666666,yes
+010,Nizamuddin Basti near Hazrat Nizamuddin Dargah  F F,Rcc Building,Cluster-13,South East,Women,300,28.591781666666,77.240886666666,yes
+011,Fatehpuri Old Delhi Railway Station,Rcc Building,Cluster-10,Central,General,450,28.66077,77.22433,yes
+013,Prop  NO  10615  Jhandewalan Road,Rcc Building,Cluster-3,Central,General,90,28.65129706,77.21088028,yes
+014,Property No  10788-89  Jhandewalan  Road,Rcc Building,Cluster-3,Central,General,70,28.65112,77.21199,yes
+015,Prop  No  6108  Gali Ravi Dass,Rcc Building,Cluster-3,Central,General,100,28.65181,77.21393,yes
+016,Gali Tel Mill  Nabi Karim,Rcc Building,Cluster-3,Central,General,80,28.6515143,77.21395121,yes
+018,Community Hall  Regharpura  Karol Bagh  Ladies Shelter,Rcc Building,Cluster-4,Central,Women,110,28.64868,77.18602,yes
+019,Nand Nagari,Porta Cabin,Cluster-10,Shahdara,General,120,28.69640205,77.31310376,yes
+020,Kabir Basti Malka Ganj,Rcc Building,Cluster-5,Central,General,110,28.67325762,77.20891628,yes
+021,Ist Floor community Hall Sarai Phoosh,Rcc Building,Cluster-5,Central,General,60,28.66589833,77.21140562,yes
+022,Phool Mandi Building  Mori Gate,Rcc Building,Cluster-5,Central,General,250,28.6616028,77.1390953,yes
+023,759 1 Chabi Ganj Community center,Rcc Building,Cluster-5,Central,General,280,28.66488381,77.22789303,yes
+024,Kotla Mubarakpur  Ground Floor  De-addiction  Men,Rcc Building,Cluster-13,South East,General,80,28.57484243,77.2237176,yes
+025,At Property No 1546-51 VIII   Gali Borian  Ajmere Gate,Rcc Building,Cluster-3,Central,General,120,28.64153,77.23611,yes
+026,Community Center Hanuman Mandir Yamuna Bazar  First Floor,Rcc Building,Cluster-9,Central,Women,210,28.66226931,77.237259,yes
+027,Ganda Nallah  1st Floor  MCD Community Center  Kashmire Gate,Rcc Building,Cluster-5,Central,General,100,28.66422039,77.2256287,yes
+028,Commercial Building  Motia Khan,Rcc Building,Cluster-3,Central,General,540,28.65183907,77.2080388,yes
+029,Chamelian Road  6562 XIV,Rcc Building,Cluster-3,Central,General,60,28.65693544,77.20488414,yes
+030,Property No  9090 XV  Gali No 2  Multani Dhanda  Pahar Ganj,Rcc Building,Cluster-3,Central,General,30,28.64631,77.210788333333,yes
+032,9386-87 XV  Pahar Ganj,Rcc Building,Cluster-3,Central,General,50,28.65095029,77.21223154,yes
+034,L-Block  Pratap Nagar  Near Shastri Nagar,Rcc Building,Cluster-4,Central,General,220,28.67060991,77.19537192,yes
+035,Kharian Mohalla  Roshanara Road,Rcc Building,Cluster-4,Central,Women,210,28.66850316,77.20292207,yes
+036,Kilokari Village near circle office  Ring Road,Rcc Building,Cluster-15,South East,Families,90,28.57724,77.26316,yes
+037,Tank Road  Bapa Nagar  Karol Bagh,Rcc Building,Cluster-4,Central,General,50,28.64993,77.1832,yes
+038,A-Block Motia Khan,Rcc Building,Cluster-4,Central,General,30,28.647553333333,77.210046666666,yes
+039,Padam Nagar,Rcc Building,Cluster-4,Central,General,20,28.66764059,77.19147715,yes
+041,Sector-3  PH-I  Dwarka,Rcc Building,Cluster-6,South West,General,70,28.60840432,77.05198156,yes
+042,Sector-3  PH-II  Dwarka,Rcc Building,Cluster-6,South West,Women,70,28.61203693,77.0435881,yes
+043,Sector-1  Dwarka,Rcc Building,Cluster-6,South West,General,70,28.59398,77.07211,yes
+045,Bawana Relocation Scheme Block E Bawana,Rcc Building,Cluster-16,North,General,70,28.80496,77.05312,yes
+046,Rohini Sector-26  Rohini,Rcc Building,Cluster-16,North West,General,70,28.73981,77.11242,yes
+048,Site   Services Plots at HMP Khayala,Rcc Building,Cluster-7,West,General,50,28.65947,77.10831,yes
+049,At open air theater Community Hall at 2541-51 VIII  Gali Lajpat  Shankar Gali,Rcc Building,Cluster-11,Central,General,130,28.64367,77.22837,yes
+050,Kasturba Nagar Shahdara Near Cremation Ground,Rcc Building,Cluster-10,Shahdara,General,110,28.6708578,77.300312,yes
+051,At property No 2819 VIII  Turkman Gate  Gali Shanker,Rcc Building,Cluster-9,Central,Women,20,28.64356,77.22852,yes
+053,At property No 797 VIII  Kundewalan,Rcc Building,Cluster-11,Central,General,40,28.64313,77.2241,yes
+054,3329-30 XI   Delhi Gate,Rcc Building,Cluster-11,Central,General,50,28.642296535211,77.239446362109,yes
+055,Block-III Dakshinpuri   F F   Near Thana Amedkar Road  Drug addicts,Rcc Building,Cluster-14,South,Drug Addicts,110,28.52305169,77.23950018,yes
+056,At Ist floor property no 1675 VIII  Himmat Garh,Rcc Building,Cluster-3,Central,General,20,28.64146,77.23606,yes
+058,811 1 Kashmere Gate,Rcc Building,Cluster-12,Central,Children,20,28.66345692,77.22846559,yes
+059,Aruna colony Majnu ka Tilla Community Hall,Rcc Building,Cluster-5,North,General,100,28.69895,77.22536,yes
+062,Sunlight Colony-I  Community Hall,Rcc Building,Cluster-15,South East,General,90,28.57974,77.26266,yes
+063,Community Hall Kalkaji,Rcc Building,Cluster-15,South East,General,80,28.53036967,77.25718014,yes
+064,F-Block  New Seemapuri,Rcc Building,Cluster-10,Shahdara,General,50,28.68694851,77.3280843,yes
+065,Kotla Mubrakpur  First Floor  Drug addicts,Rcc Building,Cluster-13,South East,Drug Addicts,80,28.57489,77.22376,yes
+066,Hall No  4  Fatehpuri,Rcc Building,Cluster-10,Central,General,150,28.66076,77.22473,yes
+067,Night Shelter Bldg  Extn at R Block Mangolpuri,Rcc Building,Cluster-16,North West,General,150,28.692429999999,77.085566666666,yes
+068,Azad Pur BVK,Rcc Building,Cluster-16,North,General,70,28.688844,77.1924608,yes
+069,Trilokpuri BVK Block 31 mear Gas Godwn,Rcc Building,Cluster-12,East,General,40,28.59845029,77.30541172,yes
+070,Seelampur BVK  Kabari Market,Rcc Building,Cluster-11,North East,General,80,28.67605792,77.26924079,yes
+071,Vishwas Nagar BVK Sanjay Amar Colony,Rcc Building,Cluster-10,Shahdara,General,40,28.66906478,77.30323371,yes
+072,BVK  D-4 Block Sultanpuri,Rcc Building,Cluster-16,North West,General,30,28.69885,77.07457,yes
+074,BVK Goyala Diary  Near Dwarka,Rcc Building,Cluster-6,South West,General,50,28.57911967,77.02272868,yes
+075,Khazan Basti Maya Puri,Rcc Building,Cluster-6,West,General,80,28.615390254105,77.115778135182,yes
+076,BVK  Ist Floor  Water Tank No 2 Udyog Nagar  Peeragarhi,Rcc Building,Cluster-12,West,Children,90,28.68158,77.08949,yes
+077,Gokalpuri,Rcc Building,Cluster-11,North East,General,50,28.7031211,77.28281732,yes
+078,Sarai Pipal Thala  2nd Floor  Shifted from Parcel House  Adarsh Nagar,Rcc Building,Cluster-12,North,Children,200,28.71433,77.16732,yes
+080,GTB chowk Near GTB Hospital,Porta Cabin,Cluster-10,Shahdara,General,50,28.70529069,77.26821298,yes
+081,Majnu ka Tilla,Porta Cabin,Cluster-5,North,General,50,28.69834739,77.22443184,yes
+083,At Himmat Garh  Ram Leela Ground,Porta Cabin,Cluster-3,Central,General,50,28.64304428034,77.227396174232,yes
+084,Bangla Sahib for Male,Porta Cabin,Cluster-13,New Delhi,General,50,28.62786,77.20935,yes
+085,Bangla Sahib-1,Porta Cabin,Cluster-13,New Delhi,Women,50,28.62769,77.20932,yes
+086,Lodhi Road near Indian Social Institute,Porta Cabin,Cluster-13,South East,Women,50,28.58955215,77.22779031,yes
+088,Nehru Place  Opposite MTNL exchange,Porta Cabin,Cluster-15,South,General,50,28.550444,77.2545642,yes
+089,Mori Gate- BVK,Rcc Building,Cluster-12,Central,Children,50,28.66374,77.2198,yes
+090,District Centre  Behind Hilton Hotel  Janak puri,Porta Cabin,Cluster-6,South West,General,50,28.62733,77.0797,yes
+091,Safdarjung Near Safdarjang Airport Flyover,Porta Cabin,Cluster-14,New Delhi,Families,50,28.58023,77.21135,yes
+092,Sabzi Mandi Tilak Nagar TNS 1,Porta Cabin,Cluster-7,West,General,50,28.63911,77.09774,yes
+093,Hari Nagar  Beri Wala Bagh,Porta Cabin,Cluster-6,West,General,50,28.632229368,77.110545700576,yes
+094,Munirka near Masjid Sec - 4  R  K  Puram  Ladies,Porta Cabin,Cluster-14,New Delhi,Women,50,28.55283206,77.18101067,yes
+095,Shakarpur  Laxmi Nagar  Near Railway flyover  Akshardham,Porta Cabin,Cluster-12,East,General,50,28.62318,77.27689,yes
+096,Mansarover Park-1  Lal Bagh,Porta Cabin,Cluster-10,North East,General,50,28.67486101,77.29811305,yes
+098,Yamuna Bazar Old Bridge,Porta Cabin,Cluster-9,Central,General,50,28.6614,77.24495,yes
+099,Jama Masjid-1,Porta Cabin,Cluster-9,Central,Women,50,28.650719133681,77.236082096273,yes
+101,Jama Masjid  ii  Male,Porta Cabin,Cluster-9,Central,General,50,28.651901146036,77.236041552277,yes
+104,Gurudwara Bangla Sahib,Porta Cabin,Cluster-13,New Delhi,General,50,28.62797,77.20929,yes
+106,Hayaat Hotel  R K  Puram opp  Fire Station,Porta Cabin,Cluster-14,New Delhi,General,50,28.56884,77.18324,yes
+107,Okhla Modi Mill  behind TATA Indicom,Porta Cabin,Cluster-14,South East,General,50,28.5568791,77.26835762,yes
+108,Kela Godown  Azadpur opp Fortis hospital Shalimar Bagh,Porta Cabin,Cluster-5,North West,General,50,28.71139,77.16805,yes
+110,Nilothi Extension near fish market  Near Dwarka,Porta Cabin,Cluster-6,West,General,50,28.638825416564,77.06107199192,yes
+111,Chilla Goan dist Centre  Hilton Hotel  Mayur Vihar,Porta Cabin,Cluster-12,East,General,50,28.590781,77.2983822,yes
+112,Nasirpur  Near Dwarka,Porta Cabin,Cluster-6,South West,General,50,28.6018824,77.0922608,yes
+113,Jama Masjid   iii   Family,Porta Cabin,Cluster-9,Central,Families,50,28.651836120132,77.236104607025,yes
+114,Jama Masjid-IV,Porta Cabin,Cluster-9,Central,Families,50,28.650581439602,77.236151917103,yes
+116,Hanuman Mandir Yamuna Bazar,Porta Cabin,Cluster-9,Central,General,50,28.66101821,77.23753759,yes
+117,Raza Bazar  Bangla Sahib,Porta Cabin,Cluster-13,New Delhi,Families,50,28.62783,77.20916,yes
+118,Nangli Khadar  Near Ramchirtr Manas temple Near Mayur vihar,Porta Cabin,Cluster-12,East,General,50,28.59768477,77.27929896,yes
+119,Raja Garden-119,Porta Cabin,Cluster-7,West,Women,50,28.65487,77.12451,yes
+122,Taimur Nagar  Okhla near Dhobi Ghat,Porta Cabin,Cluster-14,South East,General,50,28.56782,77.29163,yes
+124,Wajirpur Industrial Area,Porta Cabin,Cluster-16,North,General,50,28.70546736,77.17437009,yes
+125,Mansrover Park-2  Lal Bagh,Porta Cabin,Cluster-10,North East,Women,50,28.6748913,77.29815762,yes
+127,Kalkaji Mandir,Porta Cabin,Cluster-15,South East,Women,50,28.55088304,77.25852605,yes
+128,Nehru Place 1  Metro Station,Porta Cabin,Cluster-15,South,General,50,28.5524954,77.24766873,yes
+129,Nehru Place 2  Metro Station,Porta Cabin,Cluster-15,South,General,50,28.55248634,77.24768441,yes
+130,Geeta Colony  Shamsan Ghat,Porta Cabin,Cluster-12,East,General,50,28.65398,77.26386,yes
+131,Akshardham Temple near Metro Station,Porta Cabin,Cluster-12,East,Families,50,28.62051843,77.27818647,yes
+132,Shastri Park  Red Light,Porta Cabin,Cluster-11,North East,General,50,28.67173143,77.25605826,yes
+136,Mori Gate Gole Chakar,Porta Cabin,Cluster-5,Central,General,50,28.66538918,77.22210035,yes
+137,Raja Garden -II Near Raja Garden Chowk  Opposite City Square Mall,Porta Cabin,Cluster-7,West,Families,50,28.65062,77.12429,yes
+138,Kali Mandir  Sector - 3 Rohini  for Men,Porta Cabin,Cluster-16,North West,General,50,28.6982198,77.1157515,yes
+141,Ram Lila Ground Nand Nagri,Porta Cabin,Cluster-10,Shahdara,General,50,28.68952,77.3076,yes
+142,Opp  Mayur Vihar metro station yamuna khadar,Porta Cabin,Cluster-12,East,General,50,28.59052505,77.28617273,yes
+143,Sector-12  Dwarka,Porta Cabin,Cluster-6,South West,General,50,28.5927135,77.0400769,yes
+144,Madipur Sajjan Park,Porta Cabin,Cluster-7,West,General,50,28.66762,77.11952,yes
+145,Ganesh Nagar near Mother Dairy  Laxmi Nagar,Porta Cabin,Cluster-12,East,General,50,28.62217177,77.28538037,yes
+146,Panchsheel Garden Shahdra,Porta Cabin,Cluster-11,North East,General,50,28.67575683,77.27984914,yes
+150,Nangli Chilla Khadar Village  Near Mayur Vihar,Porta Cabin,Cluster-12,East,General,50,28.5905721,77.28571747,yes
+160,Jama Masjid,Porta Cabin,Cluster-9,Central,General,50,28.651889360757,77.235982294066,yes
+161,Mori Gate Terminal - 1,Porta Cabin,Cluster-5,Central,General,70,28.66666709,77.22490296,yes
+175,Sabzi Mandi Tilak Nagar TNS-2,Porta Cabin,Cluster-7,West,General,70,28.63902,77.09783,yes
+176,Plot No 1 and 2 Asaf Ali Road near Police Bhawan,Rcc Building,Cluster-3,Central,Disabled Person,290,28.643206263499,77.229871715339,yes
+177,Priyadarshnay Colony Yamuna Bazar,Rcc Building,Cluster-9,Central,General,60,28.66235025,77.23733766,yes
+178,Community center Parda Bagh  IInd Floor,Rcc Building,Cluster-14,Central,Drug Addicts,160,28.649756666666,77.239736666666,yes
+179,Rohini Avantika Sector 1 Ground Floor,Rcc Building,Cluster-16,North West,General,50,28.70344095,77.0995455,yes
+180,BVK Raghubir Nagar  F Block Ext  Khayala near G G S  Hospital,Rcc Building,Cluster-7,West,General,70,28.65398,77.10602,yes
+181,A- Block JJR Colony Sultanpuri,Rcc Building,Cluster-16,North West,Families,120,28.694443333333,77.073435,yes
+182,Community Hall at A  B   C Block Mangolpuri,Rcc Building,Cluster-16,North West,General,100,28.6936909,77.0918891,yes
+183,Community Hall at P-1 Block Sultanpuri,Rcc Building,Cluster-16,North West,General,25,28.70143423,77.0832661,yes
+191,Kabir Basti near Subzi Mandi Police Station  Women,Rcc Building,Others,North,Recovery Shelter,100,28.6731734,77.20893596,yes
+192,IFC  Pocket C  Ghazipur,Rcc Building,Cluster-12,East,General,160,28.61998,77.32933,yes
+193,Sector-22 Rohini Ground Floor,Rcc Building,Cluster-16,North West,General,50,28.71408811,77.06110236,yes
+198,Nizamuddin Basti near Hazrat Nizamuddin Dargah  G F,Rcc Building,Cluster-13,South East,Families,123,28.591781666666,77.240886666666,yes
+201,Shastri Park  Theka  Near Wine Soap,Porta Cabin,Cluster-11,North East,General,50,28.589385,77.0667742,yes
+202,Pushta Usmanpur Opp  Jag Pravesh Hospital  Women,Porta Cabin,Cluster-11,North East,Women,50,28.67727779,77.26219878,yes
+203,Pusta Usmanpur near DDA Park,Porta Cabin,Cluster-11,North East,General,50,28.67582727,77.25965166,yes
+204,Chand Cinema Kalyanvas,Porta Cabin,Cluster-12,East,General,50,28.61294961,77.31085653,yes
+205,Near DLF corner road no - 70 new seemapuri,Porta Cabin,Cluster-10,Shahdara,General,50,28.69322488,77.32750637,yes
+206,Kali Mandir  Sec-3  Rohini,Porta Cabin,Cluster-16,North West,Women,50,28.697405,77.114823333333,yes
+207,At New Delhi Railway Station near LNJP,Porta Cabin,Cluster-9,Central,General,50,28.640328996017,77.232998998524,yes
+209,Jama Masjid-5,Porta Cabin,Cluster-9,Central,Families,50,28.651836120132,77.236104607025,yes
+210,Mori Gate Terminal - 2,Porta Cabin,Cluster-5,Central,General,50,28.66666641,77.22484411,yes
+211,Porta Cabin Idgah Telephone Exchange,Porta Cabin,Cluster-3,Central,General,50,28.65442894,77.20353107,yes
+212,Near MAX Hospital Badli Mor,Porta Cabin,Cluster-16,North,General,50,28.727521742135,77.150450290616,yes
+213,Badarpur Border Near Toll Plaza,Porta Cabin,Cluster-14,South East,General,50,28.4902,77.3007,yes
+214,Anand Vihar -1  Male,Porta Cabin,Cluster-11,Shahdara,General,50,28.64335614,77.31618172,yes
+215,Yamuna Bajar Near Hanuman Mandir,Porta Cabin,Cluster-9,Central,General,50,28.6629468,77.23690164,yes
+218,Near Sai Baba Mandir Lodhi road,Porta Cabin,Cluster-13,South East,Families,50,28.58947236,77.22784109,yes
+220,Munirka near Masjid Sec - 4  R  K  Puram  Men,Porta Cabin,Cluster-14,New Delhi,General,50,28.55304461,77.1809127,yes
+221,At Ram Lila Ground   Himmat Garh,Porta Cabin,Cluster-3,Central,General,50,28.643333189656,77.227191808416,yes
+222,Sabzi Mandi Tilak Nagar TNS-3,Porta Cabin,Cluster-7,West,General,50,28.63913,77.09788,yes
+223,Near Britainia Chowk,Porta Cabin,Cluster-7,North West,General,50,28.68331863,77.14774571,yes
+224,Uttam Nagar East,Porta Cabin,Cluster-6,South West,General,50,28.62829682,77.07484394,yes
+225,Pusta Ushmanpur opp  Jag Pravesh Hospital,Porta Cabin,Cluster-11,North East,General,50,28.6772849,77.26207887,yes
+226,Near Britainia Chowk,Porta Cabin,Cluster-7,North West,Families,70,28.68317,77.147691666666,yes
+228,Behind Hanuman Mandir,Porta Cabin,Cluster-9,Central,General,50,28.66108996,77.23741687,yes
+229,Sector-10  Dwarka,Porta Cabin,Cluster-6,South West,General,50,28.60840827,77.05207919,yes
+230,Dhouli Piao  Vikaspuri,Porta Cabin,Cluster-6,South West,General,50,28.628337979316,77.074912190437,yes
+233,Bangla Sahib Gurudwara Site-5,Porta Cabin,Cluster-13,New Delhi,Families,50,28.62767,77.20966,yes
+234,Bangla Sahib Gurudwara Site-6,Porta Cabin,Cluster-13,New Delhi,Women,50,28.62741,77.20942,yes
+236,Sarai Kale Khan Near Bus Terminal Pota Cabin No  2  Parking Side,Porta Cabin,Cluster-15,South East,Families,180,28.588171666666,77.256288333333,yes
+237,Leprosy colony Siriniwaspuri  3 Nos Cabins,Porta Cabin,Cluster-15,South,General,50,28.56274,77.25122,yes
+238,Opp  Chattarpur Mandir  4 Nos Cabins,Porta Cabin,Cluster-15,South,General,50,28.508438333333,77.18536,yes
+242,Anand Vihar -2  Female,Porta Cabin,Cluster-11,Shahdara,Women,50,28.64336427,77.31619892,yes
+243,Geeta Ghat-1 Yamuna Bank Near Monestory Ring Road,Porta Cabin,Others,Central,Recovery Shelter,210,28.67598342,77.23149958,yes
+244,Geeta Ghat-2 Yamuna Bank Near Monestory Ring Road,Porta Cabin,Others,Central,General,210,28.67595492,77.23145479,yes
+245,Munirka  Family,Porta Cabin,Cluster-14,New Delhi,Families,50,28.55308305,77.18091156,yes
+246,Jasola Opposite Church,Porta Cabin,Cluster-14,South East,General,50,28.54783381,77.2884527,yes
+248,Sabzi Mandi Tilak Nagar TNS-4,Porta Cabin,Cluster-7,West,General,70,28.494523242115,77.164864093065,yes
+249,Sarai Kale Khan in Parking  Double Storey at Ground Floor  Recovery Shelter,Porta Cabin,Cluster-14,South East,Recovery Shelter,50,28.58813,77.2563,yes
+250,Sarai Kale Khan in Parking,Porta Cabin,Cluster-15,South East,Families,150,28.58813,77.2563,yes
+251,Sarai Kale Khan in Parking  Double Storey at 1st Floor,Porta Cabin,Cluster-15,South East,General,50,28.58813,77.2563,yes
+258,Sector 9  Dwarka,Porta Cabin,Cluster-6,South West,General,50,0.0,0.0,no
+509,Okhla Mandi-1 opposite Modi Flour Mill,Tent,Cluster-14,South East,General,20,0.0,0.0,no
+520,Deepali Chowk Rohini,Tent,Cluster-16,North West,General,20,28.704574,77.130588,yes
+536,AIIMS Behind Hanger,Tent,Cluster-14,New Delhi,General,20,28.5651,77.21348,yes
+540,Jama Masjid Meena Bazar 1,Tent,Cluster-2,Central,Families,20,28.652065,77.236023,yes
+574,AIIMS near Metro Station Gate No 2,Tent,Cluster-14,New Delhi,General,20,28.566572,77.207988,yes
+575,AIIMS Gate No 4 - 1,Tent,Cluster-14,New Delhi,General,20,28.563815,77.207749,yes
+579,AIIMS near Metro Station Gate No 4,Tent,Cluster-14,New Delhi,General,20,28.563832,77.207777,yes
+609,Asif Ali Road Plot No 1   2 Police Station,Tent,Cluster-1,Central,General,30,28.64549,77.22488,yes
+614,Sant Nagar near Red Light,Tent,Cluster-15,South East,General,20,28.55094,77.25849,yes
+629,Community Hall at 759 Ward-I  Chabi Ganj  1st   2nd Floor,Temporary Building,Cluster-5,Central,General,100,28.66488381,77.22789303,yes
+630,CFC at Phool Mandi  1st   2nd Floor,Temporary Building,Cluster-5,Central,General,100,28.6616028,77.1390953,yes
+722,Badarpur MCD Toll Plaza near NS 213,Tent,Cluster-14,South East,General,20,0.0,0.0,no
+756,Aruna colony Majnu ka Tilla First Floor,Temporary Building,Cluster-5,North,General,50,28.69895,77.22536,yes
+757,A-Block Motia Khan First Floor,Temporary Building,Cluster-4,Central,General,30,28.647553333333,77.210046666666,yes
+784,AIIMS Gate No 4 - 2,Tent,Cluster-14,New Delhi,General,20,28.563815,77.207749,yes
+788,GB Pant Hospital-1 near Gate No 9,Tent,Cluster-1,Central,General,20,0.0,0.0,no
+789,GB Pant Hospital-2 near Gate No 9,Tent,Cluster-1,Central,General,20,0.0,0.0,no
+790,GB Pant Hospital-3 near Gate No 9,Tent,Cluster-1,,General,20,0.0,0.0,no
+791,GB Pant Hospital-4 near Gate No 9,Tent,Cluster-1,Central,General,20,0.0,0.0,no
+792,AIIMS Gate No 9 Opposite Safdarjung Hospital sports injury centre-10,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+793,Safdarjung Hospital Opposite Gate No 9 sports injury centre-1,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+794,Safdarjung Hospital Opposite Gate No 9 sports injury centre-2,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+795,Safdarjung Hospital Opposite Gate No 9 sports injury centre-3,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+796,Safdarjung Hospital Opposite Gate No 9 sports injury centre-4,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+797,Safdarjung Hospital Opposite Gate No 9 sports injury centre-5,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+798,Safdarjung Hospital Opposite Gate No 9 sports injury centre-6,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+799,Safdarjung Hospital Opposite Gate No 9 sports injury centre-7,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+800,Safdarjung Hospital Opposite Gate No 9 sports injury centre-8,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+812,Safdarjung Hospital Opposite Gate No 9 sports injury centre-9,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+813,RML Hospital near Gate No 6  Tent-1,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+814,RML Hospital near Gate No 6  Tent-2,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+815,RML Hospital near Gate No 6  Tent-3,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+816,RML Hospital near Gate No 6  Tent-4,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+817,RML Hospital near Gate No 6  Tent-5,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+818,RML Hospital near Gate No 6  Tent-6,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+819,Lady Hardinge Hospital near Gate No 1  Tent-1,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+820,Lady Hardinge Hospital near Gate No 1  Tent-2,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+821,Lady Hardinge Hospital near Gate No 1  Tent-3,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+822,Lady Hardinge Hospital near Gate No 1  Tent-4,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+823,Lady Hardinge Hospital near Gate No 1  Tent-5,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+824,Lady Hardinge Hospital near Gate No 1  Tent-6,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+825,Lady Hardinge Hospital near Gate No 1  Tent-7,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+826,Lady Hardinge Hospital near Gate No 1  Tent-8,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+828,Nehru Place near Bus Stand-1,Tent,Cluster-15,South,General,20,0.0,0.0,no
+829,Nehru Place near Bus Stand-2,Tent,Cluster-15,South,General,20,0.0,0.0,no
+830,Nehru Place near Bus Stand-3,Tent,Cluster-15,South,General,10,0.0,0.0,no
+831,Subway at AIIMS Safdarjung,Tent,Cluster-14,New Delhi,General,0,0.0,0.0,no
+832,Kidwai Nagar Community Hall NDMC,Summer Shelters,Cluster-14,New Delhi,General,30,0.0,0.0,no
+845,Safdarjung Sports Injury Centre-11,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+846,Safdarjung Sports Injury Centre-12,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+847,Safdarjung Sports Injury Centre-13,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+848,Safdarjung Sports Injury Centre-14,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+849,Safdarjung Sports Injury Centre-15,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+850,Safdarjung Sports Injury Centre-16,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+851,AIIMS Gate No  4 - 5,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+852,AIIMS Gate No  4 - 6,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+853,AIIMS Gate No  4 - 7,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+854,AIIMS Gate No  4 - 8,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+855,AIIMS Gate No  4 - 9,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+856,AIIMS Gate No  4 - 10,Tent,Cluster-14,New Delhi,General,20,0.0,0.0,no
+857,Welcome - 6,Tent,Cluster-10,New Delhi,General,20,0.0,0.0,no
+858,RML Hospital - 7,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+859,RML Hospital - 8,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+860,RML Hospital - 9,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+861,Lady Hardinge - 9,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+862,Lady Hardinge - 10,Tent,Cluster-13,New Delhi,General,20,0.0,0.0,no
+1001,RPVV CIVIL LINES DELHI-54,Gnctd Food Center,,Central,,0,28.681766708664,77.222136658476,yes
+1002,SKV MAGAZINE ROAD DELHI-54,Gnctd Food Center,,Central,,0,28.6953793,77.22722182,yes
+1003,SKV BURARI DELHI-84,Gnctd Food Center,,Central,,0,28.749672375951,77.196558746714,yes
+1004,GGSS BURARI DELHI-84,Gnctd Food Center,,Central,,0,28.7141242,77.1276965,yes
+1005,BARAT GHAR ADJACENT TO SDM OFFICE BURARI OPP  SHALIMAR PALACE BANQUET HALL,Gnctd Food Center,,Central,,0,28.759156,77.195625,yes
+1006,GBSSS NATHU PURA,Gnctd Food Center,,Central,,0,28.766222280057,77.177928579137,yes
+1007,MC PRIMARY SCHOOL IBRAHIM PUR,Gnctd Food Center,,Central,,0,28.7755968,77.1771259,yes
+1008,GGSS MUKUNDPUR DELHI,Gnctd Food Center,,Central,,0,28.749131503122,77.181780619286,yes
+1010,MC PRIMARY SCHOOL MUKUNDPUR,Gnctd Food Center,,Central,,0,28.7378194,77.1882289,yes
+1011,RADHA KRISHAN VATIKA JHARODA MAJRA NEW PHAT PHAT SEWA CENTRE,Gnctd Food Center,,Central,,0,28.7311447,77.2036813,yes
+1012,MC PRIMARY SCHOOL WAZIRABAD VILLAGE,Gnctd Food Center,,Central,,0,28.7246836,77.2213179,yes
+1013,SKV TIMARPUR DELHI,Gnctd Food Center,,Central,,0,28.705455136766,77.221935498285,yes
+1014,SKV NEHRU VIHAR DELHI,Gnctd Food Center,,Central,,0,28.709565666209,77.220494273362,yes
+1015,SKV NO  1 SHAKTI NAGAR,Gnctd Food Center,,Central,,0,28.681085345093,77.195913342441,yes
+1016,SKV MALKA GANJ DELHI,Gnctd Food Center,,Central,,0,28.677339727532,77.207250019527,yes
+1017,MC PRIMARY SCHOOL DOUBLE STOREY KAMLA NAGAR,Gnctd Food Center,,Central,,0,28.6820889,77.2020717,yes
+1018,GGSSS NO 1 ROOP NAGAR,Gnctd Food Center,,Central,,0,28.684309864364,77.201364103559,yes
+1019,GBSSS SARAI ROHILLA,Gnctd Food Center,,Central,,0,28.669191147315,77.182549278942,yes
+1020,SKV INDERLOK DELHI,Gnctd Food Center,,Central,,0,28.673188600687,77.16894164298,yes
+1021,SKV LALITA BLOCK SHASTRI NAGAR DELHI,Gnctd Food Center,,Central,,0,28.6534369,77.1870519,yes
+1022,SBV LALITA BLOCK SHASTRI NAGAR DELHI,Gnctd Food Center,,Central,,0,28.677030735732,77.178125250092,yes
+1023,GGSS DEPUTY GANJ DELHI,Gnctd Food Center,,Central,,0,28.659677957912,77.211840650384,yes
+1024,SKV PADAM NAGAR DELHI,Gnctd Food Center,,Central,,0,28.6668718,77.1862179,yes
+1025,GBSSS PRATAP NAGAR DELHI,Gnctd Food Center,,Central,,0,28.668941,77.193574999999,yes
+1026,SKV DIWAN HALL,Gnctd Food Center,,Central,,0,28.657571774815,77.235044493348,yes
+1027,GGSSS GALI BARFWALI KINARI BAZAR DELHI,Gnctd Food Center,,Central,,0,28.655149824586,77.230174271267,yes
+1028,GBSS NO 2  HM  JAMA MASJID,Gnctd Food Center,,Central,,0,28.652624035289,77.23409036127,yes
+1029,GBSSS BELA ROAD,Gnctd Food Center,,Central,,0,28.648149108464,77.238428228004,yes
+1030,SV MIDDLE URDU MEDIUM BULBULI KHANA,Gnctd Food Center,,Central,,0,28.640644835607,77.233144137187,yes
+1031,SKV BULBULI KHANA,Gnctd Food Center,,Central,,0,28.640627950787,77.233250927123,yes
+1032,GBSSS MATA SUNDRI DDU MARG NEAR BJP HQ,Gnctd Food Center,,Central,,0,28.636140273699,77.224826512717,yes
+1033,GGSSS QURAISH NAGAR,Gnctd Food Center,,Central,,0,28.653852499212,77.209268007472,yes
+1034,GGSSS IDGAH ROAD DELHI,Gnctd Food Center,,Central,,0,28.6421551,77.1817268,yes
+1035,SKV BABA RAM DEV PRASAD NAGAR,Gnctd Food Center,,Central,,0,28.647918998565,77.181518567874,yes
+1036,GBSSS DEV NAGAR,Gnctd Food Center,,Central,,0,28.650993218637,77.182283549248,yes
+1037,GBSSS RAMJAS LANE SCHOOL  RAMHJAS ROAD,Gnctd Food Center,,Central,,0,28.656694481721,77.191564977678,yes
+1038,GSS NEAR LIBERTY CINEMA,Gnctd Food Center,,Central,,0,28.642637849729,77.122993009838,yes
+1039,SWAMI DAYANAND SKV OLD RAJINDER NAGAR,Gnctd Food Center,,Central,,0,28.639414053709,77.185649632556,yes
+1040,RP SINDHI SV NEW RAJINDER NAGAR,Gnctd Food Center,,Central,,0,28.63586181222,77.177947866148,yes
+1042,SBV  PAHARGANJ,Gnctd Food Center,,Central,,0,28.6950538,77.3316815,yes
+1043,SBV RANI JHANSI ROAD,Gnctd Food Center,,Central,,0,28.645918203081,77.206863559308,yes
+1044,GGSS SCHOOL CHASHMA BUILDING BALLMARAN,Gnctd Food Center,,Central,,0,28.652731418605,77.226874244304,yes
+1045,GOVT SARVODAYA KANYA VIDYALAYA ZEENAT MEHEL SCHOOL LAL KUAN,Gnctd Food Center,,Central,,0,28.650524456284,77.224922969075,yes
+1046,GGSSS NO 1 RAM NAGAR,Gnctd Food Center,,Central,,0,28.647136607669,77.217350832215,yes
+1047,ANGLO ARABIC SCHOOL,Gnctd Food Center,,Central,,0,28.646419,77.221324,yes
+1049,RAMJAS DAY BOARDING SCHOOL,Gnctd Food Center,,Central,,0,28.659137,77.17311,yes
+1050,NDMC SCHOOL 13A BLOCK WEA CHENNA MARKET KAROL BAGH,Gnctd Food Center,,Central,,0,28.645805,77.1931075,yes
+1051,Paradise Public School  IP Colony  Burari  Delhi,Gnctd Food Center,,Central,,0,28.7523956,77.1737181,yes
+1052,Ideal Public School  Swaroop Vihar  Burari  Delhi,Gnctd Food Center,,Central,,0,28.7658599,77.1708494,yes
+1053,Upadhyay Public School  Kadi Vihar  Burari  Delhi,Gnctd Food Center,,Central,,0,28.7658693,77.1708494,yes
+1054,DVS Public School  Uttarakhand  Burari  Delhi,Gnctd Food Center,,Central,,0,28.7659295,77.1642833,yes
+1055,Oscar Public School  Burari  Delhi,Gnctd Food Center,,Central,,0,28.756327,77.1829089,yes
+1056,Devine Mother Public School  Bangali Colony  Burari  Delhi,Gnctd Food Center,,Central,,0,28.737892,77.2012694,yes
+1057,Bud s Paradise Public School  Sant Nagar  Burari  Delhi,Gnctd Food Center,,Central,,0,28.7409645,77.2024947,yes
+1058,Apex Public School  Sant Nagar  A Block  Burari,Gnctd Food Center,,Central,,0,28.7429243,77.2028063,yes
+1059,Jesus Grace Public School  Baba Colony  Burari  Delhi,Gnctd Food Center,,Central,,0,28.7516599,77.198449,yes
+1060,Redwood Public School  Labour Chowk  Sant Nagar  Burari,Gnctd Food Center,,Central,,0,28.7441486,77.1950313,yes
+1061,Sarvodaya Bal Bharti Public School  A-2  Block  West Sant Nagar,Gnctd Food Center,,Central,,0,28.738889,77.196944,yes
+1062,Dayawati Public School  D Block Mukandpur  Delhi,Gnctd Food Center,,Central,,0,28.7400469,77.1778466,yes
+1063,New Era Public School  West Kamal Vihar  Burari  Delhi,Gnctd Food Center,,Central,,0,28.7477613,77.186647,yes
+1067,MCD Primary School  co-ed -Hemilton Road  Delhi,Gnctd Food Center,,Central,,0,28.6564592,77.2131362,yes
+1068,Nigam Pratibha Vidyalaya  Co-ed - Ludlow Castle  Delhi,Gnctd Food Center,,Central,,0,28.6852501,77.1482994,yes
+1069,Nigam Pratibha Vidyalaya  Co-ed -Khyber Pass  Delhi,Gnctd Food Center,,Central,,0,28.6904301,77.2179799,yes
+1070,Nigam Pratibha Vidyalaya  Co-ed -Lal Quila  Anguri Basti  Delhi,Gnctd Food Center,,Central,,0,28.657778,77.233333,yes
+1071,MCD Primary School co-ed -Kucha Mohtar Khan  Mori Gate  Delhi,Gnctd Food Center,,Central,,0,28.663889,77.215278,yes
+1072,Nigam Pratibha Vidyalaya  Co-ed -Phool Mandi  Berham Khan Marg  Dary,Gnctd Food Center,,Central,,0,28.644444,77.238056,yes
+1073,Nigam Pratibha Vidyalaya-New Girls -Kuncha Chelan  Darya Ganj  New D,Gnctd Food Center,,Central,,0,28.643056,77.239167,yes
+1074,MCD Primary School-New  Co-ed  - Idgah Road  New Delhi,Gnctd Food Center,,Central,,0,28.656832831135,77.206102218581,yes
+1075,Nigam Pratibha Vidyalaya  Boys  - Model Basti  Rani Jhansi Road  New,Gnctd Food Center,,Central,,0,28.657918173399,77.203628719596,yes
+1076,MCD Primary School  Girls  - Basti Harphool Singh  Sadar Thana Road,Gnctd Food Center,,Central,,0,28.653333,77.211944,yes
+1077,MCD Primary School  Co-ed  - Lahori Gate  Delhi,Gnctd Food Center,,Central,,0,28.65604251,77.21877318,yes
+1078,Nigam Pratibha Vidyalaya  Boys  - Basti Harphool Singh  Sadar Bazar,Gnctd Food Center,,Central,,0,28.592857058831,77.125464900135,yes
+1079,MCD Primary School  Co-ed  - Pahari Dhiraj   Near Idgah Tel  Exchang,Gnctd Food Center,,Central,,0,28.658333,77.208333,yes
+1080,Nigam Pratibha Vidyalaya  Co-ed  - Charkhe Walan  Gali Chameli Devi,Gnctd Food Center,,Central,,0,28.647108,77.226045,yes
+1081,MCD Nursery School - Jai Rani Bagh  Kishanganj  Delhi,Gnctd Food Center,,Central,,0,28.6670931,77.1857213,yes
+1082,MCD Primary School  Girls  - Tulsi Nagar  Delhi,Gnctd Food Center,,Central,,0,28.672689612563,77.164166566179,yes
+1083,MCD Primary School  Girls  - Inder Lok  Delhi,Gnctd Food Center,,Central,,0,28.673188600687,77.16894164298,yes
+1084,Nigam Pratibha Vidyalaya  Girls  - Subhdara Colony  Delhi,Gnctd Food Center,,Central,,0,28.668889,77.181944,yes
+1085,MCD Primary School  Co-ed  - Gulabi Bagh  Delhi,Gnctd Food Center,,Central,,0,28.671209095458,77.18815014188,yes
+1086,MCD Primary School  Co-ed  - Partap Nagar  Delhi,Gnctd Food Center,,Central,,0,28.669932107675,77.194455751498,yes
+1087,MCD Primary School  Co-ed  - L- Block Shastri Nagar  Delhi,Gnctd Food Center,,Central,,0,28.677030735732,77.178125250092,yes
+1088,MCD Primary School  Co-ed  - Chander Shakher Azad Colony  Bagh Kare,Gnctd Food Center,,Central,,0,28.562937365017,77.272968452401,yes
+1089,MCD Primary School  Co-ed  - East Moti Bagh  Sarai Rohilla  Delhi,Gnctd Food Center,,Central,,0,28.669237028796,77.182374456811,yes
+1090,MCD Primary School  Co-ed  - Bagh Kare Khan  Kishan Ganj  Delhi,Gnctd Food Center,,Central,,0,28.665278,77.194167,yes
+1091,MCD Primary School  Girls  - Nai Basti  Kishan Ganj  Delhi,Gnctd Food Center,,Central,,0,28.666162251535,77.198378577886,yes
+1092,SBV  PLOT NO  6  JHANDEWALAN,Gnctd Food Center,,Central,,0,28.645842075347,77.199640274047,yes
+1093,NIGAM PRATIBHA VIDYALAYA  GIRLS  - RAM NAGAR BHAWAN  PAHARGANJ  NEW,Gnctd Food Center,,Central,,0,28.645833,77.216389,yes
+1094,MCD PRIMARY SCHOOL - OLD  GIRLS  - 7761 69  RAM NAGAR  GALI NO 2  PA,Gnctd Food Center,,Central,,0,28.6463005,77.214566,yes
+1095,MCD PRIMARY SCHOOL  CO-ED  - AMAR PURI  TEL MILL GALI RAM NAGAR PAHA,Gnctd Food Center,,Central,,0,28.6478732,77.2130856,yes
+1097,MCD PRIMARY SCHOOL  CO-ED  - GAUSHALA ROAD  DCM  KISHAN GANJ  NEW DE,Gnctd Food Center,,Central,,0,28.6638113,77.1959864,yes
+1098,MCD PRIMARY SCHOOL  CO-ED  - AHATA THAKURDAS  NEW ROHTAK ROAD  NEW D,Gnctd Food Center,,Central,,0,28.661944,77.197778,yes
+1099,MCD PRIMARY SCHOOL  CO-ED  - BASTI REIGAR  ARYA SAMAJ ROAD  KAROL BA,Gnctd Food Center,,Central,,0,28.6363917,77.1377084,yes
+1100,MC PRIMARY SCHOOL  PYARE LAL ROAD  DEV NAGAR  KAROL BAGH,Gnctd Food Center,,Central,,0,28.6566477,77.1814656,yes
+1101,Govt Sem Sec School Kichhner Road Malcha Marg Chanakya Puri- 2026002,Gnctd Food Center,,New Delhi,,0,28.6022643,77.1875214,yes
+1102,N P  BENGALI GIRLS SR  SEC  SCH  GOLE MARKET  NEW DELHI,Gnctd Food Center,,New Delhi,,0,28.631088,77.2020944,yes
+1103,NAVYUG SR  SEC  SCHOOL  PESHWA ROAD,Gnctd Food Center,,New Delhi,,0,28.6364127,77.2014983,yes
+1104,N P  CO-ED  SEC  SCH   KIDWAI NAGAR  NEW DELHI,Gnctd Food Center,,New Delhi,,0,28.5736714,77.2160792,yes
+1105,N P PRY  SCHOOL  KAKA NAGAR  N D  WITH NRY    URDU WING ATTACHED,Gnctd Food Center,,New Delhi,,0,28.6047709,77.2370108,yes
+1106,N P CO-ED SR  SEC  SCHOOL  TILAK MARG  NEW DELHI,Gnctd Food Center,,New Delhi,,0,28.6179567,77.236522,yes
+1107,NDMC PRIMARY SCHOOL  NEAR ASHOKA HOTEL,Gnctd Food Center,,New Delhi,,0,28.5973503,77.197549,yes
+1108,GBSSS PANDARA ROAD  ID-2026003,Gnctd Food Center,,New Delhi,,0,28.6053,77.233343333333,yes
+1109,N P Co-Ed Secondary School Aliganj New Delhi,Gnctd Food Center,,New Delhi,,0,28.5805748,77.2187427,yes
+1110,Laxmi Bai Nagar  Co Ed  SSS 1719101,Gnctd Food Center,,New Delhi,,0,28.5768956,77.2071786,yes
+1111,Union Academy School Raja Bazar,Gnctd Food Center,,New Delhi,,0,28.6311825,77.2084094,yes
+1112,Atal Adarsh Vidyalaya Aurangzeb Lane,Gnctd Food Center,,New Delhi,,0,28.5915339,77.209469,yes
+1113,N P CO-ED SR  SEC  SCHOOL  Havlock Square Gole Market  NEW DELHI,Gnctd Food Center,,New Delhi,,0,28.627259,77.2014632,yes
+1114,Navyug SR  SEC  SCHOOL  Laxmi Bai Nagar New Delhi,Gnctd Food Center,,New Delhi,,0,28.5746378,77.2022183,yes
+1115,Nirmal Primary School Shahjahan Road New Delhi,Gnctd Food Center,,New Delhi,,0,28.6075775,77.2265778,yes
+1116,Navyug Primary School Pataudi House,Gnctd Food Center,,New Delhi,,0,28.6182168,77.2217583,yes
+1117,Lions Vidya Mandir Secondary School New Delhi,Gnctd Food Center,,New Delhi,,0,28.60428761,77.20187023,yes
+1118,SDMC Primary School Khajan Bast Mayapuri,Gnctd Food Center,,New Delhi,,0,28.6496793,77.2117848,yes
+1119,Nigam Prathmik Nursary Vidhyalaya Nangal Raya,Gnctd Food Center,,New Delhi,,0,28.6250951,77.0861133,yes
+1120,SKV D Block Janakpuri,Gnctd Food Center,,New Delhi,,0,28.6264747,77.0727403,yes
+1121,MC Primary School Padam Basti Nangal Raya,Gnctd Food Center,,New Delhi,,0,28.583641,77.087257,yes
+1122,Govt Boys Sen  Sec  School  Moti Bagh-i- 1719010,Gnctd Food Center,,New Delhi,,0,28.5833178,77.1773679,yes
+1123,Army Public School Kirby Place Jhuggi Delhi Cantt,Gnctd Food Center,,New Delhi,,0,28.5861671,77.1121032,yes
+1124,Kendriya Vidyalaya No 3  Brar Square Jhuggi Delhi Cantonment Board New Delhi-,Gnctd Food Center,,New Delhi,,0,28.5975514,77.0880348,yes
+1125,SDMC Primary School Boys Shahbad Mohammadpur,Gnctd Food Center,,New Delhi,,0,28.557447,77.0621781,yes
+1126,SKV  C block  Naraina vihar  New Delhi 28  1720022,Gnctd Food Center,,New Delhi,,0,28.6215196,77.1405723,yes
+1127,SKV F budh Nagar  Inderpuri  1720015,Gnctd Food Center,,New Delhi,,0,28.629422601595,77.144304366862,yes
+1128,Naraina Ist Shift SBV,Gnctd Food Center,,New Delhi,,0,28.62532152,77.13974074,yes
+1129,MC Primary School Todapur New Delhi,Gnctd Food Center,,New Delhi,,0,28.6217613,77.1586395,yes
+1130,MC Primary School J J Colony Inderpuri,Gnctd Food Center,,New Delhi,,0,28.6270866,77.1450791,yes
+1131,Nanakpura B Block Sarvodaya Vidyalaya  1719105,Gnctd Food Center,,New Delhi,,0,28.5792157,77.1718082,yes
+1132,Govt Co-Ed Sarvodaya Vidyalaya School RK Puram Sec-13  1719130,Gnctd Food Center,,New Delhi,,0,28.5723009,77.1837404,yes
+1133,Mahipalpur Girls School  1720032,Gnctd Food Center,,New Delhi,,0,28.544667,77.1096565,yes
+1134,Mahipalpur Boys School- 1720029,Gnctd Food Center,,New Delhi,,0,28.5450486,77.122402,yes
+1135,SDMC primary School Rangpuri pahari,Gnctd Food Center,,New Delhi,,0,28.5348839,77.1297007,yes
+1136,SDMC Primary School Main Road Masoodpur,Gnctd Food Center,,New Delhi,,0,28.526877,77.151828,yes
+1137,Rajokari-GBSSS  1720028,Gnctd Food Center,,New Delhi,,0,28.517804145812,77.10964679718,yes
+1138,Sarvodaya Vidhyalaya Vasant Vihar  Kusumpur Pahari  1720024,Gnctd Food Center,,New Delhi,,0,28.55676323,77.15906879,yes
+1139,GBSSS B 1 J J Bandhu Camp Vasant Kunj  1720173,Gnctd Food Center,,New Delhi,,0,28.5216355,77.1598176,yes
+1140,MCD Primary Girls School Harijan Basti Rajokari,Gnctd Food Center,,New Delhi,,0,28.518129,77.1090854,yes
+1141,SDMC Primary School Boys Ghitorni,Gnctd Food Center,,New Delhi,,0,28.4901773,77.137643,yes
+1142,GBSSS NO-4 SAROJINI NAGAR  ID-1719006,Gnctd Food Center,,New Delhi,,0,28.5749558,77.1958361,yes
+1143,Sector 7 Sarvodaya Vidyalaya RK Puram Near Malai Temple  1719006,Gnctd Food Center,,New Delhi,,0,28.5652359,77.1670605,yes
+1144,RK Puram Sector 6 Sarvodaya Vidyalaya  1719070,Gnctd Food Center,,New Delhi,,0,28.565956666666,77.173493333333,yes
+1145,RK Puram Sector 5 Sarvodaya Vidyalaya Near Main Market  1719104,Gnctd Food Center,,New Delhi,,0,28.561009168624,77.173005938529,yes
+1146,RK Puram Sector 3 Sarvodaya Vidyalaya Near Main Market  1719103,Gnctd Food Center,,New Delhi,,0,28.583317798333,77.177367870105,yes
+1147,Munirka Village Sarvodaya Vidyalaya Near JNU  1719125,Gnctd Food Center,,New Delhi,,0,28.5523731,77.1683312,yes
+1148,C 4 Govt Co-ed Middle School Vasant Vihar -1720174,Gnctd Food Center,,New Delhi,,0,28.5697361,77.1583307,yes
+1149,RK Puram Sector 2 Sarvodaya Vidyalaya  1719103,Gnctd Food Center,,New Delhi,,0,28.5603598,77.1831421,yes
+1150,RK Puram Sector-6  School ID-1959039,Gnctd Food Center,,New Delhi,,0,28.566024703868,77.173489183131,yes
+1151,Munirka School ID-1959050,Gnctd Food Center,,New Delhi,,0,28.5522858,77.1210795,yes
+1152,Khalsa Middle School Sarojini Nagar-1719076,Gnctd Food Center,,New Delhi,,0,28.5750347,77.1986822,yes
+1153,NDMC Service Centre Building Bapu Dham Delhi-21,Gnctd Food Center,,New Delhi,,0,28.5972507,77.1605213,yes
+1154,NDMC 33 KV Electric Sub Station Sanjay Camp Chanakya Puri,Gnctd Food Center,,New Delhi,,0,28.704704158008,77.159290462732,yes
+1155,SV Co-ed East Mehram Nagar-1720003,Gnctd Food Center,,New Delhi,,0,28.5632476,77.1263496,yes
+1156,MCD Primary School  Co-ed  - Bagdola  New Delhi-1757246,Gnctd Food Center,,New Delhi,,0,28.5654476,77.2273471,yes
+1157,Nigam Pratibha Vidyalaya  Girls  - Naraina Village  New Delhi-2160031,Gnctd Food Center,,New Delhi,,0,28.6253038,77.1359484,yes
+1158,MCD Primary School  Co-ed  - E-Block Naraina  New Delhi-2160033,Gnctd Food Center,,New Delhi,,0,28.626501,77.1369486,yes
+1159,MCD Primary School  Co-ed  - H-Block Naraina  New Delhi-2160034,Gnctd Food Center,,New Delhi,,0,28.6292696,77.1422821,yes
+1160,MCD Primary School  Girls  - Inderpuri  New Delhi-2160027,Gnctd Food Center,,New Delhi,,0,28.6269068,77.145285,yes
+1161,MCD School  CPWD Vasant Vihar-1959054,Gnctd Food Center,,New Delhi,,0,28.5564282,77.1611422,yes
+1162,Nala Camp Rangpuri Pahari New Delhi,Gnctd Food Center,,New Delhi,,0,28.5357802,77.1299805,yes
+1163,Nigam Pratibha Vidyalaya  Girls  Rangpuri New Delhi-1757258,Gnctd Food Center,,New Delhi,,0,28.5400057,76.9973353,yes
+1164,MCD Primary School   Girls  Samalkha-1757238,Gnctd Food Center,,New Delhi,,0,28.5398363,77.0498666,yes
+1165,SV Sector-4 R K Puram-1719030,Gnctd Food Center,,New Delhi,,0,28.5593513968,77.178029321439,yes
+1166,R K  Puram  Sector 12-SV  Jose Marti -1719001,Gnctd Food Center,,New Delhi,,0,28.5722352,77.1759949,yes
+1167,Shaheed Captain Amit Verma Govt Sarvodya Co-ed Vidyalay C Block Inderpuri ND-,Gnctd Food Center,,New Delhi,,0,28.6244427,77.1456559,yes
+1168,Shahabad Mohammadpur- SKV-1821033,Gnctd Food Center,,New Delhi,,0,28.55576359475,77.065399647926,yes
+1169,Shahabad Mohammadpur- SBV-1821041,Gnctd Food Center,,New Delhi,,0,28.5609246,77.0542955,yes
+1170,Nigam Pratibha Vidyalaya  Co-ed  R K  Puram Sector-1  New Delhi,Gnctd Food Center,,New Delhi,,0,28.5636589,77.1827096,yes
+1171,MCD Primary School  Co-ed  R K  Puram Sector-9  New Delhi,Gnctd Food Center,,New Delhi,,0,28.5738936,77.1689224,yes
+1172,Sarvodaya Co-ed Sr Sec School D-Block Vasant Kunj,Gnctd Food Center,,New Delhi,,0,28.5310382,77.142996,yes
+1173,PGT Senior Sec  School Atul Grove Road,Gnctd Food Center,,New Delhi,,0,28.6242127,77.2197783,yes
+1174,Nigam Prathibha Vidyalaya New  Girls  New Delhi,Gnctd Food Center,,New Delhi,,0,28.5451069,77.1269322,yes
+1201,GBSSS  Sec A-6  Pkt-2  Narela  Delhi - 110040,Gnctd Food Center,,North,,0,28.85312766,77.0946689,yes
+1202,RPVV  Sec-10A  Pocket-5 Narela  Delhi - 110040,Gnctd Food Center,,North,,0,28.84356344177,77.098354493984,yes
+1203,Govt  Co-ed Bhorgarh  Delhi - 110040,Gnctd Food Center,,North,,0,28.831096113826,77.094660267085,yes
+1205,MCD Primary Girls-Boys School  Sector-B-4  Pocket-7  Narela  Delhi-40,Gnctd Food Center,,North,,0,28.8375,77.107222,yes
+1206,Govt  Boys Sr Sec School  Khera Khurd  Delhi,Gnctd Food Center,,North,,0,28.777518648991,77.098852644725,yes
+1207,Govt  Boys Sr Sec School  B Block Metro Vihar  Holambi Kalan  Delhi,Gnctd Food Center,,North,,0,28.81101047692,77.094028068415,yes
+1208,Govt  Co-ed  Sr  Sec School  A Block Metro Vihar  Holambi Kalan  Delhi,Gnctd Food Center,,North,,0,28.799316337957,77.099904629225,yes
+1209,MUNICIPAL CORPORATION CO-ED PRIMARY SCHOOL  HOLAMBI KALAN  DELHI,Gnctd Food Center,,North,,0,28.810833,77.093889,yes
+1210,GOVT  CO-ED  SR  SEC  SCHOOL  HOLAMBI KALAN  DELHI,Gnctd Food Center,,North,,0,28.799167,77.099722,yes
+1211,Govt   Co-Ed  Sr Sec School  Ghoga  Delhi - 110039,Gnctd Food Center,,North,,0,28.8300747,77.0343174,yes
+1212,MUNICIPAL CORPORATION PRIMARY SCHOOL SWATANTRA NAGAR NARELA  DELHI,Gnctd Food Center,,North,,0,28.843003,77.081571,yes
+1213,Govt  Boys Sr Sec School  Katewara  Delhi - 110039,Gnctd Food Center,,North,,0,28.807502578243,76.967566630088,yes
+1214,Vaid Pt  Khursi Ram SB V Nangal Thakran  Delhi-110039,Gnctd Food Center,,North,,0,28.8108458,77.0025409,yes
+1215,Ravi Shankar Sarvodaya Kanya Vidayalaya  Bawana  Delhi-1310042,Gnctd Food Center,,North,,0,28.7958113,77.0388931,yes
+1216,Govt  Girls Sr Sec School  JJ Bawana  Delhi,Gnctd Food Center,,North,,0,28.80789910524,77.051463066187,yes
+1217,MCD School B Block JJ Colony Bawana  Delhi,Gnctd Food Center,,North,,0,28.807778,77.051944,yes
+1218,MCD Co-ed Primary School  Pocket-B  Sec-3  DSIIDC  Bawana  Delhi,Gnctd Food Center,,North,,0,28.782888,77.063857,yes
+1219,MUNICIPAL CORPORATION PRIMARY SCHOOL  JJ COLONY BAWANA  E-5 BAWANA  DELHI,Gnctd Food Center,,North,,0,28.806667,77.054167,yes
+1220,MUNICIPAL CORPORATION PRIMARY  GIRLS  OLD SCHOOL BAWANA  DELHI,Gnctd Food Center,,North,,0,28.797101,77.034256,yes
+1221,MUNICIPAL CORPORATION PRIMARY  BOYS  OLD SCHOOL BAWANA  DELHI,Gnctd Food Center,,North,,0,28.79709294,77.03577873,yes
+1223,Raja Ram Mohan Rai Rajkiya Sarvodya Kanya Vidayala Pooth Khurd  Delhi-110039,Gnctd Food Center,,North,,0,28.764186166226,77.048172326758,yes
+1226,GBSSS  Bakhtawarpur  Delhi - 110036,Gnctd Food Center,,North,,0,28.813753991787,77.161720096017,yes
+1227,Govt Boys Sr Sec School  Alipur  Delhi - 110036,Gnctd Food Center,,North,,0,28.7986032,77.1375364,yes
+1228,SV Tikri Khurd  Narela  Delhi-110040,Gnctd Food Center,,North,,0,28.83408521,77.12673545,yes
+1229,MCD Primary School  Garhi Alipur  Delhi-110036,Gnctd Food Center,,North,,0,28.790425,77.165089,yes
+1230,MCD Co-ed Primary School  C-2  Sec-27  Resettlement Colony Khera Kalan  Delhi,Gnctd Food Center,,North,,0,28.772778,77.115,yes
+1231,MUNICIPAL CORPORATION PRIMARY SCHOOL BAKOLI  DELHI,Gnctd Food Center,,North,,0,28.810899,77.140516,yes
+1232,MUNICIPAL CORPORATION PRIMARY SCHOOL  BOYS   ALIPUR  DELHI,Gnctd Food Center,,North,,0,28.796357,77.137526,yes
+1233,MUNICIPAL CORPORATION PRIMARY SCHOOL BUDHPUR  DELHI,Gnctd Food Center,,North,,0,28.781944,77.138889,yes
+1234,NORTH MCD CO-ED PRIMARY SCHOOL  NANGLI POONA  DELHI,Gnctd Food Center,,North,,0,28.7296859,77.2129395,yes
+1235,Govt  Boys Sr Sec School  Kadipur  Delhi,Gnctd Food Center,,North,,0,28.853818333333,77.086931666666,yes
+1237,GBSSS  Siraspur  Delhi - 110042,Gnctd Food Center,,North,,0,28.761554975515,77.128387400191,yes
+1238,Adarsh Sr  Sec  School  Libaspur  Delhi - 110042,Gnctd Food Center,,North,,0,28.752692,77.14902,yes
+1239,Govt  Girls Sr  Sec  School  Libaspur  Delhi-09,Gnctd Food Center,,North,,0,28.748889,77.143056,yes
+1240,Sarvodaya Kanya Vidyalaya  Badli  Delhi - 110042,Gnctd Food Center,,North,,0,28.732557594988,77.138510415315,yes
+1242,North MCD Co-ed Primary School  Samaipur  Delhi,Gnctd Food Center,,North,,0,28.741944,77.143333,yes
+1243,RPVV  Sector-11  Rohini  Delhi - 110085,Gnctd Food Center,,North,,0,28.731709,77.11307833,yes
+1244,Govt  Girls Sr Sec School  Shahbad Daulatpur  Delhi - 110042,Gnctd Food Center,,North,,0,28.741631666666,77.111328333333,yes
+1245,Govt  Girls Sr Sec School  Shahbad Dairy  Delhi - 110042,Gnctd Food Center,,North,,0,28.74457121,77.10063741,yes
+1246,MUNICIPAL CORPORATION PRIMARY SCHOOL   B-BLOCK  SHAHBAD DAIRY  DELHI,Gnctd Food Center,,North,,0,28.744167,77.096944,yes
+1247,MUNICIPAL CORPORATION PRIMARY SCHOOL NEW  SHAHBAD DAIRY  DELHI,Gnctd Food Center,,North,,0,28.743405,77.098726,yes
+1248,Govt   Co-Ed  Sr Sec School  Sector-15  Rohini  Delhi - 110089,Gnctd Food Center,,North,,0,28.734662,77.131187,yes
+1249,North Delhi Municipal Corporation Primary School  Sector-18  Rohini  Delhi-11,Gnctd Food Center,,North,,0,28.739683,77.137332,yes
+1251,North MCD Primary Utkrist  School  Sec-16  D 3  Rohini  Delhi-110085,Gnctd Food Center,,North,,0,28.739444,77.119444,yes
+1252,Govt   Co-Ed  Sr Sec School Sector-15  Rohini  Delhi - 110085,Gnctd Food Center,,North,,0,28.73239575,77.12921114,yes
+1253,Sarvodaya Vidyalaya  Shaheed Captain Sanjeev Dahiya  Sector-9  Rohini  Delhi,Gnctd Food Center,,North,,0,28.71592496,77.1222898,yes
+1256,GBSSS  Guru Teg Bahadur Nagar  Delhi - 110009,Gnctd Food Center,,North,,0,28.701158903121,77.209532365274,yes
+1257,SV  Dr Mukherjee Nagar  Delhi - 110009,Gnctd Food Center,,North,,0,28.71449338,77.21690132,yes
+1258,SBV  Jahangir Puri  Block-A  Delhi - 110033,Gnctd Food Center,,North,,0,28.725546259184,77.169130436287,yes
+1259,Govt  Boys Sr Sec School No  1  Adarsh Nagar  Delhi - 110033,Gnctd Food Center,,North,,0,28.700918,77.2222808,yes
+1261,Govt   Co-Ed  Sr Sec School  Kewal Park  Azadpur  Delhi - 110033,Gnctd Food Center,,North,,0,28.715417,77.178585,yes
+1262,Sarvodaya Vidyalaya  CC Colony  Delhi,Gnctd Food Center,,North,,0,28.688466666666,77.195281666666,yes
+1265,Govt   Co-Ed Secondary School  Bhalaswa Village  Delhi,Gnctd Food Center,,North,,0,28.7639656,77.1768696,yes
+1266,Govt  Girls Sr  Sec  School  Block-K  Jahangirpuri  Delhi-33,Gnctd Food Center,,North,,0,28.730253613603,77.167166320283,yes
+1267,MCD Primary School  D Block Jahangirpuri  Delhi,Gnctd Food Center,,North,,0,28.730114,77.161099,yes
+1269,GBSSS  JJ Colony  Bhalaswa Dairy No  2  Delhi - 110033,Gnctd Food Center,,North,,0,28.75070079,77.16766618,yes
+1271,GRC  Lal Bagh  Community Hall  Opposite Laxmi Narayan Mandir  Lal Bagh,Gnctd Food Center,,North,,0,28.704644999999,77.179101666666,yes
+1272,BVK  Site -1  At JJ Cluster  Chowki No -4  GTK Road,Gnctd Food Center,,North,,0,28.697911666666,77.182515,yes
+1273,Sarvodaya Kanya Vidhayalaya No 1  Model Town-III  Delhi-09,Gnctd Food Center,,North,,0,28.7112958,77.1855784,yes
+1274,Kalyan Vihar Middle School  Kalyan Vihar  Delhi,Gnctd Food Center,,North,,0,28.689793,77.196977,yes
+1275,MCD Primary School  Azadpur Colony,Gnctd Food Center,,North,,0,28.712611,77.17812,yes
+1276,Govt  Boys Sr  Sec  School  Rana Pratap Bagh  Delhi,Gnctd Food Center,,North,,0,28.688306024489,77.191247503126,yes
+1277,Govt  Co-ed  Sr  Sec  School Barwala  Delhi-110039,Gnctd Food Center,,North,,0,28.758264439537,77.063526127034,yes
+1279,Nigam Pratibha Vidyalaya Girls Boys   Swaroop Nagar  Delhi,Gnctd Food Center,,North,,0,28.7574902,77.1609188,yes
+1281,Nigam Pratibha Vidyalaya  Co-ed  Bharola Village  Delhi,Gnctd Food Center,,North,,0,28.712222,77.173333,yes
+1282,Nigam Pratibha Vidyalaya  Co-ed  Sarai Pipal Thala   Delhi,Gnctd Food Center,,North,,0,28.718611,77.165556,yes
+1283,MC Primary Girls Boys School  Jahangirpuri  G   F Block  Delhi,Gnctd Food Center,,North,,0,28.728056,77.175556,yes
+1284,MC Primary Girls School  Jahangirpuri  H-Block  Delhi,Gnctd Food Center,,North,,0,28.724722,77.171667,yes
+1285,Nigam Pratibha Vidyalaya  Girls Boys  Jahangirpuri  A Block  Delhi,Gnctd Food Center,,North,,0,28.726944,77.166667,yes
+1286,MCD Primary School  Co-ed  Gandhi Vihar  Delhi,Gnctd Food Center,,North,,0,28.720174,77.215032,yes
+1287,Nigam Pratibha Vidyalaya  Co-ed  Rameshwar Nagar  Delhi,Gnctd Food Center,,North,,0,28.711944,77.1825,yes
+1288,MCD Primary  Co-ed   School Gopal Nagar  Near Majlis Park   Delhi,Gnctd Food Center,,North,,0,28.7125,77.176944,yes
+1289,Municipal Corporation Primary Girls Boys Schol  E-3  JJ Colony Bawana  Delhi,Gnctd Food Center,,North,,0,28.803889,77.054444,yes
+1290,GGMS  GBSSS  No-2  JJ Colony Bawana  Delhi,Gnctd Food Center,,North,,0,28.807896133781,77.05190970355,yes
+1291,Nirankari Colony Sant Nirankari Girls  BoysSr  Sec  School,Gnctd Food Center,,North,,0,28.716487,77.205662,yes
+1292,Vedic Sanskrit Agriculture Sr  Sec  School  Khera Gaarhi  Aided -1310207,Gnctd Food Center,,North,,0,28.768658,77.123421,yes
+1293,GBSSS D-Block  Jahangir Puri-1309255,Gnctd Food Center,,Central,,0,28.72820035,77.17360439,yes
+1294,GBSSS E-Block  Jahangir Puri-1309257,Gnctd Food Center,,Central,,0,28.7265048,77.1680622,yes
+1295,Municipal Corporation Primary Co  Ed School  Auchandi  Delhi-39,Gnctd Food Center,,North,,0,28.820278,76.997778,yes
+1296,Sarvodaya Kanya Vidhayalaya  Pehladpur  Delhi,Gnctd Food Center,,North,,0,28.752578846249,77.074002804152,yes
+1297,Navjeevan Convent School  G-Block  Shradanand Colony  Bhalswa Dairy  Delhi,Gnctd Food Center,,North,,0,28.8602401,77.1031666,yes
+1299,MC Primary School  Sector-25  Rohini  Delhi,Gnctd Food Center,,North,,0,28.731667,77.097778,yes
+1301,GBSSS Marginal Bund  Seelampur,Gnctd Food Center,,North East,,0,28.67332692258,77.264916859567,yes
+1302,EDMC Primary School  D-Block  Seelampur,Gnctd Food Center,,North East,,0,28.676368,77.273892,yes
+1303,Gandhi Co-ed  Sr  Sec  School  Main Road  Brahampuri  Delhi,Gnctd Food Center,,North East,,0,28.67979118,77.26668816,yes
+1304,SBV   Shastri Park  Buland Masjid,Gnctd Food Center,,North East,,0,28.6892579,77.3104384,yes
+1305,GBMS New Seelampur  Near GuruDwara,Gnctd Food Center,,North East,,0,28.673781,77.266645999999,yes
+1306,GBSSS  Zero Pushta Road  Brahampuri Pulia,Gnctd Food Center,,North East,,0,28.6755210131,77.262426979523,yes
+1307,EDMC Primary School   Urdu Medium  Chouhan Banger,Gnctd Food Center,,North East,,0,28.680839,77.264429,yes
+1309,MCD Primary School  Ghonda Village,Gnctd Food Center,,North East,,0,28.691658,77.264949,yes
+1311,MCD Primary School  Ghamri,Gnctd Food Center,,North East,,0,28.695761673152,77.254858911037,yes
+1312,EDMC Primary School  Gali No  12 Brhampuri,Gnctd Food Center,,North East,,0,28.68084,77.264556,yes
+1313,GBSSS Shastri Park,Gnctd Food Center,,North East,,0,28.67626983168,77.258496504806,yes
+1314,GBSSS Co-ed school  X-Block  Brahmpuri  Opposite voter Centre,Gnctd Food Center,,North East,,0,28.682645,77.262613333333,yes
+1315,MCD primary School  2nd New Usmanpur,Gnctd Food Center,,North East,,0,28.6827772,77.2564105,yes
+1316,EDMC Primary School  Kaithwara,Gnctd Food Center,,North East,,0,28.680208,77.257038,yes
+1317,RPV School  New Usmanpur  Tanki,Gnctd Food Center,,North East,,0,28.6815833,77.2653888889,yes
+1319,MCD Primary School   b-Block  Gali No  1  Khajoori Khas,Gnctd Food Center,,North East,,0,28.70529282,77.25741211,yes
+1321,EDMC Primary School Hindi Urduwing B-4  Yamuna Vihar  Delhi,Gnctd Food Center,,North East,,0,28.69953,77.269615,yes
+1322,GBSSS C-2 Yamuna Vihar,Gnctd Food Center,,North East,,0,28.700374,77.276814,yes
+1323,GBSSS B-1 Yamuna Vihar,Gnctd Food Center,,North East,,0,28.70160939439,77.270098028399,yes
+1325,EDMC Primary School Gautam Vihar  4th Pusta  Ghonda  Delhi,Gnctd Food Center,,North East,,0,28.688681,77.260844,yes
+1326,MCD Pry  School  Kali Mandir  Shiv Vihar,Gnctd Food Center,,North East,,0,28.73059878,77.28161581,yes
+1328,Navjeevan Adharsh Public School A-Block  Part-III Soniya Vihar  Delhi-110094,Gnctd Food Center,,North East,,0,28.715504,77.25051,yes
+1329,MC Pry  School  3rd Pusta  Sonia Vihar,Gnctd Food Center,,North East,,0,28.7290669,77.2493161,yes
+1330,GBSS 4th pusta near Gyandeep School  Sonia Vihar  Delhi,Gnctd Food Center,,North East,,0,28.7336709,77.2489244,yes
+1331,Gyan Sarovar Bal Niketan School  Bhagat Singh Colony  West Karawal Nagar,Gnctd Food Center,,North East,,0,28.730379,77.262853,yes
+1332,MC Pry  School  Ankur Enclave  Delhi,Gnctd Food Center,,North East,,0,28.729583,77.271855,yes
+1334,Adharshila Convent school  Shop No C3  136  Block-M  Sabhapur  Karawal Nagar,Gnctd Food Center,,North East,,0,28.721393,77.261458,yes
+1335,Ram Nath Public School  2nd Pushta  Sonia Vihar,Gnctd Food Center,,North East,,0,28.720394,77.249243,yes
+1336,Govt  Middle School  Main road Johripur,Gnctd Food Center,,North East,,0,28.713906921327,77.284745042426,yes
+1338,Mayur Modern Public School  Gali No 4 6  Rama Garden  Karawal nagar extension,Gnctd Food Center,,North East,,0,28.723932,77.268811,yes
+1339,Sona Devi Public School  Chouhan patti,Gnctd Food Center,,North East,,0,28.753632,77.245571,yes
+1340,Neeti Public School  Sabhapur Village,Gnctd Food Center,,North East,,0,28.747705,77.251291,yes
+1342,Green day School  5th Pushta  Sonia Vihar,Gnctd Food Center,,North East,,0,28.736231,77.248756,yes
+1343,Hardan Public School  E-Block  4th Pushta  Sonia Vihar,Gnctd Food Center,,North East,,0,28.734507,77.254152,yes
+1344,M R  Public School  C-Block  3rd Pushta  Sonia Vihar,Gnctd Food Center,,North East,,0,28.7239492,77.2482385,yes
+1345,Sardar Patel Public School  32 Foot Road  Shiv Vihar  Karawal Nagatr,Gnctd Food Center,,North East,,0,28.730287,77.27326,yes
+1347,Mayur Public School  Rama Garden  Delhi,Gnctd Food Center,,North East,,0,28.723137,77.274302,yes
+1348,Om Bharti Public School  Johripur Extn,Gnctd Food Center,,North East,,0,28.710099,77.287284,yes
+1349,Town Hill public School B 36  Shiv Vihar Ph  10 Gali no  1,Gnctd Food Center,,North East,,0,28.721462,77.283555,yes
+1350,Navyog Happy Public Senior Secondary School  Near PNB  Mukund Vihar,Gnctd Food Center,,North East,,0,28.730012,77.268991,yes
+1352,Panchayat Ghar  Village Karawal Nagar,Gnctd Food Center,,North East,,0,28.708152,77.262273,yes
+1353,Saraswati Vidya Public School  C-Block  Milan Garden  Karawal Nagar,Gnctd Food Center,,North East,,0,28.745504,77.254492,yes
+1354,Dhruv vidya Public School  Gali No 2  Phase-4  Shiv Vihar,Gnctd Food Center,,North East,,0,28.7233433,77.2794854,yes
+1355,Priye Darshani Public School  Gali No 2  Prem Vihar,Gnctd Food Center,,North East,,0,28.7850822,77.3903983,yes
+1357,Nav Adarsh Public School  33 Feet Road  Dayalpur  Near Old Police Chowk,Gnctd Food Center,,North East,,0,28.715207,77.268354,yes
+1360,GBSSS  D-Block  Gokulpuri,Gnctd Food Center,,North East,,0,28.703703395895,77.28476025177,yes
+1361,Gyan Jyothi Playway vidhyalaya  Nehru Vihar,Gnctd Food Center,,North East,,0,28.713234,77.266537,yes
+1362,GBSSS  Mustafabad  Delhi,Gnctd Food Center,,North East,,0,28.710925213854,77.27559673772,yes
+1364,Golden star public school  Gali No 16  New Mustafabad,Gnctd Food Center,,North East,,0,28.714933,77.267653,yes
+1365,Little Rose Modern Public School  C-76  Chaman Park  Main Brijpuri,Gnctd Food Center,,North East,,0,28.716532,77.278362,yes
+1366,SD Memorial Public School  F-355  Gali No 11  Bhagirathi Vihar,Gnctd Food Center,,North East,,0,28.6788672,77.2812352,yes
+1367,GBSSS Gokalpur Loni Road,Gnctd Food Center,,North East,,0,28.703716671399,77.290817036995,yes
+1368,EDMC Primary School  Bhagirathi Vihar,Gnctd Food Center,,North East,,0,28.705883,77.278588,yes
+1369,B R  Modern School  Gali No 25  Old Mustafabad,Gnctd Food Center,,North East,,0,28.710119,77.275358,yes
+1370,EDMC Primary Aadarsh Girls   Boys School  A-Block  Gokalpuri,Gnctd Food Center,,North East,,0,28.703436,77.281168,yes
+1371,Shibban Public School  Main Brijpuri Road,Gnctd Food Center,,North East,,0,28.705608,77.274956,yes
+1372,Dhruv Public School  E-Block  Bhagirathi Vihar,Gnctd Food Center,,North East,,0,28.709747,77.283483,yes
+1374,St  Marks Public school  Harsh vihar,Gnctd Food Center,,North East,,0,28.705208,77.322085,yes
+1375,S B  Public School  E-Block  Khajuri Khas  Near Gali No 16,Gnctd Food Center,,North East,,0,28.705729,77.261716,yes
+1377,EDMC Pry  School  Harsh Vihar,Gnctd Food Center,,North East,,0,28.701037,77.318585,yes
+1379,Sandhya Public School  Brahmpuri Road  Ghonda,Gnctd Food Center,,North East,,0,28.686793,77.269877,yes
+1380,GBSSS Main Road  Jaffrabad  Zeenat Mahal,Gnctd Food Center,,North East,,0,28.683376363397,77.27383097319,yes
+1381,GBSSS  Saboli,Gnctd Food Center,,North East,,0,28.70127873549,77.303961926305,yes
+1382,Govt  Sec  School  B-Block  Meet Nagar  Delhi,Gnctd Food Center,,North East,,0,28.700269890244,77.300284861082,yes
+1383,GBSSS  Kansal Marg  Harsh Vihar,Gnctd Food Center,,North East,,0,28.701847412694,77.324278077659,yes
+1384,Sarvodaya Kanya Vidhyalaya  Mandoli,Gnctd Food Center,,North East,,0,28.705699575333,77.310697987098,yes
+1385,GBSSS  Tukmirpur  Delhi,Gnctd Food Center,,North East,,0,28.7106451,77.26461419,yes
+1386,GBSSS  Village Khajoori khaS,Gnctd Food Center,,North East,,0,28.7110296,77.257946,yes
+1388,Titksha School  West Karawal Nagar,Gnctd Food Center,,North East,,0,28.725103,77.259626,yes
+1389,Bhartiya Vidya Public School  1st Pusta  Sonia Vihar,Gnctd Food Center,,North East,,0,28.733248,77.249587,yes
+1390,Prahlad Modern School  Gali No 4  Shaheed Bhagat Singh Colony  Near Toll Tax,Gnctd Food Center,,North East,,0,28.733345,77.262181,yes
+1391,S M  Public School  Kaushal Puri  Chauhan Patti  Sabhapur  Delhi,Gnctd Food Center,,North East,,0,28.75185,77.250934,yes
+1392,Ganga Happy Public School  West Kamal Vihar  Delhi,Gnctd Food Center,,North East,,0,28.733634,77.275683,yes
+1393,M M  Public School  Indra Vihar,Gnctd Food Center,,North East,,0,28.693706,77.142639,yes
+1394,Suman Vidya Public School  Bhagirathi Vihar  Delhi,Gnctd Food Center,,North East,,0,28.708765,77.277965,yes
+1395,Parbhu Atma Ram Public Shcool  E-block  East Gokulpur  Aman Colony Near Shakt,Gnctd Food Center,,North East,,0,28.707768,77.300312,yes
+1396,India International Public School  Tunda Nagar Johripur,Gnctd Food Center,,North East,,0,28.717094,77.28633,yes
+1397,GBSSS Sonia Vihar E Block near Gyandeep School Sonia Vihar,Gnctd Food Center,,North East,,0,28.73376814,77.24904282,yes
+1398,GBSSS Karawal Nagar,Gnctd Food Center,,North East,,0,28.7336936,77.2655255,yes
+1399,GBSSS Dayal pur,Gnctd Food Center,,North East,,0,28.717291680835,77.263886238635,yes
+1400,GBSSS Gokalpuri,Gnctd Food Center,,North East,,0,28.703703395895,77.28476025177,yes
+1401,School of Excellence  Sector-17  Rohini,Gnctd Food Center,,North West,,0,28.634841754769,77.217414451659,yes
+1403,SKV Avantika Sec-1 Rohini,Gnctd Food Center,,North West,,0,28.70393834,77.09626906,yes
+1404,GBSSS No-1 Sec-1 Avantika,Gnctd Food Center,,North West,,0,28.703403638355,77.096784836772,yes
+1405,Nigam Primary Bal Vidyalaya Budh Vihar  PH-1,Gnctd Food Center,,North West,,0,28.7096841,77.0871778,yes
+1406,GGSSS Avantika,Gnctd Food Center,,North West,,0,28.70406296,77.09645619,yes
+1407,GBSSS No-2 Sec-1 Avantika,Gnctd Food Center,,North West,,0,28.7046061,77.0960237,yes
+1408,SKV Rithala,Gnctd Food Center,,North West,,0,28.7141291,77.10383991,yes
+1409,GBSSS Rithala,Gnctd Food Center,,North West,,0,28.6703031,77.1885424,yes
+1410,GGSSS Sector-25  Rohini,Gnctd Food Center,,North West,,0,28.7349441,77.0909897,yes
+1411,Rohini Sec-24 GGMS,Gnctd Food Center,,North West,,0,28.723171083256,77.091781273484,yes
+1412,Rohini Sec-24 GBMS,Gnctd Food Center,,North West,,0,28.72345556505,77.091462761163,yes
+1413,North MCD D block Rajiv Nagar,Gnctd Food Center,,North West,,0,28.7404281,76.9933352,yes
+1414,GBSSS Begumpur,Gnctd Food Center,,North West,,0,28.72377141,77.06710234,yes
+1415,Govt  Co Ed  Sarovyda Vidyalaya  Sector-22  Rohini,Gnctd Food Center,,North West,,0,28.718416666666,77.058823333333,yes
+1416,Govt  Co-Ed middle School Punjab Khore  Delhi,Gnctd Food Center,,North West,,0,28.7743264,76.9653131,yes
+1417,G Co-Ed SV   Sector-21  Rohini  Delhi,Gnctd Food Center,,North West,,0,28.7141148,77.0669148,yes
+1418,GBSSS Karala,Gnctd Food Center,,North West,,0,28.73132677,77.03973834,yes
+1419,SBV B block Savada Ghevra Colony,Gnctd Food Center,,North West,,0,28.70342115,76.98171925,yes
+1420,MCD Primary School  Majri  Karala,Gnctd Food Center,,North West,,0,28.7994763,76.9573116,yes
+1421,S Co-ed V Rani Khera,Gnctd Food Center,,North West,,0,28.70823938,77.02188317,yes
+1422,SKV  Kanjhawla   Kanjhawla  Delhi,Gnctd Food Center,,North West,,0,28.737974674255,77.008582308675,yes
+1423,M c Pry School  Madan Pur Dabas,Gnctd Food Center,,North West,,0,28.7147974,77.0279732,yes
+1424,GBSSS  Nithari,Gnctd Food Center,,North West,,0,28.70793,77.055133333333,yes
+1425,GBSSS Nithari Village,Gnctd Food Center,,North West,,0,28.7205395,77.1227592,yes
+1426,GGSSS Nithari,Gnctd Food Center,,North West,,0,28.701247625315,77.077021942273,yes
+1427,GBSS Nithari Village,Gnctd Food Center,,North West,,0,28.707982,77.054755,yes
+1428,SKV Nithari,Gnctd Food Center,,North West,,0,28.708435,77.055931666666,yes
+1429,SBV Nithari,Gnctd Food Center,,North West,,0,28.7080436,77.05699605,yes
+1430,SKV Sec-20 Pooth Kalan  Rohini Ext,Gnctd Food Center,,North West,,0,28.72662424,77.08544043,yes
+1431,SBV Sec-20 Pooth Kalan  Rohini Ext,Gnctd Food Center,,North West,,0,28.708556774072,77.055845875293,yes
+1433,MC Primary School  Prem Nagar  Kirari   Near Shamshan Ghat,Gnctd Food Center,,North West,,0,28.68982758,77.05899113,yes
+1434,GGSSS Mubarakpur Dabas,Gnctd Food Center,,North West,,0,28.712181627148,77.042411198343,yes
+1435,GBSSS No 2 Mubarakpur Dabas,Gnctd Food Center,,North West,,0,28.7122134,77.0428939,yes
+1437,Sarvodaya Sr  Sec  Vidhalaya C Block Sultan puri,Gnctd Food Center,,North West,,0,28.699828129911,77.077125663291,yes
+1438,SBV  C-block Sultan Puri,Gnctd Food Center,,North West,,0,28.7046055,77.104389,yes
+1439,GBSSS  Mangol Puri D Block,Gnctd Food Center,,North West,,0,28.6969232,77.0937877,yes
+1440,SBV  Y-Block Mangol Puri,Gnctd Food Center,,North West,,0,28.67690315,77.09671866,yes
+1441,MC Primary School  Y-II  block Mangolpuri  Delhi,Gnctd Food Center,,North West,,0,28.701445925023,77.087314007572,yes
+1442,SBV H Block Sultan Puri,Gnctd Food Center,,North West,,0,28.692646666666,77.067651666666,yes
+1443,GBSSS F Block Sultanpuri,Gnctd Food Center,,North West,,0,28.6903195,77.0672504,yes
+1444,G Coed SSS  Sultanpur Majra,Gnctd Food Center,,North West,,0,28.68715572,77.07623962,yes
+1445,GBSSS BC Block Sultan Puri,Gnctd Food Center,,North West,,0,28.699373333333,77.077796666666,yes
+1446,SBV Pooth Kalan,Gnctd Food Center,,North West,,0,28.70732652,77.07432658,yes
+1447,G Co-ed S V Sec-2 Rohini,Gnctd Food Center,,North West,,0,28.69948107,77.1008551,yes
+1448,GBSSS Mangol Puri,Gnctd Food Center,,North West,,0,28.691066704928,77.078678245958,yes
+1449,MCD pry School  Sec-4  Rohini,Gnctd Food Center,,North West,,0,28.709263,77.095927,yes
+1450,SBV Plot II Kamdhenu Mangol Puri,Gnctd Food Center,,North West,,0,28.697833172978,77.095863825618,yes
+1451,G Coed SSS Mangol Puri,Gnctd Food Center,,North West,,0,28.73808681,77.11823055,yes
+1452,SBV Block-K Mangol Puri,Gnctd Food Center,,North West,,0,28.69677646,77.08405831,yes
+1453,SBV O- Block Mangol Puri,Gnctd Food Center,,North West,,0,28.6929302,77.08742846,yes
+1454,SV  Block K-2  Manglopuri,Gnctd Food Center,,North West,,0,28.693367994761,77.083017195138,yes
+1455,SBV PBlock Mangol Puri,Gnctd Food Center,,North West,,0,28.70367444,77.10126506,yes
+1456,SBV R Block Mangol Puri,Gnctd Food Center,,North West,,0,28.69173336346,77.090622343829,yes
+1457,SKV  U Block  Manglopuri,Gnctd Food Center,,North West,,0,28.69159454,77.07850699,yes
+1458,SV Sec-7 Rohini,Gnctd Food Center,,North West,,0,28.7093525,77.1168208,yes
+1459,S V  Sec-8  Rohini,Gnctd Food Center,,North West,,0,28.70405483,77.12318832,yes
+1460,GBSS Haidarpur,Gnctd Food Center,,North West,,0,28.726805,77.144051666666,yes
+1461,GBSSS  Shalimar Village,Gnctd Food Center,,North West,,0,28.72016492,77.15948096,yes
+1462,GBSS  Block B  AH  Shalimar Bagh  Delhi,Gnctd Food Center,,North West,,0,28.705385,77.165226666666,yes
+1463,SKV  BL Block  Shalimar Bagh,Gnctd Food Center,,North West,,0,28.710247569731,77.161469160961,yes
+1464,SBV  BT Block Shalimar Bagh,Gnctd Food Center,,North West,,0,28.70546825,77.15934978,yes
+1465,GBSSS  AP Block Shalimar Bagh,Gnctd Food Center,,North West,,0,28.70143305,77.158412,yes
+1466,Sarvodaya Coed SSS  ZP Block Ptiam Pura,Gnctd Food Center,,North West,,0,28.703657353862,77.150078094322,yes
+1467,GBSSS  SU Block Pitam Pura,Gnctd Food Center,,North West,,0,28.70862472,77.13900269,yes
+1468,SBV Anand Vas,Gnctd Food Center,,North West,,0,28.6906043,77.1379612,yes
+1469,GBSSS Rani Bagh,Gnctd Food Center,,North West,,0,28.69016059,77.13055311,yes
+1470,GGSSS Anand Vas,Gnctd Food Center,,North West,,0,28.687148333333,77.144416666666,yes
+1471,SBV No 1 Shakurpur,Gnctd Food Center,,North West,,0,28.681393584,77.1411252021,yes
+1473,GBSSS No2 Shakurpur,Gnctd Food Center,,North West,,0,28.68045983,77.13931906,yes
+1474,G Coed SSS Tri nagar  Narang Colony,Gnctd Food Center,,North West,,0,28.681178804209,77.160213047532,yes
+1475,GBSSS  A block Keshavpuram,Gnctd Food Center,,North West,,0,28.684845826318,77.159551895432,yes
+1476,NDMC Primary School A block Wazirpur Industrial Area,Gnctd Food Center,,North West,,0,28.700138,77.166206,yes
+1479,SKV Ph-2  Pkt B  Ashok VIhar Dehli,Gnctd Food Center,,North West,,0,28.6966844,77.1782753,yes
+1480,SKV J J Colony Wazirpur Delhi,Gnctd Food Center,,North West,,0,28.683315251245,77.169293044773,yes
+1481,MCD Primary School J J Colony C Block Wazirpur Delhi,Gnctd Food Center,,North West,,0,28.698924,77.166131,yes
+1482,MCD Wazirpur Village,Gnctd Food Center,,North West,,0,28.69084,77.173607,yes
+1483,SBV Keshav Puram,Gnctd Food Center,,North West,,0,28.68991134,77.15534661,yes
+1485,SV Block-H  Sawda Colony,Gnctd Food Center,,North West,,0,28.7007631,76.9763245,yes
+1486,JSM School MPJ School  Agar Nagar  Pratap Vihar  Kirari,Gnctd Food Center,,North West,,0,28.6928201,77.0576953,yes
+1488,Govt  Co-ed Servodya Vidhalaya  Sec-04  Rohini  Vijay Vihar  Delhi,Gnctd Food Center,,North West,,0,28.7094177,77.0955259,yes
+1489,Kailash Enclave-SV-1411005,Gnctd Food Center,,North West,,0,28.6975772,77.1300001,yes
+1490,Pitampura  BlK FU-SV-1411008,Gnctd Food Center,,North West,,0,28.711495171767,77.143279394304,yes
+1491,GGSSS  P Block  Sultanpuri-1412019,Gnctd Food Center,,North West,,0,28.7026377,77.0812062,yes
+1492,Mangolpuri  BlK-C  S Co-ed S  S V-1412022,Gnctd Food Center,,North West,,0,28.6919664,77.0906057,yes
+1493,Mangolpuri  Block Q-SKV-1412080,Gnctd Food Center,,North West,,0,28.68724149,77.1371156,yes
+1494,Sultanpuri  D-BlK GGSSS-1412088,Gnctd Food Center,,North West,,0,28.7014916,77.0768446,yes
+1495,Mubarkpur Dabas  No 1-GBSSS-1412091,Gnctd Food Center,,North West,,0,28.718923763372,77.109520230442,yes
+1496,Chandpur Majra-SV-1413001,Gnctd Food Center,,North West,,0,28.75900413,76.99873282,yes
+1497,Rohini Sector 3-SV-1413002,Gnctd Food Center,,North West,,0,28.73411556,77.12441119,yes
+1498,Ghevra-SV-1413003,Gnctd Food Center,,North West,,0,28.694965197602,76.995145000584,yes
+1499,Rohini Sector 6-SV-1413004,Gnctd Food Center,,North West,,0,28.710338937383,77.112166889287,yes
+1500,Nizam Pur-G Co-Ed SSS-1413009,Gnctd Food Center,,North West,,0,28.72111137,76.9625399,yes
+1501,Qutabgarh-SKV-1413028,Gnctd Food Center,,North West,,0,28.804611666666,76.965148333333,yes
+1502,Jaunti-SV-1413181,Gnctd Food Center,,North West,,0,28.74933045,76.96503495,yes
+1503,Rohini School of Excellence  Sector- 23-1413341,Gnctd Food Center,,North West,,0,28.7211688,77.07941827,yes
+1504,Ashok Vihar  Ph I  BlK H-SBV-1411003,Gnctd Food Center,,North West,,0,28.687626666666,77.169006666666,yes
+1505,Ashok Vihar  BlK D-GBSSS-1411014,Gnctd Food Center,,North West,,0,28.69187091,77.16735328,yes
+1506,Wazirpur Village-SV-1411035,Gnctd Food Center,,North West,,0,28.7166426,77.123568,yes
+1507,M C Pry School  Rohini Sec-5A,Gnctd Food Center,,North West,,0,28.71205701,77.10442425,yes
+1508,M C Pry School  Block-J  Mangolpuri,Gnctd Food Center,,North West,,0,28.699926,77.086642,yes
+1511,M C Pry School  Block-E  Sultanpuri,Gnctd Food Center,,North West,,0,28.69137,77.078708,yes
+1512,M C Pry School  Block-A  Mangolpuri,Gnctd Food Center,,North West,,0,28.692455,77.095667,yes
+1514,M C Pry School  Block-S Mangolpuri,Gnctd Food Center,,North West,,0,28.690707,77.083844,yes
+1516,M C Pry School  Block-E Mangolpuri,Gnctd Food Center,,North West,,0,28.69638,77.093363,yes
+1517,M C Pry School  Block-L Mangolpuri,Gnctd Food Center,,North West,,0,28.695146,77.085446,yes
+1518,M C Pry School  Block-M  Mangolpuri,Gnctd Food Center,,North West,,0,28.694856,77.085166,yes
+1528,M C Pry School  Cp pitampura,Gnctd Food Center,,North West,,0,28.70157712,77.14118627,yes
+1530,M C Pry School  Ashoka park main,Gnctd Food Center,,North West,,0,28.672568,77.156501,yes
+1533,M C Pry School  Onkar Nagar A Block,Gnctd Food Center,,North West,,0,28.677414,77.16018,yes
+1538,M C Pry School  A-1 ashok vihar,Gnctd Food Center,,North West,,0,28.696443,77.179049,yes
+1542,KRISHAN VIHAR  DELHI,Gnctd Food Center,,North West,,0,28.7074808,77.079535,yes
+1543,BEGAMPUR  DELHI,Gnctd Food Center,,North West,,0,28.7245802,77.0666489,yes
+1544,VILLAGE SALHAPUR MAJRA  DELHI,Gnctd Food Center,,North West,,0,28.77328036,76.9955968,yes
+1550,SAWDA COLONY  GHEVRA  F-BLOCK   DELHI,Gnctd Food Center,,North West,,0,28.702949,76.97726,yes
+1551,SAWDA COLONY  GHEVRA  I-BLOCK   DELHI,Gnctd Food Center,,North West,,0,28.700960716428,76.976955827513,yes
+1553,Nigam Pratibha Vidyalaya  Shakurpur  Village-1,Gnctd Food Center,,North West,,0,28.684594,77.141085,yes
+1554,RPVV  BT-Block  Shalimar Bagh  Delhi,Gnctd Food Center,,North West,,0,28.719907128252,77.134944889694,yes
+1557,GBSSS Prashant Vihar,Gnctd Food Center,,North West,,0,28.715952,77.1375385,yes
+1558,SV-Saraswati Vihar  Block-C,Gnctd Food Center,,North West,,0,28.69726704029,77.129397242056,yes
+1560,Sarvodaya Vidhyalaya  Sharda Niketan  Saraswati Vihar  Delhi-34,Gnctd Food Center,,North West,,0,28.69726704029,77.129397242056,yes
+1561,GGSSS  A-Block  Saraswati Vihar,Gnctd Food Center,,North West,,0,28.698014088902,77.12116001379,yes
+1563,NDMC AC-Block  Shalimar Bagh,Gnctd Food Center,,North West,,0,28.704752,77.170955,yes
+1564,Nigam Pratibha Girls  Sultanpuri A-Block  Delhi,Gnctd Food Center,,North West,,0,28.726925,77.166907,yes
+1567,GBSSS Bharat Nagar  Ashok Vihar  Phase-III,Gnctd Food Center,,North West,,0,28.6835348,77.18463598,yes
+1569,MC Pry School  AB Block  Shalimar Bagh,Gnctd Food Center,,North West,,0,28.704442,77.170287,yes
+1570,MC Pry School  AK Block  Shalimar Bagh,Gnctd Food Center,,North West,,0,28.705017,77.163354,yes
+1601,GBSS  Sarai kale Khan,Gnctd Food Center,,South East,,0,28.584214829414,77.255545938905,yes
+1602,GBSSS  Jangpura,Gnctd Food Center,,South East,,0,28.583441094139,77.242010352699,yes
+1603,Govt  Co-ed Sen  Sec  School  Lajpat Nagar,Gnctd Food Center,,South East,,0,28.576246981249,77.239992835288,yes
+1604,SKV  A-Block  Defence Colony,Gnctd Food Center,,South East,,0,28.578052837739,77.231353478718,yes
+1605,SKV Andrews Ganj,Gnctd Food Center,,South East,,0,28.564859571882,77.228627645998,yes
+1606,SDMC Primary School  Andrews Ganj,Gnctd Food Center,,South East,,0,28.564859571882,77.228627645998,yes
+1607,SDMC Primary School  Bapu Park  Kotla Mubarakpur,Gnctd Food Center,,South East,,0,28.570561,77.224811,yes
+1608,GGSSS Sriniwas Puri,Gnctd Food Center,,South East,,0,28.563709505248,77.255981450463,yes
+1609,S K V Noor Nagar,Gnctd Food Center,,South East,,0,28.558689455901,77.28760663858,yes
+1610,SDMC Pry  School Abul Fazal No-1,Gnctd Food Center,,South East,,0,28.558997,77.292433,yes
+1611,SDMC  Pry  School  Nizamuddin West,Gnctd Food Center,,South East,,0,28.590572,77.240935,yes
+1612,SDMC  Pry  School  Siddharth Basti,Gnctd Food Center,,South East,,0,28.5790522,77.2567355,yes
+1613,SDMC  Pry  School Kilokari Tank-Hindi Tamil,Gnctd Food Center,,South East,,0,28.574878,77.249478,yes
+1614,SDMC  Pry  School Sewa Nagar East,Gnctd Food Center,,South East,,0,28.577642,77.221818,yes
+1615,SDMC  Pry  School Prem Nagar,Gnctd Food Center,,South East,,0,28.578619,77.217905,yes
+1616,SDMC  Pry  School  Modi Mill,Gnctd Food Center,,South East,,0,28.556214,77.264689,yes
+1617,SD Primary school  East of Kailash,Gnctd Food Center,,South East,,0,28.5590215,77.2548587,yes
+1618,SD Primary school  Sarai Julena,Gnctd Food Center,,South East,,0,28.561179,77.270608,yes
+1619,SDMC  Pry  School  Khizrabad-I-Hindi,Gnctd Food Center,,South East,,0,28.56763,77.266539,yes
+1620,SDMC  Pry  School  Okhla  Girls  Urdu,Gnctd Food Center,,South East,,0,28.562335,77.293938,yes
+1621,SKV No-1  Kalkaji,Gnctd Food Center,,South East,,0,28.545444661493,77.24997551567,yes
+1622,GBSSS  DDA PH-II Kalkaji,Gnctd Food Center,,South East,,0,28.533492637851,77.256857802418,yes
+1623,SDMC Primary School  Govind Puri-I,Gnctd Food Center,,South East,,0,28.533904,77.268049,yes
+1624,GBSSS  Harkesh Nagar,Gnctd Food Center,,South East,,0,28.544116360564,77.276471861221,yes
+1625,GGSSS  Tehkhand,Gnctd Food Center,,South East,,0,28.524662,77.284506,yes
+1626,GBSSS No 3 TKD Extn,Gnctd Food Center,,South East,,0,28.524645,77.262274,yes
+1627,BPN Academy H-Block  Gali No  16  Near Gurudwara Sangam Vihar  Delhi,Gnctd Food Center,,South East,,0,28.493397,77.241495,yes
+1628,SBV Sangam Vihar,Gnctd Food Center,,South East,,0,28.492963187351,77.241775558007,yes
+1629,SDMC Pry  School Sangam Vihar F2-1,Gnctd Food Center,,South East,,0,28.498401,77.244341,yes
+1630,GGSSS  Railway Colony  Tughlkabad,Gnctd Food Center,,South East,,0,28.506344,77.289848,yes
+1631,SDMC  Pry  School  Transit Camp A Block-I,Gnctd Food Center,,South East,,0,28.533904,77.26805,yes
+1632,SDMC  Pry  School  Giri Nagar-I  Delhi,Gnctd Food Center,,South East,,0,28.54017,77.262563,yes
+1633,SDMC  Pry  School  Sanjay Colony-I  Delhi,Gnctd Food Center,,South East,,0,28.5408643,77.2770246,yes
+1634,SDMC  Pry  School  Tuglakabad Gaon- B   Delhi,Gnctd Food Center,,South East,,0,28.514057,77.267713,yes
+1636,SDMC  Pry  School  Sangam Vihar  G-Block  G-No 12  Delhi,Gnctd Food Center,,South East,,0,28.496005,77.233236,yes
+1637,SDMC  Pry  School  Sangam Vihar I  Block-I  Delhi,Gnctd Food Center,,South East,,0,28.537615,77.251446,yes
+1638,New Ankur Public School  I-Block  Gali No 8  Sangam Vihar  Delhi,Gnctd Food Center,,South East,,0,28.498419,77.2443188,yes
+1639,SDMC  Pry  School  Lal Kuan  B   Delhi,Gnctd Food Center,,South East,,0,28.5028854,77.2835008,yes
+1640,GGSSS No-3  Badarpur,Gnctd Food Center,,South East,,0,28.507043103038,77.299575465338,yes
+1641,GBSSS  No-2  Molarband,Gnctd Food Center,,South East,,0,28.49512635,77.32728882,yes
+1642,SDMC  Pry  School No-1  jaitpur,Gnctd Food Center,,South East,,0,28.5054068,77.3262037,yes
+1643,SDMC Pry  School No-2-II  Jaitpur,Gnctd Food Center,,South East,,0,28.5057885,77.3260109,yes
+1644,SDMC  Pry School No-1  Meethapur,Gnctd Food Center,,South East,,0,28.47535157,77.31806724,yes
+1645,GBSSS  Jasola Village,Gnctd Food Center,,South East,,0,28.545575507755,77.296172369051,yes
+1646,GGSS JJ Colony M Pur Khadar,Gnctd Food Center,,South East,,0,28.527984,77.315007,yes
+1647,GGSSS  M Pur Khadar,Gnctd Food Center,,South East,,0,28.530279,77.288090999999,yes
+1649,SDMC Primary School  Tajpur Pahari-I,Gnctd Food Center,,South East,,0,28.4979113,77.3047825,yes
+1651,SDMC  Pry  School No-II  jaitpur,Gnctd Food Center,,South East,,0,28.5055629,77.3259745,yes
+1652,SDMC Pry  School No-2-I  Jaitpur,Gnctd Food Center,,South East,,0,28.5055629,77.3259745,yes
+1653,SDMC  Pry  School  Meethapur Extn 1  Delhi,Gnctd Food Center,,South East,,0,28.495047,77.328994,yes
+1654,SDMC  Pry  School  Noor Nagar-I Urdu,Gnctd Food Center,,South East,,0,28.5566484,77.287047,yes
+1655,SDMC  Pry  School  Madanpur Khader J J  Ph -II-Ist,Gnctd Food Center,,South East,,0,28.529388,77.316373,yes
+1656,SDMC  Pry  School  Aali Village-I,Gnctd Food Center,,South East,,0,28.5183537,77.3091449,yes
+1657,Sant Niirankari School Navjeevan Camp  Govindpuri,Gnctd Food Center,,South East,,0,28.532434,77.260365,yes
+1658,D A V  Sr  Sec  School  Jangpura,Gnctd Food Center,,South East,,0,28.580404,77.248259,yes
+1659,SDMC Primary School  Sarai Kale Khan-II,Gnctd Food Center,,South East,,0,28.584148,77.255301,yes
+1660,N P  Co-ed Secondary School  Alignaj,Gnctd Food Center,,South East,,0,28.581127,77.218243,yes
+1661,N P  Primary School  Kaka Nagar,Gnctd Food Center,,South East,,0,28.604631,77.237166,yes
+1662,N P  Co-ed Senior Secondary School  East Kidwai Nagar,Gnctd Food Center,,South East,,0,28.573639,77.218282,yes
+1663,Bharat Ghar  Molarband Extn  near NTPC Gate No 3,Gnctd Food Center,,South East,,0,28.499961,77.310623,yes
+1664,SDMC Primary School  Molarband Village-I,Gnctd Food Center,,South East,,0,28.502,77.312974,yes
+1665,Katha Lab School  Bhumiheen Camp  Govindpuri Extension,Gnctd Food Center,,South East,,0,28.5292168,77.2598557,yes
+1666,The Kite Paper Public School  Badarpur,Gnctd Food Center,,South East,,0,28.525227,77.328914,yes
+1667,Deepalaya Public School  Transit Camp  B-Block  Kalkaji,Gnctd Food Center,,South East,,0,28.530499,77.267741,yes
+1670,Diwan Chand Arya Add  School  Lodhi Colony,Gnctd Food Center,,South East,,0,28.588523,77.22443,yes
+1671,Central School  KV   Lodhi Colony,Gnctd Food Center,,South East,,0,28.585226,77.227218,yes
+1672,Ali Ganj Sarvodya School  Lodhi Colony,Gnctd Food Center,,South East,,0,28.580151,77.219552,yes
+1673,SDMC Primary School  Nangli Razapur  Near Sarai Kale Khan  New Delhi,Gnctd Food Center,,South East,,0,28.5914496,77.2553228,yes
+1674,SDMC Primary School  Garhi  Jharia Maria  New Delhi,Gnctd Food Center,,South East,,0,28.5562172,77.2513843,yes
+1675,MCD Primary School  Shyam Nagar near G B  Polytechnic College  Delhi,Gnctd Food Center,,South East,,0,28.644432,77.102058,yes
+1677,Gola Kuan Camp  Near Okhla Phase -I,Gnctd Food Center,,South East,,0,28.518903,77.283974,yes
+1680,Govt  Co-Ed Sen  School  Jangpura,Gnctd Food Center,,South East,,0,28.579929,77.250954,yes
+1712,New Adarsh Apartment Sec 16 JJ Colony,Gnctd Food Center,,South West,,0,28.600388,77.06285,yes
+1715,Near Dwarka Sec- 17,Gnctd Food Center,,South West,,0,28.59337,77.025502,yes
+1716,Mansaram Plot No 1 E-Block  Sanik Nagar,Gnctd Food Center,,South West,,0,28.616425,77.043085,yes
+1726,Hanuman Chowk  Qutub vihar,Gnctd Food Center,,South West,,0,28.5716,77.017352,yes
+1731,Sainik Enclave  Part-3  MCD Park,Gnctd Food Center,,South West,,0,28.630628,76.9565,yes
+1748,Near Bhagini Nivedita College  Kair Village,Gnctd Food Center,,South West,,0,28.619065,76.932656,yes
+1749,Barat Ghar  Near Shiv Mandir  Mitraon,Gnctd Food Center,,South West,,0,28.607327108683,76.941738546724,yes
+1755,Near Akash Hospital  Madhu Vihar,Gnctd Food Center,,South West,,0,28.605261,77.053388,yes
+1763,Near MCD School Sec-1 Dwarka,Gnctd Food Center,,South West,,0,28.597684,77.075231,yes
+1775,Mehershi Mehi Ashram  Gali No  2  H Block  Qutub Vihar 1  Goyla Dairy,Gnctd Food Center,,South West,,0,28.580902,77.029099,yes
+1776,Gyan Jyoti Public School  Qutub Vihar  Phase-1  D Block Near Samta Enclave  G,Gnctd Food Center,,South West,,0,28.558336,77.005555,yes
+1779,GBSSS  Mohan Garden Near UGR,Gnctd Food Center,,South West,,0,28.630624,77.032072,yes
+1780,Aryan International School  Om Vihar Phase-1  Near Metro Pillar No  706,Gnctd Food Center,,South West,,0,28.623405,77.051145,yes
+1781,BDO Office  Najafgarh,Gnctd Food Center,,South West,,0,28.601235,76.989328,yes
+1782,Geetanjali Enclave  Baba Haridas Colony,Gnctd Food Center,,South West,,0,28.665174,76.954745,yes
+1783,Sainik Enclave 3  DDA Park,Gnctd Food Center,,South West,,0,28.630689,76.956467,yes
+1784,Sri Ram International School  Gopal Nagar,Gnctd Food Center,,South West,,0,28.610389,76.9712,yes
+1788,RZF 907 30  Near SBI  2nd Floor  Mahatama Gandhi Marg  Raj Nagar-2  Palam,Gnctd Food Center,,South West,,0,28.5753,77.07861,yes
+1790,MCD Primary School  Rajapur Khurd,Gnctd Food Center,,South West,,0,28.63428,77.025403,yes
+1791,Govt  Boys School  Goyla Khurd Main Goyla Road,Gnctd Food Center,,South West,,0,28.59079,77.005346,yes
+1795,MCD School  Rewla Khanpur,Gnctd Food Center,,South West,,0,28.571396,76.981944,yes
+1796,Govt  School  Kangan Heri Village,Gnctd Food Center,,South West,,0,28.547852,76.982903,yes
+1802,B2B Block Market  Near Chhoti Sabzi Mandi  Janakpuri,Gnctd Food Center,,South West,,0,28.633559,77.093458,yes
+1804,Kendriya Vidyalaya T Camp  Krishna Colony,Gnctd Food Center,,South West,,0,28.632587,77.059957,yes
+1805,Vasundhara Public School  Hastsal Vihar,Gnctd Food Center,,South West,,0,28.627351,77.053939,yes
+1806,Holi International School  Om Vihar  Phase-5,Gnctd Food Center,,South West,,0,28.629444,77.052331,yes
+1807,Raghuveer Singh Model School  Maharani Enclave,Gnctd Food Center,,South West,,0,28.633835,77.047023,yes
+1811,Seekha Deep Public School  Vikas Nagar,Gnctd Food Center,,South West,,0,28.639205,77.028934,yes
+1812,Prerna Model School  Rishal Garden,Gnctd Food Center,,South West,,0,28.66226,77.046261,yes
+1813,Star Shine Public School  Mohan Garden,Gnctd Food Center,,South West,,0,28.635009,77.039493,yes
+1814,P N T Barat Ghar  West Sagar Pur,Gnctd Food Center,,South West,,0,28.603076,77.093492,yes
+1815,MCD Primary School  Dayal Park  West Sagarpur,Gnctd Food Center,,South West,,0,28.605251,77.096706,yes
+1816,SDMC Pratibha Bal Vidyalaya  Dabri Mor,Gnctd Food Center,,South West,,0,28.611899,77.087089,yes
+1817,DDA Ground Indra Park,Gnctd Food Center,,South West,,0,28.598266,77.101254,yes
+1818,Balwan Solanki Barat Ghar  Kailash Puri,Gnctd Food Center,,South West,,0,28.599791,77.092385,yes
+1819,Govt  Sarvodaya Bal Vidyalaya - Sec-1  Pkt VII  Dwarka   Durga Park  New Delh,Gnctd Food Center,,South West,,0,28.601698121657,77.083877848469,yes
+1820,Govt  Co-ed  Sec  School - Mahavir Enclave New Delhi,Gnctd Food Center,,South West,,0,28.592725810071,77.081800312101,yes
+1821,Govt  Boys Sr  Sec  School No 1 - Sagarpur  New Delhi,Gnctd Food Center,,South West,,0,28.601294927351,77.100715297422,yes
+1822,Govt  Boys Sr  Sec  School No 2 - Sagarpur  New Delhi,Gnctd Food Center,,South West,,0,28.601235362137,77.09937034664,yes
+1823,Govt  Boys Sr  Sec  School - Sector 3  Site-1  Dwarka  New Delhi,Gnctd Food Center,,South West,,0,28.607363599066,77.046494414776,yes
+1824,Govt  Co-ed  Sec  School - Dwarka Sector-16A  New Delhi,Gnctd Food Center,,South West,,0,28.612457976758,77.021258518412,yes
+1825,Govt  Sarvodaya Bal Vidyalaya - Bharthal  Bijwasan  New Delhi,Gnctd Food Center,,South West,,0,28.540929662738,77.0515848738,yes
+1826,Govt  Co-ed  Sr  Sec  School - Dhulsiras  Bamnoli  New Delhi,Gnctd Food Center,,South West,,0,28.54279325518,77.030172427426,yes
+1827,Govt  Boys Sr  Sec  School - Raj Nagar Extension  Part-II New Delhi,Gnctd Food Center,,South West,,0,28.5757376,77.0779588,yes
+1828,Govt  Boys Sr  Sec  School - Palam Village  Raj Nagar-I  New Delhi,Gnctd Food Center,,South West,,0,28.585739201111,77.083014534996,yes
+1829,Govt  Boys Sr  Sec  School No 1 - Samalka  New Delhi,Gnctd Food Center,,South West,,0,28.532784950168,77.086310779325,yes
+1830,Govt  Boys Sr  Sec  School No 2 - Samalka New Delhi,Gnctd Food Center,,South West,,0,28.532275,77.085833,yes
+1831,Govt  Sarvodaya Bal Vidyalaya No 2 - Palam Enclave New Delhi,Gnctd Food Center,,South West,,0,28.587551796367,77.087627686027,yes
+1832,Govt  Sarvodaya Bal Vidyalaya No 1 - Palam Village New Delhi,Gnctd Food Center,,South West,,0,28.589228238122,77.081746625019,yes
+1833,Govt  Boys Sr  Sec  School No 3 - Palam Enclave New Delhi,Gnctd Food Center,,South West,,0,28.588016186613,77.087955772323,yes
+1834,Govt  Sarvodaya Bal Vidyalaya - Vijay Enclave Palam New Delhi,Gnctd Food Center,,South West,,0,28.604537423085,77.076237392279,yes
+1835,Govt  Co-ed  Sr  Sec  School - Dwarka  Sector-II New Delhi,Gnctd Food Center,,South West,,0,28.599544157873,77.068627953375,yes
+1836,GBSS Nangli Sakrawati,Gnctd Food Center,,South West,,0,28.620676,76.999302,yes
+1837,GBSSS Ghumanhera,Gnctd Food Center,,South West,,0,28.535515747024,76.914927011956,yes
+1838,GBSSS Jharoda Kalan,Gnctd Food Center,,South West,,0,28.646159204396,76.955437759543,yes
+1839,G Co-ed SSS Mitraon,Gnctd Food Center,,South West,,0,28.606262896209,76.939665907993,yes
+1840,G Co-ed SV Dichaon Kalan,Gnctd Food Center,,South West,,0,28.63683,76.992778,yes
+1841,GBSSS Dichaon Kalan,Gnctd Food Center,,South West,,0,28.642494730872,76.987232394095,yes
+1842,GBSSS Khaira,Gnctd Food Center,,South West,,0,28.600976662138,76.975645195183,yes
+1843,GBSSS No  2 Najafgarh,Gnctd Food Center,,South West,,0,28.612234616431,76.986353131564,yes
+1844,GBSSS Dharampura,Gnctd Food Center,,South West,,0,28.7096198,77.0955299,yes
+1845,SV Jaffarpur,Gnctd Food Center,,South West,,0,28.594027715617,76.917578811755,yes
+1846,GBSSS Dhansa,Gnctd Food Center,,South West,,0,28.559440690973,76.867243575427,yes
+1847,GBSSS A Block Janakpuri-1618065,Gnctd Food Center,,South West,,0,28.62589173865,77.073590944296,yes
+1848,SKV A Block Janakpuri-1618018,Gnctd Food Center,,South West,,0,28.623145,77.076076,yes
+1849,SBV NO  2 C Block Janakpuri-1618005,Gnctd Food Center,,South West,,0,28.621418071086,77.092186540975,yes
+1850,GBSSS No  1 C Block janakpuri-1618006,Gnctd Food Center,,South West,,0,28.615325,77.090484,yes
+1851,Govt  CO ED SSS F Block Vikaspuri-1618016,Gnctd Food Center,,South West,,0,28.640376332785,77.069250748242,yes
+1852,GBSSS G Block Vikaspuri-1618010,Gnctd Food Center,,South West,,0,28.641342117514,77.078065202874,yes
+1853,GBSSS hastsal- 1618058,Gnctd Food Center,,South West,,0,28.637671691284,77.057585497208,yes
+1854,SBV Janata Flats Hastsal-1618281,Gnctd Food Center,,South West,,0,28.637889,77.05653,yes
+1855,GBSSS Shiv Bihar-1618267,Gnctd Food Center,,South West,,0,28.645234204567,77.055261069565,yes
+1856,GCO ED SS Vikas Nagar - 1618067,Gnctd Food Center,,South West,,0,28.64468,77.04392,yes
+1857,GBSSS No 1 Mohan garden- 1618072,Gnctd Food Center,,South West,,0,28.630191,77.032363,yes
+1858,GBSSS No 2 Mohan Garden-1618277,Gnctd Food Center,,South West,,0,28.62972,77.03334,yes
+1859,G CO ED SS Rajapur khurd Mohan Garden,Gnctd Food Center,,South West,,0,28.630032597319,77.032873771229,yes
+1860,G CO ED SS Vipin Garden 1618316,Gnctd Food Center,,South West,,0,28.620891,77.025334,yes
+1861,SBV Uttam Nagar- 1618008,Gnctd Food Center,,South West,,0,28.623719999999,77.063458999999,yes
+1862,GBSSS No 2 Uttam Nagar-1618021,Gnctd Food Center,,South West,,0,28.62671545454,77.063667387813,yes
+1863,GBSSS Bindapur-1618059,Gnctd Food Center,,South West,,0,28.610072709299,77.068526213714,yes
+1864,G CO ED SS Pkt 3 Bindapur 1618269,Gnctd Food Center,,South West,,0,28.608967659756,77.067216491912,yes
+1865,SV Kakrola-1618009,Gnctd Food Center,,South West,,0,28.611902843652,77.023753855508,yes
+1866,GGSSS Kakrola -1618020,Gnctd Food Center,,South West,,0,28.61218253,77.02286865,yes
+1867,SBV Matiala- 1618001,Gnctd Food Center,,South West,,0,28.6128026,77.0462966,yes
+1868,Govt  Sarvodaya Kanya Vidyalaya  VPO Chhawla,Gnctd Food Center,,South West,,0,28.566370316251,77.001800988137,yes
+1869,Govt  Sarvodaya Vidyalaya  Sector 13  Dwarka  New Delhi,Gnctd Food Center,,South West,,0,28.595806,77.033462,yes
+1870,Govt  Co-ed  Sr  Sec School  Pochan Pur Village,Gnctd Food Center,,South West,,0,28.5675151,77.054241,yes
+1871,Rajkiya Pratibha Vikas Vidyalaya  Sector 19  Dwarka,Gnctd Food Center,,South West,,0,28.575608,77.046186,yes
+1872,Govt  Co-ed  Sr  Sec  School  Dwarka Sector-6  Site 1,Gnctd Food Center,,South West,,0,28.594327755384,77.064222654636,yes
+1873,GGSSS No  2  A Block  Janak Puri,Gnctd Food Center,,South West,,0,28.625943645948,77.073514172443,yes
+1874,SBV  A Block  Vikas Puri,Gnctd Food Center,,South West,,0,28.63066034,77.06731025,yes
+1875,GGSSS No  2  Uttam Nagar,Gnctd Food Center,,South West,,0,28.6268580105,77.063132876945,yes
+1876,Govt  Co-ed SS  Pocket IV  Bindapur,Gnctd Food Center,,South West,,0,28.611344513096,77.069974074364,yes
+1877,GBSSS No  2  Bindapur Extn,Gnctd Food Center,,South West,,0,28.60999454468,77.069570950011,yes
+1878,GBSSS No  3  Najafgarh,Gnctd Food Center,,South West,,0,28.611505793538,76.987691403924,yes
+1879,GBSSS  Goela Khurd,Gnctd Food Center,,South West,,0,28.589032209191,77.006482557019,yes
+1880,SBV  Deendarpur,Gnctd Food Center,,South West,,0,28.584398333333,76.995508333333,yes
+1881,GBSSS  Ujwa,Gnctd Food Center,,South West,,0,28.570347728826,76.902051051265,yes
+1882,GBSSS  Stadium  Najafgarh,Gnctd Food Center,,South West,,0,28.611124253196,76.989786211631,yes
+1886,Issapur - co-ed -Co-ed School SDMC,Gnctd Food Center,,South West,,0,28.574162,76.862002,yes
+1889,Jharoda - Boys-Boys School SDMC,Gnctd Food Center,,South West,,0,28.647501,76.954736,yes
+1891,Malikpur-G Co-ed SSS School,Gnctd Food Center,,South West,,0,28.551164237701,76.905538733043,yes
+1893,Old Roshan Pura - IIshift-Boys School SDMC,Gnctd Food Center,,South West,,0,28.601797,76.974605,yes
+1896,Ujjwa - Boys-Boys School SDMC,Gnctd Food Center,,South West,,0,28.57946,76.910086,yes
+1898,Nigam Prathibha Vidyalaya Co-ed Ber Sarai,Gnctd Food Center,,South West,,0,28.539783,77.180295,yes
+1899,SDMC Primary School Co-ed RK Puram Sector-12,Gnctd Food Center,,South West,,0,28.576345,77.175692,yes
+1900,MCD Primary School Rajokari Harijan Basti,Gnctd Food Center,,South West,,0,28.514704,77.115281,yes
+1901,MCD Primary School Kishan Garh,Gnctd Food Center,,South West,,0,28.517569,77.164935,yes
+1903,Ambedkar Bhawan  Ramphal Chowk  Palam,Gnctd Food Center,,South West,,0,28.590196,77.071908,yes
+1908,Behind Sunshine Public School  Vikas Nagar,Gnctd Food Center,,South West,,0,28.646668,77.043596,yes
+1909,Convent of Jijus School  Vikas Nagar,Gnctd Food Center,,South West,,0,28.646353,77.035843,yes
+1910,DDA Park  Opp  Power House  Mahavir Enclave,Gnctd Food Center,,South West,,0,28.602139,77.073304,yes
+1912,Divya Bharti School  Shakti Vihar,Gnctd Food Center,,South West,,0,28.76721,77.046951,yes
+1914,GBSSS  Kair Village,Gnctd Food Center,,South West,,0,28.622773704044,76.920347001784,yes
+1915,Gokul Garden  Adarsh Gali  Palam,Gnctd Food Center,,South West,,0,28.59173,77.073824,yes
+1916,Gurudwara B-1 Extn  Sewak Park,Gnctd Food Center,,South West,,0,28.615158,77.03416,yes
+1918,Indra Public School  Madhu Vihar,Gnctd Food Center,,South West,,0,28.602557,77.062124,yes
+1919,Jai Public School  Mahavir Vihar,Gnctd Food Center,,South West,,0,28.595543,77.074763,yes
+1926,MCD Primary School  Girls   Palam Village,Gnctd Food Center,,South West,,0,28.588012842156,77.088053601221,yes
+1930,MCD Primary School  Mangla Puri,Gnctd Food Center,,South West,,0,28.605218,77.096685,yes
+1933,MRC Public School,Gnctd Food Center,,South West,,0,28.639236,77.028934,yes
+1935,Nangli Vihar  Sant Kant Darshan Darbar,Gnctd Food Center,,South West,,0,28.618665,77.008116,yes
+1939,Nigam Pratibha Vidyalaya New  Co ed   Palam,Gnctd Food Center,,South West,,0,28.58701,77.069512,yes
+1940,Nigham Pratibha Vidyalaya  Co-ed   Palam Enclave,Gnctd Food Center,,South West,,0,28.58701,77.069512,yes
+1941,Nigham Pratibha Vidyalaya  Girls   Madhu Vihar,Gnctd Food Center,,South West,,0,28.608611,77.052223,yes
+1948,Rajdhani Public School  Balaji Road  Vikas Nagar,Gnctd Food Center,,South West,,0,28.641123,77.042751,yes
+1949,Ramleela Maidan  Gali No 1  Raja Puri,Gnctd Food Center,,South West,,0,28.610195,77.058755,yes
+1950,RLD Public School  Saini Enclave  Mohan Garden,Gnctd Food Center,,South West,,0,28.63989,77.033065,yes
+1951,S D Public School  Balaji Chowk  Vikas Nagar,Gnctd Food Center,,South West,,0,28.638978,77.038879,yes
+1955,Sant Bhati Public School,Gnctd Food Center,,South West,,0,28.633179,77.054648,yes
+1960,Shubham Vatika  U Block  Roshan Pura,Gnctd Food Center,,South West,,0,28.598529,76.993384,yes
+1963,Vikas Valley Public School  S Block   Vikas Nagar,Gnctd Food Center,,South West,,0,28.646079,77.04652,yes
+1966,Govt  Co-ed SSS  Mundhela Kalan,Gnctd Food Center,,South West,,0,28.605224850001,76.894118586498,yes
+1970,KM International Public School Om Vihar Ph 5,Gnctd Food Center,,South West,,0,28.630731,77.048558,yes
+1971,Pooja Convent Public School,Gnctd Food Center,,South West,,0,28.635449,77.059032,yes
+1972,Jyoti Public School G2 Sai Enclave,Gnctd Food Center,,South West,,0,28.640987,77.036465,yes
+1973,SD Gyanyoday Public School Bankoti Chowk Vikas Nagar,Gnctd Food Center,,South West,,0,28.643143,77.038071,yes
+1974,R P World School Mohan Garden,Gnctd Food Center,,South West,,0,28.636189,77.046164,yes
+1975,Education Point School Sombazar Road Vikas Nagar,Gnctd Food Center,,South West,,0,28.641789,77.04578,yes
+1976,Vijay Model School F Block Vikas Nagar,Gnctd Food Center,,South West,,0,28.642833,77.049713,yes
+1991,Kasturi Devi Public School  B1 60 Vijay Enclave  Street No  2,Gnctd Food Center,,South West,,0,28.605282,77.079442,yes
+1992,GBSSS  KG-1 Vikas Puri,Gnctd Food Center,,South West,,0,28.636137467097,77.077012672126,yes
+1993,Mothers Mount Global School  J Block  Indra Camp  Vikaspuri,Gnctd Food Center,,South West,,0,28.645024,77.079818,yes
+1994,Vidya Memorial School  Dalmil Road  Uttam Nagar,Gnctd Food Center,,South West,,0,28.623319,77.056993,yes
+1995,New Age Public School  Gupta Enclave  Vikas Nagar,Gnctd Food Center,,South West,,0,28.646743,77.040112,yes
+1997,SKV  Old Mehrauli Road  Raj Nagar,Gnctd Food Center,,South West,,0,28.585474774376,77.083417343156,yes
+1999,MCD School  Kharkhari Jatmal,Gnctd Food Center,,South West,,0,28.580836,76.943662,yes
+2001,GGSSS Bhola Nath Nagar,Gnctd Food Center,,Shahdara,,0,28.66749979688,77.290489034031,yes
+2002,GBSSS Vishwas Nagar,Gnctd Food Center,,Shahdara,,0,28.661540315306,77.295145027527,yes
+2003,EDMC Primary School  New Sanjay Amar Colony,Gnctd Food Center,,Shahdara,,0,28.666776,77.293708,yes
+2004,EDMC Primary School  Anand Vihar,Gnctd Food Center,,Shahdara,,0,28.651679,77.311793,yes
+2006,Kailash Nagar-SBV  Kailash Nagar-GGSSS,Gnctd Food Center,,Shahdara,,0,28.6635269,77.2592914,yes
+2008,GGSSS Kanti Nagar,Gnctd Food Center,,Shahdara,,0,28.666385319301,77.280525123775,yes
+2009,GGSSS Old Seelampur,Gnctd Food Center,,Shahdara,,0,28.666506,77.280676,yes
+2010,GSSS Ch  Malik Singh School  Rajgarh Colony,Gnctd Food Center,,Shahdara,,0,28.659444,77.2725,yes
+2011,GGSSS  Mangal Pandey  Vivek Vihar,Gnctd Food Center,,Shahdara,,0,28.668611,77.305278,yes
+2012,GGSSS  Avinash Chadda  Main Road Jhilmil,Gnctd Food Center,,Shahdara,,0,28.669167,77.305209,yes
+2013,Committee Hall Delhi Govt  Dispensary  Mukesh Nagar  Jwala Nagar,Gnctd Food Center,,Shahdara,,0,28.67201239,77.29624343,yes
+2014,Babu Ram Sarvodaya Bal Vidyalaya  Shahdara,Gnctd Food Center,,Shahdara,,0,28.6666783,77.2902582,yes
+2016,Govt Middle School  West Azad Nagar Police station Krishna Nagar,Gnctd Food Center,,Shahdara,,0,28.6669113,77.2932172,yes
+2019,MCD Primary School Karkardoma,Gnctd Food Center,,Shahdara,,0,28.652155,77.288704,yes
+2020,MCD Primary School  Near Kalandar Colony,Gnctd Food Center,,Shahdara,,0,28.679527,77.318423,yes
+2021,GGSSS Seemapuri Opposite Police Station,Gnctd Food Center,,Shahdara,,0,28.678750967888,77.327308862679,yes
+2022,Community Hall  Tanga Stand  Nand Nagri,Gnctd Food Center,,Shahdara,,0,28.693736,77.30426,yes
+2024,E-1 E-2 SBV School near Gagan Cinema Nand Nagri,Gnctd Food Center,,Shahdara,,0,28.6946014,77.313892,yes
+2026,Nand Nagri  Janta Flats-GBSSS,Gnctd Food Center,,Shahdara,,0,28.692428923715,77.314006064478,yes
+2027,Sunder Nagri GBSSS,Gnctd Food Center,,Shahdara,,0,28.693986040977,77.321696049607,yes
+2028,MCD Primary School  Kusht Ashram  Tahirpur,Gnctd Food Center,,Shahdara,,0,28.687222,77.319444,yes
+2029,Gas Godown Village-Tahirpur  Near Sports Complex,Gnctd Food Center,,Shahdara,,0,28.68709163,77.31600744,yes
+2030,Seemapuri-GBSSS,Gnctd Food Center,,Shahdara,,0,28.678750967888,77.327308862679,yes
+2031,EDMC Primary School B-Block New Seemapuri,Gnctd Food Center,,Shahdara,,0,28.688611,77.328889,yes
+2033,Dilshad Garden  Block C-SBV,Gnctd Food Center,,Shahdara,,0,28.681218462975,77.312811391522,yes
+2034,MCD Primary School  Mandoli Extn -I,Gnctd Food Center,,Shahdara,,0,28.701977,77.307089,yes
+2036,MCD-Primary School  E-Block Nand Nagri,Gnctd Food Center,,Shahdara,,0,28.69329242,77.31287347,yes
+2037,GBSS  Ashok Nagar,Gnctd Food Center,,Shahdara,,0,28.665074310265,77.372776698321,yes
+2038,SKV  GBSSS  DDA Flats   East of Loni Road,Gnctd Food Center,,Shahdara,,0,28.697678,77.294568,yes
+2039,Shahdara  Mansarovar Park  No 1-GBSSS,Gnctd Food Center,,Shahdara,,0,28.681211543927,77.299280483601,yes
+2040,Shahdara  Mansarovar Park  No 2-GBSSS,Gnctd Food Center,,Shahdara,,0,28.681089382504,77.299082924884,yes
+2041,Primary School  Bhagwanpur Khera  G,Gnctd Food Center,,Shahdara,,0,28.686432,77.293947,yes
+2042,MCD Primary School  G T  Road,Gnctd Food Center,,Shahdara,,0,28.6747021,77.2909409,yes
+2045,GBSSS Jafrabad Extn -1105017,Gnctd Food Center,,Shahdara,,0,28.685089992765,77.280481119536,yes
+2046,Community Centre  J-Block  Jafrabad,Gnctd Food Center,,Shahdara,,0,28.672076,77.264849,yes
+2047,GBSSS  C-11  Vijay Park  Near Yamuna Vihar,Gnctd Food Center,,Shahdara,,0,28.696697884026,77.275936937816,yes
+2050,Ambedkar College  Yamuna Vihar,Gnctd Food Center,,Shahdara,,0,28.700461,77.286907,yes
+2052,Babarpur  GBSSS,Gnctd Food Center,,Shahdara,,0,28.684949821319,77.280810797303,yes
+2053,Arvachin School  Balbir Nagar  Loni Road,Gnctd Food Center,,Shahdara,,0,28.684129,77.289781,yes
+2055,Community Centre  Janta Colony  Road No  65,Gnctd Food Center,,Shahdara,,0,28.682296,77.276382,yes
+2057,GBSSS Ghonda No-1  North Ghonda,Gnctd Food Center,,Shahdara,,0,28.6923714,77.2694073,yes
+2058,EDMC School New Jafrabad  Near Samuday Bhawan Road No-65,Gnctd Food Center,,Shahdara,,0,28.678889,77.272222,yes
+2059,Alfalah Islamic School B-Block  Subhash Mohalla  Gali No13  North Ghonda  Del,Gnctd Food Center,,Shahdara,,0,28.677832,77.259425,yes
+2060,GBSSS Welcome Colony-1105015,Gnctd Food Center,,Shahdara,,0,28.673050295081,77.271478614564,yes
+2061,EDMC Primary School  C-Block  Nand Nagri  Delhi,Gnctd Food Center,,Shahdara,,0,28.692778,77.301944,yes
+2062,EDMC Primary School  F1 Sunder Nagri  Delhi,Gnctd Food Center,,Shahdara,,0,28.695556,77.315556,yes
+2063,GBSSS  Mandoli  Extn  Shahdrara,Gnctd Food Center,,Shahdara,,0,28.70568978822,77.310893533915,yes
+2101,Geeta Colony  Block 13-GBSSS SKV,Gnctd Food Center,,East,,0,28.647424394574,77.276387905449,yes
+2102,Geeta Colony  Block 2-G Co-ed SS,Gnctd Food Center,,East,,0,28.6546969,77.2722798,yes
+2103,R S B V Jheel Kuranja,Gnctd Food Center,,East,,0,28.655248933973,77.266186299631,yes
+2104,Gandhi Nagar-RPVV,Gnctd Food Center,,East,,0,28.657966350287,77.271846275447,yes
+2105,EDMC Community Hall  Geeta Colony,Gnctd Food Center,,East,,0,28.656377,77.272326,yes
+2106,Trilokpuri  Block 27-RSKV RSBV,Gnctd Food Center,,East,,0,28.606576743216,77.305358930947,yes
+2107,Trilokpuri  Block 27  GBSSS GGSSS,Gnctd Food Center,,East,,0,28.60666801972,77.305131461298,yes
+2108,SKV  20 Block  Trilokpuri  Delhi,Gnctd Food Center,,East,,0,28.604778160486,77.306445541438,yes
+2109,EDMC PS  Trilokpuri-16 Block  Delhi,Gnctd Food Center,,East,,0,28.60842934,77.30808217,yes
+2110,EDMC  Block-32 near Madina Masjid  Hindi Medium,Gnctd Food Center,,East,,0,28.60175006,77.30652644,yes
+2111,DUSIB  Community Hall  Kalyanpuri  Block 13   14,Gnctd Food Center,,East,,0,28.618156,77.314823,yes
+2112,EDMC PS  Block 7 8 Dhobi Ghat  Kichripur,Gnctd Food Center,,East,,0,28.619952,77.313781,yes
+2113,Kalyanpuri -GBSSS,Gnctd Food Center,,East,,0,28.614056240876,77.319062057097,yes
+2114,EMCD   Block D New Ashok Nagar,Gnctd Food Center,,East,,0,28.592954,77.307571,yes
+2115,New Ashok Nagar-GBSSS SKV,Gnctd Food Center,,East,,0,28.588964157016,77.305498106919,yes
+2116,Kondli-SKV  JeejaBai  SBV,Gnctd Food Center,,East,,0,28.613495591671,77.322716856839,yes
+2117,EDPC PS DDA Flat  Gazipur  Delhi,Gnctd Food Center,,East,,0,28.6223574,77.3218529,yes
+2118,New Kondli-GGSSS GBSSS,Gnctd Food Center,,East,,0,28.60371776902,77.333880931579,yes
+2119,Mayur Vihar  Phase III GBSS GGSSS,Gnctd Food Center,,East,,0,28.60892647323,77.329205105474,yes
+2120,Dallupura-SBV SKV,Gnctd Food Center,,East,,0,28.6215031,77.3733659,yes
+2121,Vasundhra Enclave-GGSSS GBSSS,Gnctd Food Center,,East,,0,28.6007096,77.320417,yes
+2122,Kalyanpuri-SBV SKV,Gnctd Food Center,,East,,0,28.614195356965,77.319124542294,yes
+2123,East Vinod Nagar- SBV SKV,Gnctd Food Center,,East,,0,28.620469,77.305884,yes
+2124,SKV SBV  JJ COLONY  KHICHRI PUR,Gnctd Food Center,,East,,0,28.62446,77.315073,yes
+2125,Mayur Vihar  Phase I  ChillaGaon-G Co-ed SSS,Gnctd Food Center,,East,,0,28.5995984,77.2934893,yes
+2126,Ambedkar Bhawan  Sapera Colony  Kondli,Gnctd Food Center,,East,,0,28.6195836,77.33179,yes
+2127,MCD Primary School  Block 19 Kalyanpuri,Gnctd Food Center,,East,,0,28.61412,77.312671,yes
+2128,Govt  Co-ed Sect  School Khichri Pur Village Delhi-91,Gnctd Food Center,,East,,0,28.620737762622,77.313254291988,yes
+2129,Mandawali-SBV  Veer Udham Singh  SKV,Gnctd Food Center,,East,,0,28.630502797549,77.297966467825,yes
+2130,EDMC Primary Shool Main Road Mandawali,Gnctd Food Center,,East,,0,28.6270581,77.294467,yes
+2131,West Vinod Nagar-SBV SKV,Gnctd Food Center,,East,,0,28.621475242663,77.296974536878,yes
+2133,DDA Community Hall  Sukh Vihar  Near Tikona Park,Gnctd Food Center,,East,,0,28.646343,77.288803,yes
+2134,EDMC Community Centre  Subzi Mandi  Near Sewa Sadan Mandawali,Gnctd Food Center,,East,,0,28.629419150615,77.274392863502,yes
+2136,EDMC Community Centre  West Azad Nagar,Gnctd Food Center,,East,,0,28.690551666666,77.328928333333,yes
+2137,Chander Nagar-GBSSS,Gnctd Food Center,,East,,0,28.65683983205,77.2821644863,yes
+2138,Shivpuri-G Co-ed SSS,Gnctd Food Center,,East,,0,28.650751714621,77.27880400384,yes
+2139,Patparganj-SBV  GendaLal Dixit  SKV,Gnctd Food Center,,East,,0,28.6139419,77.2906584,yes
+2140,Lalita Park-GBSSS GGSSS,Gnctd Food Center,,East,,0,28.636943316917,77.271400810803,yes
+2141,EDMC School Vishkarma Park  Kishan Kunj,Gnctd Food Center,,East,,0,28.6372314,77.2794779,yes
+2142,Laxmi Nagar-SKV SBV,Gnctd Food Center,,East,,0,28.63889701,77.28395991,yes
+2143,Shakarpur  No 1-SBV SKV,Gnctd Food Center,,East,,0,28.6339474,77.2845212,yes
+2144,Shakarpur  No 2-SBV  Ishwar Chand  SKV,Gnctd Food Center,,East,,0,28.63367128,77.28557706,yes
+2145,Shakarpur  School Block-SBV,Gnctd Food Center,,East,,0,28.624868,77.277781,yes
+2146,Chander Nagar-SKV,Gnctd Food Center,,East,,0,28.641945,77.3394258,yes
+2147,RSKV No  3  Mandawali-1002190 1002181,Gnctd Food Center,,East,,0,28.63183857,77.29727361,yes
+2148,EDMC School  Chander Vihar,Gnctd Food Center,,East,,0,28.63095,77.295255,yes
+2149,EDMC Primary School  Gazipur Village,Gnctd Food Center,,East,,0,28.630656,77.319331,yes
+2150,RSKV Radheu Shyam Park  Near Jagat Puri   Gali Gurudwara Wali,Gnctd Food Center,,East,,0,28.646031905201,77.283491512383,yes
+2151,EDMC Primary   School  G-Block  Jagat Puri  Gali Gurudwara wali,Gnctd Food Center,,East,,0,28.647451,77.292598,yes
+2152,EDMC Primary School   S-Block   Pandav Nagar,Gnctd Food Center,,East,,0,28.618889,77.281389,yes
+2153,EDMC Room  Near khata  SDM Jhuggi  Krishan Kunj,Gnctd Food Center,,East,,0,28.639579578302,77.269808538258,yes
+2154,EDMC School   Hasanpur,Gnctd Food Center,,East,,0,28.635128,77.311637,yes
+2155,EDMC School  Joshi Colony,Gnctd Food Center,,East,,0,28.62830743,77.30296212,yes
+2156,Govt  Co-ed School E-Block  West Vinod Nagar  Near Mayur  Public School,Gnctd Food Center,,East,,0,28.622616820328,77.292571041766,yes
+2157,Sarvodaya Bal Vidhyalaya  Rani Garden-1003002,Gnctd Food Center,,East,,0,28.648244481379,77.27336156055,yes
+2158,M C Primary School  J   K Block Laxmi Nagar,Gnctd Food Center,,East,,0,28.632666,77.275726,yes
+2159,EDMC Primary School  Lalita Park,Gnctd Food Center,,East,,0,28.630346,77.276488,yes
+2160,EDMC  PS  Ganesh Nagar,Gnctd Food Center,,East,,0,28.628534,77.285665,yes
+2165,EDMC  Primary School  Acharya Niketan  Mayur Vihar,Gnctd Food Center,,East,,0,28.608236,77.294341,yes
+2166,Nagar Nigam Pratibha Vidhyalaya  Mayur Vihar Ph-III  Pocket-A,Gnctd Food Center,,East,,0,28.609214,77.33494,yes
+2167,EDMC  Community Hall Shakarpur Village School Block,Gnctd Food Center,,East,,0,28.620154,77.302576,yes
+2168,EDMC Pry School  Dallupura  Boys,Gnctd Food Center,,East,,0,28.621943,77.317391,yes
+2169,SKV  SBV Gazipur-1002184,Gnctd Food Center,,East,,0,28.636229477205,77.318618410944,yes
+2170,SKV Shanker Nagar  Gandhi Nagar  Delhi,Gnctd Food Center,,East,,0,28.658435622061,77.270759524762,yes
+2171,GGSSS  Gandhi Nagar  School No 3  8A-Block,Gnctd Food Center,,East,,0,28.658249742838,77.26919785617,yes
+2172,Alok Bharti School  Aram Park West Laxmi Market  Delhi,Gnctd Food Center,,East,,0,28.643456,77.279487,yes
+2173,Lovely Public School  Old Geeta Colony  Delhi-31,Gnctd Food Center,,East,,0,28.6558866,77.2719966,yes
+2176,EDMC Pratibha School  Guru Ramdas Nagar  Laxmi Nagar,Gnctd Food Center,,East,,0,28.639597,77.276125,yes
+2178,EDMC PS Mangal Bazar  Laxmi Nagar,Gnctd Food Center,,East,,0,28.636756,77.279224,yes
+2180,SKV Mandawali No 2 near Maitri Appartment,Gnctd Food Center,,East,,0,28.630969713366,77.297778613667,yes
+2201,Sarvodaya Bal Vidyalaya  Ramesh Nagar  New Delhi-110015,Gnctd Food Center,,West,,0,28.646928333333,77.127856666666,yes
+2202,Municipal Primary School  Block 2  Kirit Nagar Industrial Area  Kirti Nagar,Gnctd Food Center,,West,,0,28.653284407618,77.148139286179,yes
+2203,GBSSS  Rajouri Garden Exrn   Delhi-110027,Gnctd Food Center,,West,,0,28.608411429449,77.105063488706,yes
+2204,GBSSS  Tagore Garden  New Delhi-110027,Gnctd Food Center,,West,,0,28.645926201542,77.110748604949,yes
+2205,GBSSS No  1  Subhash Nagar  Delhi-110027,Gnctd Food Center,,West,,0,28.63622367382,77.112683057785,yes
+2207,Sarvodaya Bal Vidyalaya  Subhash Nagar  New Delhi-110027,Gnctd Food Center,,West,,0,28.635302,77.1151976,yes
+2208,Sarvodya Bal Vidyalaya  Ashok Nagar  New Delhi,Gnctd Food Center,,West,,0,28.64012168,77.10779706,yes
+2209,Govt  Girls Sr  Sec  School  Ashok Nagar  Cover Tihar Village,Gnctd Food Center,,West,,0,28.6338262,77.1041857,yes
+2210,SKV No 2  Clock Tower  Hari Nagar  New Delhi-110027,Gnctd Food Center,,West,,0,28.62307193,77.1114733,yes
+2211,GBSSS  SITE NO- II  Hari Nagar Clock Tower  New Delhi-110064,Gnctd Food Center,,West,,0,28.625346860259,77.110516108126,yes
+2212,Rajkiya Pratibha Vikas Vidyalaya  Block BE  Hari Nagar  Mayapuri Road  N D,Gnctd Food Center,,West,,0,28.626749344244,77.118650063136,yes
+2213,Head of School  Principal Vice Principal   Sarvodaya Bal Vidyalaya  West Pate,Gnctd Food Center,,West,,0,28.653742101467,77.166365907083,yes
+2214,MCD School  26-Block  Patel Nagar  New Delhi,Gnctd Food Center,,West,,0,28.6524429,77.1615272,yes
+2215,Head of School  Principal Vice Principal   GBSSS  Shadi Khampur  Delhi-110008,Gnctd Food Center,,West,,0,28.644542314911,77.160846904679,yes
+2216,MCD School  Khampur  Delhi,Gnctd Food Center,,West,,0,28.64929846,77.16024281,yes
+2217,Head of School  Principal Vice Principal   SKV  Ranjit Nagar  Delhi-110018  R,Gnctd Food Center,,West,,0,28.649675357605,77.154810784253,yes
+2219,Govt  Co-Ed SR  SEC  School  Industrial Area Karampura,Gnctd Food Center,,West,,0,28.663291666666,77.144456666666,yes
+2220,MCD School  G-Block Karampura,Gnctd Food Center,,West,,0,28.6652708,77.1479143,yes
+2221,Head of School  Principal Vice Principal   Sarvodaya Bal Vidyalaya  Moti Naga,Gnctd Food Center,,West,,0,28.66151675,77.14002893,yes
+2222,GSKV MOTI NAGAR,Gnctd Food Center,,West,,0,28.661113711416,77.137900447509,yes
+2223,Head of School  Principal  Vice Principal   SKV  Basai Darapur  Delhi-15,Gnctd Food Center,,West,,0,28.65359366,77.13266932,yes
+2224,MCD School   Near Ramesh Nagar Metro,Gnctd Food Center,,West,,0,28.654578333333,77.130976666666,yes
+2225,Head of School  Principal Vice Principal   GBSSS  JJ Colony  Raghubir Nagar,Gnctd Food Center,,West,,0,28.65692083784,77.113093763766,yes
+2226,MCD Primary School  M-Block Raghubir Nagar  New Delhi-110027 Raghubir Nagar,Gnctd Food Center,,West,,0,28.648096094839,77.129586674273,yes
+2227,Head of School  Principal Vice Principal   SKV  No  2  Khyala  Delhi-110018,Gnctd Food Center,,West,,0,28.656143084862,77.103979145259,yes
+2228,MCD Primary School  B-Block  J J  Colony  Khyala,Gnctd Food Center,,West,,0,28.649414839615,77.097890856204,yes
+2229,Head of School  Principal Vice Principal   GBSSS  No  2 Khyala  Delhi-110027,Gnctd Food Center,,West,,0,28.65620350813,77.1039162069,yes
+2230,MCD PARTIBHA VIDHAYALA  T C Camp  Raghubir Nagar,Gnctd Food Center,,West,,0,28.652,77.1019,yes
+2231,GGSSS  Prem Nagar,Gnctd Food Center,,West,,0,28.662041923111,77.162768111563,yes
+2233,Head of School  Principal Vice Principal   SBV  No  2  Tilak Nagar  Delhi-110,Gnctd Food Center,,West,,0,28.64138599,77.09121298,yes
+2234,MCD School  Near C-Block  Tilak Vihar,Gnctd Food Center,,West,,0,28.644684999999,77.088008333333,yes
+2235,MC Primary School  Kamruddin Nagar,Gnctd Food Center,,West,,0,28.678662,77.051704,yes
+2236,GBSSS  Ph-2  Nangloi,Gnctd Food Center,,West,,0,28.685278707196,77.06617288994,yes
+2237,GBSSS  JJ Colony  Nangloi,Gnctd Food Center,,West,,0,28.683238861167,77.056739838926,yes
+2238,Sarvodya Bal Vidalaya  Nilothi,Gnctd Food Center,,West,,0,28.64568228,77.06022526,yes
+2239,MC Primary School  Nilothi,Gnctd Food Center,,West,,0,28.653188,77.05626,yes
+2240,Sarvodya Kanya Vidalaya  Mundka,Gnctd Food Center,,West,,0,28.683488058212,77.027208573522,yes
+2241,SKV  Tikri Kalan,Gnctd Food Center,,West,,0,28.686536503012,76.963643168507,yes
+2243,SKV  Amalwas School  Jwalapuri,Gnctd Food Center,,West,,0,28.676250827311,77.078471127796,yes
+2244,SBV Nangloi  Delhi,Gnctd Food Center,,West,,0,28.684134167214,77.067440037432,yes
+2245,SBV  Peera Garhi Village,Gnctd Food Center,,West,,0,28.67437649892,77.087135745936,yes
+2246,MC Primary School  Nangloi Sayeed - II,Gnctd Food Center,,West,,0,28.66352673,77.08219967,yes
+2247,SBV Nihal Vihar,Gnctd Food Center,,West,,0,28.654062,77.0732679,yes
+2248,SKV  Shiv Ram Park,Gnctd Food Center,,West,,0,28.6618548,77.0563107,yes
+2249,MC Primary School  Nangloi Village,Gnctd Food Center,,West,,0,28.683296,77.073028,yes
+2250,Community Center  Nangloi,Gnctd Food Center,,West,,0,28.683606,77.058847,yes
+2251,Govt  Co-ed School  B-4  PaschimVihar,Gnctd Food Center,,West,,0,28.666688310255,77.104382934726,yes
+2252,Sarvodaya Vidalaya  A-2  Paschim Vihar,Gnctd Food Center,,West,,0,28.672315988158,77.100933026113,yes
+2253,SKV  Punjabi Bagh,Gnctd Food Center,,West,,0,28.6698631,77.1310225,yes
+2255,GBSSS  Baprola,Gnctd Food Center,,West,,0,28.640327,77.013345,yes
+2257,SBV  Ranholla,Gnctd Food Center,,West,,0,28.663837,77.04563,yes
+2258,Community Center  JJ Colony Bakkarwala,Gnctd Food Center,,West,,0,28.666558,77.016231,yes
+2259,SBV  No  1 Madipur,Gnctd Food Center,,West,,0,28.667961710707,77.113877022014,yes
+2261,Chuna Bhatti  Primary School  Kirti Nagar,Gnctd Food Center,,West,,0,28.637803,77.1363746,yes
+2262,Rotary Club of Delhi City Rotary Delhi City Computer Institute Basti Vikas Ke,Gnctd Food Center,,West,,0,28.63484029,77.13424233,yes
+2264,MCD Primary School  Tihar Village near Beriwala Bagh near S D Mandir,Gnctd Food Center,,West,,0,28.6199906,77.107331,yes
+2265,Sukho Khalsa Senior Secondary School  Fateh Nagar West Janakpuri,Gnctd Food Center,,West,,0,28.6263547,77.07848872,yes
+2267,Block L Sarvodaya Co-ed  Vidhyalaya   Hari nagar,Gnctd Food Center,,West,,0,28.6303841,77.08964581,yes
+2270,MC Primary School  Tikri Kalan Boys,Gnctd Food Center,,West,,0,28.686217215797,76.963133633039,yes
+2271,MC Primary School  Hiran Kudna,Gnctd Food Center,,West,,0,28.641847,76.986711,yes
+2272,MC Primary School  Swarn Park  Mundka,Gnctd Food Center,,West,,0,28.681395,77.040515,yes
+2273,GBSSS  Tikri Kalan,Gnctd Food Center,,West,,0,28.686884,76.963668,yes
+2274,MC Primary School  Peeragarhi-I,Gnctd Food Center,,West,,0,28.6770991,77.09106344,yes
+2275,MC Primary School  Jai Vihar,Gnctd Food Center,,West,,0,28.611576,76.980243,yes
+2276,Govt  Co-ed  Baprola Vihar,Gnctd Food Center,,West,,0,28.6409494,77.0220818,yes
+2277,MC Primary School  Chanchal Park,Gnctd Food Center,,West,,0,28.647633,77.023932,yes
+2279,NDMC Pratibha Vidyalaya  JJ Shadipur  Pandav Nagar  New Delhi-08,Gnctd Food Center,,West,,0,28.619301,77.28283,yes
+2280,SDMC Primary School  D-1 2  JJ Colony  Khyala,Gnctd Food Center,,West,,0,28.655202,77.096087,yes
+2282,DSIDC COMPLEX KIRTI NAGAR,Gnctd Food Center,,West,,0,28.64259,77.141127,yes
+2283,Nigam Pratibha Vidyalaya  Press Colony  Maya Puri  Delhi,Gnctd Food Center,,West,,0,28.625284,77.118389,yes
+2286,SDMC Primary School  Tihar No 2  Delhi,Gnctd Food Center,,West,,0,28.673067083582,77.110582301393,yes
+2287,MC PRIMARY SCHOOL  RANHOLLA,Gnctd Food Center,,West,,0,28.656378,77.04002,yes
+2288,MC PRIMARY SCHOOL  G BLOCK  JJ COLONY  BAKKARWALA,Gnctd Food Center,,West,,0,28.664737,77.013001,yes
+2289,MC PRIMARY SCHOOL  B BLOCK  JJ COLONY  BAKKARWALA,Gnctd Food Center,,West,,0,28.663243,77.015174,yes
+2290,MC PRIMARY SCHOOL  PEERAGARHI CAMP,Gnctd Food Center,,West,,0,28.681257,77.098422,yes
+2291,SKV  B3  Paschim Vihar,Gnctd Food Center,,West,,0,28.665776824128,77.103360249759,yes
+2293,Govt  Co-ed Sr  Sec  School  Bakkarwala,Gnctd Food Center,,West,,0,28.654501,77.018223,yes
+3001,GBSSS C1 Yamuna Vihar,Gnctd Food Center,,North East,,0,28.698872331925,77.276002214572,yes
+3003,GBSSS No  1 Ghonda,Gnctd Food Center,,North East,,0,28.693132047342,77.269660666089,yes
+3004,GSBV Khajoori Khas,Gnctd Food Center,,North East,,0,28.6814874,77.3103649,yes
+3005,GBSSS Khajoori Khas,Gnctd Food Center,,North East,,0,28.7109919,77.257902,yes
+3006,GSBV Gautampuri,Gnctd Food Center,,North East,,0,28.680708909383,77.261829784396,yes
+3007,Pt  MMM SBV Brahampuri,Gnctd Food Center,,North East,,0,28.67545029871,77.26240862566,yes
+3008,GGSSS 0 Pusta Brahampuri,Gnctd Food Center,,North East,,0,28.675434390985,77.263139709335,yes
+3009,GGSSS New Usmanpur,Gnctd Food Center,,North East,,0,28.681438032564,77.261752398798,yes
+3010,GBSSS X block Brahampuri,Gnctd Food Center,,North East,,0,28.67900770764,77.266166163312,yes
+3011,RPVV Gautampuri,Gnctd Food Center,,North East,,0,28.68142,77.262008,yes
+3012,Police Training School Wazirabad,Gnctd Food Center,,North East,,0,28.723844,77.254097,yes
+3013,EDMC Primary School  Shastri Park Extn  Buland Masjid  Delhi,Gnctd Food Center,,North East,,0,28.6696965,77.4750061,no
+3014,New Moon Public School main 25 foota road mustafabad Delhi,Gnctd Food Center,,North East,,0,28.713192,77.276308,yes
+3015,Navjeevan Public School D-1  Brijpuri,Gnctd Food Center,,North East,,0,28.70731,77.275267,yes
+3016,ABN Public School Gali No 9 old 25 foota road old mustafabad Delhi,Gnctd Food Center,,North East,,0,28.71372346,77.2752076,yes
+3017,Bhagat Public School Bhagat Vihar Delhi,Gnctd Food Center,,North East,,0,28.719649,77.27212,yes
+3018,Manoj Public School 25 Foota road Shiv Vihar delhi,Gnctd Food Center,,North East,,0,28.719173,77.28319,yes
+3019,Bhagwati Memorial Public School 33 foota road Wednesday market shiv vihar Del,Gnctd Food Center,,North East,,0,28.729354,77.2775421,yes
+3020,MPV Public School 33 foota road shiv vihar,Gnctd Food Center,,North East,,0,28.720302,77.278803,yes
+3022,Ikra Public School Gali No 6 Nehru Vihar,Gnctd Food Center,,North East,,0,28.7093,77.267201,yes
+3025,Al-Islah Public School Gali No  4 Babu Nagar Delhi,Gnctd Food Center,,North East,,0,28.716984,77.277147,yes
+3026,MCD Pratibha Vidhayalya Girls Karawal Nagar  Delhi,Gnctd Food Center,,North East,,0,28.716773,77.264088,yes
+3028,MCD Primary School Girls Sabhapur Village,Gnctd Food Center,,North East,,0,28.747733,77.256599,yes
+3030,S V Badarpur Khadar,Gnctd Food Center,,North East,,0,28.782402,77.230926,yes
+3032,GSBV No 1  J-Block  New Seelampur  Delhi,Gnctd Food Center,,North East,,0,28.672848165036,77.263994107508,yes
+3033,Gyan Deep Modern School  A block  phase-II  1st Pusta Sonia Vihar,Gnctd Food Center,,North East,,0,28.7166524,77.2497574,yes
+3034,Shiv Charan Public School  G block Near Hero Honda Show Room  5th Pusta Sonia,Gnctd Food Center,,North East,,0,28.734248,77.255074,yes
+3035,Albert Public School  4th Pusta Sonia Vihar,Gnctd Food Center,,North East,,0,28.7241,77.244951,yes
+3036,Shanti Niketan Ankur Enclave,Gnctd Food Center,,North East,,0,28.732402,77.271276,yes
+3037,Aman Jyoti Public School  20 futa road   Jagdamba Colony  Delhi,Gnctd Food Center,,North East,,0,28.721209,77.286244,yes
+3039,Gian Jyoti Public School  Pratap Nagar  Delhi,Gnctd Food Center,,North East,,0,28.71062,77.304155,yes
+3040,ABS School  Gali No 9  Purana 25 foota Road  Old Mustafabad,Gnctd Food Center,,North East,,0,28.713563,77.275315,yes
+3041,Happy Bright School  Gali No 20  Old Mustafabad,Gnctd Food Center,,North East,,0,28.708263,77.27358,yes
+3043,Good Morning Public School  near Shiv Mandir  D-Block  East Gokulpur,Gnctd Food Center,,North East,,0,28.704697,77.29782,yes
+3044,Capital Public School  A-Block  Ganga Vihar  Delhi,Gnctd Food Center,,North East,,0,28.705727,77.282419,yes
+3045,Swami Vivekanand Public School  Gali No 6  Bhagirathi Vihar  Delhi,Gnctd Food Center,,North East,,0,28.709923,77.280197,yes
+3046,Under Old Iron Bridge near Shastri Park  Metro Station,Gnctd Food Center,,North East,,0,28.67666236,77.28833308,yes
+3047,GBSSS  Gokulpur village  Delhi,Gnctd Food Center,,North East,,0,28.70241372712,77.287307413698,yes
+3048,Millennium Public School  C-155  Nehru Vihar  Delhi,Gnctd Food Center,,North East,,0,28.712742,77.267809,yes
+3049,Ram Naresh Public School  Main 20 foota road  Gali no 5 6  B-Block  Mahalaxmi,Gnctd Food Center,,North East,,0,28.719317,77.276902,yes
+3050,A M  Public School  Gali No 2  Phase-9  Shiv Vihar Delhi,Gnctd Food Center,,North East,,0,28.718014,77.27793,yes
+3051,DSK Public School  Gali No 11  Phase-5  Shiv Vihar Delhi,Gnctd Food Center,,North East,,0,28.725299,77.279307,yes
+3054,GGSSS  Karawal nagar  Delhi,Gnctd Food Center,,North East,,0,28.733748,77.265514,yes
+3055,Vijey Jyoti School  Vijey Colony  3 Pusta  New Usmanpur  Delhi,Gnctd Food Center,,North East,,0,28.705611,77.27476,yes
+3056,Pyare Lal Memorial School  Delhi Darbar road Gangotri Vihar new transformer G,Gnctd Food Center,,North East,,0,28.695589,77.266021,yes
+3058,MNB Modern Public School  Gali No -6  Phase-09  Shiv Vihar  Delhi,Gnctd Food Center,,North East,,0,28.724941,77.281964,yes
+3059,Ekta Public School  Gali No -5  Moonga Nagar  Delhi,Gnctd Food Center,,North East,,0,28.707149,77.264952,yes
+3060,Sana Public School  Gali No -7  Rajiv Nagar Delhi,Gnctd Food Center,,North East,,0,28.708817,77.264221,yes
+3061,Oracle Public school  chauhan banger  Seelampur Delhi,Gnctd Food Center,,North East,,0,28.682024,77.270537,yes
+3063,Sadbhawna Shiksha Sadan  Patel Chowck  Gali No 1  Shanti Nagar  Delhi,Gnctd Food Center,,North East,,0,28.724901,77.284604,yes
+3101,SDMC Primary School  Main MG Road Adhchini Village  New Delhi,Gnctd Food Center,,South,,0,28.537004,77.197493,yes
+3103,Near IIT flyover petrol pump,Gnctd Food Center,,South,,0,28.544171,77.201634,yes
+3104,SDMC Primary School M M  T C  Colony,Gnctd Food Center,,South,,0,28.534444,77.199444,yes
+3109,SDMC  Primary School  Near Chhattarpur Mandir  Chhattarpur,Gnctd Food Center,,South,,0,28.500556,77.181111,yes
+3110,S D MC  Primary School  Near Indira Enclave  Neb Sarai,Gnctd Food Center,,South,,0,28.502848,77.200482,yes
+3112,Sanjay Colony Bhati Mines,Gnctd Food Center,,South,,0,28.429279614764,77.224252230963,yes
+3114,SDMC Primary School  Aya Nagar Village,Gnctd Food Center,,South,,0,28.478585,77.129164,yes
+3116,SDMC Primary School No 1  Near Dr  Ambedkar Nagar Police Station    Sec 6  Dr,Gnctd Food Center,,South,,0,28.523763,77.240331,yes
+3117,SDMC Primary School  No 2  Near Masjid  Sec 6  Dr  Ambedkar Nagar,Gnctd Food Center,,South,,0,28.524145,77.240162,yes
+3119,SDMC Primary School  No 1  Sec 1  Near Ram Mandir  Dr  Ambedkar Nagar,Gnctd Food Center,,South,,0,28.516826,77.231055,yes
+3120,SDMC Primary School- No 2  Near Mata Mandir  Deoli Village,Gnctd Food Center,,South,,0,28.501984,77.224903,yes
+3121,SDMC Primary School  G Block  Near Neem Chowk  Sangam Vihar,Gnctd Food Center,,South,,0,28.5025,77.257222,yes
+3123,SDMC Primary School No 3 Near Kali Building School  Sec 5  Dr  Ambedkar Nagar,Gnctd Food Center,,South,,0,28.521667,77.238889,yes
+3127,SDMC Primary School  No 3 Near DDA Flats  Sec 4 Dr  Ambedkar Nagar,Gnctd Food Center,,South,,0,28.519873,77.231689,yes
+3130,SDMC Primary School  Near LSR College Jamrood Pur,Gnctd Food Center,,South,,0,28.558352,77.236433,yes
+3135,SDMC Dargah School  Mehrauli,Gnctd Food Center,,South,,0,28.521641,77.180884,yes
+3138,Panchayat Ghar  Lado Sarai  Near Shiv Mandir,Gnctd Food Center,,South,,0,28.524344,77.194021,yes
+3140,Delhi Govt  School No  2  Ward No  1  Near Mehrauli Police Station,Gnctd Food Center,,South,,0,28.5218491,77.1810475,yes
+3142,GBSSS No  1  Sec-4  Dr  Ambedkar Nagar  Lal Building School Madangir,Gnctd Food Center,,South,,0,28.521056820338,77.23551287396,yes
+3143,SDMC Primary School 2nd  Madangir,Gnctd Food Center,,South,,0,28.524706,77.230523,yes
+3147,GBSS Vashisth Complex  Khanpur Gaon,Gnctd Food Center,,South,,0,28.510051643329,77.22810110589,yes
+3152,GBSS School  Malviya Nagar,Gnctd Food Center,,South,,0,28.534444,77.211944,yes
+3153,GBSS School  Hauz Rani,Gnctd Food Center,,South,,0,28.530047081951,77.212883430861,yes
+3154,SDMC Girls School  Hauz Rani,Gnctd Food Center,,South,,0,28.53002229106,77.212985536256,yes
+3161,Bachchan Prasad Sarvodaya Vidyalya  Sangam Vihar,Gnctd Food Center,,South,,0,28.499652741405,77.238305548616,yes
+3162,SDMC Primary School  K-II  Harijan Basti  Sangam Vihar,Gnctd Food Center,,South,,0,28.494444,77.252222,yes
+3163,SDMC Primary School  L-1  Gali No  8  Sangam Vihar  Near Sattu Barat Ghar,Gnctd Food Center,,South,,0,28.491389,77.236111,yes
+3168,Hakikat Rai Sarvodaya Vidyalya Khanpur Village,Gnctd Food Center,,South,,0,28.510239756555,77.228281862666,yes
+3169,Sarvodaya School Masjid Moth,Gnctd Food Center,,South,,0,28.563809380524,77.218385768355,yes
+3173,SDMC Primary School  Adhchini,Gnctd Food Center,,South,,0,28.538333,77.195833,yes
+3175,DAV School  Yusuf Sarai,Gnctd Food Center,,South,,0,28.558333,77.207222,yes
+3180,GGSSS  Mandi Village,Gnctd Food Center,,South,,0,28.44767453,77.14434706,yes
+3183,SDMC Primary School  Satbari,Gnctd Food Center,,South,,0,28.483357,77.187457,yes
+3184,SDMC Primary School  Maidangarhi,Gnctd Food Center,,South,,0,28.498026,77.198648,yes
+3186,SDMC Primary School  Neb Sarai,Gnctd Food Center,,South,,0,28.502778,77.200278,yes
+3189,SDMC Primary School  Dera Village,Gnctd Food Center,,South,,0,28.433889,77.179444,yes
+3191,SKV  Aya Nagar,Gnctd Food Center,,South,,0,28.477146,77.129801,yes
+3192,Heritage School   H-Block  Aya Nagar,Gnctd Food Center,,South,,0,28.470202,77.140596,yes
+3193,GGSSS  Sangam Vihar  New Delhi  Pahadi Wala School,Gnctd Food Center,,South,,0,28.49896666835,77.239108123591,yes
+3194,Asthal Mandir Sangam Vihar,Gnctd Food Center,,South,,0,28.493979,77.230378,yes
+3222,SDMC School Aya Nagar,Gnctd Food Center,,South,,0,28.478585,77.129164,yes
+3223,SDMC Primary School Ghitorni,Gnctd Food Center,,South,,0,28.490667,77.139474,yes
+3495,Delhi Govt  Sarvodaya School  Shahpur Jat,Gnctd Food Center,,South,,0,28.549722,77.213333,yes
+3496,S L B S Vidyapeth Katwaria Sarai  New Delhi,Gnctd Food Center,,South,,0,28.54021,77.181391,yes
+3509,SDMC Primary School Neb Sarai,Gnctd Food Center,,South,,0,28.502778,77.200278,yes
+3565,SDMC Primary School Co-ed Madangir Village,Gnctd Food Center,,South,,0,28.524656,77.230718,yes
+3566,SDMC Pratibha Vidyalaya Dr  Ambedkar Nagar Sector-4 No 1 Boys,Gnctd Food Center,,South,,0,28.520278,77.232222,yes
+3567,SDMC Primay School Pushp Vihar Sector-5,Gnctd Food Center,,South,,0,28.522491,77.22422,yes
+3568,SDMC Primay School Dr  Ambedkar Nagar  Sector-5 No 1,Gnctd Food Center,,South,,0,28.518333,77.240833,yes
+3569,SDMC Priymar School Co-ed Dr  Ambedkar Nagar Sector-3 No  2,Gnctd Food Center,,South,,0,28.519315,77.228116,yes
+3573,MCD Primary School Dr  Ambedkar Nagar Sector-6 No  4 Co-ed,Gnctd Food Center,,South,,0,28.525038,77.239776,yes
+3574,MCD Primary School Dr  Ambedkar Nagar Sector-6 No  3 Girls,Gnctd Food Center,,South,,0,28.514892,77.236208,yes
+3575,MCD Primary School Dr  Ambedkar Nagar Sector-6 No  5 Co-ed,Gnctd Food Center,,South,,0,28.515094,77.232276,yes
+3576,MCD Primary School Devli No  1,Gnctd Food Center,,South,,0,28.502222,77.225278,yes
+3577,MCD Primary School Devli No  3,Gnctd Food Center,,South,,0,28.502222,77.225278,yes
+3578,Nigam Pratibha Vidyalaya Sangam  Vihar C-Block Girls,Gnctd Food Center,,South,,0,28.499722,77.239722,yes
+3701,MCD PRIMARY SCHOOL  CO-ED  - RAILWAY COLONY PAHARGANJ  NEW DELHI,Gnctd Food Center,,Central,,0,28.641001,77.215801,yes
+3702,MCD PRIMARY SCHOOL  CO-ED  - CHUNA MANDI PARK PAHAR GANJ  NEW DELHI,Gnctd Food Center,,Central,,0,28.6443867,77.1912392,yes
+3704,NIGAM PRATIBHA VIDYALAYA  CO-ED  - TURKMAN GATE SHANKAR GALI ASAF AL,Gnctd Food Center,,Central,,0,28.6438074,77.2298175,yes
+3705,NIGAM PRATIBHA VIDYALAYA  CO-ED  - KATRA CHAJJU PANDIT  EAST PARK RO,Gnctd Food Center,,Central,,0,28.658656,77.202218,yes
+3706,MCPS  MOTIA KHAN  GALI 7  MULTANI DHANDA  PAHARGANJ,Gnctd Food Center,,Central,,0,28.64787,77.209073,yes
+3707,MCDPS PREM NAGAR PAHARGANJ,Gnctd Food Center,,Central,,0,28.648889,77.212778,yes
+3708,Nigam Pratibha Vidyalaya  Co-ed -Gali Bandook Wali  Ajmeri Gate  Del,Gnctd Food Center,,Central,,0,28.647107278939,77.224286050765,yes
+3709,MCD Primary School  Co-ed -Angoori Khidki  Gali Himmat Garh  Delhi,Gnctd Food Center,,Central,,0,28.6476755,77.2163213,yes
+3710,MCD Primary School  Co-ed - Lal quan  Near Execellier Cinema  Delhi,Gnctd Food Center,,Central,,0,28.650591772413,77.224841470002,yes
+3712,GBSS Zeenat Mehal,Gnctd Food Center,,Central,,0,28.643212552316,77.22670083628,yes
+3713,Sacdeva Convent School  Gali No 5  Sangam Vihar  Wazirabad  Delhi,Gnctd Food Center,,Central,,0,28.493397,77.241495,yes
+3715,Nigam Co-Ed School  Wazirabad Water Works  Delhi,Gnctd Food Center,,Central,,0,28.712778,77.228889,yes
+3716,GGSSS  Chabi Ganj  Kashmere Gate-1207042,Gnctd Food Center,,Central,,0,28.665473527774,77.22873514387,yes
+3802,Govt  Boys Senior Secondary School  Badli  Delhi,Gnctd Food Center,,North,,0,28.731993554606,77.137841189685,yes
+3803,Chaudhary Chottu Ram Memorial Public School  Chandan Park  Siraspur Delhi,Gnctd Food Center,,North,,0,28.760805,77.140109,yes
+3804,MCD Primary Girls School  Bankner  Delhi-40,Gnctd Food Center,,North,,0,28.850375,77.074703,yes
+3806,Rajkiya Sarvodya Sr  Sec  Co-Ed Vidyalaya  Sannoth  Delhi-40,Gnctd Food Center,,North,,0,28.815176,77.073991,yes
+3807,MC Primary Co-Ed School  Block-C3  Phase-II  Holambi Kalan  Delhi-82,Gnctd Food Center,,North,,0,28.810556,77.094167,yes
+3810,MCD Primary Co-Ed School  Village Hamidpur  Delhi-36,Gnctd Food Center,,North,,0,28.828611,77.145833,yes
+3903,Navyug School  Sainik Enclave-2,Gnctd Food Center,,South West,,0,28.635462,76.962829,yes
+3907,MC Primary School  Samaspur,Gnctd Food Center,,South West,,0,28.613504,77.284338,yes

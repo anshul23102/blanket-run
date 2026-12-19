@@ -1,0 +1,385 @@
+section,ns_code,name,group,agency,division,capacity,day_12dec,night_12dec,day_13dec,night_13dec,day_14dec,night_14dec,day_15dec,night_15dec,day_16dec,night_16dec,day_17dec,night_17dec,day_18dec,night_18dec,last_report
+RCC BUILDING,001,"Delhi Gate (GF)-Handicapped, (FF & SF)-Children Drug Rehabilitation Centre",Cluster-1,SPYM,C07,150,40,66,45,68,42,67,45,66,45,67,35,67,,,Reported by APX On 18/12/2026  At 10:38:37 am
+RCC BUILDING,002,"Katra Maula Bux, Roshanara Road.",Cluster-4,Jyoti Samajik Sewa Sanstha,C10,310,16,35,15,35,14,36,14,39,16,37,13,37,,,Reported by APX On 18/12/2026  At 10:40:52 am
+RCC BUILDING,003,Kabool Nagar Shahdra,Cluster-10,Rachna Womens Development Association,C08,60,8,15,12,15,10,15,12,15,10,15,12,15,,,Reported by APX On 18/12/2026  At 09:31:38 am
+RCC BUILDING,004,"Sarai Pipal Thala, 1st Floor, Adarsh Nagar",Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C11,200,21,44,23,43,24,43,21,42,24,43,21,43,,,Reported by APX On 18/12/2026  At 10:45:14 am
+RCC BUILDING,005,Shahzada Bagh,Cluster-4,Jyoti Samajik Sewa Sanstha,C10,220,12,34,11,38,13,35,13,36,14,35,15,35,,,Reported by APX On 18/12/2026  At 10:40:58 am
+RCC BUILDING,006,S.P. Mukharjee Market,Cluster-4,Jyoti Samajik Sewa Sanstha,C10,70,4,17,4,17,5,18,5,18,5,18,12,18,,,Reported by APX On 18/12/2026  At 10:41:06 am
+RCC BUILDING,007,Lahori Gate,Cluster-10,Rachna Womens Development Association,C07,350,108,118,108,121,107,123,107,121,107,121,103,124,,,Reported by APX On 18/12/2026  At 09:35:26 am
+RCC BUILDING,008,Raja Garden-08,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C04,130,13,29,14,29,13,29,14,29,24,29,15,29,,,Reported by APX On 18/12/2026  At 04:16:38 pm
+RCC BUILDING,009,R - Block Mangolpuri.,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,190,16,35,19,37,16,36,17,36,18,37,17,36,,,Reported by APX On 18/12/2026  At 10:45:35 am
+RCC BUILDING,010,Nizamuddin Basti near Hazrat Nizamuddin Dargah (F.F.),Cluster-13,SPYM,C05,300,83,100,74,95,74,96,78,95,75,97,,,,,Reported by APX On 18/12/2026  At 09:11:48 am
+RCC BUILDING,011,Fatehpuri Old Delhi Railway Station,Cluster-10,Rachna Womens Development Association,C07,450,176,312,165,312,175,319,176,319,176,319,190,320,,,Reported by APX On 18/12/2026  At 09:34:55 am
+RCC BUILDING,013,"Prop. NO. 10615, Jhandewalan Road",Cluster-3,Sadik Masih Medical Social Servant Society,C10,90,10,19,10,19,9,18,10,20,10,18,9,19,,,Reported by APX On 18/12/2026  At 03:16:53 pm
+RCC BUILDING,014,"Property No. 10788-89, Jhandewalan, Road",Cluster-3,Sadik Masih Medical Social Servant Society,C10,70,12,20,11,20,11,20,11,21,11,21,7,18,,,Reported by APX On 18/12/2026  At 03:17:01 pm
+RCC BUILDING,015,"Prop. No. 6108, Gali Ravi Dass",Cluster-3,Sadik Masih Medical Social Servant Society,C10,100,5,7,5,7,5,7,5,7,5,7,5,7,,,Reported by APX On 18/12/2026  At 03:17:07 pm
+RCC BUILDING,016,"Gali Tel Mill, Nabi Karim",Cluster-3,Sadik Masih Medical Social Servant Society,C10,80,8,9,8,10,7,9,7,9,6,9,7,9,,,Reported by APX On 18/12/2026  At 03:17:17 pm
+RCC BUILDING,018,"Community Hall, Regharpura, Karol Bagh (Ladies Shelter)",Cluster-4,Jyoti Samajik Sewa Sanstha,C10,110,12,12,12,14,13,17,12,16,12,13,11,16,,,Reported by APX On 18/12/2026  At 10:41:18 am
+RCC BUILDING,020,Kabir Basti Malka Ganj.,Cluster-5,Jyoti Samajik Sewa Sanstha,C07,110,10,21,8,19,9,19,9,20,9,20,9,20,,,Reported by APX On 18/12/2026  At 10:41:24 am
+RCC BUILDING,021,Ist Floor community Hall Sarai Phoosh,Cluster-5,Jyoti Samajik Sewa Sanstha,C07,60,5,12,5,12,5,12,5,13,5,11,6,13,,,Reported by APX On 18/12/2026  At 10:41:30 am
+RCC BUILDING,022,"Phool Mandi Building, Mori Gate",Cluster-5,Jyoti Samajik Sewa Sanstha,C07,250,13,25,12,23,13,23,13,24,12,24,12,24,,,Reported by APX On 18/12/2026  At 10:41:42 am
+RCC BUILDING,023,759/1 Chabi Ganj Community center,Cluster-5,Jyoti Samajik Sewa Sanstha,C07,280,11,11,11,11,10,11,10,11,10,11,10,11,,,Reported by APX On 18/12/2026  At 10:41:48 am
+RCC BUILDING,024,"Kotla Mubarakpur, Ground Floor, De-addiction (Men)",Cluster-13,SPYM,C05,80,11,30,11,31,10,30,10,30,11,31,10,30,,,Reported by APX On 18/12/2026  At 09:19:05 am
+RCC BUILDING,025,"At Property No.1546-51/VIII.( Gali Borian, Ajmere Gate)",Cluster-3,Sadik Masih Medical Social Servant Society,C07,120,9,18,10,16,10,16,10,18,10,17,8,18,,,Reported by APX On 18/12/2026  At 03:17:28 pm
+RCC BUILDING,026,Community Center Hanuman Mandir Yamuna Bazar (First Floor),Cluster-9,Sadik Masih Medical Social Servant Society,C07,210,10,14,10,15,8,16,9,18,10,12,10,18,,,Reported by APX On 18/12/2026  At 03:18:01 pm
+RCC BUILDING,027,"Ganda Nallah (1st Floor) MCD Community Center, Kashmire Gate",Cluster-5,Jyoti Samajik Sewa Sanstha,C07,100,5,11,6,11,5,12,5,11,5,12,5,12,,,Reported by APX On 18/12/2026  At 10:41:55 am
+RCC BUILDING,028,"Commercial Building, Motia Khan",Cluster-3,Sadik Masih Medical Social Servant Society,C10,540,8,9,8,9,8,10,8,10,7,10,9,12,,,Reported by APX On 18/12/2026  At 03:18:15 pm
+RCC BUILDING,029,"Chamelian Road, 6562/XIV",Cluster-3,Sadik Masih Medical Social Servant Society,C10,60,9,16,9,16,9,17,8,16,9,18,9,17,,,Reported by APX On 18/12/2026  At 03:18:27 pm
+RCC BUILDING,030,"Property No. 9090/XV, Gali No.2, Multani Dhanda, Pahar Ganj.",Cluster-3,Sadik Masih Medical Social Servant Society,C10,30,8,10,7,9,7,10,8,9,7,9,9,10,,,Reported by APX On 18/12/2026  At 03:18:35 pm
+RCC BUILDING,032,"9386-87/XV, Pahar Ganj",Cluster-3,Sadik Masih Medical Social Servant Society,C10,50,8,12,8,12,8,12,8,12,8,12,8,12,,,Reported by APX On 18/12/2026  At 03:18:43 pm
+RCC BUILDING,034,"L-Block, Pratap Nagar, Near Shastri Nagar",Cluster-4,Jyoti Samajik Sewa Sanstha,C10,220,9,25,9,28,9,27,10,27,9,27,8,27,,,Reported by APX On 18/12/2026  At 10:42:02 am
+RCC BUILDING,035,"Kharian Mohalla, Roshanara Road.",Cluster-4,Jyoti Samajik Sewa Sanstha,C10,210,18,19,19,21,18,21,18,19,19,22,18,18,,,Reported by APX On 18/12/2026  At 10:42:09 am
+RCC BUILDING,036,"Kilokari Village near circle office, Ring Road",Cluster-15,Janpahal,C05,90,43,63,43,63,43,64,43,65,45,64,43,63,,,Reported by APX On 18/12/2026  At 08:32:22 am
+RCC BUILDING,037,"Tank Road, Bapa Nagar, Karol Bagh.",Cluster-4,Jyoti Samajik Sewa Sanstha,C10,50,10,10,5,10,5,10,5,11,5,10,4,10,,,Reported by APX On 18/12/2026  At 10:42:16 am
+RCC BUILDING,038,A-Block Motia Khan,Cluster-4,Jyoti Samajik Sewa Sanstha,C10,30,6,17,7,19,8,18,7,19,9,19,9,19,,,Reported by APX On 18/12/2026  At 10:42:22 am
+RCC BUILDING,039,Padam Nagar,Cluster-4,Jyoti Samajik Sewa Sanstha,C10,20,5,12,5,12,5,11,6,12,5,12,5,10,,,Reported by APX On 18/12/2026  At 10:42:37 am
+RCC BUILDING,041,"Sector-3, PH-I, Dwarka",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,70,10,20,10,19,10,20,10,20,10,20,10,20,,,Reported by APX On 18/12/2026  At 04:16:47 pm
+RCC BUILDING,042,"Sector-3, PH-II, Dwarka",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,70,6,7,7,7,7,7,7,7,7,7,7,8,,,Reported by APX On 18/12/2026  At 04:16:53 pm
+RCC BUILDING,043,"Sector-1, Dwarka",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,70,7,14,12,26,13,26,12,26,12,26,12,26,,,Reported by APX On 18/12/2026  At 04:16:59 pm
+RCC BUILDING,045,Bawana Relocation Scheme Block E Bawana.,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,70,20,41,19,42,21,42,20,40,19,40,18,42,,,Reported by APX On 18/12/2026  At 10:45:47 am
+RCC BUILDING,046,"Rohini Sector-26, Rohini",Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,70,16,26,15,26,15,27,15,25,16,26,16,26,,,Reported by APX On 18/12/2026  At 10:45:55 am
+RCC BUILDING,048,Site & Services Plots at HMP Khayala,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C02,50,6,14,7,14,7,15,7,14,7,14,7,14,,,Reported by APX On 18/12/2026  At 04:17:04 pm
+RCC BUILDING,049,"At open air theater Community Hall at 2541-51/VIII, Gali Lajpat, Shankar Gali.",Cluster-11,Rachna Womens Development Association,C07,130,28,64,28,64,29,65,28,64,28,64,25,65,,,Reported by APX On 18/12/2026  At 09:36:22 am
+RCC BUILDING,050,Kasturba Nagar Shahdara Near Cremation Ground,Cluster-10,Rachna Womens Development Association,C09,110,12,27,15,27,15,27,15,27,12,27,12,27,,,Reported by APX On 18/12/2026  At 09:32:02 am
+RCC BUILDING,051,"At property No.2819/VIII, Turkman Gate, Gali Shanker",Cluster-9,Sadik Masih Medical Social Servant Society,C07,20,10,11,9,12,9,11,9,11,9,12,8,10,,,Reported by APX On 18/12/2026  At 03:18:53 pm
+RCC BUILDING,053,"At property No.797/VIII, Kundewalan.",Cluster-11,Rachna Womens Development Association,C07,40,7,23,7,24,7,24,7,24,7,24,7,24,,,Reported by APX On 18/12/2026  At 09:36:10 am
+RCC BUILDING,054,"3329-30/XI., Delhi Gate",Cluster-11,Rachna Womens Development Association,C07,50,28,63,27,64,16,67,27,66,27,66,20,67,,,Reported by APX On 18/12/2026  At 09:36:01 am
+RCC BUILDING,055,"Block-III Dakshinpuri, (F.F.) Near Thana Amedkar Road (Drug addicts)",Cluster-14,SPYM,C06,110,33,33,33,33,33,33,33,33,33,33,,,,,Reported by APX On 18/12/2026  At 09:07:45 am
+RCC BUILDING,056,"At Ist floor property no.1675/VIII, Himmat Garh.",Cluster-3,Sadik Masih Medical Social Servant Society,C07,20,10,14,8,15,10,15,8,10,9,14,9,12,,,Reported by APX On 18/12/2026  At 03:19:05 pm
+RCC BUILDING,058,811/1 Kashmere Gate,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C07,20,,,,,,,,,,,,,,,
+RCC BUILDING,059,Aruna colony Majnu ka Tilla Community Hall,Cluster-5,Jyoti Samajik Sewa Sanstha,C07,100,12,23,12,22,12,23,12,24,12,24,11,23,,,Reported by APX On 18/12/2026  At 10:43:01 am
+RCC BUILDING,062,"Sunlight Colony-I, Community Hall",Cluster-15,Janpahal,C05,90,14,15,13,15,11,14,13,15,13,15,14,15,,,Reported by APX On 18/12/2026  At 08:32:34 am
+RCC BUILDING,063,Community Hall Kalkaji,Cluster-15,Janpahal,C05,80,10,20,6,17,10,20,8,20,10,18,9,21,,,Reported by APX On 18/12/2026  At 08:32:49 am
+RCC BUILDING,064,"F-Block, New Seemapuri",Cluster-10,Rachna Womens Development Association,C08,50,10,10,10,10,10,10,10,10,10,10,10,10,,,Reported by APX On 18/12/2026  At 09:32:20 am
+RCC BUILDING,065,"Kotla Mubrakpur, First Floor (Drug addicts)",Cluster-13,SPYM,C05,80,9,41,12,53,11,70,12,56,10,55,12,46,,,Reported by APX On 18/12/2026  At 09:19:11 am
+RCC BUILDING,066,"Hall No. 4, Fatehpuri",Cluster-10,Rachna Womens Development Association,C07,150,88,129,86,127,108,128,86,127,86,127,116,125,,,Reported by APX On 18/12/2026  At 09:35:05 am
+RCC BUILDING,067,Night Shelter Bldg. Extn at R Block Mangolpuri,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,150,17,33,16,33,15,33,16,33,17,33,15,33,,,Reported by APX On 18/12/2026  At 10:46:02 am
+RCC BUILDING,068,Azad Pur BVK,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C07,70,9,16,8,19,10,19,8,15,9,17,7,18,,,Reported by APX On 18/12/2026  At 10:46:10 am
+RCC BUILDING,069,Trilokpuri BVK Block 31 mear Gas Godwn,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,40,4,11,6,12,5,10,6,12,4,13,4,12,,,Reported by APX On 18/12/2026  At 10:04:25 am
+RCC BUILDING,070,"Seelampur BVK, Kabari Market.",Cluster-11,Rachna Womens Development Association,C08,80,10,27,15,27,15,28,15,27,12,27,12,28,,,Reported by APX On 18/12/2026  At 09:32:28 am
+RCC BUILDING,071,Vishwas Nagar BVK Sanjay Amar Colony,Cluster-10,Rachna Womens Development Association,C09,40,9,11,9,11,9,11,9,11,9,11,9,11,,,Reported by APX On 18/12/2026  At 09:32:52 am
+RCC BUILDING,072,BVK  D-4 Block Sultanpuri.,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,30,5,11,5,11,5,11,5,11,5,11,4,11,,,Reported by APX On 18/12/2026  At 10:46:23 am
+RCC BUILDING,074,"BVK Goyala Diary, Near Dwarka",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,50,10,14,10,15,10,15,10,15,10,15,10,14,,,Reported by APX On 18/12/2026  At 04:17:14 pm
+RCC BUILDING,075,Khazan Basti Maya Puri,Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,80,7,14,6,14,7,15,7,15,7,15,7,14,,,Reported by APX On 18/12/2026  At 04:17:19 pm
+RCC BUILDING,076,"BVK (Ist Floor) Water Tank No.2 Udyog Nagar, Peeragarhi",Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C03,90,,,,,,,,,,,,,,,
+RCC BUILDING,077,Gokalpuri,Cluster-11,Rachna Womens Development Association,C08,50,8,11,8,12,8,12,8,12,8,12,8,12,,,Reported by APX On 18/12/2026  At 09:32:58 am
+RCC BUILDING,078,"Sarai Pipal Thala, 2nd Floor (Shifted from Parcel House, Adarsh Nagar)",Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C11,200,,,,,,,,,,,,,,,
+RCC BUILDING,089,Mori Gate- BVK,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C07,50,,,,,,,,,,,,,,,
+RCC BUILDING,176,Plot No.1 and 2 Asaf Ali Road near Police Bhawan,Cluster-3,Sadik Masih Medical Social Servant Society,C07,290,29,70,34,75,35,80,28,71,28,60,23,70,,,Reported by APX On 18/12/2026  At 03:22:13 pm
+RCC BUILDING,177,Priyadarshnay Colony Yamuna Bazar,Cluster-9,Sadik Masih Medical Social Servant Society,C07,60,5,12,5,12,5,14,5,10,5,12,5,12,,,Reported by APX On 18/12/2026  At 03:22:27 pm
+RCC BUILDING,178,Community center Parda Bagh (IInd Floor),Cluster-14,SPYM,C05,160,22,29,22,29,26,28,22,29,22,29,25,27,,,Reported by APX On 18/12/2026  At 10:39:23 am
+RCC BUILDING,179,Rohini Avantika Sector 1 Ground Floor,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,50,27,32,27,33,26,32,24,33,27,32,26,32,,,Reported by APX On 18/12/2026  At 10:46:47 am
+RCC BUILDING,180,BVK Raghubir Nagar (F Block Ext. Khayala near G.G.S. Hospital),Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C02,70,7,15,7,14,7,15,7,14,7,15,6,14,,,Reported by APX On 18/12/2026  At 04:18:54 pm
+RCC BUILDING,181,A- Block JJR Colony Sultanpuri,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,120,31,64,32,65,29,64,26,62,29,62,28,62,,,Reported by APX On 18/12/2026  At 10:46:56 am
+RCC BUILDING,182,"Community Hall at A, B & C Block Mangolpuri",Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,100,18,34,16,34,16,33,17,33,15,34,16,36,,,Reported by APX On 18/12/2026  At 10:47:13 am
+RCC BUILDING,183,Community Hall at P-1 Block Sultanpuri,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,25,15,25,16,26,14,26,16,26,16,25,15,26,,,Reported by APX On 18/12/2026  At 10:47:20 am
+RCC BUILDING,191,Kabir Basti near Subzi Mandi Police Station (Women),Others,Sofia Educational and Welfare Society,C07,100,,,,,,,,,,,,,,,
+RCC BUILDING,192,"IFC, Pocket C, Ghazipur",Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,160,12,43,11,40,10,40,22,24,10,40,11,41,,,Reported by APX On 18/12/2026  At 10:06:13 am
+RCC BUILDING,193,Sector-22 Rohini Ground Floor,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,50,16,25,16,27,15,26,16,26,17,25,16,26,,,Reported by APX On 18/12/2026  At 10:47:27 am
+RCC BUILDING,194,"Dwarka, Sector-3, Phase-III, Second Floor",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,150,24,43,24,43,24,45,24,44,24,43,24,43,,,Reported by APX On 18/12/2026  At 04:19:01 pm
+RCC BUILDING,195,"Dwarka, Sector-3, Phase-III, Third Floor (Family)",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,150,34,34,33,33,34,34,34,34,34,34,34,34,,,Reported by APX On 18/12/2026  At 04:19:07 pm
+RCC BUILDING,196,"Geeta Colony, Ground Floor",Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,104,20,40,16,39,20,42,21,42,19,40,17,40,,,Reported by APX On 18/12/2026  At 10:06:22 am
+RCC BUILDING,197,"Geeta Colony, Third Floor (Family)",Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,104,15,18,16,17,22,24,22,25,22,25,24,26,,,Reported by APX On 18/12/2026  At 10:06:29 am
+RCC BUILDING,198,Nizamuddin Basti near Hazrat Nizamuddin Dargah (G.F.),Cluster-13,SPYM,C05,123,65,85,62,81,55,71,65,84,53,83,,,,,Reported by APX On 18/12/2026  At 09:12:04 am
+PORTA CABIN,019,Nand Nagari,Cluster-10,Rachna Womens Development Association,C08,120,15,20,15,20,15,20,15,20,15,20,15,20,,,Reported by APX On 18/12/2026  At 09:31:54 am
+PORTA CABIN,080,GTB chowk Near GTB Hospital,Cluster-10,Rachna Womens Development Association,C08,50,12,17,12,17,10,17,12,16,10,17,12,17,,,Reported by APX On 18/12/2026  At 09:33:04 am
+PORTA CABIN,081,Majnu ka Tilla,Cluster-5,Jyoti Samajik Sewa Sanstha,C07,50,5,7,4,8,4,9,5,8,3,8,4,8,,,Reported by APX On 18/12/2026  At 10:43:08 am
+PORTA CABIN,083,"At Himmat Garh, Ram Leela Ground.",Cluster-3,Sadik Masih Medical Social Servant Society,C07,50,12,15,10,15,10,15,12,15,12,15,10,14,,,Reported by APX On 18/12/2026  At 03:19:14 pm
+PORTA CABIN,084,Bangla Sahib for Male,Cluster-13,SPYM,C05,50,22,36,21,39,21,36,21,36,22,39,22,36,,,Reported by APX On 18/12/2026  At 10:38:44 am
+PORTA CABIN,085,Bangla Sahib-1,Cluster-13,SPYM,C05,50,21,33,22,34,22,35,22,34,22,36,21,35,,,Reported by APX On 18/12/2026  At 10:38:50 am
+PORTA CABIN,086,Lodhi Road near Indian Social Institute,Cluster-13,SPYM,C05,50,9,16,9,16,9,15,10,16,11,16,10,16,,,Reported by APX On 18/12/2026  At 09:19:23 am
+PORTA CABIN,088,"Nehru Place, Opposite MTNL exchange",Cluster-15,Janpahal,C06,50,5,15,5,15,6,15,5,15,4,15,2,15,,,Reported by APX On 18/12/2026  At 08:32:56 am
+PORTA CABIN,090,"District Centre, Behind Hilton Hotel, Janak puri",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,50,10,20,10,19,10,20,10,20,10,20,10,20,,,Reported by APX On 18/12/2026  At 04:17:25 pm
+PORTA CABIN,091,Safdarjung Near Safdarjang Airport Flyover,Cluster-14,SPYM,C05,50,19,30,18,30,19,32,19,32,19,32,,,,,Reported by APX On 18/12/2026  At 09:08:18 am
+PORTA CABIN,092,Sabzi Mandi Tilak Nagar TNS 1,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C01,50,10,20,10,20,10,20,10,20,10,20,10,20,,,Reported by APX On 18/12/2026  At 04:17:30 pm
+PORTA CABIN,093,"Hari Nagar, Beri Wala Bagh",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,50,9,16,8,15,9,16,8,16,8,16,8,16,,,Reported by APX On 18/12/2026  At 04:17:38 pm
+PORTA CABIN,094,"Munirka near Masjid Sec.- 4, R. K. Puram (Ladies)",Cluster-14,SPYM,C05,50,6,9,6,12,7,15,9,16,8,14,8,15,,,Reported by APX On 18/12/2026  At 09:19:28 am
+PORTA CABIN,095,"Shakarpur (Laxmi Nagar) Near Railway flyover, Akshardham",Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,50,8,17,8,16,6,16,8,16,6,16,8,16,,,Reported by APX On 18/12/2026  At 10:04:33 am
+PORTA CABIN,096,"Mansarover Park-1, Lal Bagh",Cluster-10,Rachna Womens Development Association,C08,50,12,17,12,17,12,17,12,15,10,17,8,17,,,Reported by APX On 18/12/2026  At 09:33:12 am
+PORTA CABIN,098,Yamuna Bazar Old Bridge,Cluster-9,Sadik Masih Medical Social Servant Society,C07,50,14,24,14,24,15,25,14,24,14,24,14,24,,,Reported by APX On 18/12/2026  At 03:19:23 pm
+PORTA CABIN,099,Jama Masjid-1,Cluster-9,Sadik Masih Medical Social Servant Society,C07,50,25,24,24,25,25,25,24,23,23,24,25,25,,,Reported by APX On 18/12/2026  At 03:19:31 pm
+PORTA CABIN,101,Jama Masjid (ii) Male,Cluster-9,Sadik Masih Medical Social Servant Society,C07,50,24,25,24,25,24,25,22,25,27,30,24,25,,,Reported by APX On 18/12/2026  At 03:19:40 pm
+PORTA CABIN,104,Gurudwara Bangla Sahib,Cluster-13,SPYM,C05,50,12,32,21,35,22,37,22,37,22,36,22,37,,,Reported by APX On 18/12/2026  At 10:39:02 am
+PORTA CABIN,106,"Hayaat Hotel, R.K. Puram opp. Fire Station",Cluster-14,SPYM,C05,50,5,10,0,10,4,10,4,11,6,15,5,12,,,Reported by APX On 18/12/2026  At 09:19:39 am
+PORTA CABIN,107,Okhla Modi Mill  behind TATA Indicom,Cluster-14,SPYM,C06,50,14,17,14,18,15,19,15,20,14,20,,,,,Reported by APX On 18/12/2026  At 09:08:36 am
+PORTA CABIN,108,"Kela Godown, Azadpur opp Fortis hospital Shalimar Bagh",Cluster-5,Jyoti Samajik Sewa Sanstha,C11,50,15,20,15,20,15,20,15,20,15,20,15,20,,,Reported by APX On 18/12/2026  At 09:33:17 am
+PORTA CABIN,110,"Nilothi Extension near fish market, Near Dwarka",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,50,13,20,12,19,13,20,12,19,12,20,10,19,,,Reported by APX On 18/12/2026  At 04:18:04 pm
+PORTA CABIN,111,"Chilla Goan dist Centre, Hilton Hotel (Mayur Vihar)",Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,50,10,20,11,20,8,21,11,20,11,20,10,22,,,Reported by APX On 18/12/2026  At 10:04:40 am
+PORTA CABIN,112,"Nasirpur, Near Dwarka",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,50,9,16,8,15,9,16,8,16,7,16,8,15,,,Reported by APX On 18/12/2026  At 04:18:11 pm
+PORTA CABIN,113,Jama Masjid ( iii ) Family,Cluster-9,Sadik Masih Medical Social Servant Society,C07,50,25,27,23,25,24,25,25,26,25,26,23,25,,,Reported by APX On 18/12/2026  At 03:21:22 pm
+PORTA CABIN,114,Jama Masjid-IV,Cluster-9,Sadik Masih Medical Social Servant Society,C07,50,18,17,12,16,12,15,19,16,17,15,12,18,,,Reported by APX On 18/12/2026  At 03:21:34 pm
+PORTA CABIN,116,Hanuman Mandir Yamuna Bazar,Cluster-9,Sadik Masih Medical Social Servant Society,C07,50,9,14,9,15,10,15,9,14,9,14,8,15,,,Reported by APX On 18/12/2026  At 03:21:47 pm
+PORTA CABIN,117,"Raza Bazar, Bangla Sahib",Cluster-13,SPYM,C05,50,20,31,22,36,21,36,22,37,22,34,22,36,,,Reported by APX On 18/12/2026  At 10:39:10 am
+PORTA CABIN,118,"Nangli Khadar, Near Ramchirtr Manas temple Near Mayur vihar",Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,50,9,19,10,19,10,20,7,19,8,19,8,19,,,Reported by APX On 18/12/2026  At 10:04:50 am
+PORTA CABIN,119,Raja Garden-119,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C04,50,7,10,7,10,8,10,7,10,7,10,7,10,,,Reported by APX On 18/12/2026  At 04:18:16 pm
+PORTA CABIN,122,"Taimur Nagar, Okhla near Dhobi Ghat",Cluster-14,SPYM,C05,50,19,29,18,32,18,26,19,30,19,29,,,,,Reported by APX On 18/12/2026  At 09:09:00 am
+PORTA CABIN,124,Wajirpur Industrial Area,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C04,50,5,12,6,11,4,12,5,12,5,12,4,12,,,Reported by APX On 18/12/2026  At 10:46:32 am
+PORTA CABIN,125,"Mansrover Park-2, Lal Bagh",Cluster-10,Rachna Womens Development Association,C08,50,12,17,8,17,12,17,8,17,12,17,12,17,,,Reported by APX On 18/12/2026  At 09:33:23 am
+PORTA CABIN,127,Kalkaji Mandir,Cluster-15,Janpahal,C06,50,8,11,8,11,9,11,11,14,8,13,8,13,,,Reported by APX On 18/12/2026  At 08:33:06 am
+PORTA CABIN,128,"Nehru Place 1, Metro Station",Cluster-15,Janpahal,C06,50,34,45,45,60,45,60,47,65,47,65,47,67,,,Reported by APX On 18/12/2026  At 08:33:18 am
+PORTA CABIN,129,"Nehru Place 2, Metro Station",Cluster-15,Janpahal,C06,50,5,20,6,16,6,18,5,18,6,18,8,16,,,Reported by APX On 18/12/2026  At 08:33:26 am
+PORTA CABIN,130,"Geeta Colony, Shamsan Ghat",Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,50,6,16,8,17,7,16,7,15,6,15,8,16,,,Reported by APX On 18/12/2026  At 10:05:07 am
+PORTA CABIN,131,Akshardham Temple near Metro Station,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,50,12,12,8,8,8,8,12,12,12,12,8,8,,,Reported by APX On 18/12/2026  At 10:05:18 am
+PORTA CABIN,132,Shastri Park (Red Light),Cluster-11,Rachna Womens Development Association,C08,50,12,17,12,18,6,17,12,18,12,18,12,17,,,Reported by APX On 18/12/2026  At 09:33:30 am
+PORTA CABIN,136,Mori Gate Gole Chakar,Cluster-5,Jyoti Samajik Sewa Sanstha,C07,50,6,12,5,12,5,12,6,12,5,12,5,12,,,Reported by APX On 18/12/2026  At 10:43:16 am
+PORTA CABIN,137,"Raja Garden -II
+Near Raja Garden Chowk, Opposite City Square Mall.",Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C04,50,10,14,10,14,10,14,10,14,10,14,10,14,,,Reported by APX On 18/12/2026  At 04:18:22 pm
+PORTA CABIN,138,"Kali Mandir, Sector - 3 Rohini  for Men",Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,50,13,16,11,16,13,15,12,16,13,17,12,18,,,Reported by APX On 18/12/2026  At 10:46:39 am
+PORTA CABIN,141,Ram Lila Ground Nand Nagri,Cluster-10,Rachna Womens Development Association,C08,50,12,18,8,18,12,18,9,17,12,18,12,18,,,Reported by APX On 18/12/2026  At 09:33:36 am
+PORTA CABIN,142,Opp. Mayur Vihar metro station yamuna khadar,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,50,11,38,41,36,13,36,15,33,12,37,13,35,,,Reported by APX On 18/12/2026  At 10:05:38 am
+PORTA CABIN,143,"Sector-12, Dwarka",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,50,13,20,12,20,13,20,10,20,10,20,13,20,,,Reported by APX On 18/12/2026  At 04:18:34 pm
+PORTA CABIN,144,Madipur Sajjan Park,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C04,50,8,15,8,14,7,15,8,15,7,15,7,15,,,Reported by APX On 18/12/2026  At 04:18:42 pm
+PORTA CABIN,145,"Ganesh Nagar near Mother Dairy, Laxmi Nagar",Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,50,10,18,9,18,9,17,10,18,9,18,10,19,,,Reported by APX On 18/12/2026  At 10:05:45 am
+PORTA CABIN,146,Panchsheel Garden Shahdra,Cluster-11,Rachna Womens Development Association,C08,50,12,18,12,18,15,18,12,18,12,18,12,18,,,Reported by APX On 18/12/2026  At 09:33:42 am
+PORTA CABIN,150,"Nangli Chilla Khadar Village, Near Mayur Vihar",Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,50,13,21,11,20,12,20,11,21,11,20,11,20,,,Reported by APX On 18/12/2026  At 10:05:53 am
+PORTA CABIN,160,Jama Masjid,Cluster-9,Sadik Masih Medical Social Servant Society,C07,50,11,16,12,15,12,16,10,16,10,15,12,14,,,Reported by APX On 18/12/2026  At 03:21:59 pm
+PORTA CABIN,161,Mori Gate Terminal - 1,Cluster-5,Jyoti Samajik Sewa Sanstha,C07,70,7,13,7,13,6,14,6,14,7,13,7,13,,,Reported by APX On 18/12/2026  At 10:43:24 am
+PORTA CABIN,175,Sabzi Mandi Tilak Nagar TNS-2,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C01,70,9,18,8,17,8,17,8,17,9,18,8,17,,,Reported by APX On 18/12/2026  At 04:18:48 pm
+PORTA CABIN,201,Shastri Park (Theka) Near Wine Soap,Cluster-11,Rachna Womens Development Association,C08,50,12,18,12,17,12,18,12,18,15,18,12,18,,,Reported by APX On 18/12/2026  At 09:33:48 am
+PORTA CABIN,202,Pushta Usmanpur Opp. Jag Pravesh Hospital (Women),Cluster-11,Rachna Womens Development Association,C08,50,12,19,10,20,15,18,10,19,10,20,12,18,,,Reported by APX On 18/12/2026  At 09:33:54 am
+PORTA CABIN,203,Pusta Usmanpur near DDA Park.,Cluster-11,Rachna Womens Development Association,C08,50,15,18,12,18,10,19,15,19,10,20,9,18,,,Reported by APX On 18/12/2026  At 09:33:59 am
+PORTA CABIN,204,Chand Cinema Kalyanvas,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,50,11,20,12,22,10,20,12,19,8,21,12,22,,,Reported by APX On 18/12/2026  At 10:06:37 am
+PORTA CABIN,205,Near DLF corner road no - 70 new seemapuri,Cluster-10,Rachna Womens Development Association,C08,50,12,17,8,17,12,17,12,18,10,18,12,17,,,Reported by APX On 18/12/2026  At 09:34:06 am
+PORTA CABIN,206,"Kali Mandir, Sec-3, Rohini",Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,50,1,18,16,18,15,18,15,18,16,18,16,18,,,Reported by APX On 18/12/2026  At 10:47:33 am
+PORTA CABIN,207,At New Delhi Railway Station near LNJP.,Cluster-9,Sadik Masih Medical Social Servant Society,C07,50,8,12,12,14,10,14,10,14,11,13,9,12,,,Reported by APX On 18/12/2026  At 03:22:37 pm
+PORTA CABIN,209,Jama Masjid-5,Cluster-9,Sadik Masih Medical Social Servant Society,C07,50,25,25,22,24,24,24,24,24,19,24,24,25,,,Reported by APX On 18/12/2026  At 03:22:45 pm
+PORTA CABIN,210,Mori Gate Terminal - 2,Cluster-5,Jyoti Samajik Sewa Sanstha,C07,50,6,14,6,13,8,13,7,13,6,14,6,13,,,Reported by APX On 18/12/2026  At 10:43:31 am
+PORTA CABIN,211,Porta Cabin Idgah Telephone Exchange,Cluster-3,Sadik Masih Medical Social Servant Society,C10,50,9,14,10,14,10,15,9,14,8,14,9,12,,,Reported by APX On 18/12/2026  At 03:22:54 pm
+PORTA CABIN,212,Near MAX Hospital Badli Mor,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C11,50,6,12,7,13,5,9,5,9,5,9,6,9,,,Reported by APX On 18/12/2026  At 10:47:49 am
+PORTA CABIN,213,Badarpur Border Near Toll Plaza,Cluster-14,SPYM,C06,50,6,10,9,11,10,12,8,15,9,13,,,,,Reported by APX On 18/12/2026  At 09:09:14 am
+PORTA CABIN,214,Anand Vihar -1 (Male),Cluster-11,Rachna Womens Development Association,C09,50,12,18,12,19,12,18,12,18,12,19,12,18,,,Reported by APX On 18/12/2026  At 09:34:12 am
+PORTA CABIN,215,Yamuna Bajar Near Hanuman Mandir,Cluster-9,Sadik Masih Medical Social Servant Society,C07,50,10,12,9,12,10,12,10,11,10,12,10,12,,,Reported by APX On 18/12/2026  At 03:23:02 pm
+PORTA CABIN,218,Near Sai Baba Mandir Lodhi road,Cluster-13,SPYM,C05,50,11,15,12,15,12,15,11,14,12,16,13,16,,,Reported by APX On 18/12/2026  At 09:19:50 am
+PORTA CABIN,220,"Munirka near Masjid Sec.- 4, R. K. Puram (Men)",Cluster-14,SPYM,C05,50,15,23,13,22,11,21,11,21,10,20,16,19,,,Reported by APX On 18/12/2026  At 09:20:09 am
+PORTA CABIN,221,At Ram Lila Ground ( Himmat Garh).,Cluster-3,Sadik Masih Medical Social Servant Society,C07,50,10,16,10,14,12,16,10,17,10,16,12,14,,,Reported by APX On 18/12/2026  At 03:23:14 pm
+PORTA CABIN,222,Sabzi Mandi Tilak Nagar TNS-3,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C01,50,7,10,7,10,7,10,7,10,7,10,7,10,,,Reported by APX On 18/12/2026  At 04:19:17 pm
+PORTA CABIN,223,Near Britainia Chowk,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C02,50,6,10,6,10,7,12,7,10,7,12,6,10,,,Reported by APX On 18/12/2026  At 04:19:27 pm
+PORTA CABIN,224,Uttam Nagar East,Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,50,7,12,7,12,7,12,7,12,7,12,7,12,,,Reported by APX On 18/12/2026  At 04:19:32 pm
+PORTA CABIN,225,Pusta Ushmanpur opp. Jag Pravesh Hospital,Cluster-11,Rachna Womens Development Association,C08,50,15,19,12,19,15,19,12,19,12,18,12,19,,,Reported by APX On 18/12/2026  At 09:34:18 am
+PORTA CABIN,226,Near Britainia Chowk,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C02,70,25,65,25,67,19,54,21,56,23,54,23,54,,,Reported by APX On 18/12/2026  At 04:19:39 pm
+PORTA CABIN,228,Behind Hanuman Mandir,Cluster-9,Sadik Masih Medical Social Servant Society,C07,50,8,10,8,11,8,12,7,10,8,11,8,12,,,Reported by APX On 18/12/2026  At 03:23:24 pm
+PORTA CABIN,229,"Sector-10, Dwarka",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,50,8,16,8,16,7,15,8,16,8,16,8,16,,,Reported by APX On 18/12/2026  At 04:19:48 pm
+PORTA CABIN,230,"Dhouli Piao, Vikaspuri",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,50,10,20,10,20,10,20,10,20,10,20,10,20,,,Reported by APX On 18/12/2026  At 04:19:54 pm
+PORTA CABIN,233,Bangla Sahib Gurudwara Site-5,Cluster-13,SPYM,C05,50,22,36,22,34,22,37,22,34,22,36,22,36,,,Reported by APX On 18/12/2026  At 10:39:34 am
+PORTA CABIN,234,Bangla Sahib Gurudwara Site-6,Cluster-13,SPYM,C05,50,21,35,18,35,21,35,22,39,22,34,21,35,,,Reported by APX On 18/12/2026  At 10:39:41 am
+PORTA CABIN,236,Sarai Kale Khan Near Bus Terminal Pota Cabin No. 2 (Parking Side),Cluster-15,SPYM,C05,180,49,105,45,104,50,103,50,103,53,104,,,,,Reported by APX On 18/12/2026  At 09:06:33 am
+PORTA CABIN,237,Leprosy colony Siriniwaspuri (3 Nos Cabins),Cluster-15,Janpahal,C06,50,2,2,2,2,2,2,2,3,2,3,2,3,,,Reported by APX On 18/12/2026  At 08:33:42 am
+PORTA CABIN,238,Opp. Chattarpur Mandir (4 Nos Cabins),Cluster-15,Janpahal,C06,50,6,17,5,16,8,16,7,16,6,16,8,15,,,Reported by APX On 18/12/2026  At 08:33:50 am
+PORTA CABIN,242,Anand Vihar -2 (Female),Cluster-11,Rachna Womens Development Association,C09,50,12,19,12,19,10,20,12,18,12,19,12,19,,,Reported by APX On 18/12/2026  At 09:34:24 am
+PORTA CABIN,243,Geeta Ghat-1 Yamuna Bank Near Monestory Ring Road,Others,Sofia Educational and Welfare Society,C07,210,,,,,,,,,,,,,,,
+PORTA CABIN,244,Geeta Ghat-2 Yamuna Bank Near Monestory Ring Road,Others,Sofia Educational and Welfare Society,C07,210,,,,,,,,,,,,,,,
+PORTA CABIN,245,Munirka (Family),Cluster-14,SPYM,C05,50,7,20,6,20,7,20,7,20,9,21,7,20,,,Reported by APX On 18/12/2026  At 09:20:15 am
+PORTA CABIN,246,Jasola Opposite Church,Cluster-14,SPYM,C05,50,18,28,17,29,19,28,18,27,20,29,,,,,Reported by APX On 18/12/2026  At 09:09:27 am
+PORTA CABIN,248,Sabzi Mandi Tilak Nagar TNS-4,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C01,70,13,35,15,35,13,35,14,35,15,35,15,35,,,Reported by APX On 18/12/2026  At 04:20:00 pm
+PORTA CABIN,249,"Sarai Kale Khan in Parking, Double Storey at Ground Floor (Recovery Shelter)",Cluster-14,SPYM,C05,50,19,19,19,19,19,19,19,19,19,19,,,,,Reported by APX On 18/12/2026  At 09:09:38 am
+PORTA CABIN,250,Sarai Kale Khan in Parking,Cluster-15,SPYM,C05,150,33,66,34,61,29,58,29,63,29,60,,,,,Reported by APX On 18/12/2026  At 09:06:47 am
+PORTA CABIN,251,"Sarai Kale Khan in Parking, Double Storey at 1st Floor",Cluster-15,SPYM,C05,50,20,31,23,35,22,35,21,36,21,32,,,,,Reported by APX On 18/12/2026  At 09:07:03 am
+PORTA CABIN,252,"Porta Cabin-1, Dangal Maidan Parking near Town Hall Chandni Chowk.",Cluster-4,Jyoti Samajik Sewa Sanstha,C07,100,15,22,15,23,12,21,17,23,16,23,16,23,,,Reported by APX On 18/12/2026  At 10:43:38 am
+PORTA CABIN,253,"Porta Cabin-2, Dangal Maidan Parking near Town Hall Chandni Chowk.",Cluster-4,Jyoti Samajik Sewa Sanstha,C07,130,16,25,12,24,16,25,16,25,13,24,12,24,,,Reported by APX On 18/12/2026  At 10:43:45 am
+PORTA CABIN,254,Sarai Kale Khan in Parking (Family),Cluster-15,SPYM,C05,50,28,47,28,47,28,47,25,47,30,48,,,,,Reported by APX On 18/12/2026  At 09:07:18 am
+PORTA CABIN,255,Sarai Kale Khan in Parking (Family),Cluster-15,SPYM,C05,100,45,75,44,80,45,85,52,85,44,84,,,,,Reported by APX On 18/12/2026  At 09:07:32 am
+PORTA CABIN,258,"Sector 9, Dwarka",Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,50,10,20,10,22,10,20,10,20,10,20,10,20,,,Reported by APX On 18/12/2026  At 04:20:06 pm
+PORTA CABIN,259,"Nangloi Railway Station, Nangloi Phase-II",Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,100,,,,,,,,,,,,,,,
+SPECIAL DRIVE,701,Dwarka Sector-3 Phase-III Ground Floor,Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,150,25,43,25,42,25,43,24,45,25,42,25,42,,,Reported by APX On 18/12/2026  At 04:20:20 pm
+SPECIAL DRIVE,702,Dwarka Sector-3 Phase-III First Floor,Cluster-6,Safe Approach for Nascent Termination of Social Hazard,C01,150,21,42,22,41,20,41,21,42,22,41,20,41,,,Reported by APX On 18/12/2026  At 04:20:27 pm
+SPECIAL DRIVE,703,Geeta Colony First Floor,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,104,16,39,18,40,15,37,12,38,15,39,10,39,,,Reported by APX On 18/12/2026  At 10:06:46 am
+SPECIAL DRIVE,704,Geeta Colony Second Floor,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,104,17,37,15,38,11,35,17,40,16,42,18,42,,,Reported by APX On 18/12/2026  At 10:06:59 am
+SPECIAL DRIVE,730,Rohini Avantika Sector 1 First Floor,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,50,17,33,19,34,18,31,18,32,21,33,16,32,,,Reported by APX On 18/12/2026  At 10:59:02 am
+SPECIAL DRIVE,731,Rohini Avantika Sector 1 Second Floor,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,50,16,27,16,28,15,27,16,27,17,27,16,27,,,Reported by APX On 18/12/2026  At 10:59:12 am
+SPECIAL DRIVE,732,Rohini Avantika Sector 1 Third Floor,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,50,13,22,12,23,13,22,12,21,11,20,12,20,,,Reported by APX On 18/12/2026  At 10:59:33 am
+SPECIAL DRIVE,733,Sector-22 Rohini First Floor,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,50,15,28,15,24,15,26,14,24,16,25,14,25,,,Reported by APX On 18/12/2026  At 10:59:49 am
+SPECIAL DRIVE,734,Sector-22 Rohini Second Floor,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,50,13,22,11,19,12,21,11,20,12,22,12,23,,,Reported by APX On 18/12/2026  At 11:00:02 am
+SPECIAL DRIVE,735,Sector-22 Rohini Third Floor,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,50,6,15,8,12,8,13,8,13,8,13,9,12,,,Reported by APX On 18/12/2026  At 11:00:11 am
+TEMPORARY BUILDING,626,"Haj Manzil, Asaf Ali Road (Basement & Ground Floor).",Cluster-10,Rachna Womens Development Association,C07,230,27,75,25,73,28,75,25,75,25,75,29,75,,,Reported by APX On 18/12/2026  At 09:35:45 am
+TEMPORARY BUILDING,628,Community Hall at Parda Bagh (Ground Floor).,Cluster-14,SPYM,C05,30,22,47,22,45,22,47,29,47,22,46,22,46,,,Reported by APX On 18/12/2026  At 10:39:53 am
+TEMPORARY BUILDING,629,"Community Hall at 759/Ward-I, Chabi Ganj (1st & 2nd Floor).",Cluster-5,Jyoti Samajik Sewa Sanstha,C07,100,18,28,18,29,18,28,16,27,18,29,19,29,,,Reported by APX On 18/12/2026  At 10:44:01 am
+TEMPORARY BUILDING,630,CFC at Phool Mandi (1st & 2nd Floor).,Cluster-5,Jyoti Samajik Sewa Sanstha,C07,100,8,13,9,12,9,12,6,12,9,13,9,13,,,Reported by APX On 18/12/2026  At 10:44:10 am
+TEMPORARY BUILDING,756,Aruna colony Majnu ka Tilla First Floor,Cluster-5,Jyoti Samajik Sewa Sanstha,C07,50,4,16,7,12,5,12,6,16,5,11,5,14,,,Reported by APX On 18/12/2026  At 10:44:19 am
+TEMPORARY BUILDING,757,A-Block Motia Khan First Floor,Cluster-4,Jyoti Samajik Sewa Sanstha,C10,30,5,17,6,18,6,18,6,17,4,17,7,17,,,Reported by APX On 18/12/2026  At 10:44:26 am
+TEMPORARY BUILDING,758,Sarai Basti Ground Floor,Cluster-4,Jyoti Samajik Sewa Sanstha,C10,40,3,11,3,10,4,13,5,12,5,12,8,14,,,Reported by APX On 18/12/2026  At 10:44:37 am
+TENT,501,"AIIMS near Footover Bridge Gate No.3, Opposite Side",Cluster-14,SPYM,C05,20,4,14,7,25,10,23,7,22,6,24,,,,,Reported by APX On 18/12/2026  At 08:44:01 am
+TENT,502,Sarai Kale Khan Parking Side near NS 662 - 1,Cluster-14,SPYM,C05,20,7,12,10,15,10,18,6,13,,,,,,,Reported by APX On 18/12/2026  At 09:02:17 am
+TENT,505,Raja Garden under flyover 1,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C04,20,,,,,,,,,,,,,,,
+TENT,507,Nehru Place DDA Park near Flyover,Cluster-15,Janpahal,C06,20,0,6,3,7,7,9,3,7,2,7,,,,,Reported by APX On 18/12/2026  At 08:34:04 am
+TENT,509,Okhla Mandi-1 opposite Modi Flour Mill,Cluster-14,SPYM,C06,20,4,7,7,7,5,6,6,10,5,10,,,,,Reported by APX On 18/12/2026  At 09:05:17 am
+TENT,520,Deepali Chowk Rohini,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,20,,,,,,,,,,,,,,,
+TENT,536,AIIMS Behind Hanger,Cluster-14,SPYM,C05,20,,,,,,,,,,,,,,,
+TENT,539,Nizamuddin near Flyover Tikona Park-1,Cluster-13,SPYM,C05,20,11,15,15,18,10,18,,,,,,,,,Reported by APX On 18/12/2026  At 09:00:47 am
+TENT,540,Jama Masjid Meena Bazar 1,Cluster-2,Sofia Educational and Welfare Society,C07,20,,,,,,,,,,,,,,,
+TENT,544,Britannia Chowk near NS 223,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C02,10,,,,,,,,,,,,,,,
+TENT,546,Bangla Sahib Gurudwara 1,Cluster-13,SPYM,C05,20,11,13,5,13,8,17,12,16,7,16,8,18,,,Reported by APX On 18/12/2026  At 10:40:02 am
+TENT,547,Bangla Sahib Gurudwara 2,Cluster-13,SPYM,C05,20,4,9,10,14,11,14,11,20,9,20,,,,,Reported by APX On 18/12/2026  At 10:40:08 am
+TENT,550,"AIIMS near Footover Bridge, Gate No.3 (Opposite Side)",Cluster-14,SPYM,C05,20,16,18,10,26,12,19,11,21,12,20,,,,,Reported by APX On 18/12/2026  At 08:44:31 am
+TENT,555,Old Yamuna Bridge (Iron Brigde) behind NS 98,Cluster-9,Sadik Masih Medical Social Servant Society,C07,20,5,19,6,19,6,20,5,19,6,20,7,19,,,Reported by APX On 18/12/2026  At 03:23:33 pm
+TENT,557,Nizamuddin near Flyover Tikona Park-2,Cluster-13,SPYM,C05,20,8,15,7,19,6,17,,,,,,,,,Reported by APX On 18/12/2026  At 09:00:23 am
+TENT,564,GTB Hospital-1,Cluster-10,Rachna Womens Development Association,C08,20,,,,,,,,,,,,,,,
+TENT,571,Bangla Sahib Gurudwara 7,Cluster-13,SPYM,C05,20,3,5,0,3,5,12,5,14,7,16,,,,,Reported by APX On 18/12/2026  At 10:40:55 am
+TENT,574,AIIMS near Metro Station Gate No.2,Cluster-14,SPYM,C05,20,,,,,,,,,,,,,,,
+TENT,575,AIIMS Gate No.4 - 1,Cluster-14,SPYM,C05,20,15,21,4,8,16,23,15,24,13,20,,,,,Reported by APX On 18/12/2026  At 08:46:28 am
+TENT,576,Jama Masjid Meena Bazar 2,Cluster-2,Sofia Educational and Welfare Society,C07,20,,,,,,,,,,,,,,,
+TENT,579,AIIMS near Metro Station Gate No.4,Cluster-14,SPYM,C05,20,15,20,14,21,12,25,16,25,12,23,,,,,Reported by APX On 18/12/2026  At 08:47:42 am
+TENT,581,"Lal Bahadur Shastri Hospital, Khichripur",Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,20,7,14,4,12,4,11,6,15,4,14,4,16,,,Reported by APX On 18/12/2026  At 10:07:12 am
+TENT,582,Sarai Kale Khan (Parking Side)-1 near NS 662 - 2,Cluster-14,SPYM,C05,20,9,17,8,15,,,,,,,,,,,Reported by APX On 18/12/2026  At 09:01:33 am
+TENT,584,AIIMS Metro Gate No.2,Cluster-14,SPYM,C05,30,,,,,,,,,,,,,,,
+TENT,588,GTB Hospital-2,Cluster-10,Rachna Womens Development Association,C08,20,,,,,,,,,,,,,,,
+TENT,591,Welcome-1 near Metro Station,Cluster-10,Rachna Womens Development Association,C08,20,,,,,,,,,,,,,,,
+TENT,600,"AIIMS near Footover Bridge, Gate No. 3",Cluster-14,SPYM,C05,20,9,20,6,25,7,19,15,20,,,,,,,Reported by APX On 18/12/2026  At 08:44:17 am
+TENT,601,"AIIMS near Footover Bridge, Gate No.3",Cluster-14,SPYM,C05,20,8,26,4,19,17,17,9,19,10,20,,,,,Reported by APX On 18/12/2026  At 08:44:43 am
+TENT,605,Bangla Sahib Gurudwara 8,Cluster-13,SPYM,C05,20,0,20,9,15,8,20,4,6,11,20,,,,,Reported by APX On 18/12/2026  At 10:40:17 am
+TENT,608,"AIIMS Safdarjung Road Side outside Raj Griha Vishram Sadan, Gate No. 5",Cluster-14,SPYM,C05,20,,,,,,,,,,,,,,,
+TENT,609,Asif Ali Road Plot No.1 & 2 Police Station,Cluster-1,Sofia Educational and Welfare Society,C07,30,,,,,,,,,,,,,,,
+TENT,614,Sant Nagar near Red Light,Cluster-15,Janpahal,C06,20,5,12,5,19,5,17,5,15,5,16,2,18,,,Reported by APX On 18/12/2026  At 08:34:16 am
+TENT,616,Lalita Park near Flyover DM Office East Pusta Road Geeta Colony,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,20,4,12,5,13,5,12,3,10,6,15,6,15,,,Reported by APX On 18/12/2026  At 10:07:21 am
+TENT,618,Delhi Police Apartment Noida Link Road,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,20,3,14,5,10,2,10,4,11,5,13,5,13,,,Reported by APX On 18/12/2026  At 10:07:29 am
+TENT,619,AIIMS near Gate No.3,Cluster-14,SPYM,C05,20,,,,,,,,,,,,,,,
+TENT,620,AIIMS near Gate No.3,Cluster-14,SPYM,C05,20,,,,,,,,,,,,,,,
+TENT,621,AIIMS near HANGER (Behind Hanger),Cluster-14,SPYM,C05,20,,,,,,,,,,,,,,,
+TENT,622,AIIMS near Footover Bridge Gate No.3,Cluster-14,SPYM,C05,20,,,,,,,,,,,,,,,
+TENT,635,Munirka Near R.K. Puram SEC.3,Cluster-14,SPYM,C05,20,,,,,,,,,,,,,,,
+TENT,637,LNJP Hospital,Cluster-1,Sofia Educational and Welfare Society,C07,20,,,,,,,,,,,,,,,
+TENT,638,Noida Link Road Mayur Vihar Phase-I,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,20,5,13,4,14,6,13,5,13,3,12,6,15,,,Reported by APX On 18/12/2026  At 10:07:40 am
+TENT,639,IIT Flyover East,Cluster-14,SPYM,C05,20,,,,,,,,,,,,,,,
+TENT,640,"Geeta Colony, Shamshan Ghat",Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,20,3,12,6,15,4,14,5,11,4,12,6,15,,,Reported by APX On 18/12/2026  At 10:10:46 am
+TENT,641,Ganesh Nagar,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,10,5,14,2,7,3,6,3,7,2,7,2,7,,,Reported by APX On 18/12/2026  At 10:10:55 am
+TENT,642,Chand Cinema,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,20,,,,,,,,,,,,,,,
+TENT,644,Avantika Rohini,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,10,,,,,,,,,,,,,,,
+TENT,650,Parda Bagh,Cluster-14,SPYM,C05,20,,,,,,,,,,,,,,,
+TENT,652,Kali Mandir Sector-3 Rohini.,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,20,,,,,,,,,,,,,,,
+TENT,653,Kali Mandir Sector-3 Rohini.,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,20,,,,,,,,,,,,,,,
+TENT,655,D-4 Sultanpuri BVK Courtyard NS-72,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,20,,,,,,,,,,,,,,,
+TENT,656,Ramleela Maidan Jalebi Chowk Sultanpuri Mazra.,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,20,,,,,,,,,,,,,,,
+TENT,657,A Block Sultanpuri Courtyard NS 181,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,20,,,,,,,,,,,,,,,
+TENT,661,Nizamuddin near Flyover Tikona Park-3,Cluster-13,SPYM,C05,20,46,20,5,5,5,7,,,,,,,,,Reported by APX On 18/12/2026  At 09:00:11 am
+TENT,662,Sarai Kale Khan Parking Side Hanger.,Cluster-15,Janpahal,C05,60,,,,,,,,,,,,,,,
+TENT,664,Raja Garden under flyover 2,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C04,20,,,,,,,,,,,,,,,
+TENT,667,Bangla Sahib Gurudwara 3,Cluster-13,SPYM,C05,20,3,7,10,20,8,18,8,18,7,20,,,,,Reported by APX On 18/12/2026  At 10:40:24 am
+TENT,668,Bangla Sahib Gurudwara 4,Cluster-13,SPYM,C05,20,1,4,7,15,6,16,9,20,11,20,,,,,Reported by APX On 18/12/2026  At 10:40:31 am
+TENT,669,Nizamuddin near Flyover Tikona Park-4,Cluster-13,SPYM,C05,20,5,7,5,20,5,6,,,,,,,,,Reported by APX On 18/12/2026  At 09:00:35 am
+TENT,671,Chatterpur NS 238,Cluster-15,Janpahal,C06,20,0,0,0,2,0,3,1,4,0,4,,,,,Reported by APX On 18/12/2026  At 08:34:27 am
+TENT,672,Kalkaji Mandir 1,Cluster-15,Janpahal,C06,40,3,6,2,6,3,10,4,7,3,10,,,,,Reported by APX On 18/12/2026  At 08:34:37 am
+TENT,673,Kalkaji Mandir 2 near Kalkaji Metro Station,Cluster-15,Janpahal,C06,20,4,7,4,7,4,7,2,8,1,8,,,,,Reported by APX On 18/12/2026  At 08:34:50 am
+TENT,674,Modi Floor Mill-1 near T.C.S under flyover  Mathura Road,Cluster-14,SPYM,C06,20,4,8,5,9,4,8,5,9,3,10,,,,,Reported by APX On 18/12/2026  At 09:06:08 am
+TENT,675,Okhla Mandi-2,Cluster-14,SPYM,C05,20,4,8,5,11,4,10,,,,,,,,,Reported by APX On 18/12/2026  At 09:04:32 am
+TENT,676,Lodhi Road-1 Footover Bridge Sai Baba Temple,Cluster-13,SPYM,C05,20,6,18,3,16,,,,,,,,,,,Reported by APX On 17/12/2026  At 12:59:49 pm
+TENT,679,Mori Gate Terminal Khoa Mandi near NS 210,Cluster-5,Jyoti Samajik Sewa Sanstha,C07,20,0,8,4,13,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:43:52 am
+TENT,681,Asaf Ali Road Opposite Delhi Stock Exchange,Cluster-1,Sofia Educational and Welfare Society,C07,20,,,,,,,,,,,,,,,
+TENT,685,"Jama Masjid, Meena Bazar (Hanger)",Cluster-2,Sofia Educational and Welfare Society,C07,60,,,,,,,,,,,,,,,
+TENT,687,A B & C Block Mangolpuri,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,20,,,,,,,,,,,,,,,
+TENT,691,"Anand Vihar, ISBT",Cluster-11,Rachna Womens Development Association,C09,20,,,,,,,,,,,,,,,
+TENT,693,Delhi Gate 1 Asaf Ali Road (Stock Exchange),Cluster-1,Sofia Educational and Welfare Society,C07,20,,,,,,,,,,,,,,,
+TENT,695,Bangla Sahib Gurudwara 5,Cluster-13,SPYM,C05,20,5,8,6,15,10,13,12,20,7,20,,,,,Reported by APX On 18/12/2026  At 10:40:38 am
+TENT,696,Bangla Sahib Gurudwara 6,Cluster-13,SPYM,C05,20,3,10,4,11,14,20,18,20,12,20,,,,,Reported by APX On 18/12/2026  At 10:40:46 am
+TENT,697,Sant Nagar,Cluster-15,Janpahal,C06,20,12,15,17,20,13,20,15,20,15,15,15,16,,,Reported by APX On 18/12/2026  At 08:35:06 am
+TENT,698,Nehru Place DDA Park,Cluster-15,Janpahal,C06,20,0,5,0,5,3,8,0,6,0,6,,,,,Reported by APX On 18/12/2026  At 08:35:15 am
+TENT,705,Bikaji Kama Place Opposite Hayat Hotel,Cluster-14,SPYM,C05,20,5,10,4,11,,,,,,,,,,,Reported by APX On 17/12/2026  At 01:00:44 pm
+TENT,706,R. K. Puram Near Hayat Hotel,Cluster-14,SPYM,C05,20,4,13,4,16,,,,,,,,,,,Reported by APX On 17/12/2026  At 01:01:16 pm
+TENT,707,Old Yamuna Bridge 2,Cluster-9,Sadik Masih Medical Social Servant Society,C07,20,5,16,6,18,5,22,16,21,5,22,6,21,,,Reported by APX On 18/12/2026  At 03:23:43 pm
+TENT,708,Pandav Nagar,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,20,4,11,4,12,5,15,5,15,6,15,7,16,,,Reported by APX On 18/12/2026  At 10:11:09 am
+TENT,709,Badarpur near Girl School (NTPC),Cluster-14,SPYM,C06,20,,,,,,,,,,,,,,,
+TENT,710,IHBAS Mental Hospital-1 near GTB Hospital,Cluster-10,Rachna Womens Development Association,C08,20,,,,,,,,,,,,,,,
+TENT,711,Mayur Vihar Phase-I near Metro Station,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,20,6,15,3,10,4,16,3,13,6,15,5,12,,,Reported by APX On 18/12/2026  At 10:11:17 am
+TENT,712,R.K. Puram Sector 12 near Vasant Vihar,Cluster-14,SPYM,C05,20,3,8,2,9,,,,,,,,,,,Reported by APX On 17/12/2026  At 01:01:29 pm
+TENT,713,Old Yamuna Bridge 3,Cluster-9,Sadik Masih Medical Social Servant Society,C07,20,5,18,6,19,6,21,5,20,7,19,5,20,,,Reported by APX On 18/12/2026  At 03:23:55 pm
+TENT,714,Old Yamuna Bridge 4,Cluster-9,Sadik Masih Medical Social Servant Society,C07,20,6,17,5,19,5,20,7,20,4,21,5,21,,,Reported by APX On 18/12/2026  At 03:24:06 pm
+TENT,717,Holiday Inn Hotel Mayur Vihar,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,20,2,10,6,15,6,15,4,12,3,13,4,14,,,Reported by APX On 18/12/2026  At 10:11:25 am
+TENT,722,Badarpur MCD Toll Plaza near NS 213,Cluster-14,SPYM,C06,20,,,,,,,,,,,,,,,
+TENT,727,R.K. Puram Sector 12 near Auxilium Convent School,Cluster-14,SPYM,C05,20,6,17,6,15,,,,,,,,,,,Reported by APX On 17/12/2026  At 12:58:14 pm
+TENT,728,Lodhi Road-2 near Bus Stop Sai Baba Temple,Cluster-13,SPYM,C05,20,5,16,5,16,,,,,,,,,,,Reported by APX On 17/12/2026  At 12:58:35 pm
+TENT,736,Kalkaji Mandir 3,Cluster-15,Janpahal,C06,20,2,6,4,3,0,3,2,3,7,10,4,9,,,Reported by APX On 18/12/2026  At 08:35:26 am
+TENT,739,Modi Floor Mill-2,Cluster-14,SPYM,C06,20,4,8,4,6,4,6,4,10,4,9,,,,,Reported by APX On 18/12/2026  At 09:04:19 am
+TENT,740,Okhla Mandi-3,Cluster-14,SPYM,C05,20,5,7,5,13,11,13,4,12,7,13,,,,,Reported by APX On 18/12/2026  At 09:05:54 am
+TENT,741,AIIMS near Yusuf Sarai,Cluster-14,SPYM,C05,20,8,15,7,17,14,18,16,18,14,18,,,,,Reported by APX On 18/12/2026  At 08:45:37 am
+TENT,742,Lodhi Road-3 near Sai Baba Mandir,Cluster-13,SPYM,C05,20,5,15,3,17,,,,,,,,,,,Reported by APX On 17/12/2026  At 12:59:28 pm
+TENT,743,Nizamuddin near Flyover Tikona Park-5,Cluster-13,SPYM,C05,20,13,13,13,13,13,13,,,,,,,,,Reported by APX On 18/12/2026  At 09:01:00 am
+TENT,744,Welcome-4,Cluster-10,Rachna Womens Development Association,C08,20,,,,,,,,,,,,,,,
+TENT,745,Chacha Nehru Hospital near Geeta Colony Flyover,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,20,5,15,4,10,2,13,5,15,5,11,8,17,,,Reported by APX On 18/12/2026  At 10:11:37 am
+TENT,746,Chacha Nehru Hospital near Petrol Pump,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,20,5,14,6,16,5,16,4,10,6,16,3,11,,,Reported by APX On 18/12/2026  At 10:11:49 am
+TENT,747,Under DND Flyover Mayur Vihar,Cluster-12,Maa Astha Samajik Vikas Sewa Sansthan,C09,20,6,11,6,15,3,14,6,17,3,15,6,16,,,Reported by APX On 18/12/2026  At 10:11:58 am
+TENT,748,IHBAS Mental Hospital-2 near GTB Hospital,Cluster-10,Rachna Womens Development Association,C08,20,,,,,,,,,,,,,,,
+TENT,752,B Block Mangolpuri,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C03,20,,,,,,,,,,,,,,,
+TENT,754,Keshav Puram near Britannia Chowk,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C02,20,,,,,,,,,,,,,,,
+TENT,755,Britannia Chowk near NS 226,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C02,20,,,,,,,,,,,,,,,
+TENT,759,Welcome-5,Cluster-10,Rachna Womens Development Association,C08,20,,,,,,,,,,,,,,,
+TENT,761,Gulabi Bagh 1 near Pratap Nagar Metro Station,Cluster-4,Jyoti Samajik Sewa Sanstha,C10,20,,,,,,,,,,,,,,,
+TENT,762,Gulabi Bagh 2 near Pratap Nagar Metro Station,Cluster-4,Jyoti Samajik Sewa Sanstha,C10,20,,,,,,,,,,,,,,,
+TENT,764,Rohini Sector 5 near Rithala Metro Station,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,20,,,,,,,,,,,,,,,
+TENT,765,Rohini Sector 22 near Amar Vihar Thana,Cluster-16,Maa Astha Samajik Vikas Sewa Sansthan,C12,20,,,,,,,,,,,,,,,
+TENT,771,Lodhi Road-4 near Sai Baba Mandir,Cluster-13,SPYM,C05,10,8,16,7,17,,,,,,,,,,,Reported by APX On 17/12/2026  At 01:00:17 pm
+TENT,773,AIIMS Gate No.3,Cluster-14,SPYM,C05,20,,,,,,,,,,,,,,,
+TENT,774,GTB Hospital-3,Cluster-10,Rachna Womens Development Association,C08,20,,,,,,,,,,,,,,,
+TENT,775,IHBAS Mental Hospital-3 near GTB Hospital,Cluster-10,Rachna Womens Development Association,C08,20,,,,,,,,,,,,,,,
+TENT,776,Welcome-2,Cluster-10,Rachna Womens Development Association,C08,20,,,,,,,,,,,,,,,
+TENT,777,Welcome-3,Cluster-10,Rachna Womens Development Association,C08,20,,,,,,,,,,,,,,,
+TENT,778,Shivaji Park-1 Metro Station,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C04,20,,,,,,,,,,,,,,,
+TENT,779,Shivaji Park-2 near Metro Station,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C04,20,,,,,,,,,,,,,,,
+TENT,780,Madipur-2 near Metro Station,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C04,20,,,,,,,,,,,,,,,
+TENT,781,Madipur-3 near Metro Station,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C04,20,,,,,,,,,,,,,,,
+TENT,783,Sarai Kale Khan Parking Side - 3,Cluster-14,SPYM,C05,20,,,,,,,,,,,,,,,
+TENT,784,AIIMS Gate No.4 - 2,Cluster-14,SPYM,C05,20,12,23,11,24,12,23,9,21,,,,,,,Reported by APX On 18/12/2026  At 08:48:34 am
+TENT,785,Old Hanuman Mandir-1,Cluster-9,Sadik Masih Medical Social Servant Society,C07,20,,,,,,,,,,,,,,,
+TENT,786,Old Hanuman Mandir-2,Cluster-9,Sadik Masih Medical Social Servant Society,C07,20,,,,,,,,,,,,,,,
+TENT,787,Old Hanuman Mandir-3,Cluster-9,Sadik Masih Medical Social Servant Society,C07,20,,,,,,,,,,,,,,,
+TENT,788,GB Pant Hospital-1 near Gate No.9,Cluster-1,Sofia Educational and Welfare Society,C07,20,,,,,,,,,,,,,,,
+TENT,789,GB Pant Hospital-2 near Gate No.9,Cluster-1,Sofia Educational and Welfare Society,C07,20,,,,,,,,,,,,,,,
+TENT,790,GB Pant Hospital-3 near Gate No.9,Cluster-1,Sofia Educational and Welfare Society,C07,20,,,,,,,,,,,,,,,
+TENT,791,GB Pant Hospital-4 near Gate No.9,Cluster-1,Sofia Educational and Welfare Society,C07,20,,,,,,,,,,,,,,,
+TENT,792,AIIMS Gate No.9 Opposite Safdarjung Hospital sports injury centre-10,Cluster-14,SPYM,C05,20,13,13,10,22,4,11,11,18,8,14,,,,,Reported by APX On 18/12/2026  At 08:52:56 am
+TENT,793,Safdarjung Hospital Opposite Gate No.9 sports injury centre-1,Cluster-14,SPYM,C05,20,13,13,7,16,9,11,7,22,14,19,,,,,Reported by APX On 18/12/2026  At 08:49:21 am
+TENT,794,Safdarjung Hospital Opposite Gate No.9 sports injury centre-2,Cluster-14,SPYM,C05,20,11,17,16,25,16,26,16,22,13,23,,,,,Reported by APX On 18/12/2026  At 08:50:36 am
+TENT,795,Safdarjung Hospital Opposite Gate No.9 sports injury centre-3,Cluster-14,SPYM,C05,20,10,15,15,22,19,28,17,25,15,19,,,,,Reported by APX On 18/12/2026  At 08:51:34 am
+TENT,796,Safdarjung Hospital Opposite Gate No.9 sports injury centre-4,Cluster-14,SPYM,C05,20,9,9,8,19,13,16,13,24,,,,,,,Reported by APX On 18/12/2026  At 08:52:44 am
+TENT,797,Safdarjung Hospital Opposite Gate No.9 sports injury centre-5,Cluster-14,SPYM,C05,20,1,10,10,25,16,18,16,16,15,19,,,,,Reported by APX On 18/12/2026  At 08:52:12 am
+TENT,798,Safdarjung Hospital Opposite Gate No.9 sports injury centre-6,Cluster-14,SPYM,C05,20,9,23,12,18,9,19,10,20,,,,,,,Reported by APX On 18/12/2026  At 08:49:08 am
+TENT,799,Safdarjung Hospital Opposite Gate No.9 sports injury centre-7,Cluster-14,SPYM,C05,20,13,16,9,28,14,19,14,18,20,22,,,,,Reported by APX On 18/12/2026  At 08:48:51 am
+TENT,800,Safdarjung Hospital Opposite Gate No.9 sports injury centre-8,Cluster-14,SPYM,C05,20,6,10,10,27,6,21,5,16,16,19,,,,,Reported by APX On 18/12/2026  At 08:51:18 am
+TENT,812,Safdarjung Hospital Opposite Gate No.9 sports injury centre-9,Cluster-14,SPYM,C05,20,2,12,8,20,4,20,15,17,,,,,,,Reported by APX On 18/12/2026  At 08:50:23 am
+TENT,813,RML Hospital near Gate No.6 (Tent-1),Cluster-13,SPYM,C05,20,13,27,16,26,11,24,14,25,13,24,,,,,Reported by APX On 18/12/2026  At 10:41:15 am
+TENT,814,RML Hospital near Gate No.6 (Tent-2),Cluster-13,SPYM,C05,20,6,12,9,15,12,16,10,18,9,17,,,,,Reported by APX On 18/12/2026  At 10:41:24 am
+TENT,815,RML Hospital near Gate No.6 (Tent-3),Cluster-13,SPYM,C05,20,5,16,8,16,9,11,12,19,4,13,,,,,Reported by APX On 18/12/2026  At 10:42:23 am
+TENT,816,RML Hospital near Gate No.6 (Tent-4),Cluster-13,SPYM,C05,20,4,8,4,10,11,13,8,18,9,15,,,,,Reported by APX On 18/12/2026  At 10:42:32 am
+TENT,817,RML Hospital near Gate No.6 (Tent-5),Cluster-13,SPYM,C05,20,3,7,5,13,10,16,9,15,7,12,,,,,Reported by APX On 18/12/2026  At 10:42:41 am
+TENT,818,RML Hospital near Gate No.6 (Tent-6),Cluster-13,SPYM,C05,20,6,10,4,10,8,13,9,13,10,15,,,,,Reported by APX On 18/12/2026  At 10:42:50 am
+TENT,819,Lady Hardinge Hospital near Gate No.1 (Tent-1),Cluster-13,SPYM,C05,20,2,7,,,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:43:39 am
+TENT,820,Lady Hardinge Hospital near Gate No.1 (Tent-2),Cluster-13,SPYM,C05,20,4,10,,,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:43:49 am
+TENT,821,Lady Hardinge Hospital near Gate No.1 (Tent-3),Cluster-13,SPYM,C05,20,0,5,,,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:43:57 am
+TENT,822,Lady Hardinge Hospital near Gate No.1 (Tent-4),Cluster-13,SPYM,C05,20,1,4,,,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:44:06 am
+TENT,823,Lady Hardinge Hospital near Gate No.1 (Tent-5),Cluster-13,SPYM,C05,20,0,7,,,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:44:15 am
+TENT,824,Lady Hardinge Hospital near Gate No.1 (Tent-6),Cluster-13,SPYM,C05,20,0,4,,,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:44:23 am
+TENT,825,Lady Hardinge Hospital near Gate No.1 (Tent-7),Cluster-13,SPYM,C05,20,2,6,,,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:44:34 am
+TENT,826,Lady Hardinge Hospital near Gate No.1 (Tent-8),Cluster-13,SPYM,C05,20,4,7,,,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:44:44 am
+TENT,827,Raja Garden under flyover 3,Cluster-7,Safe Approach for Nascent Termination of Social Hazard,C04,20,,,,,,,,,,,,,,,
+TENT,828,Nehru Place near Bus Stand-1,Cluster-15,Janpahal,C06,20,,,,,,,,,,,,,,,
+TENT,829,Nehru Place near Bus Stand-2,Cluster-15,Janpahal,C06,20,,,,,,,,,,,,,,,
+TENT,830,Nehru Place near Bus Stand-3,Cluster-15,Janpahal,C06,10,,,,,,,,,,,,,,,
+TENT,831,Subway at AIIMS Safdarjung,Cluster-14,SPYM,C05,0,0,175,0,210,0,205,0,230,0,224,,,,,Reported by APX On 18/12/2026  At 08:58:39 am
+TENT,845,Safdarjung Sports Injury Centre-11,Cluster-14,SPYM,C05,20,10,24,7,20,11,19,,,,,,,,,Reported by APX On 18/12/2026  At 08:52:27 am
+TENT,846,Safdarjung Sports Injury Centre-12,Cluster-14,SPYM,C05,20,14,18,4,20,,,,,,,,,,,Reported by APX On 18/12/2026  At 08:51:54 am
+TENT,847,Safdarjung Sports Injury Centre-13,Cluster-14,SPYM,C05,20,22,27,17,22,10,20,12,17,,,,,,,Reported by APX On 18/12/2026  At 08:53:30 am
+TENT,848,Safdarjung Sports Injury Centre-14,Cluster-14,SPYM,C05,20,19,19,9,19,5,19,,,,,,,,,Reported by APX On 18/12/2026  At 08:51:00 am
+TENT,849,Safdarjung Sports Injury Centre-15,Cluster-14,SPYM,C05,20,10,20,8,15,11,21,13,20,,,,,,,Reported by APX On 18/12/2026  At 08:49:43 am
+TENT,850,Safdarjung Sports Injury Centre-16,Cluster-14,SPYM,C05,20,7,17,7,17,8,19,,,,,,,,,Reported by APX On 18/12/2026  At 08:53:16 am
+TENT,851,AIIMS Gate No. 4 - 5,Cluster-14,SPYM,C05,20,16,23,19,22,21,25,17,26,,,,,,,Reported by APX On 18/12/2026  At 08:45:14 am
+TENT,852,AIIMS Gate No. 4 - 6,Cluster-14,SPYM,C05,20,16,26,13,19,14,19,,,,,,,,,Reported by APX On 18/12/2026  At 08:45:57 am
+TENT,853,AIIMS Gate No. 4 - 7,Cluster-14,SPYM,C05,20,13,21,17,25,20,25,,,,,,,,,Reported by APX On 18/12/2026  At 08:46:09 am
+TENT,854,AIIMS Gate No. 4 - 8,Cluster-14,SPYM,C05,20,8,15,15,17,8,23,12,25,,,,,,,Reported by APX On 18/12/2026  At 08:48:19 am
+TENT,855,AIIMS Gate No. 4 - 9,Cluster-14,SPYM,C05,20,14,18,12,21,19,20,19,26,,,,,,,Reported by APX On 18/12/2026  At 08:47:56 am
+TENT,856,AIIMS Gate No. 4 - 10,Cluster-14,SPYM,C05,20,11,16,19,23,13,26,13,23,,,,,,,Reported by APX On 18/12/2026  At 08:46:51 am
+TENT,857,Welcome - 6,Cluster-10,Rachna Womens Development Association,C05,20,,,,,,,,,,,,,,,
+TENT,858,RML Hospital - 7,Cluster-13,SPYM,C05,20,4,8,7,13,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:43:06 am
+TENT,859,RML Hospital - 8,Cluster-13,SPYM,C05,20,5,9,5,14,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:43:13 am
+TENT,860,RML Hospital - 9,Cluster-13,SPYM,C05,20,6,11,2,12,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:43:23 am
+TENT,861,Lady Hardinge - 9,Cluster-13,SPYM,C05,20,0,3,,,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:44:54 am
+TENT,862,Lady Hardinge - 10,Cluster-13,SPYM,C05,20,2,6,,,,,,,,,,,,,Reported by APX On 18/12/2026  At 10:45:12 am
+Summer Shelters,832,Kidwai Nagar Community Hall NDMC,Cluster-14,SPYM,C05,30,,,,,,,,,,,,,,,
+Summer Shelters,833,Laxmi Bai Nagar Community Hall NDMC,Cluster-14,SPYM,C05,50,,,,,,,,,,,,,,,
+Summer Shelters,834,Moti Bagh Community Hall NDMC,Cluster-14,SPYM,C05,80,,,,,,,,,,,,,,,
+Summer Shelters,835,Mandir Marg Community Hall NDMC,Cluster-14,SPYM,C05,30,,,,,,,,,,,,,,,
+Summer Shelters,836,Kaka Nagar Community Hall NDMC,Cluster-14,SPYM,C05,70,,,,,,,,,,,,,,,
+Summer Shelters,837,Bapu Dham Community Hall NDMC,Cluster-14,SPYM,C05,50,,,,,,,,,,,,,,,
+Summer Shelters,838,Khan Market Community Hall NDMC,Cluster-14,SPYM,C05,46,,,,,,,,,,,,,,,
+Summer Shelters,839,Lodhi Road Community Hall NDMC,Cluster-14,SPYM,C05,55,,,,,,,,,,,,,,,
+Summer Shelters,840,Green Park Community Hall MCD,Cluster-14,SPYM,C05,50,,,,,,,,,,,,,,,
+Summer Shelters,841,Primary Co. Ed School Green Park School MCD,Cluster-14,SPYM,C05,25,,,,,,,,,,,,,,,
+Summer Shelters,842,Primary Co. Ed School Arjun Nagar School MCD,Cluster-14,SPYM,C05,35,,,,,,,,,,,,,,,
+Summer Shelters,843,Primary Co. Ed School Gautam Nagar School MCD,Cluster-14,SPYM,C05,40,,,,,,,,,,,,,,,
+Summer Shelters,844,Primary Co. Ed School Humayunpur School MCD,Cluster-14,SPYM,C05,25,,,,,,,,,,,,,,,

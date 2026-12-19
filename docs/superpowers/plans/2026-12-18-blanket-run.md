@@ -20,10 +20,10 @@ Everything runs locally against DynamoDB Local before any AWS deploy.
 - AWS CDK v2
 - DynamoDB Local (Java jar)
 
-**Spec:** `/Users/aj.ts1758/Downloads/winter-hacks/DESIGN.md` (research in `../research/`)
+**Spec:** `DESIGN.md` (research in `docs/research/`)
 
 ## Global Constraints
-- Repo root: `/Users/aj.ts1758/Downloads/winter-hacks/blanket-run`. Fresh git history starting 18 Dec 2026; no code copied from older projects.
+- Repo root: this repository. Fresh git history starting 18 Dec 2026; no code copied from older projects.
 - Store counts only: never names, phone numbers, photos, Aadhaar or locations of homeless people. Shelter caretaker phone numbers from the DUSIB data are never imported.
 - Code decides priority and claims. The LLM only extracts structured data from messages and phrases replies. Any number in an LLM reply must match the source data, otherwise the templated text is sent.
 - Hindi first, English second. Every user-facing string lives in `web/src/i18n/{hi,en}.json` or `intake/src/i18n.ts`.

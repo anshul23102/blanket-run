@@ -1,0 +1,384 @@
+nsid,ns_code,name,type,status,purpose,capacity,division,revenue_district,agency,water,area_sqft,lat,lon,coord_ok,night_12dec,night_13dec,night_14dec,night_15dec,night_16dec,night_17dec,coord_source
+1,001,"Delhi Gate (GF)-Handicapped, (FF & SF)-Children Drug Rehabilitation Centre",RCC BUILDING,Active,Drug addicts,150,C07,Central,SPYM,DJB Connection,3229.28,28.642341758139,77.238889375174,yes,66,68,67,66,67,67,detail_page
+2,002,"Katra Maula Bux, Roshanara Road.",RCC BUILDING,Active,General,310,C10,Central,Jyoti Samajik Sewa Sanstha,DJB Connection,3299,28.67036955,77.2009162,yes,35,35,36,39,37,37,detail_page
+3,003,Kabool Nagar Shahdra,RCC BUILDING,Active,General,60,C08,North East,Rachna Womens Development Association,DJB Connection,1033.36,28.6773037,77.2894055,yes,15,15,15,15,15,15,detail_page
+4,004,"Sarai Pipal Thala, 1st Floor, Adarsh Nagar",RCC BUILDING,Active,General,200,C11,North,Maa Astha Samajik Vikas Sewa Sansthan,Bore Well,5412,28.71963,77.1672,yes,44,43,43,42,43,43,detail_page
+5,005,Shahzada Bagh,RCC BUILDING,Active,General,220,C10,Central,Jyoti Samajik Sewa Sanstha,Bore Well,8626,28.72668568,77.16776549,yes,34,38,35,36,35,35,detail_page
+6,006,S.P. Mukharjee Market,RCC BUILDING,Active,General,70,C10,Central,Jyoti Samajik Sewa Sanstha,DJB Connection,1313,28.65216355,77.20389757,yes,17,17,18,18,18,18,detail_page
+7,007,Lahori Gate,RCC BUILDING,Active,General,350,C07,Central,Rachna Womens Development Association,DJB Connection,5955.23,28.65771,77.2181,yes,118,121,123,121,121,124,detail_page
+8,008,Raja Garden-08,RCC BUILDING,Active,General,130,C04,West,Safe Approach for Nascent Termination of Social Hazard,Bore Well,3856.81,28.6548,77.12438,yes,29,29,29,29,29,29,detail_page
+9,009,R - Block Mangolpuri.,RCC BUILDING,Active,General,190,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,DJB Connection,3988.31,28.692429999999,77.085566666666,yes,35,37,36,36,37,36,detail_page
+10,010,Nizamuddin Basti near Hazrat Nizamuddin Dargah (F.F.),RCC BUILDING,Active,Women,300,C05,South East,SPYM,DJB Connection,4522,28.591781666666,77.240886666666,yes,100,95,96,95,97,,detail_page
+11,011,Fatehpuri Old Delhi Railway Station,RCC BUILDING,Active,General,450,C07,Central,Rachna Womens Development Association,Bore Well,8126.17,28.66077,77.22433,yes,312,312,319,319,319,320,detail_page
+13,013,"Prop. NO. 10615, Jhandewalan Road",RCC BUILDING,Active,General,90,C10,Central,Sadik Masih Medical Social Servant Society,DJB Connection,2282,28.65129706,77.21088028,yes,19,19,18,20,18,19,detail_page
+14,014,"Property No. 10788-89, Jhandewalan, Road",RCC BUILDING,Active,General,70,C10,Central,Sadik Masih Medical Social Servant Society,DJB Connection,1828,28.65112,77.21199,yes,20,20,20,21,21,18,detail_page
+15,015,"Prop. No. 6108, Gali Ravi Dass",RCC BUILDING,Active,General,100,C10,Central,Sadik Masih Medical Social Servant Society,DJB Connection,1462,28.65181,77.21393,yes,7,7,7,7,7,7,detail_page
+16,016,"Gali Tel Mill, Nabi Karim",RCC BUILDING,Active,General,80,C10,Central,Sadik Masih Medical Social Servant Society,Bore Well,2103,28.6515143,77.21395121,yes,9,10,9,9,9,9,detail_page
+18,018,"Community Hall, Regharpura, Karol Bagh (Ladies Shelter)",RCC BUILDING,Active,Women,110,C10,Central,Jyoti Samajik Sewa Sanstha,Bore Well,2197,28.64868,77.18602,yes,12,14,17,16,13,16,detail_page
+19,019,Nand Nagari,PORTA CABIN,Active,General,120,C08,Shahdara,Rachna Womens Development Association,DJB Connection,1793.76,28.69640205,77.31310376,yes,20,20,20,20,20,20,detail_page
+20,020,Kabir Basti Malka Ganj.,RCC BUILDING,Active,General,110,C07,Central,Jyoti Samajik Sewa Sanstha,DJB Connection,1718,28.67325762,77.20891628,yes,21,19,19,20,20,20,detail_page
+21,021,Ist Floor community Hall Sarai Phoosh,RCC BUILDING,Active,General,60,C07,Central,Jyoti Samajik Sewa Sanstha,DJB Connection,901,28.66589833,77.21140562,yes,12,12,12,13,11,13,detail_page
+22,022,"Phool Mandi Building, Mori Gate",RCC BUILDING,Active,General,250,C07,Central,Jyoti Samajik Sewa Sanstha,Bore Well,6190.98,28.6616028,77.1390953,yes,25,23,23,24,24,24,detail_page
+23,023,759/1 Chabi Ganj Community center,RCC BUILDING,Active,General,280,C07,Central,Jyoti Samajik Sewa Sanstha,DJB Connection,4297,28.66488381,77.22789303,yes,11,11,11,11,11,11,detail_page
+24,024,"Kotla Mubarakpur, Ground Floor, De-addiction (Men)",RCC BUILDING,Active,General,80,C05,South East,SPYM,Bore Well,2406,28.57484243,77.2237176,yes,30,31,30,30,31,30,detail_page
+25,025,"At Property No.1546-51/VIII.( Gali Borian, Ajmere Gate)",RCC BUILDING,Active,General,120,C07,Central,Sadik Masih Medical Social Servant Society,DJB Connection,1750,28.64153,77.23611,yes,18,16,16,18,17,18,detail_page
+26,026,Community Center Hanuman Mandir Yamuna Bazar (First Floor),RCC BUILDING,Active,Women,210,C07,Central,Sadik Masih Medical Social Servant Society,DJB Connection,3189,28.66226931,77.237259,yes,14,15,16,18,12,18,detail_page
+27,027,"Ganda Nallah (1st Floor) MCD Community Center, Kashmire Gate",RCC BUILDING,Active,General,100,C07,Central,Jyoti Samajik Sewa Sanstha,DJB Connection,1493,28.66422039,77.2256287,yes,11,11,12,11,12,12,detail_page
+28,028,"Commercial Building, Motia Khan",RCC BUILDING,Active,General,540,C10,Central,Sadik Masih Medical Social Servant Society,DJB Connection,11888,28.65183907,77.2080388,yes,9,9,10,10,10,12,detail_page
+29,029,"Chamelian Road, 6562/XIV",RCC BUILDING,Active,General,60,C10,Central,Sadik Masih Medical Social Servant Society,DJB Connection,1829,28.65693544,77.20488414,yes,16,16,17,16,18,17,detail_page
+30,030,"Property No. 9090/XV, Gali No.2, Multani Dhanda, Pahar Ganj.",RCC BUILDING,Active,General,30,C10,Central,Sadik Masih Medical Social Servant Society,DJB Connection,697,28.64631,77.210788333333,yes,10,9,10,9,9,10,detail_page
+32,032,"9386-87/XV, Pahar Ganj",RCC BUILDING,Active,General,50,C10,Central,Sadik Masih Medical Social Servant Society,DJB Connection,1153,28.65095029,77.21223154,yes,12,12,12,12,12,12,detail_page
+34,034,"L-Block, Pratap Nagar, Near Shastri Nagar",RCC BUILDING,Active,General,220,C10,Central,Jyoti Samajik Sewa Sanstha,Bore Well,3791,28.67060991,77.19537192,yes,25,28,27,27,27,27,detail_page
+35,035,"Kharian Mohalla, Roshanara Road.",RCC BUILDING,Active,Women,210,C10,Central,Jyoti Samajik Sewa Sanstha,DJB Connection,3695,28.66850316,77.20292207,yes,19,21,21,19,22,18,detail_page
+36,036,"Kilokari Village near circle office, Ring Road",RCC BUILDING,Active,Families,90,C05,South East,Janpahal,DJB Connection,2005,28.57724,77.26316,yes,63,63,64,65,64,63,detail_page
+37,037,"Tank Road, Bapa Nagar, Karol Bagh.",RCC BUILDING,Active,General,50,C10,Central,Jyoti Samajik Sewa Sanstha,Bore Well,3184,28.64993,77.1832,yes,10,10,10,11,10,10,detail_page
+38,038,A-Block Motia Khan,RCC BUILDING,Active,General,30,C10,Central,Jyoti Samajik Sewa Sanstha,DJB Connection,702,28.647553333333,77.210046666666,yes,17,19,18,19,19,19,detail_page
+39,039,Padam Nagar,RCC BUILDING,Active,General,20,C10,Central,Jyoti Samajik Sewa Sanstha,Bore Well,3802,28.66764059,77.19147715,yes,12,12,11,12,12,10,detail_page
+41,041,"Sector-3, PH-I, Dwarka",RCC BUILDING,Active,General,70,C01,South West,Safe Approach for Nascent Termination of Social Hazard,Other,1999.75,28.60840432,77.05198156,yes,20,19,20,20,20,20,detail_page
+42,042,"Sector-3, PH-II, Dwarka",RCC BUILDING,Active,Women,70,C01,South West,Safe Approach for Nascent Termination of Social Hazard,Other,1999.75,28.61203693,77.0435881,yes,7,7,7,7,7,8,detail_page
+43,043,"Sector-1, Dwarka",RCC BUILDING,Active,General,70,C01,South West,Safe Approach for Nascent Termination of Social Hazard,Bore Well,1999.75,28.59398,77.07211,yes,14,26,26,26,26,26,detail_page
+45,045,Bawana Relocation Scheme Block E Bawana.,RCC BUILDING,Active,General,70,C12,North,Maa Astha Samajik Vikas Sewa Sansthan,Bore Well,2000,28.80496,77.05312,yes,41,42,42,40,40,42,detail_page
+46,046,"Rohini Sector-26, Rohini",RCC BUILDING,Active,General,70,C12,North West,Maa Astha Samajik Vikas Sewa Sansthan,Bore Well,2000,28.73981,77.11242,yes,26,26,27,25,26,26,detail_page
+48,048,Site & Services Plots at HMP Khayala,RCC BUILDING,Active,General,50,C02,West,Safe Approach for Nascent Termination of Social Hazard,Bore Well,677.88,28.65947,77.10831,yes,14,14,15,14,14,14,detail_page
+49,049,"At open air theater Community Hall at 2541-51/VIII, Gali Lajpat, Shankar Gali.",RCC BUILDING,Active,General,130,C07,Central,Rachna Womens Development Association,Bore Well,1959,28.64367,77.22837,yes,64,64,65,64,64,65,detail_page
+50,050,Kasturba Nagar Shahdara Near Cremation Ground,RCC BUILDING,Active,General,110,C09,Shahdara,Rachna Womens Development Association,DJB Connection,1614,28.6708578,77.300312,yes,27,27,27,27,27,27,detail_page
+51,051,"At property No.2819/VIII, Turkman Gate, Gali Shanker",RCC BUILDING,Active,Women,20,C07,Central,Sadik Masih Medical Social Servant Society,DJB Connection,321,28.64356,77.22852,yes,11,12,11,11,12,10,detail_page
+53,053,"At property No.797/VIII, Kundewalan.",RCC BUILDING,Active,General,40,C07,Central,Rachna Womens Development Association,DJB Connection,578,28.64313,77.2241,yes,23,24,24,24,24,24,detail_page
+54,054,"3329-30/XI., Delhi Gate",RCC BUILDING,Active,General,50,C07,Central,Rachna Womens Development Association,DJB Connection,752,28.642296535211,77.239446362109,yes,63,64,67,66,66,67,detail_page
+55,055,"Block-III Dakshinpuri, (F.F.) Near Thana Amedkar Road (Drug addicts)",RCC BUILDING,Active,Drug addicts,110,C06,South,SPYM,Bore Well,2152,28.52305169,77.23950018,yes,33,33,33,33,33,,detail_page
+56,056,"At Ist floor property no.1675/VIII, Himmat Garh.",RCC BUILDING,Active,General,20,C07,Central,Sadik Masih Medical Social Servant Society,DJB Connection,370,28.64146,77.23606,yes,14,15,15,10,14,12,detail_page
+58,058,811/1 Kashmere Gate,RCC BUILDING,Active,Children,20,C07,Central,Maa Astha Samajik Vikas Sewa Sansthan,DJB Connection,301,28.66345692,77.22846559,yes,,,,,,,detail_page
+59,059,Aruna colony Majnu ka Tilla Community Hall,RCC BUILDING,Active,General,100,C07,North,Jyoti Samajik Sewa Sanstha,DJB Connection,1458,28.69895,77.22536,yes,23,22,23,24,24,23,detail_page
+62,062,"Sunlight Colony-I, Community Hall",RCC BUILDING,Active,General,90,C05,South East,Janpahal,DJB Connection,2289,28.57974,77.26266,yes,15,15,14,15,15,15,detail_page
+63,063,Community Hall Kalkaji,RCC BUILDING,Active,General,80,C05,South East,Janpahal,DJB Connection,1878,28.53036967,77.25718014,yes,20,17,20,20,18,21,detail_page
+64,064,"F-Block, New Seemapuri",RCC BUILDING,Active,General,50,C08,Shahdara,Rachna Womens Development Association,Bore Well,797.63,28.68694851,77.3280843,yes,10,10,10,10,10,10,detail_page
+65,065,"Kotla Mubrakpur, First Floor (Drug addicts)",RCC BUILDING,Active,Drug addicts,80,C05,South East,SPYM,Bore Well,2406,28.57489,77.22376,yes,41,53,70,56,55,46,detail_page
+66,066,"Hall No. 4, Fatehpuri",RCC BUILDING,Active,General,150,C07,Central,Rachna Womens Development Association,Other,244.54,28.66076,77.22473,yes,129,127,128,127,127,125,detail_page
+67,067,Night Shelter Bldg. Extn at R Block Mangolpuri,RCC BUILDING,Active,General,150,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,DJB Connection,2835.69,28.692429999999,77.085566666666,yes,33,33,33,33,33,33,detail_page
+68,068,Azad Pur BVK,RCC BUILDING,Active,General,70,C07,North,Maa Astha Samajik Vikas Sewa Sansthan,DJB Connection,2000,28.688844,77.1924608,yes,16,19,19,15,17,18,detail_page
+69,069,Trilokpuri BVK Block 31 mear Gas Godwn,RCC BUILDING,Active,General,40,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,DJB Connection,811,28.59845029,77.30541172,yes,11,12,10,12,13,12,detail_page
+70,070,"Seelampur BVK, Kabari Market.",RCC BUILDING,Active,General,80,C08,North East,Rachna Womens Development Association,Bore Well,1961.46,28.67605792,77.26924079,yes,27,27,28,27,27,28,detail_page
+71,071,Vishwas Nagar BVK Sanjay Amar Colony,RCC BUILDING,Active,General,40,C09,Shahdara,Rachna Womens Development Association,DJB Connection,811,28.66906478,77.30323371,yes,11,11,11,11,11,11,detail_page
+72,072,BVK D-4 Block Sultanpuri.,RCC BUILDING,Active,General,30,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,DJB Connection,811.3,28.69885,77.07457,yes,11,11,11,11,11,11,detail_page
+74,074,"BVK Goyala Diary, Near Dwarka",RCC BUILDING,Active,General,50,C01,South West,Safe Approach for Nascent Termination of Social Hazard,Other,1183.6,28.57911967,77.02272868,yes,14,15,15,15,15,14,detail_page
+75,075,Khazan Basti Maya Puri,RCC BUILDING,Active,General,80,C01,West,Safe Approach for Nascent Termination of Social Hazard,DJB Connection,1183.6,28.615390254105,77.115778135182,yes,14,14,15,15,15,14,detail_page
+76,076,"BVK (Ist Floor) Water Tank No.2 Udyog Nagar, Peeragarhi",RCC BUILDING,Active,Children,90,C03,West,Maa Astha Samajik Vikas Sewa Sansthan,DJB Connection,2152,28.68158,77.08949,yes,,,,,,,detail_page
+77,077,Gokalpuri,RCC BUILDING,Active,General,50,C08,North East,Rachna Womens Development Association,DJB Connection,790.31,28.7031211,77.28281732,yes,11,12,12,12,12,12,detail_page
+78,078,"Sarai Pipal Thala, 2nd Floor (Shifted from Parcel House, Adarsh Nagar)",RCC BUILDING,Active,Children,200,C11,North,Maa Astha Samajik Vikas Sewa Sansthan,Bore Well,5412,28.71433,77.16732,yes,,,,,,,detail_page
+80,080,GTB chowk Near GTB Hospital,PORTA CABIN,Active,General,50,C08,Shahdara,Rachna Womens Development Association,DJB Tanker,775.03,28.70529069,77.26821298,yes,17,17,17,16,17,17,detail_page
+81,081,Majnu ka Tilla,PORTA CABIN,Active,General,50,C07,North,Jyoti Samajik Sewa Sanstha,DJB Tanker,800,28.69834739,77.22443184,yes,7,8,9,8,8,8,detail_page
+83,083,"At Himmat Garh, Ram Leela Ground.",PORTA CABIN,Active,General,50,C07,Central,Sadik Masih Medical Social Servant Society,DJB Tanker,800,28.64304428034,77.227396174232,yes,15,15,15,15,15,14,detail_page
+84,084,Bangla Sahib for Male,PORTA CABIN,Active,General,50,C05,New Delhi,SPYM,DJB Tanker,801,28.62786,77.20935,yes,36,39,36,36,39,36,detail_page
+85,085,Bangla Sahib-1,PORTA CABIN,Active,Women,50,C05,New Delhi,SPYM,DJB Tanker,801,28.62769,77.20932,yes,33,34,35,34,36,35,detail_page
+86,086,Lodhi Road near Indian Social Institute,PORTA CABIN,Active,Women,50,C05,South East,SPYM,DJB Tanker,775,28.58955215,77.22779031,yes,16,16,15,16,16,16,detail_page
+88,088,"Nehru Place, Opposite MTNL exchange",PORTA CABIN,Active,General,50,C06,South,Janpahal,DJB Connection,807,28.550444,77.2545642,yes,15,15,15,15,15,15,detail_page
+89,089,Mori Gate- BVK,RCC BUILDING,Active,Children,50,C07,Central,Maa Astha Samajik Vikas Sewa Sansthan,DJB Connection,816.98,28.66374,77.2198,yes,,,,,,,detail_page
+90,090,"District Centre, Behind Hilton Hotel, Janak puri",PORTA CABIN,Active,General,50,C01,South West,Safe Approach for Nascent Termination of Social Hazard,DJB Tanker,914.6,28.62733,77.0797,yes,20,19,20,20,20,20,detail_page
+91,091,Safdarjung Near Safdarjang Airport Flyover,PORTA CABIN,Active,Families,50,C05,New Delhi,SPYM,DJB Tanker,801,28.58023,77.21135,yes,30,30,32,32,32,,detail_page
+92,092,Sabzi Mandi Tilak Nagar TNS 1,PORTA CABIN,Active,General,50,C01,West,Safe Approach for Nascent Termination of Social Hazard,DJB Tanker,800.76,28.63911,77.09774,yes,20,20,20,20,20,20,detail_page
+93,093,"Hari Nagar, Beri Wala Bagh",PORTA CABIN,Active,General,50,C01,West,Safe Approach for Nascent Termination of Social Hazard,DJB Tanker,876.94,28.632229368,77.110545700576,yes,16,15,16,16,16,16,detail_page
+94,094,"Munirka near Masjid Sec.- 4, R. K. Puram (Ladies)",PORTA CABIN,Active,Women,50,C05,New Delhi,SPYM,DJB Connection,801,28.55283206,77.18101067,yes,9,12,15,16,14,15,detail_page
+95,095,"Shakarpur (Laxmi Nagar) Near Railway flyover, Akshardham",PORTA CABIN,Active,General,50,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,DJB Tanker,775,28.62318,77.27689,yes,17,16,16,16,16,16,detail_page
+96,096,"Mansarover Park-1, Lal Bagh",PORTA CABIN,Active,General,50,C08,North East,Rachna Womens Development Association,DJB Tanker,775.03,28.67486101,77.29811305,yes,17,17,17,15,17,17,detail_page
+98,098,Yamuna Bazar Old Bridge,PORTA CABIN,Active,General,50,C07,Central,Sadik Masih Medical Social Servant Society,DJB Tanker,830.98,28.6614,77.24495,yes,24,24,25,24,24,24,detail_page
+99,099,Jama Masjid-1,PORTA CABIN,Active,Women,50,C07,Central,Sadik Masih Medical Social Servant Society,DJB Connection,877.45,28.650719133681,77.236082096273,yes,24,25,25,23,24,25,detail_page
+101,101,Jama Masjid (ii) Male,PORTA CABIN,Active,General,50,C07,Central,Sadik Masih Medical Social Servant Society,No,815.49,28.651901146036,77.236041552277,yes,25,25,25,25,30,25,detail_page
+104,104,Gurudwara Bangla Sahib,PORTA CABIN,Active,General,50,C05,New Delhi,SPYM,DJB Tanker,801,28.62797,77.20929,yes,32,35,37,37,36,37,detail_page
+106,106,"Hayaat Hotel, R.K. Puram opp. Fire Station",PORTA CABIN,Active,General,50,C05,New Delhi,SPYM,DJB Connection,801,28.56884,77.18324,yes,10,10,10,11,15,12,detail_page
+107,107,Okhla Modi Mill behind TATA Indicom,PORTA CABIN,Active,General,50,C06,South East,SPYM,DJB Tanker,807,28.5568791,77.26835762,yes,17,18,19,20,20,,detail_page
+108,108,"Kela Godown, Azadpur opp Fortis hospital Shalimar Bagh",PORTA CABIN,Active,General,50,C11,North West,Jyoti Samajik Sewa Sanstha,DJB Tanker,800,28.71139,77.16805,yes,20,20,20,20,20,20,detail_page
+110,110,"Nilothi Extension near fish market, Near Dwarka",PORTA CABIN,Active,General,50,C01,West,Safe Approach for Nascent Termination of Social Hazard,DJB Tanker,800.76,28.638825416564,77.06107199192,yes,20,19,20,19,20,19,detail_page
+111,111,"Chilla Goan dist Centre, Hilton Hotel (Mayur Vihar)",PORTA CABIN,Active,General,50,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,DJB Tanker,775,28.590781,77.2983822,yes,20,20,21,20,20,22,detail_page
+112,112,"Nasirpur, Near Dwarka",PORTA CABIN,Active,General,50,C01,South West,Safe Approach for Nascent Termination of Social Hazard,Other,800.76,28.6018824,77.0922608,yes,16,15,16,16,16,15,detail_page
+113,113,Jama Masjid ( iii ) Family,PORTA CABIN,Active,Families,50,C07,Central,Sadik Masih Medical Social Servant Society,No,815.49,28.651836120132,77.236104607025,yes,27,25,25,26,26,25,detail_page
+114,114,Jama Masjid-IV,PORTA CABIN,Active,Families,50,C07,Central,Sadik Masih Medical Social Servant Society,DJB Connection,861.96,28.650581439602,77.236151917103,yes,17,16,15,16,15,18,detail_page
+116,116,Hanuman Mandir Yamuna Bazar,PORTA CABIN,Active,General,50,C07,Central,Sadik Masih Medical Social Servant Society,DJB Tanker,800,28.66101821,77.23753759,yes,14,15,15,14,14,15,detail_page
+117,117,"Raza Bazar, Bangla Sahib",PORTA CABIN,Active,Families,50,C05,New Delhi,SPYM,DJB Tanker,801,28.62783,77.20916,yes,31,36,36,37,34,36,detail_page
+118,118,"Nangli Khadar, Near Ramchirtr Manas temple Near Mayur vihar",PORTA CABIN,Active,General,50,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,bore well,775,28.59768477,77.27929896,yes,19,19,20,19,19,19,detail_page
+119,119,Raja Garden-119,PORTA CABIN,Active,Women,50,C04,West,Safe Approach for Nascent Termination of Social Hazard,Bore Well,781.18,28.65487,77.12451,yes,10,10,10,10,10,10,detail_page
+122,122,"Taimur Nagar, Okhla near Dhobi Ghat",PORTA CABIN,Active,General,50,C05,South East,SPYM,Bore Well,801,28.56782,77.29163,yes,29,32,26,30,29,,detail_page
+124,124,Wajirpur Industrial Area,PORTA CABIN,Active,General,50,C04,North,Maa Astha Samajik Vikas Sewa Sansthan,DJB Tanker,807,28.70546736,77.17437009,yes,12,11,12,12,12,12,detail_page
+125,125,"Mansrover Park-2, Lal Bagh",PORTA CABIN,Active,Women,50,C08,North East,Rachna Womens Development Association,DJB Tanker,775.03,28.6748913,77.29815762,yes,17,17,17,17,17,17,detail_page
+127,127,Kalkaji Mandir,PORTA CABIN,Active,Women,50,C06,South East,Janpahal,No,807,28.55088304,77.25852605,yes,11,11,11,14,13,13,detail_page
+128,128,"Nehru Place 1, Metro Station",PORTA CABIN,Active,General,50,C06,South,Janpahal,DJB Tanker,807,28.5524954,77.24766873,yes,45,60,60,65,65,67,detail_page
+129,129,"Nehru Place 2, Metro Station",PORTA CABIN,Active,General,50,C06,South,Janpahal,DJB Tanker,807,28.55248634,77.24768441,yes,20,16,18,18,18,16,detail_page
+130,130,"Geeta Colony, Shamsan Ghat",PORTA CABIN,Active,General,50,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,DJB Tanker,775,28.65398,77.26386,yes,16,17,16,15,15,16,detail_page
+131,131,Akshardham Temple near Metro Station,PORTA CABIN,Active,Families,50,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,DJB Tanker,775,28.62051843,77.27818647,yes,12,8,8,12,12,8,detail_page
+132,132,Shastri Park (Red Light),PORTA CABIN,Active,General,50,C08,North East,Rachna Womens Development Association,DJB Tanker,775.03,28.67173143,77.25605826,yes,17,18,17,18,18,17,detail_page
+136,136,Mori Gate Gole Chakar,PORTA CABIN,Active,General,50,C07,Central,Jyoti Samajik Sewa Sanstha,Other,830.99,28.66538918,77.22210035,yes,12,12,12,12,12,12,detail_page
+137,137,"Raja Garden -II Near Raja Garden Chowk, Opposite City Square Mall.",PORTA CABIN,Active,Families,50,C04,West,Safe Approach for Nascent Termination of Social Hazard,DJB Tanker,781.18,28.65062,77.12429,yes,14,14,14,14,14,14,detail_page
+138,138,"Kali Mandir, Sector - 3 Rohini for Men",PORTA CABIN,Active,General,50,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,No,796.24,28.6982198,77.1157515,yes,16,16,15,16,17,18,detail_page
+141,141,Ram Lila Ground Nand Nagri,PORTA CABIN,Active,General,50,C08,Shahdara,Rachna Womens Development Association,DJB Tanker,775.03,28.68952,77.3076,yes,18,18,18,17,18,18,detail_page
+142,142,Opp. Mayur Vihar metro station yamuna khadar,PORTA CABIN,Active,General,50,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,DJB Tanker,915,28.59052505,77.28617273,yes,38,36,36,33,37,35,detail_page
+143,143,"Sector-12, Dwarka",PORTA CABIN,Active,General,50,C01,South West,Safe Approach for Nascent Termination of Social Hazard,Other,800.76,28.5927135,77.0400769,yes,20,20,20,20,20,20,detail_page
+144,144,Madipur Sajjan Park,PORTA CABIN,Active,General,50,C04,West,Safe Approach for Nascent Termination of Social Hazard,Other,781.18,28.66762,77.11952,yes,15,14,15,15,15,15,detail_page
+145,145,"Ganesh Nagar near Mother Dairy, Laxmi Nagar",PORTA CABIN,Active,General,50,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,DJB Tanker,775,28.62217177,77.28538037,yes,18,18,17,18,18,19,detail_page
+146,146,Panchsheel Garden Shahdra,PORTA CABIN,Active,General,50,C08,North East,Rachna Womens Development Association,DJB Connection,775.03,28.67575683,77.27984914,yes,18,18,18,18,18,18,detail_page
+150,150,"Nangli Chilla Khadar Village, Near Mayur Vihar",PORTA CABIN,Active,General,50,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,DJB Tanker,560,28.5905721,77.28571747,yes,21,20,20,21,20,20,detail_page
+160,160,Jama Masjid,PORTA CABIN,Active,General,50,C07,Central,Sadik Masih Medical Social Servant Society,No,815.49,28.651889360757,77.235982294066,yes,16,15,16,16,15,14,detail_page
+161,161,Mori Gate Terminal - 1,PORTA CABIN,Active,General,70,C07,Central,Jyoti Samajik Sewa Sanstha,DJB Tanker,816,28.66666709,77.22490296,yes,13,13,14,14,13,13,detail_page
+175,175,Sabzi Mandi Tilak Nagar TNS-2,PORTA CABIN,Active,General,70,C01,West,Safe Approach for Nascent Termination of Social Hazard,DJB Tanker,800.76,28.63902,77.09783,yes,18,17,17,17,18,17,detail_page
+176,176,Plot No.1 and 2 Asaf Ali Road near Police Bhawan,RCC BUILDING,Active,Disabled Person,290,C07,Central,Sadik Masih Medical Social Servant Society,,4257,28.643206263499,77.229871715339,yes,70,75,80,71,60,70,detail_page
+177,177,Priyadarshnay Colony Yamuna Bazar,RCC BUILDING,Active,General,60,C07,Central,Sadik Masih Medical Social Servant Society,,1200,28.66235025,77.23733766,yes,12,12,14,10,12,12,detail_page
+178,178,Community center Parda Bagh (IInd Floor),RCC BUILDING,Active,Drug addicts,160,C05,Central,SPYM,,2690,28.649756666666,77.239736666666,yes,29,29,28,29,29,27,detail_page
+179,179,Rohini Avantika Sector 1 Ground Floor,RCC BUILDING,Active,General,50,C12,North West,Maa Astha Samajik Vikas Sewa Sansthan,,5380,28.70344095,77.0995455,yes,32,33,32,33,32,32,detail_page
+180,180,BVK Raghubir Nagar (F Block Ext. Khayala near G.G.S. Hospital),RCC BUILDING,Active,General,70,C02,West,Safe Approach for Nascent Termination of Social Hazard,,1644.02,28.65398,77.10602,yes,15,14,15,14,15,14,detail_page
+181,181,A- Block JJR Colony Sultanpuri,RCC BUILDING,Active,Families,120,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,,2415.29,28.694443333333,77.073435,yes,64,65,64,62,62,62,detail_page
+182,182,"Community Hall at A, B & C Block Mangolpuri",RCC BUILDING,Active,General,100,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,,1472.55,28.6936909,77.0918891,yes,34,34,33,33,34,36,detail_page
+183,183,Community Hall at P-1 Block Sultanpuri,RCC BUILDING,Active,General,25,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,,453.82,28.70143423,77.0832661,yes,25,26,26,26,25,26,detail_page
+191,191,Kabir Basti near Subzi Mandi Police Station (Women),RCC BUILDING,Active,Recovery Shelter,100,C07,North,Sofia Educational and Welfare Society,,1363,28.6731734,77.20893596,yes,,,,,,,detail_page
+192,192,"IFC, Pocket C, Ghazipur",RCC BUILDING,Active,General,160,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,3066.6,28.61998,77.32933,yes,43,40,40,24,40,41,detail_page
+193,193,Sector-22 Rohini Ground Floor,RCC BUILDING,Active,General,50,C12,North West,Maa Astha Samajik Vikas Sewa Sansthan,,2464.04,28.71408811,77.06110236,yes,25,27,26,26,25,26,detail_page
+194,194,"Dwarka, Sector-3, Phase-III, Second Floor",RCC BUILDING,Active,General,150,C01,South West,Safe Approach for Nascent Termination of Social Hazard,,901.32,,,no,43,43,45,44,43,43,
+195,195,"Dwarka, Sector-3, Phase-III, Third Floor (Family)",RCC BUILDING,Active,Families,150,C01,South West,Safe Approach for Nascent Termination of Social Hazard,,300.44,,,no,34,33,34,34,34,34,
+196,196,"Geeta Colony, Ground Floor",RCC BUILDING,Active,General,104,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,40,39,42,42,40,40,
+197,197,"Geeta Colony, Third Floor (Family)",RCC BUILDING,Active,Families,104,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,18,17,24,25,25,26,
+198,198,Nizamuddin Basti near Hazrat Nizamuddin Dargah (G.F.),RCC BUILDING,Active,Families,123,C05,South East,SPYM,DJB Connection,2212,28.591781666666,77.240886666666,yes,85,81,71,84,83,,detail_page
+201,201,Shastri Park (Theka) Near Wine Soap,PORTA CABIN,Active,General,50,C08,North East,Rachna Womens Development Association,,775.03,28.589385,77.0667742,yes,18,17,18,18,18,18,detail_page
+202,202,Pushta Usmanpur Opp. Jag Pravesh Hospital (Women),PORTA CABIN,Active,Women,50,C08,North East,Rachna Womens Development Association,,775.03,28.67727779,77.26219878,yes,19,20,18,19,20,18,detail_page
+203,203,Pusta Usmanpur near DDA Park.,PORTA CABIN,Active,General,50,C08,North East,Rachna Womens Development Association,,775.03,28.67582727,77.25965166,yes,18,18,19,19,20,18,detail_page
+204,204,Chand Cinema Kalyanvas,PORTA CABIN,Active,General,50,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,800,28.61294961,77.31085653,yes,20,22,20,19,21,22,detail_page
+205,205,Near DLF corner road no - 70 new seemapuri,PORTA CABIN,Active,General,50,C08,Shahdara,Rachna Womens Development Association,,775.03,28.69322488,77.32750637,yes,17,17,17,18,18,17,detail_page
+206,206,"Kali Mandir, Sec-3, Rohini",PORTA CABIN,Active,Women,50,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,,796.24,28.697405,77.114823333333,yes,18,18,18,18,18,18,detail_page
+207,207,At New Delhi Railway Station near LNJP.,PORTA CABIN,Active,General,50,C07,Central,Sadik Masih Medical Social Servant Society,,800,28.640328996017,77.232998998524,yes,12,14,14,14,13,12,detail_page
+209,209,Jama Masjid-5,PORTA CABIN,Active,Families,50,C07,Central,Sadik Masih Medical Social Servant Society,,815.49,28.651836120132,77.236104607025,yes,25,24,24,24,24,25,detail_page
+210,210,Mori Gate Terminal - 2,PORTA CABIN,Active,General,50,C07,Central,Jyoti Samajik Sewa Sanstha,,816,28.66666641,77.22484411,yes,14,13,13,13,14,13,detail_page
+211,211,Porta Cabin Idgah Telephone Exchange,PORTA CABIN,Active,General,50,C10,Central,Sadik Masih Medical Social Servant Society,,807,28.65442894,77.20353107,yes,14,14,15,14,14,12,detail_page
+212,212,Near MAX Hospital Badli Mor,PORTA CABIN,Active,General,50,C11,North,Maa Astha Samajik Vikas Sewa Sansthan,,800,28.727521742135,77.150450290616,yes,12,13,9,9,9,9,detail_page
+213,213,Badarpur Border Near Toll Plaza,PORTA CABIN,Active,General,50,C06,South East,SPYM,,796.24,28.4902,77.3007,yes,10,11,12,15,13,,detail_page
+214,214,Anand Vihar -1 (Male),PORTA CABIN,Active,General,50,C09,Shahdara,Rachna Womens Development Association,,800,28.64335614,77.31618172,yes,18,19,18,18,19,18,detail_page
+215,215,Yamuna Bajar Near Hanuman Mandir,PORTA CABIN,Active,General,50,C07,Central,Sadik Masih Medical Social Servant Society,,800,28.6629468,77.23690164,yes,12,12,12,11,12,12,detail_page
+218,218,Near Sai Baba Mandir Lodhi road,PORTA CABIN,Active,Families,50,C05,South East,SPYM,,800,28.58947236,77.22784109,yes,15,15,15,14,16,16,detail_page
+220,220,"Munirka near Masjid Sec.- 4, R. K. Puram (Men)",PORTA CABIN,Active,General,50,C05,New Delhi,SPYM,,775,28.55304461,77.1809127,yes,23,22,21,21,20,19,detail_page
+221,221,At Ram Lila Ground ( Himmat Garh).,PORTA CABIN,Active,General,50,C07,Central,Sadik Masih Medical Social Servant Society,,775,28.643333189656,77.227191808416,yes,16,14,16,17,16,14,detail_page
+222,222,Sabzi Mandi Tilak Nagar TNS-3,PORTA CABIN,Active,General,50,C01,West,Safe Approach for Nascent Termination of Social Hazard,,800.76,28.63913,77.09788,yes,10,10,10,10,10,10,detail_page
+223,223,Near Britainia Chowk,PORTA CABIN,Active,General,50,C02,North West,Safe Approach for Nascent Termination of Social Hazard,,800,28.68331863,77.14774571,yes,10,10,12,10,12,10,detail_page
+224,224,Uttam Nagar East,PORTA CABIN,Active,General,50,C01,South West,Safe Approach for Nascent Termination of Social Hazard,,800.76,28.62829682,77.07484394,yes,12,12,12,12,12,12,detail_page
+225,225,Pusta Ushmanpur opp. Jag Pravesh Hospital,PORTA CABIN,Active,General,50,C08,North East,Rachna Womens Development Association,,775.03,28.6772849,77.26207887,yes,19,19,19,19,18,19,detail_page
+226,226,Near Britainia Chowk,PORTA CABIN,Active,Families,70,C02,North West,Safe Approach for Nascent Termination of Social Hazard,,800,28.68317,77.147691666666,yes,65,67,54,56,54,54,detail_page
+228,228,Behind Hanuman Mandir,PORTA CABIN,Active,General,50,C07,Central,Sadik Masih Medical Social Servant Society,,800,28.66108996,77.23741687,yes,10,11,12,10,11,12,detail_page
+229,229,"Sector-10, Dwarka",PORTA CABIN,Active,General,50,C01,South West,Safe Approach for Nascent Termination of Social Hazard,,800.76,28.60840827,77.05207919,yes,16,16,15,16,16,16,detail_page
+230,230,"Dhouli Piao, Vikaspuri",PORTA CABIN,Active,General,50,C01,South West,Safe Approach for Nascent Termination of Social Hazard,,800.76,28.628337979316,77.074912190437,yes,20,20,20,20,20,20,detail_page
+233,233,Bangla Sahib Gurudwara Site-5,PORTA CABIN,Active,Families,50,C05,New Delhi,SPYM,,801,28.62767,77.20966,yes,36,34,37,34,36,36,detail_page
+234,234,Bangla Sahib Gurudwara Site-6,PORTA CABIN,Active,Women,50,C05,New Delhi,SPYM,,801,28.62741,77.20942,yes,35,35,35,39,34,35,detail_page
+236,236,Sarai Kale Khan Near Bus Terminal Pota Cabin No. 2 (Parking Side),PORTA CABIN,Active,Families,180,C05,South East,SPYM,,2690,28.588171666666,77.256288333333,yes,105,104,103,103,104,,detail_page
+237,237,Leprosy colony Siriniwaspuri (3 Nos Cabins),PORTA CABIN,Active,General,50,C06,South,Janpahal,,807,28.56274,77.25122,yes,2,2,2,3,3,3,detail_page
+238,238,Opp. Chattarpur Mandir (4 Nos Cabins),PORTA CABIN,Active,General,50,C06,South,Janpahal,,1076,28.508438333333,77.18536,yes,17,16,16,16,16,15,detail_page
+242,242,Anand Vihar -2 (Female),PORTA CABIN,Active,Women,50,C09,Shahdara,Rachna Womens Development Association,,800,28.64336427,77.31619892,yes,19,19,20,18,19,19,detail_page
+243,243,Geeta Ghat-1 Yamuna Bank Near Monestory Ring Road,PORTA CABIN,Active,Recovery Shelter,210,C07,Central,Sofia Educational and Welfare Society,,3300,28.67598342,77.23149958,yes,,,,,,,detail_page
+244,244,Geeta Ghat-2 Yamuna Bank Near Monestory Ring Road,PORTA CABIN,Active,General,210,C07,Central,Sofia Educational and Welfare Society,,3300,28.67595492,77.23145479,yes,,,,,,,detail_page
+245,245,Munirka (Family),PORTA CABIN,Active,Families,50,C05,New Delhi,SPYM,,914.6,28.55308305,77.18091156,yes,20,20,20,20,21,20,detail_page
+246,246,Jasola Opposite Church,PORTA CABIN,Active,General,50,C05,South East,SPYM,,914.6,28.54783381,77.2884527,yes,28,29,28,27,29,,detail_page
+248,248,Sabzi Mandi Tilak Nagar TNS-4,PORTA CABIN,Active,General,70,C01,West,Safe Approach for Nascent Termination of Social Hazard,,750.50,28.494523242115,77.164864093065,yes,35,35,35,35,35,35,detail_page
+249,249,"Sarai Kale Khan in Parking, Double Storey at Ground Floor (Recovery Shelter)",PORTA CABIN,Active,Recovery Shelter,50,C05,South East,SPYM,,1744,28.58813,77.2563,yes,19,19,19,19,19,,detail_page
+250,250,Sarai Kale Khan in Parking,PORTA CABIN,Active,Families,150,C05,South East,SPYM,,2518,28.58813,77.2563,yes,66,61,58,63,60,,detail_page
+251,251,"Sarai Kale Khan in Parking, Double Storey at 1st Floor",PORTA CABIN,Active,General,50,C05,South East,SPYM,,1744,28.58813,77.2563,yes,31,35,35,36,32,,detail_page
+252,252,"Porta Cabin-1, Dangal Maidan Parking near Town Hall Chandni Chowk.",PORTA CABIN,Active,General,100,C07,Central,Jyoti Samajik Sewa Sanstha,,1453,,,no,22,23,21,23,23,23,
+253,253,"Porta Cabin-2, Dangal Maidan Parking near Town Hall Chandni Chowk.",PORTA CABIN,Active,General,130,C07,Central,Jyoti Samajik Sewa Sanstha,,1937,,,no,25,24,25,25,24,24,
+254,254,Sarai Kale Khan in Parking (Family),PORTA CABIN,Active,Families,50,C05,South East,SPYM,,,,,no,47,47,47,47,48,,
+255,255,Sarai Kale Khan in Parking (Family),PORTA CABIN,Active,Families,100,C05,South East,SPYM,,,,,no,75,80,85,85,84,,
+258,258,"Sector 9, Dwarka",PORTA CABIN,Active,General,50,C01,South West,Safe Approach for Nascent Termination of Social Hazard,,800.76,,,no,20,22,20,20,20,20,
+259,259,"Nangloi Railway Station, Nangloi Phase-II",PORTA CABIN,Active,General,100,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,,,,,,,
+501,501,"AIIMS near Footover Bridge Gate No.3, Opposite Side",TENT,Active,General,20,C05,New Delhi,SPYM,,NA,,,no,14,25,23,22,24,,
+502,502,Sarai Kale Khan Parking Side near NS 662 - 1,TENT,Active,General,20,C05,South East,SPYM,,600,,,no,12,15,18,13,,,
+505,505,Raja Garden under flyover 1,TENT,Active,General,20,C04,,Safe Approach for Nascent Termination of Social Hazard,,NA,,,no,,,,,,,
+507,507,Nehru Place DDA Park near Flyover,TENT,Active,General,20,C06,South,Janpahal,,600,,,no,6,7,9,7,7,,
+509,509,Okhla Mandi-1 opposite Modi Flour Mill,TENT,Active,General,20,C06,South East,SPYM,,NA,,,no,7,7,6,10,10,,
+520,520,Deepali Chowk Rohini,TENT,Active,General,20,C12,North West,Maa Astha Samajik Vikas Sewa Sansthan,,600,28.704574,77.130588,yes,,,,,,,detail_page
+536,536,AIIMS Behind Hanger,TENT,Active,General,20,C05,New Delhi,SPYM,,600,28.5651,77.21348,yes,,,,,,,detail_page
+539,539,Nizamuddin near Flyover Tikona Park-1,TENT,Active,General,20,C05,South East,SPYM,,NA,,,no,15,18,18,,,,
+540,540,Jama Masjid Meena Bazar 1,TENT,Active,Families,20,C07,Central,Sofia Educational and Welfare Society,,600,28.652065,77.236023,yes,,,,,,,detail_page
+544,544,Britannia Chowk near NS 223,TENT,Active,Families,10,C02,North West,Safe Approach for Nascent Termination of Social Hazard,,NA,,,no,,,,,,,
+546,546,Bangla Sahib Gurudwara 1,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,13,13,17,16,16,18,
+547,547,Bangla Sahib Gurudwara 2,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,9,14,14,20,20,,
+550,550,"AIIMS near Footover Bridge, Gate No.3 (Opposite Side)",TENT,Active,General,20,C05,New Delhi,SPYM,,NA,,,no,18,26,19,21,20,,
+555,555,Old Yamuna Bridge (Iron Brigde) behind NS 98,TENT,Active,General,20,C07,North East,Sadik Masih Medical Social Servant Society,,600,,,no,19,19,20,19,20,19,
+557,557,Nizamuddin near Flyover Tikona Park-2,TENT,Active,General,20,C05,South East,SPYM,,600,,,no,15,19,17,,,,
+564,564,GTB Hospital-1,TENT,Active,General,20,C08,Shahdara,Rachna Womens Development Association,,600,,,no,,,,,,,
+571,571,Bangla Sahib Gurudwara 7,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,5,3,12,14,16,,
+574,574,AIIMS near Metro Station Gate No.2,TENT,Active,General,20,C05,New Delhi,SPYM,,600,28.566572,77.207988,yes,,,,,,,detail_page
+575,575,AIIMS Gate No.4 - 1,TENT,Active,General,20,C05,New Delhi,SPYM,,600,28.563815,77.207749,yes,21,8,23,24,20,,detail_page
+576,576,Jama Masjid Meena Bazar 2,TENT,Active,General,20,C07,Central,Sofia Educational and Welfare Society,,600,,,no,,,,,,,
+579,579,AIIMS near Metro Station Gate No.4,TENT,Active,General,20,C05,New Delhi,SPYM,,600,28.563832,77.207777,yes,20,21,25,25,23,,detail_page
+581,581,"Lal Bahadur Shastri Hospital, Khichripur",TENT,Active,General,20,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,600,,,no,14,12,11,15,14,16,
+582,582,Sarai Kale Khan (Parking Side)-1 near NS 662 - 2,TENT,Active,General,20,C05,South East,SPYM,,600,,,no,17,15,,,,,
+584,584,AIIMS Metro Gate No.2,TENT,Active,General,30,C05,New Delhi,SPYM,,600,,,no,,,,,,,
+588,588,GTB Hospital-2,TENT,Active,General,20,C08,Shahdara,Rachna Womens Development Association,,600,,,no,,,,,,,
+591,591,Welcome-1 near Metro Station,TENT,Active,General,20,C08,North East,Rachna Womens Development Association,,600,,,no,,,,,,,
+600,600,"AIIMS near Footover Bridge, Gate No. 3",TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,20,25,19,20,,,
+601,601,"AIIMS near Footover Bridge, Gate No.3",TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,26,19,17,19,20,,
+605,605,Bangla Sahib Gurudwara 8,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,20,15,20,6,20,,
+608,608,"AIIMS Safdarjung Road Side outside Raj Griha Vishram Sadan, Gate No. 5",TENT,Active,,20,C05,New Delhi,SPYM,,600,,,no,,,,,,,
+609,609,Asif Ali Road Plot No.1 & 2 Police Station,TENT,Active,General,30,C07,Central,Sofia Educational and Welfare Society,,600,28.64549,77.22488,yes,,,,,,,detail_page
+614,614,Sant Nagar near Red Light,TENT,Active,General,20,C06,South East,Janpahal,,,28.55094,77.25849,yes,12,19,17,15,16,18,detail_page
+616,616,Lalita Park near Flyover DM Office East Pusta Road Geeta Colony,TENT,Active,General,20,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,12,13,12,10,15,15,
+618,618,Delhi Police Apartment Noida Link Road,TENT,Active,General,20,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,DJB Tanker,600,,,no,14,10,10,11,13,13,
+619,619,AIIMS near Gate No.3,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,,,,,,,
+620,620,AIIMS near Gate No.3,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,,,,,,,
+621,621,AIIMS near HANGER (Behind Hanger),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,,,,,,,
+622,622,AIIMS near Footover Bridge Gate No.3,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,,,,,,,
+626,626,"Haj Manzil, Asaf Ali Road (Basement & Ground Floor).",TEMPORARY BUILDING,Active,General,230,C07,Central,Rachna Womens Development Association,,,,,no,75,73,75,75,75,75,
+628,628,Community Hall at Parda Bagh (Ground Floor).,TEMPORARY BUILDING,Active,General,30,C05,Central,SPYM,,,,,no,47,45,47,47,46,46,
+629,629,"Community Hall at 759/Ward-I, Chabi Ganj (1st & 2nd Floor).",TEMPORARY BUILDING,Active,General,100,C07,Central,Jyoti Samajik Sewa Sanstha,,,28.66488381,77.22789303,yes,28,29,28,27,29,29,detail_page
+630,630,CFC at Phool Mandi (1st & 2nd Floor).,TEMPORARY BUILDING,Active,General,100,C07,Central,Jyoti Samajik Sewa Sanstha,,,28.6616028,77.1390953,yes,13,12,12,12,13,13,detail_page
+635,635,Munirka Near R.K. Puram SEC.3,TENT,Active,General,20,C05,South,SPYM,,,,,no,,,,,,,
+637,637,LNJP Hospital,TENT,Active,General,20,C07,Central,Sofia Educational and Welfare Society,,600,,,no,,,,,,,
+638,638,Noida Link Road Mayur Vihar Phase-I,TENT,Active,General,20,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,13,14,13,13,12,15,
+639,639,IIT Flyover East,TENT,Active,,20,C05,South,SPYM,,,,,no,,,,,,,
+640,640,"Geeta Colony, Shamshan Ghat",TENT,Active,General,20,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,12,15,14,11,12,15,
+641,641,Ganesh Nagar,TENT,Active,General,10,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,14,7,6,7,7,7,
+642,642,Chand Cinema,TENT,Active,General,20,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,,,,,,,
+644,644,Avantika Rohini,TENT,Active,General,10,C12,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,,,,,,,
+650,650,Parda Bagh,TENT,Active,General,20,C05,Central,SPYM,,,,,no,,,,,,,
+652,652,Kali Mandir Sector-3 Rohini.,TENT,Active,,20,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,,,,,,,
+653,653,Kali Mandir Sector-3 Rohini.,TENT,Active,General,20,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,,,,,,,
+655,655,D-4 Sultanpuri BVK Courtyard NS-72,TENT,Active,General,20,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,,,,,,,
+656,656,Ramleela Maidan Jalebi Chowk Sultanpuri Mazra.,TENT,Active,General,20,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,,,,,,,
+657,657,A Block Sultanpuri Courtyard NS 181,TENT,Active,General,20,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,,,,,,,
+661,661,Nizamuddin near Flyover Tikona Park-3,TENT,Active,General,20,C05,South East,SPYM,,,,,no,20,5,7,,,,
+662,662,Sarai Kale Khan Parking Side Hanger.,TENT,Active,General,60,C05,South East,Janpahal,,600,,,no,,,,,,,
+664,664,Raja Garden under flyover 2,TENT,Active,General,20,C04,West,Safe Approach for Nascent Termination of Social Hazard,,,,,no,,,,,,,
+667,667,Bangla Sahib Gurudwara 3,TENT,Active,,20,C05,New Delhi,SPYM,,,,,no,7,20,18,18,20,,
+668,668,Bangla Sahib Gurudwara 4,TENT,Active,General,20,C05,New Delhi,SPYM,,,,,no,4,15,16,20,20,,
+669,669,Nizamuddin near Flyover Tikona Park-4,TENT,Active,Families,20,C05,South East,SPYM,,,,,no,7,20,6,,,,
+671,671,Chatterpur NS 238,TENT,Active,General,20,C06,South,Janpahal,,,,,no,0,2,3,4,4,,
+672,672,Kalkaji Mandir 1,TENT,Active,General,40,C06,South East,Janpahal,,,,,no,6,6,10,7,10,,
+673,673,Kalkaji Mandir 2 near Kalkaji Metro Station,TENT,Active,General,20,C06,South East,Janpahal,,,,,no,7,7,7,8,8,,
+674,674,Modi Floor Mill-1 near T.C.S under flyover Mathura Road,TENT,Active,General,20,C06,South East,SPYM,,,,,no,8,9,8,9,10,,
+675,675,Okhla Mandi-2,TENT,Active,General,20,C05,South,SPYM,,600,,,no,8,11,10,,,,
+676,676,Lodhi Road-1 Footover Bridge Sai Baba Temple,TENT,Active,General,20,C05,South East,SPYM,,600,,,no,18,16,,,,,
+679,679,Mori Gate Terminal Khoa Mandi near NS 210,TENT,Active,General,20,C07,Central,Jyoti Samajik Sewa Sanstha,,600,,,no,8,13,,,,,
+681,681,Asaf Ali Road Opposite Delhi Stock Exchange,TENT,Active,General,20,C07,Central,Sofia Educational and Welfare Society,,600,,,no,,,,,,,
+685,685,"Jama Masjid, Meena Bazar (Hanger)",TENT,Active,General,60,C07,Central,Sofia Educational and Welfare Society,,,,,no,,,,,,,
+687,687,A B & C Block Mangolpuri,TENT,Active,General,20,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,,,,,,,
+691,691,"Anand Vihar, ISBT",TENT,Active,General,20,C09,Shahdara,Rachna Womens Development Association,,,,,no,,,,,,,
+693,693,Delhi Gate 1 Asaf Ali Road (Stock Exchange),TENT,Active,General,20,C07,Central,Sofia Educational and Welfare Society,,600,,,no,,,,,,,
+695,695,Bangla Sahib Gurudwara 5,TENT,Active,General,20,C05,New Delhi,SPYM,,,,,no,8,15,13,20,20,,
+696,696,Bangla Sahib Gurudwara 6,TENT,Active,General,20,C05,New Delhi,SPYM,,,,,no,10,11,20,20,20,,
+697,697,Sant Nagar,TENT,Active,General,20,C06,South East,Janpahal,,,,,no,15,20,20,20,15,16,
+698,698,Nehru Place DDA Park,TENT,Active,General,20,C06,South,Janpahal,,600,,,no,5,5,8,6,6,,
+701,701,Dwarka Sector-3 Phase-III Ground Floor,SPECIAL DRIVE,Active,General,150,C01,South West,Safe Approach for Nascent Termination of Social Hazard,,,,,no,43,42,43,45,42,42,
+702,702,Dwarka Sector-3 Phase-III First Floor,SPECIAL DRIVE,Active,General,150,C01,South West,Safe Approach for Nascent Termination of Social Hazard,,,,,no,42,41,41,42,41,41,
+703,703,Geeta Colony First Floor,SPECIAL DRIVE,Active,General,104,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,39,40,37,38,39,39,
+704,704,Geeta Colony Second Floor,SPECIAL DRIVE,Active,General,104,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,37,38,35,40,42,42,
+705,705,Bikaji Kama Place Opposite Hayat Hotel,TENT,Active,General,20,C05,New Delhi,SPYM,,,,,no,10,11,,,,,
+706,706,R. K. Puram Near Hayat Hotel,TENT,Active,General,20,C05,New Delhi,SPYM,,,,,no,13,16,,,,,
+707,707,Old Yamuna Bridge 2,TENT,Active,General,20,C07,North East,Sadik Masih Medical Social Servant Society,,600,,,no,16,18,22,21,22,21,
+708,708,Pandav Nagar,TENT,Active,General,20,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,11,12,15,15,15,16,
+709,709,Badarpur near Girl School (NTPC),TENT,Active,General,20,C06,South East,SPYM,,,,,no,,,,,,,
+710,710,IHBAS Mental Hospital-1 near GTB Hospital,TENT,Active,General,20,C08,Shahdara,Rachna Womens Development Association,,,,,no,,,,,,,
+711,711,Mayur Vihar Phase-I near Metro Station,TENT,Active,General,20,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,15,10,16,13,15,12,
+712,712,R.K. Puram Sector 12 near Vasant Vihar,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,8,9,,,,,
+713,713,Old Yamuna Bridge 3,TENT,Active,General,20,C07,North East,Sadik Masih Medical Social Servant Society,,600,,,no,18,19,21,20,19,20,
+714,714,Old Yamuna Bridge 4,TENT,Active,General,20,C07,North East,Sadik Masih Medical Social Servant Society,,600,,,no,17,19,20,20,21,21,
+717,717,Holiday Inn Hotel Mayur Vihar,TENT,Active,General,20,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,10,15,15,12,13,14,
+722,722,Badarpur MCD Toll Plaza near NS 213,TENT,Active,General,20,C06,South East,SPYM,,,,,no,,,,,,,
+727,727,R.K. Puram Sector 12 near Auxilium Convent School,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,17,15,,,,,
+728,728,Lodhi Road-2 near Bus Stop Sai Baba Temple,TENT,Active,General,20,C05,South East,SPYM,,600,,,no,16,16,,,,,
+730,730,Rohini Avantika Sector 1 First Floor,SPECIAL DRIVE,Active,General,50,C12,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,33,34,31,32,33,32,
+731,731,Rohini Avantika Sector 1 Second Floor,SPECIAL DRIVE,Active,General,50,C12,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,27,28,27,27,27,27,
+732,732,Rohini Avantika Sector 1 Third Floor,SPECIAL DRIVE,Active,General,50,C12,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,22,23,22,21,20,20,
+733,733,Sector-22 Rohini First Floor,SPECIAL DRIVE,Active,General,50,C12,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,28,24,26,24,25,25,
+734,734,Sector-22 Rohini Second Floor,SPECIAL DRIVE,Active,General,50,C12,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,22,19,21,20,22,23,
+735,735,Sector-22 Rohini Third Floor,SPECIAL DRIVE,Active,General,50,C12,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,15,12,13,13,13,12,
+736,736,Kalkaji Mandir 3,TENT,Active,General,20,C06,South East,Janpahal,,600,,,no,6,3,3,3,10,9,
+739,739,Modi Floor Mill-2,TENT,Active,General,20,C06,South East,SPYM,,,,,no,8,6,6,10,9,,
+740,740,Okhla Mandi-3,TENT,Active,General,20,C05,South,SPYM,,,,,no,7,13,13,12,13,,
+741,741,AIIMS near Yusuf Sarai,TENT,Active,General,20,C05,New Delhi,SPYM,,,,,no,15,17,18,18,18,,
+742,742,Lodhi Road-3 near Sai Baba Mandir,TENT,Active,General,20,C05,South East,SPYM,,,,,no,15,17,,,,,
+743,743,Nizamuddin near Flyover Tikona Park-5,TENT,Active,General,20,C05,South East,SPYM,,,,,no,13,13,13,,,,
+744,744,Welcome-4,TENT,Active,General,20,C08,North East,Rachna Womens Development Association,,,,,no,,,,,,,
+745,745,Chacha Nehru Hospital near Geeta Colony Flyover,TENT,Active,General,20,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,15,10,13,15,11,17,
+746,746,Chacha Nehru Hospital near Petrol Pump,TENT,Active,Families,20,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,14,16,16,10,16,11,
+747,747,Under DND Flyover Mayur Vihar,TENT,Active,General,20,C09,East,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,11,15,14,17,15,16,
+748,748,IHBAS Mental Hospital-2 near GTB Hospital,TENT,Active,General,20,C08,Shahdara,Rachna Womens Development Association,,,,,no,,,,,,,
+752,752,B Block Mangolpuri,TENT,Active,General,20,C03,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,,,,,,,
+754,754,Keshav Puram near Britannia Chowk,TENT,Active,General,20,C02,North West,Safe Approach for Nascent Termination of Social Hazard,,,,,no,,,,,,,
+755,755,Britannia Chowk near NS 226,TENT,Active,General,20,C02,North West,Safe Approach for Nascent Termination of Social Hazard,,,,,no,,,,,,,
+756,756,Aruna colony Majnu ka Tilla First Floor,TEMPORARY BUILDING,Active,General,50,C07,North,Jyoti Samajik Sewa Sanstha,,,28.69895,77.22536,yes,16,12,12,16,11,14,detail_page
+757,757,A-Block Motia Khan First Floor,TEMPORARY BUILDING,Active,General,30,C10,Central,Jyoti Samajik Sewa Sanstha,,,28.647553333333,77.210046666666,yes,17,18,18,17,17,17,detail_page
+758,758,Sarai Basti Ground Floor,TEMPORARY BUILDING,Active,General,40,C10,Central,Jyoti Samajik Sewa Sanstha,,,,,no,11,10,13,12,12,14,
+759,759,Welcome-5,TENT,Active,General,20,C08,North East,Rachna Womens Development Association,,,,,no,,,,,,,
+761,761,Gulabi Bagh 1 near Pratap Nagar Metro Station,TENT,Active,General,20,C10,Central,Jyoti Samajik Sewa Sanstha,,,,,no,,,,,,,
+762,762,Gulabi Bagh 2 near Pratap Nagar Metro Station,TENT,Active,General,20,C10,Central,Jyoti Samajik Sewa Sanstha,,,,,no,,,,,,,
+764,764,Rohini Sector 5 near Rithala Metro Station,TENT,Active,General,20,C12,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,,,,,,,
+765,765,Rohini Sector 22 near Amar Vihar Thana,TENT,Active,General,20,C12,North West,Maa Astha Samajik Vikas Sewa Sansthan,,,,,no,,,,,,,
+771,771,Lodhi Road-4 near Sai Baba Mandir,TENT,Active,General,10,C05,South East,SPYM,,,,,no,16,17,,,,,
+773,773,AIIMS Gate No.3,TENT,Active,General,20,C05,New Delhi,SPYM,,,,,no,,,,,,,
+774,774,GTB Hospital-3,TENT,Active,General,20,C08,Shahdara,Rachna Womens Development Association,,,,,no,,,,,,,
+775,775,IHBAS Mental Hospital-3 near GTB Hospital,TENT,Active,General,20,C08,Shahdara,Rachna Womens Development Association,,,,,no,,,,,,,
+776,776,Welcome-2,TENT,Active,General,20,C08,North East,Rachna Womens Development Association,,,,,no,,,,,,,
+777,777,Welcome-3,TENT,Active,General,20,C08,North East,Rachna Womens Development Association,,,,,no,,,,,,,
+778,778,Shivaji Park-1 Metro Station,TENT,Active,General,20,C04,West,Safe Approach for Nascent Termination of Social Hazard,,,,,no,,,,,,,
+779,779,Shivaji Park-2 near Metro Station,TENT,Active,General,20,C04,East,Safe Approach for Nascent Termination of Social Hazard,,,,,no,,,,,,,
+780,780,Madipur-2 near Metro Station,TENT,Active,General,20,C04,West,Safe Approach for Nascent Termination of Social Hazard,,,,,no,,,,,,,
+781,781,Madipur-3 near Metro Station,TENT,Active,General,20,C04,West,Safe Approach for Nascent Termination of Social Hazard,,,,,no,,,,,,,
+783,783,Sarai Kale Khan Parking Side - 3,TENT,Active,General,20,C05,South East,SPYM,,,,,no,,,,,,,
+784,784,AIIMS Gate No.4 - 2,TENT,Active,General,20,C05,New Delhi,SPYM,,600,28.563815,77.207749,yes,23,24,23,21,,,detail_page
+785,785,Old Hanuman Mandir-1,TENT,Active,General,20,C07,Central,Sadik Masih Medical Social Servant Society,,,,,no,,,,,,,
+786,786,Old Hanuman Mandir-2,TENT,Active,General,20,C07,Central,Sadik Masih Medical Social Servant Society,,,,,no,,,,,,,
+787,787,Old Hanuman Mandir-3,TENT,Active,General,20,C07,Central,Sadik Masih Medical Social Servant Society,,,,,no,,,,,,,
+788,788,GB Pant Hospital-1 near Gate No.9,TENT,Active,General,20,C07,Central,Sofia Educational and Welfare Society,,600,,,no,,,,,,,
+789,789,GB Pant Hospital-2 near Gate No.9,TENT,Active,General,20,C07,Central,Sofia Educational and Welfare Society,,600,,,no,,,,,,,
+790,790,GB Pant Hospital-3 near Gate No.9,TENT,Active,General,20,C07,,Sofia Educational and Welfare Society,,600,,,no,,,,,,,
+791,791,GB Pant Hospital-4 near Gate No.9,TENT,Active,General,20,C07,Central,Sofia Educational and Welfare Society,,600,,,no,,,,,,,
+792,792,AIIMS Gate No.9 Opposite Safdarjung Hospital sports injury centre-10,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,13,22,11,18,14,,
+793,793,Safdarjung Hospital Opposite Gate No.9 sports injury centre-1,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,13,16,11,22,19,,
+794,794,Safdarjung Hospital Opposite Gate No.9 sports injury centre-2,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,17,25,26,22,23,,
+795,795,Safdarjung Hospital Opposite Gate No.9 sports injury centre-3,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,15,22,28,25,19,,
+796,796,Safdarjung Hospital Opposite Gate No.9 sports injury centre-4,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,9,19,16,24,,,
+797,797,Safdarjung Hospital Opposite Gate No.9 sports injury centre-5,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,10,25,18,16,19,,
+798,798,Safdarjung Hospital Opposite Gate No.9 sports injury centre-6,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,23,18,19,20,,,
+799,799,Safdarjung Hospital Opposite Gate No.9 sports injury centre-7,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,16,28,19,18,22,,
+800,800,Safdarjung Hospital Opposite Gate No.9 sports injury centre-8,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,10,27,21,16,19,,
+812,812,Safdarjung Hospital Opposite Gate No.9 sports injury centre-9,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,12,20,20,17,,,
+813,813,RML Hospital near Gate No.6 (Tent-1),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,27,26,24,25,24,,
+814,814,RML Hospital near Gate No.6 (Tent-2),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,12,15,16,18,17,,
+815,815,RML Hospital near Gate No.6 (Tent-3),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,16,16,11,19,13,,
+816,816,RML Hospital near Gate No.6 (Tent-4),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,8,10,13,18,15,,
+817,817,RML Hospital near Gate No.6 (Tent-5),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,7,13,16,15,12,,
+818,818,RML Hospital near Gate No.6 (Tent-6),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,10,10,13,13,15,,
+819,819,Lady Hardinge Hospital near Gate No.1 (Tent-1),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,7,,,,,,
+820,820,Lady Hardinge Hospital near Gate No.1 (Tent-2),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,10,,,,,,
+821,821,Lady Hardinge Hospital near Gate No.1 (Tent-3),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,5,,,,,,
+822,822,Lady Hardinge Hospital near Gate No.1 (Tent-4),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,4,,,,,,
+823,823,Lady Hardinge Hospital near Gate No.1 (Tent-5),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,7,,,,,,
+824,824,Lady Hardinge Hospital near Gate No.1 (Tent-6),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,4,,,,,,
+825,825,Lady Hardinge Hospital near Gate No.1 (Tent-7),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,6,,,,,,
+826,826,Lady Hardinge Hospital near Gate No.1 (Tent-8),TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,7,,,,,,
+827,827,Raja Garden under flyover 3,TENT,Active,General,20,C04,West,Safe Approach for Nascent Termination of Social Hazard,,,,,no,,,,,,,
+828,828,Nehru Place near Bus Stand-1,TENT,Active,General,20,C06,South,Janpahal,,600,,,no,,,,,,,
+829,829,Nehru Place near Bus Stand-2,TENT,Active,General,20,C06,South,Janpahal,,600,,,no,,,,,,,
+830,830,Nehru Place near Bus Stand-3,TENT,Active,General,10,C06,South,Janpahal,,600,,,no,,,,,,,
+831,831,Subway at AIIMS Safdarjung,TENT,Active,General,0,C05,New Delhi,SPYM,,600,,,no,175,210,205,230,224,,
+832,832,Kidwai Nagar Community Hall NDMC,Summer Shelters,Active,General,30,C05,New Delhi,SPYM,,,,,no,,,,,,,
+833,833,Laxmi Bai Nagar Community Hall NDMC,Summer Shelters,Active,General,50,C05,New Delhi,SPYM,,,,,no,,,,,,,
+834,834,Moti Bagh Community Hall NDMC,Summer Shelters,Active,General,80,C05,New Delhi,SPYM,,,,,no,,,,,,,
+835,835,Mandir Marg Community Hall NDMC,Summer Shelters,Active,General,30,C05,New Delhi,SPYM,,,,,no,,,,,,,
+836,836,Kaka Nagar Community Hall NDMC,Summer Shelters,Active,General,70,C05,New Delhi,SPYM,,,,,no,,,,,,,
+837,837,Bapu Dham Community Hall NDMC,Summer Shelters,Active,General,50,C05,New Delhi,SPYM,,,,,no,,,,,,,
+838,838,Khan Market Community Hall NDMC,Summer Shelters,Active,General,46,C05,New Delhi,SPYM,,,,,no,,,,,,,
+839,839,Lodhi Road Community Hall NDMC,Summer Shelters,Active,General,55,C05,New Delhi,SPYM,,,,,no,,,,,,,
+840,840,Green Park Community Hall MCD,Summer Shelters,Active,General,50,C05,New Delhi,SPYM,,,,,no,,,,,,,
+841,841,Primary Co. Ed School Green Park School MCD,Summer Shelters,Active,General,25,C05,New Delhi,SPYM,,,,,no,,,,,,,
+842,842,Primary Co. Ed School Arjun Nagar School MCD,Summer Shelters,Active,General,35,C05,New Delhi,SPYM,,,,,no,,,,,,,
+843,843,Primary Co. Ed School Gautam Nagar School MCD,Summer Shelters,Active,General,40,C05,New Delhi,SPYM,,,,,no,,,,,,,
+844,844,Primary Co. Ed School Humayunpur School MCD,Summer Shelters,Active,General,25,C05,New Delhi,SPYM,,,,,no,,,,,,,
+845,845,Safdarjung Sports Injury Centre-11,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,24,20,19,,,,
+846,846,Safdarjung Sports Injury Centre-12,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,18,20,,,,,
+847,847,Safdarjung Sports Injury Centre-13,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,27,22,20,17,,,
+848,848,Safdarjung Sports Injury Centre-14,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,19,19,19,,,,
+849,849,Safdarjung Sports Injury Centre-15,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,20,15,21,20,,,
+850,850,Safdarjung Sports Injury Centre-16,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,17,17,19,,,,
+851,851,AIIMS Gate No. 4 - 5,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,23,22,25,26,,,
+852,852,AIIMS Gate No. 4 - 6,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,26,19,19,,,,
+853,853,AIIMS Gate No. 4 - 7,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,21,25,25,,,,
+854,854,AIIMS Gate No. 4 - 8,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,15,17,23,25,,,
+855,855,AIIMS Gate No. 4 - 9,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,18,21,20,26,,,
+856,856,AIIMS Gate No. 4 - 10,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,16,23,26,23,,,
+857,857,Welcome - 6,TENT,Active,General,20,C05,New Delhi,Rachna Womens Development Association,,600,,,no,,,,,,,
+858,858,RML Hospital - 7,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,8,13,,,,,
+859,859,RML Hospital - 8,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,9,14,,,,,
+860,860,RML Hospital - 9,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,11,12,,,,,
+861,861,Lady Hardinge - 9,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,3,,,,,,
+862,862,Lady Hardinge - 10,TENT,Active,General,20,C05,New Delhi,SPYM,,600,,,no,6,,,,,,
