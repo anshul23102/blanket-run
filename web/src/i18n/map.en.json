@@ -81,7 +81,7 @@
  "m.tiles_failed": "The map pictures could not load (no internet?). Every place is still in the list below.",
  "m.touch_hint": "Use two fingers to move the map.",
  "m.live_on": "Live: updated {time}. Checks again every 20 seconds.",
- "m.live_off": "Live needs and stock are not available right now. The shelters and places below are still shown.",
+ "m.live_off": "Live needs and stock need a coordinator sign-in, or are not available right now. The shelters and places below are still shown.",
  "m.live_demo": "Demo: the needs and stock on the map are simulated.",
  "m.live_refresh": "Refresh now"
 }

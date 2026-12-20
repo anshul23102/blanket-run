@@ -95,7 +95,7 @@ export default function MapPage() {
         <span lang={lang}>
           {data && !error && updatedAt
             ? L('m.live_on', { time: formatTime(lang, new Date(updatedAt).toISOString()) })
-            : error ? L('m.live_off') : '…'}
+            : L('m.live_off')}
           {isDemo() && data ? ` ${L('m.live_demo')}` : ''}
         </span>
         <button type="button" className="mp-live-btn" onClick={refresh} lang={lang}>{L('m.live_refresh')}</button>
