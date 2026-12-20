@@ -111,7 +111,7 @@ Each of these really happened.
 
 ## Numbers
 
-- **1,234** automated tests pass, 1 skipped (84 files; the live-AI test needs credentials); `npx vitest run` on 20 Dec 2026. **92** Playwright end-to-end checks pass, 0 fail, at phone and laptop sizes, on the dev server (so they don't cover the installed-app cache); 38 more are skipped by design (the 320 px checks run once). Built entry chunk: 142.8 kB gzip.
+- **1,274** automated tests pass, 1 skipped (90 files; the live-AI test needs credentials); `npx vitest run` on 20 Dec 2026. **92** Playwright end-to-end checks pass, 0 fail, at phone and laptop sizes, on the dev server (so they don't cover the installed-app cache); 38 more are skipped by design (the 320 px checks run once). Built entry chunk: 142.8 kB gzip.
 - Race test on AWS: 50 attempts, **10 won**, stock **0**, need remaining **90**, 2972 ms.
 - Local load test (DynamoDB Local on an M2 MacBook; checks correctness, not AWS throughput): zero oversells and zero duplicate claims; 200 simultaneous claims on 100 units gave exactly 100 wins. See `docs/LOADTEST.md`.
 - Extraction: 93.2% of 44 messages, 0 invented counts.
@@ -126,6 +126,6 @@ It's not piloted with any NGO. Needs on real shelters are simulated and labelled
 
 Solo, 17-20 December. Claude Code (Claude Opus 5.5 and Sonnet 5.5) wrote most of the code, tests and research from a plan I wrote. I checked the AI-written code by running the tests and live checks. I decided the problem, the "code decides, AI only reads" rule, counts-only privacy, the weights, the architecture, and what to cut. The video narration is NARRATION_SOURCE_TO_BE_CONFIRMED_BY_OWNER (own voice, or name the text-to-speech tool).
 
-**Links:** [Video: VIDEO_URL] · [Repo: REPO_URL] · [Live app](https://main.d380llrm3jsq1m.amplifyapp.com) · Telegram bot (not live yet; handler and tests are in the repo)
+**Links:** [Video: VIDEO_URL] · [Repo](https://github.com/anshul23102/blanket-run) · [Live app](https://main.d380llrm3jsq1m.amplifyapp.com) · Telegram bot (not live yet; handler and tests are in the repo)
 
 *Built for AWS Winter Hacks, part of the WeMakeDevs × AWS Builder Center Bharat Builds Tour.*

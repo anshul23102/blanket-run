@@ -18,7 +18,7 @@ Test counts, the Directory, Districts and Map pages, the language policy and oth
 
 - Live app (no sign-in, tap "Try the demo"): https://main.d380llrm3jsq1m.amplifyapp.com
 - Telegram bot: https://t.me/BlanketRunDelhi_bot (**not answering today**; paste only after the owner checklist item below is done and the bot answers)
-- Repo: `[REPO_URL]`
+- Repo: `https://github.com/anshul23102/blanket-run` (must be public before you submit)
 - Video: `[VIDEO_URL]`
 - Builder Center post: `[BLOG_URL]`
 
@@ -51,7 +51,7 @@ Official deadline: submission closes Sun 20 Dec, midnight IST (wemakedevs.org/aw
 - [ ] Repo is **public**; the README renders in a signed-out window. Commit history is within **17-20 Dec 2026**.
 - [ ] No secrets in the repo or history: no `.env`, no Telegram token, no AWS keys. **`docs/DEPLOYED.md` contains the AWS account number, API URL, Cognito ids and bucket names: do not commit it** (gitignore it or delete it; `git ls-files docs/DEPLOYED.md` should print nothing).
 - [ ] `dynamodb-local/`, `node_modules/` and `web/dist` are not committed. `docs/research/` is in the repo.
-- [ ] Run `npx vitest run` once more and put the real counts in the README if they differ from 1,234 passed, 1 skipped (84 files; 20 Dec 2026). The last full end-to-end run was 92 passed, 38 skipped, 0 failed (`docs/E2E-REPORT.md`).
+- [ ] Run `npx vitest run` once more and put the real counts in the README if they differ from 1,274 passed, 1 skipped (90 files; 20 Dec 2026). The last full end-to-end run was 92 passed, 38 skipped, 0 failed (`docs/E2E-REPORT.md`).
 - [ ] CI workflow (`.github/workflows/ci.yml`) added; confirm the latest run is green on GitHub. MIT `LICENSE` added.
 
 **4. Live app**

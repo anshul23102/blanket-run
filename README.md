@@ -6,7 +6,7 @@ Built solo by TeamBreezy for AWS Winter Hacks (WeMakeDevs × AWS), 17–20 Dec 2
 
 **Live app (no sign-in): <https://main.d380llrm3jsq1m.amplifyapp.com>** (opens in Hindi; tap **Try the demo**)
 **Telegram bot (not answering yet): <https://t.me/BlanketRunDelhi_bot>** (`@BlanketRunDelhi_bot`). The Telegram intake handler and its demo reply are built and tested, and the handler is deployed as a Lambda. **The live bot does not answer yet:** the bot token was never set and the webhook never configured. It needs the owner to do both ([docs/TELEGRAM-DEMO.md](docs/TELEGRAM-DEMO.md)). Owner checklist: set the token, set the webhook, send `30 kambal chahiye, 8 bachche hain`, and delete this paragraph if it does not answer.
-[Demo video (under 3:00): VIDEO_URL] · [Builder Center post: BLOG_URL] · [Repo: REPO_URL]
+[Demo video (under 3:00): VIDEO_URL] · [Builder Center post: BLOG_URL] · [Repo](https://github.com/anshul23102/blanket-run)
 
 `[OWNER-ONLY items, including these placeholders: see the owner checklist in docs/SUBMISSION.md. Delete this line before submitting.]`
 
@@ -26,7 +26,7 @@ Built solo by TeamBreezy for AWS Winter Hacks (WeMakeDevs × AWS), 17–20 Dec 2
 race on AWS (ap-southeast-2): 50 attempts, 10 won, stock 0, need remaining 90, 2972 ms
 ```
 
-**Try it in 2 minutes:** open the live link, tap **Try the demo**, then follow the [steps below](#try-it-in-2-minutes). No sign-in; every simulated item is labelled. **1,234 automated tests pass, 1 skipped** (84 test files; the skipped one is the live-AI test, which needs credentials), and **92 end-to-end browser checks pass, 0 fail** (38 more are skipped by design: see [docs/E2E-REPORT.md](docs/E2E-REPORT.md)).
+**Try it in 2 minutes:** open the live link, tap **Try the demo**, then follow the [steps below](#try-it-in-2-minutes). No sign-in; every simulated item is labelled. **1,274 automated tests pass, 1 skipped** (90 test files; the skipped one is the live-AI test, which needs credentials), and **92 end-to-end browser checks pass, 0 fail** (38 more are skipped by design: see [docs/E2E-REPORT.md](docs/E2E-REPORT.md)).
 
 ## What it does
 
@@ -71,7 +71,7 @@ Everything runs in **Asia Pacific (Sydney), ap-southeast-2**, except the Bedrock
 | **Amazon Cognito** | Sign-in with coordinator, volunteer, shelter and collection-point groups | Accounts are created by an admin ([docs/ADMIN-ONBOARDING.md](docs/ADMIN-ONBOARDING.md)); no emailed codes (see limits). |
 | **DynamoDB Streams → Lambda** | Re-ranks needs and finds over-committed claims | One place turns data changes into live pushes. |
 | **AWS AppSync Events** | Pushes the live board and redirect alerts to phones | Pub/sub over WebSocket with no connection table. The app falls back to polling. |
-| **Amazon EventBridge Scheduler** | Releases a claim after 45 minutes; hourly cold check; official-feed sync | Schedules fire on the minute; DynamoDB TTL can lag. |
+| **Amazon EventBridge Scheduler** | Releases a claim after 45 minutes; hourly cold check; official-feed sync; live Delhi weather every 10 minutes | Schedules fire on the minute; DynamoDB TTL can lag. |
 | **Amazon Bedrock** (Amazon Nova Lite, `us-east-1`) | Reads a caretaker's message into fixed fields: item counts and flags | Forced tool use plus code checks. It reads; it never ranks. |
 | **Amazon Polly** (Hindi) | Speaks the confirmation back in Hindi | For caretakers who prefer listening to reading. |
 | **Amazon S3** | A voice bucket (objects expire after 7 days) and an analytics archive of nightly counts-only summaries (versioned, Object Lock) | Private buckets; the voice bucket deletes itself on a schedule. |
@@ -137,7 +137,7 @@ Architecture diagram: [docs/architecture.svg](docs/architecture.svg) (drawn from
 |---|---|
 | **DUSIB daily occupancy report** | Parsed for counts and capacity only. The app ships a saved copy of the 18 Dec 2026 report (292 of 383 locations had a head count). Caretaker names and phone numbers are never stored. |
 | **NDMA SACHET cold-wave and fog alerts** | Official feed parsed. It can raise the night's level, never lower it. |
-| **Open-Meteo** | Forecast and air quality (masks prompt, extra priority for elderly and children). |
+| **Open-Meteo** | Tonight's forecast, live current conditions for Delhi (temperature, feels-like, humidity, wind; refreshed every 10 minutes through the public `GET /weather`) and air quality (masks prompt, extra priority for elderly and children). |
 | **Goonj** | Listed in the Directory as a collection-centre organisation, with the note that it is not an official partner of this app. |
 | **Emergency sheet** | Situation-based `tel:` links (112, 1098, 181, 14461 and others) with a Hindi "what to say", plus "ID refused" and "needs rescue tonight" cards. Numbers not confirmed against a government page are tagged "unverified" (status per number in `data/emergency.json`). Blanket Run does not call for you. |
 | **Directory** | 48 helplines and organisations for people on the street in Delhi, each marked verified, other source or unverified with the date it was checked; searchable by name, service, number, district and category. One tap opens the user's own dialer. Not an official registry. |
@@ -178,7 +178,7 @@ Also tested ([`api/test/repo.test.ts`](api/test/repo.test.ts)): a retried claim 
 
 **Local load test** (DynamoDB Local on an M2 MacBook; this checks correctness under concurrency, **not AWS throughput**): zero oversells and zero duplicate claims across steady, burst (200 claims on 100 units: exactly 100 won) and retry-storm scenarios. Full tables and what is not covered: [docs/LOADTEST.md](docs/LOADTEST.md).
 
-**Tests:** `npx vitest run` on 20 Dec 2026: **1,234 passed, 1 skipped** (84 test files; the skipped one is the live-AI test, which needs AWS credentials); the web app's own tests (`cd web && npx vitest run`) are 590 of those, in 37 files. **End to end:** the Playwright run on 20 Dec 2026 had **92 passed, 38 skipped, 0 failed**, at phone (375 px) and laptop (1200 px) sizes, plus a 320 px layout check, in `web/e2e`. The 38 skipped are the 320 px checks, which run once (on the phone project) and are skipped on the laptop project by design. They run against the Vite dev server, so they prove in-app behaviour, not the installed-app (service worker) cache ([docs/E2E-REPORT.md](docs/E2E-REPORT.md)). The built entry chunk is **142.8 kB gzip** (`npm run build -w web`, 20 Dec 2026); the map, directory, dashboard and other pages load as separate chunks. A GitHub Actions workflow (`.github/workflows/ci.yml`) is set up to run the type checks, the tests (including the race test against DynamoDB Local), the web build and the CDK synth on every push.
+**Tests:** `npx vitest run` on 20 Dec 2026: **1,274 passed, 1 skipped** (90 test files; the skipped one is the live-AI test, which needs AWS credentials); the web app's own tests (`cd web && npx vitest run`) are 612 of those, in 43 files. **End to end:** the Playwright run on 20 Dec 2026 had **92 passed, 38 skipped, 0 failed**, at phone (375 px) and laptop (1200 px) sizes, plus a 320 px layout check, in `web/e2e`. The 38 skipped are the 320 px checks, which run once (on the phone project) and are skipped on the laptop project by design. They run against the Vite dev server, so they prove in-app behaviour, not the installed-app (service worker) cache ([docs/E2E-REPORT.md](docs/E2E-REPORT.md)). The entry chunk of the deployed (live-API) build is **about 124 kB gzip** (20 Dec 2026; the demo backend loads only when someone taps "Try the demo"); the map, directory, dashboard and other pages load as separate chunks. A GitHub Actions workflow (`.github/workflows/ci.yml`) is set up to run the type checks, the tests (including the race test against DynamoDB Local), the web build and the CDK synth on every push.
 
 ---
 
@@ -225,6 +225,7 @@ The weights are our judgement, not a validated model. They should be tuned with 
 | Directory (48 entries) | **Real public numbers and organisations**, each marked verified, other source or unverified. Not test-called. |
 | DUSIB daily occupancy, NDMA SACHET alerts, Open-Meteo forecast and air quality, Goonj centres | **Real feeds** (counts and public data only). |
 | 15 Jan 2026 weather (Safdarjung 2.9°C, cold wave, fog) | **Real**, IMD. In the app, the replay reads a bundled sample file, so its temperature is captioned "Simulated / Demo · recorded night", never as a live reading. |
+| Live Delhi conditions | A "Delhi now" line on every page, refreshed on the phone every 5 minutes, shown with its source and age and marked old after 45 minutes. A model reading for the city, not a station. Demo mode shows a simulated one, labelled. |
 | Temperatures on screen | One function decides what each shows: demo is "Simulated / Demo"; live is "Forecast (Open-Meteo)" with its age and the warm-bias note. |
 | **Needs**, volunteers and stock in demo mode and the replay | **Simulated**, labelled in the app. Needs on real shelters are simulated; no shelter has asked through Blanket Run. |
 | The collection points | **Simulated**, labelled "Demo collection point". None has agreed to anything. |
@@ -308,7 +309,7 @@ The ground-reality research behind the design, every fact with a source link, is
 Requires Node 22+ and Java 17+ (for DynamoDB Local).
 
 ```bash
-git clone REPO_URL && cd blanket-run
+git clone https://github.com/anshul23102/blanket-run.git && cd blanket-run
 npm install
 bash scripts/ddb-local.sh &          # DynamoDB Local on :8000 (downloads once)
 npx vitest run                       # all tests, including the race test
