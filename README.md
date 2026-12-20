@@ -20,9 +20,8 @@ Built solo by TeamBreezy for AWS Winter Hacks (WeMakeDevs × AWS), 17–20 Dec 2
 | Two volunteers claim the same bundle | One DynamoDB transaction: stock, need and claim change together or not at all, so one wins and the other is told why | `scripts/race-aws.ts` on the real table; random-order tests |
 | A shelter's needs change mid-route | A lowered ask detaches the newest claims, the volunteer's phone is redirected, and the goods stay counted as on the road, never counted twice | `web/test/stock-conservation.test.ts`: 2,400 random operations, books checked after every one (never negative, stock at each point conserved, no shelter promised more than it asked) |
 
-[Demo video (2:42): https://youtu.be/c2gKNJWiKNo](https://youtu.be/c2gKNJWiKNo) · [Builder Center post: BLOG_URL] · [Repo](https://github.com/anshul23102/blanket-run)
+[Demo video (2:42): https://youtu.be/c2gKNJWiKNo](https://youtu.be/c2gKNJWiKNo) · [Repo](https://github.com/anshul23102/blanket-run)
 
-`[OWNER-ONLY items, including these placeholders: see the owner checklist in docs/SUBMISSION.md. Delete this line before submitting.]`
 
 > Every statistic links to its source. What is simulated is labelled in the app and listed in [What's real vs simulated](#whats-real-vs-simulated); what is not measured or not possible is in [Known limits](#known-limits).
 
