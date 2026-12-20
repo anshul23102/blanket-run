@@ -54,9 +54,12 @@ describe('BlanketRun stack', () => {
     const bedrock = policies
       .flatMap((p) => p.Properties.PolicyDocument.Statement)
       .filter((s: any) => asArray(s.Action).some((a: string) => a.startsWith('bedrock:')));
-    expect(bedrock).toHaveLength(1);
-    expect(asArray(bedrock[0].Action)).toEqual(['bedrock:InvokeModel']);
-    expect(JSON.stringify(bedrock[0].Resource)).toContain(':bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0');
+    // two readers of messages: the telegram and whatsapp Lambdas, each with the same single-model grant
+    expect(bedrock).toHaveLength(2);
+    for (const b of bedrock) {
+      expect(asArray(b.Action)).toEqual(['bedrock:InvokeModel']);
+      expect(JSON.stringify(b.Resource)).toContain(':bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0');
+    }
   });
 
   it('transcribe and polly are granted only to the telegram Lambda', () => {
@@ -94,11 +97,23 @@ describe('BlanketRun stack', () => {
     });
   });
 
-  it('Lambdas: 8 x Node 22 arm64 with X-Ray (http, fanout, expiry, sweeper, cold-check, feeds, close-night, telegram)', () => {
+  it('Lambdas: 9 x Node 22 arm64 with X-Ray (http, fanout, expiry, sweeper, cold-check, feeds, close-night, telegram, whatsapp)', () => {
     const fns = t.findResources('AWS::Lambda::Function', {
       Properties: { Runtime: 'nodejs22.x', Architectures: ['arm64'], TracingConfig: { Mode: 'Active' } },
     });
-    expect(Object.keys(fns)).toHaveLength(8);
+    expect(Object.keys(fns)).toHaveLength(9);
+  });
+
+  it('whatsapp: public function URL, read-only access to its own four SSM parameters, no Transcribe or Polly', () => {
+    const policies = Object.values(t.findResources('AWS::IAM::Policy')) as any[];
+    const stmts = policies.flatMap((p) => p.Properties.PolicyDocument.Statement);
+    const wa = stmts.find((x: any) => x.Sid === 'ReadWhatsAppSecrets');
+    expect(wa).toBeTruthy();
+    expect(asArray(wa.Action)).toEqual(['ssm:GetParameter']);
+    expect(JSON.stringify(wa.Resource)).toContain('whatsapp-app-secret');
+    expect(JSON.stringify(wa.Resource)).toContain('whatsapp-access-token');
+    const urls = t.findResources('AWS::Lambda::Url');
+    expect(Object.keys(urls).length).toBeGreaterThanOrEqual(2); // telegram + whatsapp
   });
 
   it('stream mapping: bisect, 3 retries, DLQ, partial batch failures', () => {

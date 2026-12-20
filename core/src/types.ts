@@ -45,7 +45,7 @@ export interface Need {
   status: 'open' | 'closed';
   version: number;
   createdAt: string;
-  source: 'app' | 'telegram' | 'voice' | 'token';
+  source: 'app' | 'telegram' | 'whatsapp' | 'voice' | 'token';
   /** Counts far above the shelter's capacity: shown on the board, not ranked for volunteers until a coordinator approves. */
   needsReview?: boolean;
 }

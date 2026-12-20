@@ -17,7 +17,7 @@ Test counts, the Directory, Districts and Map pages, the language policy and oth
 ## Links to paste
 
 - Live app (no sign-in, tap "Try the demo"): https://main.d380llrm3jsq1m.amplifyapp.com
-- Telegram bot: https://t.me/BlanketRunDelhi_bot (**not answering today**; paste only after the owner checklist item below is done and the bot answers)
+- Telegram bot: https://t.me/BlanketRunDelhi_bot (live; answered on 20 Dec 2026)
 - Repo: `https://github.com/anshul23102/blanket-run` (must be public before you submit)
 - Video: `[VIDEO_URL]`
 - Builder Center post: `[BLOG_URL]`
@@ -32,7 +32,7 @@ Official deadline: submission closes Sun 20 Dec, midnight IST (wemakedevs.org/aw
 - [ ] **Redeploy the web app to Amplify** (build with the `VITE_*` values in `docs/DEPLOYED.md`). The deployed site may still be the earlier build: open it and check the new pages are there (Dashboard, Needs, Runs, Stock, Map, Districts and shelters, Directory, Reports), plus the bell and the Dashboard's "What to do first" list.
 - [ ] **Redeploy the stack** (`cd infra && npx cdk deploy`) so the intake Lambda has the Telegram demo reply for unlinked chats, and so the alarm forwarder exists. The forwarder is **written in CDK, not deployed**.
 - [ ] **Operator alarms:** create `/blanket-run/operator-bot-token` and `/blanket-run/operator-chat-id` in SSM (`docs/ADMIN-ONBOARDING.md`, section 4), redeploy, then raise a test alarm by hand. Until then, say nothing in the video or form about alarms reaching a phone. Optionally set `budgetEmail` (an email for the $20 budget).
-- [ ] **Telegram bot (owner checklist: set the token and webhook; the handler and demo reply are built and tested, the live bot is not claimed; blocker for the bot link and the live variant of video Shot 6):** `docs/DEPLOYED.md` says the SSM `telegram-token` was `not-set-yet` and the webhook was not set. Follow "If the bot is not live yet" in `docs/TELEGRAM-DEMO.md` (BotFather token, `put-parameter`, refresh the Lambda, `setWebhook`, `getWebhookInfo`). Confirm it answers `30 kambal chahiye, 8 bachche hain` with a demo card ("nothing saved") from an unlinked chat, and with a confirm card from a linked one. If it does not answer, remove the bot from the README, video end card and this form. Never paste the token or secret in chat or the video.
+- [x] **Telegram bot: done.** Live and answering (checked on 20 Dec 2026: it read `30 kambal chahiye, 8 bachche hain` and returned a confirm card). Never paste the token or secret in chat or the video.
 
 **2. Things only you can fill or decide**
 - [ ] Replace placeholders: `VIDEO_URL`, `BLOG_URL`, `REPO_URL` (README top and "Run it locally"), `SCREENSHOTS_AND_DIAGRAM_TO_BE_ADDED_BY_OWNER` (`docs/screens/*.png` and `docs/screens/*.png` do not exist yet; `docs/architecture.svg` now exists as a first version drawn from `infra/`, check it against what you deployed), `SPEND_TO_BE_ADDED_BY_OWNER_FROM_COST_EXPLORER` and `NARRATION_SOURCE_TO_BE_CONFIRMED_BY_OWNER` in the blog, and the `[OWNER: ...]` marks in the README and writeup. Search to confirm none remain.
@@ -51,7 +51,7 @@ Official deadline: submission closes Sun 20 Dec, midnight IST (wemakedevs.org/aw
 - [ ] Repo is **public**; the README renders in a signed-out window. Commit history is within **17-20 Dec 2026**.
 - [ ] No secrets in the repo or history: no `.env`, no Telegram token, no AWS keys. **`docs/DEPLOYED.md` contains the AWS account number, API URL, Cognito ids and bucket names: do not commit it** (gitignore it or delete it; `git ls-files docs/DEPLOYED.md` should print nothing).
 - [ ] `dynamodb-local/`, `node_modules/` and `web/dist` are not committed. `docs/research/` is in the repo.
-- [ ] Run `npx vitest run` once more and put the real counts in the README if they differ from 1,274 passed, 1 skipped (90 files; 20 Dec 2026). The last full end-to-end run was 92 passed, 38 skipped, 0 failed (`docs/E2E-REPORT.md`).
+- [ ] Run `npx vitest run` once more and put the real counts in the README if they differ from 1,286 passed, 1 skipped (91 files; 20 Dec 2026). The last full end-to-end run was 92 passed, 38 skipped, 0 failed (`docs/E2E-REPORT.md`).
 - [ ] CI workflow (`.github/workflows/ci.yml`) added; confirm the latest run is green on GitHub. MIT `LICENSE` added.
 
 **4. Live app**

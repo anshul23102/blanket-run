@@ -11,7 +11,7 @@ Images (each with a one-line factual caption):
   - directory.png: "The Directory: 48 helplines and organisations, each labelled verified, other source or unverified."  [TO ADD]
   - redirect.png: "A volunteer's phone after the shelter's need was met mid-route."  [TO ADD]
   - architecture.svg/png: "One CDK stack in ap-southeast-2. Bedrock in us-east-1."  [TO ADD]
-Before publishing, replace the OWNER placeholders in the text (spend, narration source, links) and add the images. The Telegram sentence is already worded as "built and tested, not live"; change it only after you have seen the bot answer. `docs/architecture.svg` now exists (a first version drawn from `infra/`): export it as a PNG for the post.
+Before publishing, replace the OWNER placeholders in the text (spend, narration source, links) and add the images. The Telegram bot is live and answered on 20 Dec 2026. `docs/architecture.svg` now exists (a first version drawn from `infra/`): export it as a PNG for the post.
 -->
 
 # Ten blankets, fifty volunteers: who gets them on a cold Delhi night?
@@ -28,7 +28,7 @@ Blanket Run is a supply layer. It doesn't run shelters or rescue; DUSIB already 
 
 - **Needs ranked by the cold.** IMD's cold-wave rules, the official NDMA SACHET alert feed (which can raise the night's level, never lower it), unmet count, and women/children, elderly and wet-night flags.
 - **Claims that can't overbook.** Two volunteers can never take the same blanket.
-- **Hindi and Hinglish requests.** A caretaker taps counts in the app, reads them back and says yes, or (once the bot token and webhook are set; not live today) types "30 kambal chahiye, 8 bachche hain" on Telegram and confirms a card.
+- **Hindi and Hinglish requests.** A caretaker taps counts in the app, reads them back and says yes, or types "30 kambal chahiye, 8 bachche hain" to the live Telegram bot and confirms a card. A WhatsApp version is built and tested but not connected yet.
 - **Mid-route redirect.** If a shelter gets enough while you're driving, your phone sends you to the next one, and the alert stays in a bell in the header. Alerts are opt-in and need the app open or in the background: there is no push to a closed app, and on iPhone they need the app on the Home Screen.
 - **A token card** so someone with no phone can be helped through any helper.
 - **Real feeds:** DUSIB's daily occupancy (counts and capacity only), Open-Meteo forecast and air quality, Goonj drop-off centres, an emergency sheet with `tel:` links. No government system offers an inbound API, so the link to 112 or helplines is a dial link, not an integration. Blanket Run doesn't call for you.
@@ -111,7 +111,7 @@ Each of these really happened.
 
 ## Numbers
 
-- **1,274** automated tests pass, 1 skipped (90 files; the live-AI test needs credentials); `npx vitest run` on 20 Dec 2026. **92** Playwright end-to-end checks pass, 0 fail, at phone and laptop sizes, on the dev server (so they don't cover the installed-app cache); 38 more are skipped by design (the 320 px checks run once). Built entry chunk: 142.8 kB gzip.
+- **1,286** automated tests pass, 1 skipped (91 files; the live-AI test needs credentials); `npx vitest run` on 20 Dec 2026. **92** Playwright end-to-end checks pass, 0 fail, at phone and laptop sizes, on the dev server (so they don't cover the installed-app cache); 38 more are skipped by design (the 320 px checks run once). Built entry chunk: 142.8 kB gzip.
 - Race test on AWS: 50 attempts, **10 won**, stock **0**, need remaining **90**, 2972 ms.
 - Local load test (DynamoDB Local on an M2 MacBook; checks correctness, not AWS throughput): zero oversells and zero duplicate claims; 200 simultaneous claims on 100 units gave exactly 100 wins. See `docs/LOADTEST.md`.
 - Extraction: 93.2% of 44 messages, 0 invented counts.
@@ -126,6 +126,6 @@ It's not piloted with any NGO. Needs on real shelters are simulated and labelled
 
 Solo, 17-20 December. Claude Code (Claude Opus 5.5 and Sonnet 5.5) wrote most of the code, tests and research from a plan I wrote. I checked the AI-written code by running the tests and live checks. I decided the problem, the "code decides, AI only reads" rule, counts-only privacy, the weights, the architecture, and what to cut. The video narration is NARRATION_SOURCE_TO_BE_CONFIRMED_BY_OWNER (own voice, or name the text-to-speech tool).
 
-**Links:** [Video: VIDEO_URL] · [Repo](https://github.com/anshul23102/blanket-run) · [Live app](https://main.d380llrm3jsq1m.amplifyapp.com) · Telegram bot (not live yet; handler and tests are in the repo)
+**Links:** [Video: VIDEO_URL] · [Repo](https://github.com/anshul23102/blanket-run) · [Live app](https://main.d380llrm3jsq1m.amplifyapp.com) · Telegram bot: https://t.me/BlanketRunDelhi_bot
 
 *Built for AWS Winter Hacks, part of the WeMakeDevs × AWS Builder Center Bharat Builds Tour.*

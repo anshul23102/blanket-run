@@ -35,12 +35,18 @@ export const LAMBDA_ENTRIES = {
   feeds: 'api/src/feeds/handler.ts',
   closeNight: 'api/src/close-night.ts',
   telegram: 'intake/src/telegram.ts',
+  whatsapp: 'intake/src/whatsapp.ts',
 } as const;
 export type LambdaName = keyof typeof LAMBDA_ENTRIES;
 
 /** Created by hand (SSM SecureString, standard tier), never by CDK. */
 export const TELEGRAM_TOKEN_PARAM = '/blanket-run/telegram-token';
 export const TELEGRAM_SECRET_PARAM = '/blanket-run/telegram-secret';
+/** WhatsApp Business Cloud API values, created by hand once the account owner has them (docs/WHATSAPP-SETUP.md). Until then the webhook answers 503. */
+export const WHATSAPP_VERIFY_TOKEN_PARAM = '/blanket-run/whatsapp-verify-token';
+export const WHATSAPP_APP_SECRET_PARAM = '/blanket-run/whatsapp-app-secret';
+export const WHATSAPP_ACCESS_TOKEN_PARAM = '/blanket-run/whatsapp-access-token';
+export const WHATSAPP_PHONE_NUMBER_ID_PARAM = '/blanket-run/whatsapp-phone-number-id';
 /** HMAC key for token cards (SecureString, created by hand): `aws ssm put-parameter --type SecureString ...`. */
 export const TOKEN_KEY_PARAM = '/blanket-run/token-key';
 /** Pepper for hashed Telegram chat ids (SecureString, created by hand). */
@@ -423,6 +429,22 @@ export class BlanketRunStack extends cdk.Stack {
       },
     });
 
+    // WhatsApp: same bot logic behind Meta's webhook (intake/src/whatsapp.ts). Text only; no voice queue.
+    const whatsappFn = makeFn('whatsapp', {
+      timeout: 30,
+      memory: 512,
+      env: {
+        BEDROCK_REGION: bedrockRegion,
+        BEDROCK_MODEL_ID: bedrockModelId,
+        TOKEN_KEY_PARAM,
+        CHAT_KEY_PEPPER_PARAM,
+        WHATSAPP_VERIFY_TOKEN_PARAM,
+        WHATSAPP_APP_SECRET_PARAM,
+        WHATSAPP_ACCESS_TOKEN_PARAM,
+        WHATSAPP_PHONE_NUMBER_ID_PARAM,
+      },
+    });
+
     // expiry: table; invoked by Scheduler (async → DLQ on failure)
     if (expiryFn) {
       table.grantReadWriteData(expiryFn);
@@ -616,6 +638,30 @@ export class BlanketRunStack extends cdk.Stack {
       telegramUrl = telegramFn.addFunctionUrl({ authType: lambda.FunctionUrlAuthType.NONE });
     }
 
+    // whatsapp: function URL (auth NONE; Meta's X-Hub-Signature-256 is checked in code, the GET handshake needs the verify token)
+    let whatsappUrl: lambda.FunctionUrl | undefined;
+    if (whatsappFn) {
+      table.grantReadWriteData(whatsappFn); // ChatStore (TGCHAT#/TGUPD#, own pepper) and saveNeed (repo.upsertNeed)
+      eventsApi.grantPublish(whatsappFn);
+      whatsappFn.addToRolePolicy(
+        new iam.PolicyStatement({
+          sid: 'ReadWhatsAppSecrets',
+          actions: ['ssm:GetParameter'],
+          resources: [WHATSAPP_VERIFY_TOKEN_PARAM, WHATSAPP_APP_SECRET_PARAM, WHATSAPP_ACCESS_TOKEN_PARAM, WHATSAPP_PHONE_NUMBER_ID_PARAM, TOKEN_KEY_PARAM, CHAT_KEY_PEPPER_PARAM].map(
+            (p) => `arn:${this.partition}:ssm:${this.region}:${this.account}:parameter${p}`,
+          ),
+        }),
+      );
+      whatsappFn.addToRolePolicy(
+        new iam.PolicyStatement({
+          sid: 'BedrockNovaLiteOnly',
+          actions: ['bedrock:InvokeModel'],
+          resources: [`arn:${this.partition}:bedrock:${bedrockRegion}::foundation-model/${bedrockModelId}`],
+        }),
+      );
+      whatsappUrl = whatsappFn.addFunctionUrl({ authType: lambda.FunctionUrlAuthType.NONE });
+    }
+
     // ---------- HTTP API: Cognito JWT authorizer, throttle 300 rps / burst 600 (+ per-route limits) ----------
     const httpApi = new apigw.HttpApi(this, 'HttpApi', {
       apiName: 'blanket-run-api',
@@ -787,6 +833,7 @@ export class BlanketRunStack extends cdk.Stack {
     new cdk.CfnOutput(this, 'UserPoolClientId', { value: userPoolClient.userPoolClientId });
     new cdk.CfnOutput(this, 'AppSyncEventsUrl', { value: eventsHttpUrl });
     new cdk.CfnOutput(this, 'AppSyncEventsRealtimeUrl', { value: eventsRealtimeUrl });
+    new cdk.CfnOutput(this, 'WhatsAppWebhookUrl', { value: whatsappUrl?.url ?? 'not-built (intake/src/whatsapp.ts missing at synth)' });
     new cdk.CfnOutput(this, 'TelegramUrl', { value: telegramUrl?.url ?? 'not-built (intake/src/telegram.ts missing at synth)' });
     new cdk.CfnOutput(this, 'TableName', { value: table.tableName });
     new cdk.CfnOutput(this, 'VoiceBucketName', { value: voiceBucket.bucketName });

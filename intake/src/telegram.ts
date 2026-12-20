@@ -12,12 +12,15 @@ import type { Counts, ItemType, Need, Shelter } from '@br/core';
 import type { ExtractResult } from './extract.js';
 import { confirmCard, demoCard, detectLang, followUpFor, itemLabel, savedText, spokenCard, t, type Lang } from './i18n.js';
 
+/** Where a need came from. 'voice' is a Telegram voice note; WhatsApp is typed text only for now. */
+export type Source = 'telegram' | 'voice' | 'whatsapp';
+
 export interface SaveNeedInput {
   shelterId: string;
   requested: Counts;
   flags: Need['flags'];
   peopleTonight: number;
-  source: 'telegram' | 'voice';
+  source: Source;
   idempotencyKey: string;
 }
 
@@ -32,8 +35,8 @@ export interface TelegramApi {
 const toLatinDigits = (d: string): string => d.replace(/[\u0966-\u096F]/g, (c) => String(c.charCodeAt(0) - 0x0966));
 
 export type Session =
-  | { kind: 'confirm'; pendingId: string; counts: Counts; flags: Need['flags']; peopleTonight: number | null; source: 'telegram' | 'voice'; lang: Lang; at: number }
-  | { kind: 'followup'; text: string; item?: ItemType; source: 'telegram' | 'voice'; lang: Lang; at: number };
+  | { kind: 'confirm'; pendingId: string; counts: Counts; flags: Need['flags']; peopleTonight: number | null; source: Source; lang: Lang; at: number }
+  | { kind: 'followup'; text: string; item?: ItemType; source: Source; lang: Lang; at: number };
 
 export interface ChatStore {
   getShelter(chatKey: string): Promise<string | null>;
@@ -49,6 +52,8 @@ export interface ChatStore {
 }
 
 export interface TelegramDeps {
+  /** Which messenger these deps serve. Default 'telegram'. The WhatsApp adapter (whatsapp.ts) reuses all of this logic with 'whatsapp'. */
+  channel?: 'telegram' | 'whatsapp';
   getSecret(): Promise<string>;
   telegram: TelegramApi;
   store: ChatStore;
@@ -118,10 +123,22 @@ function logSafe(event: string, err?: unknown) {
   logger.warn(event, { errorName: err instanceof Error ? err.name : undefined });
 }
 
-interface TgMessage { message_id: number; chat: { id: number }; text?: string; voice?: { file_id: string; duration?: number }; photo?: unknown; document?: unknown; video?: unknown; video_note?: unknown; audio?: unknown; sticker?: unknown; animation?: unknown; location?: unknown; contact?: unknown; from?: { language_code?: string } }
-interface TgUpdate { update_id: number; message?: TgMessage; callback_query?: { id: string; data?: string; message?: { chat: { id: number } } } }
+export interface TgMessage { message_id: number; chat: { id: number }; text?: string; voice?: { file_id: string; duration?: number }; photo?: unknown; document?: unknown; video?: unknown; video_note?: unknown; audio?: unknown; sticker?: unknown; animation?: unknown; location?: unknown; contact?: unknown; from?: { language_code?: string } }
+export interface TgUpdate { update_id: number; message?: TgMessage; callback_query?: { id: string; data?: string; message?: { chat: { id: number } } } }
 
 const ok = (): APIGatewayProxyResultV2 => ({ statusCode: 200, body: 'ok' });
+
+/** Dedupe, then route one update (message or button tap). Shared by the Telegram webhook and the WhatsApp adapter. Never throws. */
+export async function processUpdate(deps: TelegramDeps, update: TgUpdate): Promise<void> {
+  if (typeof update?.update_id !== 'number') return;
+  if (await deps.store.seenUpdate(update.update_id)) return;
+  try {
+    if (update.callback_query) await onCallback(deps, update);
+    else if (update.message) await onMessage(deps, update.update_id, update.message, false);
+  } catch (e) {
+    logSafe('update_failed', e);
+  }
+}
 
 export function createTelegramHandler(deps: TelegramDeps) {
   return async (event: APIGatewayProxyEventV2): Promise<APIGatewayProxyResultV2> => {
@@ -137,15 +154,7 @@ export function createTelegramHandler(deps: TelegramDeps) {
     } catch {
       return ok(); // a 2xx stops Telegram from retrying a body that will never parse
     }
-    if (typeof update?.update_id !== 'number') return ok();
-    if (await deps.store.seenUpdate(update.update_id)) return ok();
-
-    try {
-      if (update.callback_query) await onCallback(deps, update);
-      else if (update.message) await onMessage(deps, update.update_id, update.message, false);
-    } catch (e) {
-      logSafe('update_failed', e);
-    }
+    await processUpdate(deps, update);
     return ok();
   };
 }
@@ -232,7 +241,7 @@ async function onMessage(deps: TelegramDeps, updateId: number, msg: TgMessage, f
   if (unsupported) return reply(deps, chatId, t.hi.unsupported);
 
   let body = text;
-  let source: 'telegram' | 'voice' = 'telegram';
+  let source: Source = deps.channel ?? 'telegram';
   if (msg.voice) {
     source = 'voice';
     if (!fromQueue) {
@@ -353,7 +362,7 @@ async function onCallback(deps: TelegramDeps, update: TgUpdate) {
     flags: session.flags,
     peopleTonight: session.peopleTonight ?? 0,
     source: session.source,
-    idempotencyKey: `tg-${session.pendingId}`,
+    idempotencyKey: `${deps.channel === 'whatsapp' ? 'wa' : 'tg'}-${session.pendingId}`,
   });
   await deps.store.setSession(key, null);
   await reply(deps, chatId, savedText(lang));
