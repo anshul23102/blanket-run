@@ -26,7 +26,7 @@ Test counts, the Directory, Districts and Map pages, the language policy and oth
 
 ## Owner checklist (the one list; everything here only the owner can do)
 
-Design freeze Sun 20 Dec 10:00 AM IST; submission Sun 20 Dec, midnight IST. Nothing below has been done by the assistant: no deploy, no AWS call, no git.
+Official deadline: submission closes Sun 20 Dec, midnight IST (wemakedevs.org/aws/winter; the site names no other deadline). A 10:00 AM IST design freeze was a self-set target for matching the video to the app, not an official rule. Owner items below are still to do.
 
 **1. Deploy what is written but not live (owner runs these; each needs your approval)**
 - [ ] **Redeploy the web app to Amplify** (build with the `VITE_*` values in `docs/DEPLOYED.md`). The deployed site may still be the earlier build: open it and check the new pages are there (Dashboard, Needs, Runs, Stock, Map, Districts and shelters, Directory, Reports), plus the bell and the Dashboard's "What to do first" list.
