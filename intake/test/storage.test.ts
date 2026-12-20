@@ -83,6 +83,22 @@ describe('saveNeed (repo.upsertNeed)', () => {
     expect(repo.calls[0]!.priority).toBeGreaterThan(0);
   });
 
+  it('within capacity saves open (no needsReview)', async () => {
+    const repo = fakeRepo();
+    const save = createSaveNeed({ repo, shelters: [SHELTER], getNight: night });
+    await save({ shelterId: 'S900', requested: { blanket: 100 }, flags, peopleTonight: 75, source: 'telegram', idempotencyKey: 'cap-ok' });
+    expect(repo.calls[0]).not.toHaveProperty('needsReview');
+  });
+
+  it('over capacity (item > 2x or people > 1.5x) saves flagged needsReview, same rule as POST /needs', async () => {
+    const repo = fakeRepo();
+    const save = createSaveNeed({ repo, shelters: [SHELTER], getNight: night });
+    await save({ shelterId: 'S900', requested: { blanket: 101 }, flags, peopleTonight: 10, source: 'telegram', idempotencyKey: 'cap-items' });
+    await save({ shelterId: 'S900', requested: { blanket: 5 }, flags, peopleTonight: 76, source: 'voice', idempotencyKey: 'cap-people' });
+    expect(repo.calls[0]).toMatchObject({ id: 'cap-items', needsReview: true });
+    expect(repo.calls[1]).toMatchObject({ id: 'cap-people', needsReview: true });
+  });
+
   it('rejects an unknown shelter and hashes keys that are not valid ids', async () => {
     const save = createSaveNeed({ repo: fakeRepo(), shelters: [SHELTER], getNight: night });
     await expect(save({ shelterId: 'NOPE', requested: { blanket: 1 }, flags, peopleTonight: 1, source: 'telegram', idempotencyKey: 'k' })).rejects.toThrow();

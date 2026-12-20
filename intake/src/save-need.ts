@@ -4,6 +4,7 @@
 // retried ✅ tap or a redelivered update never creates a second need.
 import { createHash } from 'node:crypto';
 import type { ColdNight, Shelter } from '../../core/src/types.js';
+import { overCapacity } from '../../core/src/capacity.js';
 import { priority } from '../../core/src/rank.js';
 import type { Repo } from '../../api/src/repo.js';
 import type { SaveNeedInput } from './telegram.js';
@@ -36,6 +37,7 @@ export function createSaveNeed(deps: SaveNeedDeps) {
     const draft = {
       shelterId: input.shelterId, remaining: input.requested, requested: input.requested,
       flags: input.flags, peopleTonight: input.peopleTonight, source: input.source,
+      ...(overCapacity(shelter, input.requested, input.peopleTonight) ? { needsReview: true } : {}),
     };
     const score = priority({ ...draft, id, status: 'open', version: 0, createdAt: now.toISOString() }, shelter, night);
     const need = await deps.repo.upsertNeed({ ...draft, id, priority: score });

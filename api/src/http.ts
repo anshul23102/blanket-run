@@ -31,6 +31,7 @@ import type { Claim, CollectionPoint, ColdNight, Counts, ItemType, Need, Shelter
 import { ITEM_TYPES, MAX_SERVINGS_QTY, maxClaimQty } from '../../core/src/types.js';
 import { haversineKm } from '../../core/src/geo.js';
 import { blurCluster } from '../../core/src/privacy.js';
+import { overCapacity } from '../../core/src/capacity.js';
 import { priority, rankRuns, type Run, type RunFlags } from '../../core/src/rank.js';
 import type { Repo, NeedRecord, AuditEvent } from './repo.js';
 import { principalFrom, hasAnyRole, type Principal, type Role } from './auth.js';
@@ -611,13 +612,6 @@ function idemKey({ header }: Ctx): string | undefined {
   if (raw === undefined) return undefined;
   if (!idStr.safeParse(raw).success) throw bad('invalid_idempotency_key');
   return raw;
-}
-
-/** Counts far above what the shelter can hold are held for a coordinator (not ranked for volunteers). */
-function overCapacity(shelter: Shelter, counts: Counts, peopleTonight: number): boolean {
-  const cap = shelter.capacity;
-  if (!(cap > 0)) return false;
-  return Object.values(counts).some((v) => (v ?? 0) > 2 * cap) || peopleTonight > 1.5 * cap;
 }
 
 async function postNeed(c: Ctx): Promise<[number, unknown]> {
