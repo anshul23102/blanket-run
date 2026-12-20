@@ -16,6 +16,7 @@ import { CallRow } from './components/ds';
 import { Icon } from './icons';
 import { HELPLINES } from './types';
 import { shouldStack } from './lib/langPolicy';
+import './help.css';
 import './signin.css';
 import './a11y-extra.css';
 

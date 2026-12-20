@@ -1,6 +1,7 @@
 import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { I18nProvider } from './i18n';
 import './styles.css';
 import { captureInstallPrompt } from './lib/install';
 
@@ -20,8 +21,11 @@ gate.id = 'auth-gate';
 document.body.appendChild(gate);
 createRoot(gate).render(
   <StrictMode>
-    <Suspense fallback={null}>
-      <AuthGate />
-    </Suspense>
+    {/* AuthGate sits in its own root, so it needs its own language context (CallRow reads it). */}
+    <I18nProvider>
+      <Suspense fallback={null}>
+        <AuthGate />
+      </Suspense>
+    </I18nProvider>
   </StrictMode>,
 );

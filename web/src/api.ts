@@ -56,13 +56,17 @@ export const auth: Auth | null = authConfig ? createAuth({ config: authConfig })
 
 export type AuthWhy = 'signin' | 'forbidden';
 const authListeners = new Set<(why: AuthWhy) => void>();
-/** The sign-in screen listens here; it opens when a protected call has no valid session. */
+/** The last "sign in" request that no listener has seen yet. The sign-in screen is a lazy chunk and can mount after the first protected call has already failed. */
+let pendingAuth: AuthWhy | null = null;
+/** The sign-in screen listens here; it opens when a protected call has no valid session. A request made before it subscribed is replayed once. */
 export function onAuthRequired(fn: (why: AuthWhy) => void): () => void {
   authListeners.add(fn);
+  if (pendingAuth) { const w = pendingAuth; pendingAuth = null; queueMicrotask(() => fn(w)); }
   return () => authListeners.delete(fn);
 }
 /** Signed in (or out): retry whatever was waiting for it. */
 export function afterAuthChange() {
+  pendingAuth = null;
   window.dispatchEvent(new Event('online')); // outbox flush + an immediate refresh of every live screen
 }
 
@@ -72,7 +76,7 @@ const httpTransport: Transport = (...args) =>
     auth,
     dev: import.meta.env.DEV,
     deviceId,
-    onAuthRequired: (why) => authListeners.forEach((fn) => fn(why)),
+    onAuthRequired: (why) => { if (authListeners.size === 0) pendingAuth = why; authListeners.forEach((fn) => fn(why)); },
   }))(...args);
 let httpTransportInstance: Transport | undefined;
 
