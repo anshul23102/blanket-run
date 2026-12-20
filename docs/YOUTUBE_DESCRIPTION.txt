@@ -1,0 +1,39 @@
+TITLE
+Blanket Run: getting donated blankets to Delhi's night shelters on cold nights (AWS Winter Hacks)
+
+DESCRIPTION
+Blanket Run gets blankets and winter items from collection points to night shelters in Delhi, with no double claims. It has views for coordinators, volunteers, shelter caretakers and collection points, a Telegram intake bot for Hindi and Hinglish messages, printed token cards for people with no phone, and a replay of the cold night of 15 January 2026.
+
+Live app (tap "Try the demo", no sign-in): https://main.d380llrm3jsq1m.amplifyapp.com
+Code: https://github.com/anshul23102/blanket-run
+Builder Center post: [BLOG_URL]
+
+Built on AWS (Sydney, ap-southeast-2): Amplify Hosting, API Gateway, Lambda, DynamoDB, EventBridge Scheduler, Cognito, AppSync Events, Polly and one CDK stack. Amazon Bedrock (Nova Lite, us-east-1) only reads Telegram messages; code decides priority and checks every number.
+
+About the demo: needs, stock and volunteers in the demo are simulated, on real DUSIB shelters. Live Delhi weather and air quality come from Open-Meteo. Not piloted with any shelter or NGO.
+
+Narration is AI-generated: a voice cloned from the creator's own recordings (Qwen3-TTS, run locally). The screen clips are recordings of the live app, a real Telegram reply from the bot, and real output from the AWS command line (account id masked). The code was written with Claude Code.
+
+Credits: map tiles (c) OpenStreetMap contributors; Leaflet; Open-Meteo; Qwen3-TTS (Apache-2.0).
+
+WHERE AWS APPEARS IN THIS VIDEO
+0:00 live Delhi weather line on the start page: EventBridge Scheduler, Lambda, DynamoDB, API Gateway, Amplify Hosting
+1:26 the claim race on the real DynamoDB table (ap-southeast-2)
+2:12 Telegram intake: Lambda and Amazon Bedrock Nova Lite (us-east-1)
+2:23 architecture, then real AWS command output: Lambda, API Gateway routes, Amplify, Bedrock
+(The browser clips use the app's in-browser demo backend, labelled Simulated / Demo.)
+
+CHAPTERS
+0:00 The night, the problem and the hard part
+0:24 Coordinator: Dashboard and Needs
+0:40 Map and Districts
+0:52 Volunteer: take a run, helplines
+1:05 Shelter request and the mid-route redirect
+1:19 Collection point: Stock
+1:26 The guarantee on AWS: 50 claims, 10 blankets, 2,400 random tests
+1:48 Directory and Help
+1:58 Token card for people with no phone
+2:05 Recorded night, 15 January
+2:12 Telegram intake in Hindi and Hinglish
+2:23 Built on AWS
+2:37 Try it
