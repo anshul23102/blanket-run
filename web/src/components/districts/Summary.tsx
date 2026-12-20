@@ -22,8 +22,8 @@ export function SummaryBlock({ sum, id }: { sum: Sum; id: string }) {
       {sum.reported > 0 && (
         <div className="dx-meters">
           <Meter
-            label={t('sum.meter_occ')} value={Math.min(sum.headCount, sum.reportedCapacity)} max={sum.reportedCapacity}
-            valueText={t('sum.meter_occ_v', { count: num(sum.headCount), cap: num(sum.reportedCapacity), pct: sum.occupancyPct ?? 0 })} tone={status.tone}
+            label={t('sum.meter_occ')} value={Math.min(sum.headCountWithBeds, sum.reportedCapacity)} max={sum.reportedCapacity}
+            valueText={t('sum.meter_occ_v', { count: num(sum.headCountWithBeds), cap: num(sum.reportedCapacity), pct: sum.occupancyPct ?? 0 })} tone={status.tone}
           />
           <Meter label={t('sum.meter_rate')} value={sum.reported} max={sum.total} valueText={t('sum.meter_rate_v', { n: sum.reported, total: sum.total, pct: rate ?? 0 })} tone={(sum.reportingRate ?? 0) < 0.5 ? 'warn' : 'go'} />
           <p className="fine">

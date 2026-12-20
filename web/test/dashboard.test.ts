@@ -104,9 +104,14 @@ describe('priorityBuckets, claimFunnel, stockCover', () => {
   });
 
   it('cover: stock over tonight\'s ask in nights, null when nobody asked, least cover first', () => {
-    const needs = [need('n', 'S1', { blanket: 30, jacket_adult: 0 }, { requested: { blanket: 40, jacket_adult: 10 } })];
+    const needs = [
+      need('n', 'S1', { blanket: 30, jacket_adult: 10 }, { requested: { blanket: 40, jacket_adult: 10 } }),
+      // a closed need is history: it must not count as tonight's ask (the Dashboard used to count it and disagree with the Stock page)
+      need('x', 'S2', { blanket: 0 }, { status: 'closed', requested: { blanket: 99 } }),
+    ];
     const rows = stockCover([stock('P1', { blanket: 20, jacket_adult: 30, cap: 5 })], needs);
-    expect(rows.find((r) => r.item === 'blanket')).toMatchObject({ have: 20, asked: 40, nights: 0.5 });
+    // 20 / 30 = 0.666: shown as 0.6 (rounded down, never promising more cover than there is), as on the Stock page
+    expect(rows.find((r) => r.item === 'blanket')).toMatchObject({ have: 20, asked: 30, nights: 0.6 });
     expect(rows.find((r) => r.item === 'jacket_adult')?.nights).toBe(3);
     expect(rows.find((r) => r.item === 'cap')?.nights).toBeNull();
     expect(rows[0]!.item).toBe('blanket');

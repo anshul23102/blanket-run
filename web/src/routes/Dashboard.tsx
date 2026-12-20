@@ -71,7 +71,7 @@ export default function Dashboard() {
   );
   const sensitiveSpot = useMemo(() => (id: string) => spot(id).sensitive === true, []);
 
-  /* In demo mode the board's own "254 of 383 reporting" is made up: use the saved official export instead, which is real. */
+  /* Reporting on the last full night (16 Dec), from the saved official export: the same dated figure as the Official panel. Made-up board numbers are never shown. */
   const view = useMemo<BoardView | null>(() => {
     if (!data) return null;
     if (!demo) return data;

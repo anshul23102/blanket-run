@@ -4,7 +4,7 @@
 
 **Problem.** On Delhi's cold nights, donated blankets pile up in one place while a shelter across the city runs out. A blanket costs ₹100-300, so money isn't the bottleneck. Knowing which shelter is out tonight is, and volunteers duplicate runs.
 
-**What I built.** Blanket Run, a supply layer for NGO coordinators, volunteers and shelter caretakers. Code, not AI, ranks open requests by cold-wave level, what is missing, and women, children, elderly and wet-night flags. A volunteer claims a run that the database will not let two people take; if the need is met mid-route, their phone redirects them to the next shelter. Caretakers tap counts, read them back and confirm. A Telegram intake handler reads Hindi and Hinglish: Bedrock only reads, code checks every count (93.2% of 44 live test messages right, no invented counts). It is built and tested, but the live bot needs its token and webhook set, so I do not claim it answers. Counts only, no names. Shelters are real DUSIB records; needs and volunteers in the demo are simulated and labelled. Not piloted.
+**What I built.** Blanket Run, a supply layer for NGO coordinators, volunteers and shelter caretakers. Code, not AI, ranks open requests by cold-wave level, what is missing, and women, children, elderly and wet-night flags. A volunteer claims a run that the database will not let two people take; if the need is met mid-route, their phone redirects them to the next shelter. Caretakers tap counts, read them back and confirm. A Telegram intake handler reads Hindi and Hinglish: Bedrock only reads, code checks every count (93.2% of 44 live test messages right, no invented counts). The Telegram bot is live and answered on 20 Dec 2026 (the video shows a real reply); the WhatsApp version is built and tested but not deployed or connected. Counts only, no names. Shelters are real DUSIB records; needs and volunteers in the demo are simulated and labelled. Not piloted.
 
 **Where AWS fits.** One CDK stack in Sydney. The claim is one DynamoDB transaction with conditions: on the deployed table, 50 volunteers claimed 10 blankets at once, exactly 10 won, stock ended at 0. Also Lambda, API Gateway, Cognito, DynamoDB Streams, AppSync Events, EventBridge Scheduler, Polly, S3 and Amplify Hosting, with Bedrock Nova Lite in us-east-1.
 
@@ -51,7 +51,7 @@ Official deadline: submission closes Sun 20 Dec, midnight IST (wemakedevs.org/aw
 - [ ] Repo is **public**; the README renders in a signed-out window. Commit history is within **17-20 Dec 2026**.
 - [ ] No secrets in the repo or history: no `.env`, no Telegram token, no AWS keys. **`docs/DEPLOYED.md` contains the AWS account number, API URL, Cognito ids and bucket names: do not commit it** (gitignore it or delete it; `git ls-files docs/DEPLOYED.md` should print nothing).
 - [ ] `dynamodb-local/`, `node_modules/` and `web/dist` are not committed. `docs/research/` is in the repo.
-- [ ] Run `npx vitest run` once more and put the real counts in the README if they differ from 1,286 passed, 1 skipped (91 files; 20 Dec 2026). The last full end-to-end run was 92 passed, 38 skipped, 0 failed (`docs/E2E-REPORT.md`).
+- [ ] Run `npx vitest run` once more and put the real counts in the README if they differ from 1,292 passed, 1 skipped (92 files; 20 Dec 2026). The last full end-to-end run was 92 passed, 38 skipped, 0 failed (`docs/E2E-REPORT.md`).
 - [ ] CI workflow (`.github/workflows/ci.yml`) added; confirm the latest run is green on GitHub. MIT `LICENSE` added.
 
 **4. Live app**

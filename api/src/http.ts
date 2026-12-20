@@ -802,7 +802,7 @@ async function listClusters({ deps, now, who }: Ctx): Promise<[number, unknown]>
         ...blurCluster(c, isCoordinator),
         kind: c.kind ?? 'street',
         sensitive: c.sensitive === true,
-        load: Math.ceil(c.approxCount * 1.1),
+        load: Math.ceil((c.approxCount * 11) / 10),
         coveredTonight: coverageSummary(byCluster.get(c.id) ?? []),
         nearbyCoveredTonight: covered.some((o) => haversineKm(c, o) <= NEARBY_KM),
         reported: note ? { kind: note.kind, at: note.at } : null,

@@ -13,6 +13,7 @@ import { DEMO_TEMP_C } from './lib/temperature';
 import type { Claim, ColdNight, Counts, ItemType, Need, Stock } from '@br/core';
 import { CLUSTERS, POINTS, SHELTERS, SPOTS, shelterByToken, spot, tokenCode } from './data';
 import { sampleAlert } from './lib/alerts';
+import { dusibStrip } from './components/dashboard/model';
 import type { BoardNeed, BoardView, Coverage, NightSnapshots, Run, Outcomes, RedirectEvent, RescueVan, Role, ShelterView, Sighting, SightingKind } from './types';
 import { ITEM_ORDER } from './types';
 import { holdMinutesFor } from './items';
@@ -134,7 +135,7 @@ export function seedState(now = new Date()): MockState {
 
   // Five street clusters: load = people + 10% (design 9b).
   CLUSTERS.slice(0, 5).forEach((c, i) => {
-    const load = Math.ceil(c.approxPeople * 1.1);
+    const load = Math.ceil((c.approxPeople * 11) / 10);
     const req: Counts = { blanket: load };
     if (i % 2 === 0) req.ground_sheet = Math.ceil(c.approxPeople / 2);
     needs.push(mk(c.id, req, { womenChildren: i === 1 || i === 2, elderly: i === 0, wetNight: i === 4 }, c.approxPeople, 'app', 35 + i * 9));
@@ -179,6 +180,12 @@ export function seedState(now = new Date()): MockState {
   const sightings: Sighting[] = [{ clusterId: CLUSTERS[3]!.id, kind: 'eviction', at: atTonight(now, 22, 5) }];
 
   return { v: 3, night, stock, needs, claims, coverage, events: {}, seq: 100, sightings, refusals: [], snapshots, deleted: [] };
+}
+
+/** Shelters that reported on the last full night (16 Dec): the same dated figure the Dashboard's official panel shows. */
+function lastFullNight(): { reporting: number; total: number } {
+  const d = dusibStrip();
+  return { reporting: d.latest?.reporting ?? 0, total: d.listed };
 }
 
 const sum = (c: Counts) => ITEM_ORDER.reduce((n, k) => n + Math.max(0, c[k] ?? 0), 0);
@@ -280,7 +287,7 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
   function feeds(): { alerts: unknown[]; occupancy: unknown; air: unknown } {
     return {
       alerts: [sampleAlert],
-      occupancy: { asOf: '2026-12-18T10:01:00+05:30', reporting: 254, total: 383, byShelter: {} },
+      occupancy: { asOf: '2026-12-18T10:01:00+05:30', ...lastFullNight(), byShelter: {} },
       air: { aqi: 164, asOf: '2026-12-19T09:30' },
     };
   }
@@ -299,7 +306,7 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
       activeClaims: s.claims.filter((c) => c.status === 'held' || c.status === 'picked'),
       coverage: s.coverage,
       outcomes: computeOutcomes(s, now()),
-      dataQuality: { officialAsOf: '2026-12-18T10:01:00+05:30', shelterReporting: { reporting: 254, total: 383 } },
+      dataQuality: { officialAsOf: '2026-12-18T10:01:00+05:30', shelterReporting: lastFullNight() },
       snapshots: s.snapshots,
       sightings: s.sightings ?? [],
       idRefusals: (s.refusals ?? []).length,
@@ -309,6 +316,8 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
   function claim(s: MockState, userId: string, b: { claimId: string; pointId: string; needId: string; item: ItemType; qty: number }): MockResponse {
     const dup = s.claims.find((c) => c.id === b.claimId);
     if (dup) return { status: 200, body: { ok: true, claim: dup } }; // idempotent retry
+    // Same rule as the API: a quantity is a whole number of at least 1. A zero, negative or fractional qty would add stock or need.
+    if (!Number.isInteger(b.qty) || b.qty < 1) return { status: 400, body: { ok: false, reason: 'bad_qty' } };
     // Same limit as the API (MAX_ACTIVE_CLAIMS in api/src/http.ts).
     if (s.claims.filter((c) => c.volunteerId === userId && (c.status === 'held' || c.status === 'picked')).length >= 3) return { status: 409, body: { ok: false, reason: 'too_many_active' } };
     const st = s.stock.find((x) => x.pointId === b.pointId);
@@ -338,6 +347,8 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
     if (!c) return { status: 404, body: { error: 'not_found' } };
     if (c.volunteerId !== userId) return { status: 403, body: { error: 'forbidden' } };
     if (c.status === 'delivered') return { status: 200, body: { ok: true, claim: c } };
+    // Same rule as the API: only goods that are still out (held, picked, redirected) can be delivered. An expired claim's stock is already back.
+    if (c.status !== 'held' && c.status !== 'picked' && c.status !== 'redirected') return { status: 409, body: { ok: false, reason: `claim_${c.status}` } };
     c.status = 'delivered';
     const need = s.needs.find((n) => n.id === c.needId);
     const sp = spot(c.needId && need ? need.shelterId : '');
@@ -383,8 +394,8 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
         if (committed <= want) break;
         c.status = 'redirected';
         committed -= c.qty;
-        const st = s.stock.find((x) => x.pointId === c.pointId);
-        if (st) st.available[c.item] = (st.available[c.item] ?? 0) + c.qty; // released, so the new run can take it
+        // The goods are still on the volunteer's road, so the stock stays out until they are delivered (the API does the same):
+        // releasing it here would count the same blankets twice, once at the point and once in the volunteer's hands.
         need.remaining[item] = Math.max(0, want - committed);
         const next = runs(s).find((r) => r.pointId === c.pointId && r.item === c.item && r.needId !== need!.id) ?? null;
         (s.events[c.volunteerId] ??= []).push({ type: 'redirect', claimId: c.id, newRun: next, at: t });

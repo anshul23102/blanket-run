@@ -3,6 +3,7 @@
 // lib/board-next.ts. Counts only: nothing here reads or returns a name, a phone number or a person's position.
 import { ITEM_ORDER, type BoardNeed, type Claim, type DataQuality, type Sighting, type Stock } from '../types';
 import { unitsOf } from './board';
+import { coverOf, demandFromNeeds, stockTotals } from '../components/stock/stockLogic';
 import { EXPIRING_MINS, expiringClaims, lowStock, silentNeeds } from './board-next';
 
 export type AttentionKind = 'expiring' | 'need' | 'sensitive' | 'review' | 'lowstock' | 'silent' | 'reporting' | 'sighting';
@@ -153,12 +154,15 @@ export interface CoverRow { item: (typeof ITEM_ORDER)[number]; have: number; ask
  */
 export function stockCover(stock: Stock[], needs: BoardNeed[]): CoverRow[] {
   const rows: CoverRow[] = [];
+  const totals = stockTotals(stock);
+  const demand = demandFromNeeds(needs);
   for (const item of ITEM_ORDER) {
     const known = stock.some((s) => s.available[item] !== undefined);
-    const have = stock.reduce((s, x) => s + Math.max(0, x.available[item] ?? 0), 0);
-    const asked = needs.reduce((s, n) => s + Math.max(0, n.requested[item] ?? 0), 0);
+    const have = totals[item] ?? 0;
+    const asked = demand[item] ?? 0;
     if (!known && asked === 0) continue;
-    rows.push({ item, have, asked, nights: asked > 0 ? Math.round((have / asked) * 10) / 10 : null });
+    // the same two functions as the Stock page, so both screens always show the same stock, the same ask and the same nights
+    rows.push({ item, have, asked, nights: coverOf(have, asked).nights });
   }
   // least cover first; items nobody asked for go last
   return rows.sort((x, y) => (x.nights ?? Infinity) - (y.nights ?? Infinity) || ITEM_ORDER.indexOf(x.item) - ITEM_ORDER.indexOf(y.item));

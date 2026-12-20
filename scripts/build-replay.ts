@@ -289,7 +289,7 @@ export function buildReplay(
   };
 
   const tryBookCluster = (v: Volunteer, t: number, c: Cluster): boolean => {
-    const load = Math.min(CLUSTER_TRIP_MAX, Math.ceil(c.approxPeople * 1.1)); // "cluster ~ N, load N + 10%"
+    const load = Math.min(CLUSTER_TRIP_MAX, Math.ceil((c.approxPeople * 11) / 10)); // "cluster ~ N, load N + 10%"
     const withStock = points.filter((p) => (stock.get(p.id)!.blanket ?? 0) >= 5);
     if (withStock.length === 0) return false;
     const full = withStock.filter((p) => (stock.get(p.id)!.blanket ?? 0) >= load);

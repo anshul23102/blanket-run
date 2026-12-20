@@ -16,7 +16,7 @@ The spine is one real night, **15 Jan 2026, Safdarjung 2.9°C**, and one proof: 
 - The app you record must be the **new build**. If the Amplify site has not been redeployed (owner step), record from the local dev server (`npm run dev -w web`) instead, in demo mode.
 
 **Verified numbers you may say or show**
-- 1,286 automated tests pass, 1 skipped (91 files; `npx vitest run`, 20 Dec 2026), and 92 end-to-end browser checks pass (38 more skipped by design) at phone and laptop sizes. (Re-run the unit tests before recording and use the real count if it differs.)
+- 1,292 automated tests pass, 1 skipped (92 files; `npx vitest run`, 20 Dec 2026), and 92 end-to-end browser checks pass (38 more skipped by design) at phone and laptop sizes. (Re-run the unit tests before recording and use the real count if it differs.)
 - Demo scenario figures (the seeded demo, `web/src/mock.ts`; **simulated**): 300 blankets at three collection points (140, 90, 70), 15 open requests (shelters and street spots). The demo has no simulated volunteers and no fixed number of shelters calling, so the old "forty volunteers, twelve shelters" line is gone from the voiceover.
 - Race test on the deployed AWS database (Sydney): `race on AWS (ap-southeast-2): 50 attempts, 10 won, stock 0, need remaining 90, 2972 ms`.
 - Hindi/Hinglish extraction on live Nova Lite: 93.2% of 44 messages, 0 invented counts.

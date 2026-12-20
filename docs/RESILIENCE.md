@@ -19,3 +19,10 @@ Written from the backend audit (`docs/AUDIT-PHASE-B-BACKEND.md`), the code, and 
 | Map tiles cannot load | A plain notice; the list under the map still shows every place | The map reports tile failure after three misses; places stay in the list | `web/src/components/map/MapCanvas.tsx` |
 
 Not covered: a whole-region outage (single region), a Bedrock region failover, and load beyond what we measured (local tests; see the audit for numbers).
+
+## Known limits found in the 20 Dec data audit
+- **A coordinator's stock count overwrites the shelf figure** (`api/src/repo.ts` `putStock`). If a count is saved while claims are held and one of them then expires, the held quantity is added back on top of the physical count. Practice: count when few claims are held. Not changed on 20 Dec to avoid touching the live write path at the deadline. Fix after submission: a versioned conditional write that subtracts held claims.
+- **Times use the device's clock zone**, not always IST (`web/src/i18n.tsx`). Correct on a phone set to India time, which is the intended user.
+- **"Picked" claims do not expire** by design: the goods have left the point, so a volunteer who never delivers keeps them counted as on the road until a coordinator hands them back.
+- **The cold level uses a +3 °C warm-bias adjustment** from one observed night (7.0 forecast vs 4.2 observed). It is labelled "adjusted colder" in the app; it is one data point, not a calibration.
+- **The demo backend now follows the real API's stock rules** (found by the same audit): a redirected claim keeps its stock out until delivered, an expired claim cannot be delivered, and a zero, negative or fractional quantity is refused. `web/test/stock-conservation.test.ts` checks this.

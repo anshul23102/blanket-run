@@ -66,7 +66,7 @@ export function ClusterLines({ spotId, item, coverage, sightings, compact }: { s
         <p className="rn-sens" role="note"><WomenChildren size={22} /><span><Bi k="cluster.sensitive_note" /><span lang={lang}> {t('cluster.sensitive_ask')}</span></span></p>
       )}
       <SightingLine sightings={sightings} clusterId={spotId} />
-      {!compact && <p lang={lang}>{t('run.load', { n: s.approxPeople, item: itemQty(item, Math.ceil(s.approxPeople * 1.1), lang) })} <span className="rn-sim"><Rt k="rn.demo_count" /></span></p>}
+      {!compact && <p lang={lang}>{t('run.load', { n: s.approxPeople, item: itemQty(item, Math.ceil((s.approxPeople * 11) / 10), lang) })} <span className="rn-sim"><Rt k="rn.demo_count" /></span></p>}
       {cov && <p lang={lang}>{t('run.covered_tonight', { by: cov.by, time: formatTime(lang, cov.at) })}</p>}
     </div>
   );

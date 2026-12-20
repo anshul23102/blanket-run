@@ -87,6 +87,8 @@ export interface Summary {
   reportingRate: number | null;
   /** Sum of head counts and of beds in the same (reporting) shelters, so the two numbers are comparable. */
   headCount: number; reportedCapacity: number;
+  /** Head counts of shelters that have a bed total: the numerator of the occupancy percent. A shelter listed with 0 beds is counted as people, never as a ratio. */
+  headCountWithBeds: number;
   /** headCount / reportedCapacity as a whole percent; null when nothing reported. */
   occupancyPct: number | null;
   overCapacity: number;
@@ -99,7 +101,7 @@ const emptyKinds = (): Summary['byKind'] => ({ tent: { n: 0, cap: 0, reported: 0
 
 export function summarise(list: readonly Shelter[]): Summary {
   const out: Summary = {
-    total: list.length, capacity: 0, byKind: emptyKinds(), byPurpose: {}, reported: 0, reportingRate: null, headCount: 0, reportedCapacity: 0,
+    total: list.length, capacity: 0, byKind: emptyKinds(), byPurpose: {}, reported: 0, reportingRate: null, headCount: 0, reportedCapacity: 0, headCountWithBeds: 0,
     occupancyPct: null, overCapacity: 0, unreportedCapacity: 0, located: 0, unlocated: 0,
   };
   for (const s of list) {
@@ -112,12 +114,15 @@ export function summarise(list: readonly Shelter[]): Summary {
     const c = headCount(s.id);
     if (c) {
       out.reported += 1; k.reported += 1;
-      out.headCount += c.n; out.reportedCapacity += s.capacity;
-      if (c.n > s.capacity) out.overCapacity += 1;
+      out.headCount += c.n;
+      if (s.capacity > 0) {
+        out.reportedCapacity += s.capacity; out.headCountWithBeds += c.n;
+        if (c.n > s.capacity) out.overCapacity += 1;
+      }
     } else out.unreportedCapacity += s.capacity;
   }
   out.reportingRate = out.total ? out.reported / out.total : null;
-  out.occupancyPct = out.reportedCapacity > 0 ? Math.round((out.headCount / out.reportedCapacity) * 100) : null;
+  out.occupancyPct = out.reportedCapacity > 0 ? Math.round((out.headCountWithBeds / out.reportedCapacity) * 100) : null;
   return out;
 }
 

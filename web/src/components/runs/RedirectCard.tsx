@@ -27,7 +27,7 @@ export function RedirectCard({ ev, old, onAccept, onClose }: { ev: RedirectEvent
               <Num className="rn-hero-n">{Math.min(ev.newRun.qty, old.qty)}</Num>
               <span lang={lang}>{ev.newRun.distanceKm} {t('run.km')}</span>
             </div>
-            {next.kind === 'cluster' && next.approxPeople && <p lang={lang}>{t('run.load', { n: next.approxPeople, item: itemQty(ev.newRun.item, Math.ceil(next.approxPeople * 1.1), lang) })}</p>}
+            {next.kind === 'cluster' && next.approxPeople && <p lang={lang}>{t('run.load', { n: next.approxPeople, item: itemQty(ev.newRun.item, Math.ceil((next.approxPeople * 11) / 10), lang) })}</p>}
             <p className="rn-redirect-why"><Bi k="run.redirect_why" /></p>
             <Button variant="primary" size="lg" block onClick={onAccept}><Bi k="run.go_instead_btn" /></Button>
           </>

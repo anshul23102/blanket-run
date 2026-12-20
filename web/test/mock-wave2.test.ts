@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createMock } from '../src/mock';
 import { CLUSTERS } from '../src/data';
 import type { BoardView, RunsView } from '../src/types';
+import { dusibStrip } from '../src/components/dashboard/model';
 
 const as = (role: 'coordinator' | 'volunteer' | 'shelter' | 'public', userId = 'u') => ({ role, userId });
 const get = async (m: ReturnType<typeof createMock>, path: string, role: 'coordinator' | 'volunteer' | 'public' = 'coordinator') =>
@@ -12,7 +13,7 @@ describe('demo backend, Wave 2 contract', () => {
     const b = (await get(createMock(), '/board')) as BoardView & { metrics?: unknown };
     expect(b.outcomes).toMatchObject({ clustersTotal: CLUSTERS.length, coldWaveNight: true });
     expect(b.outcomes!.needsMetWithin24h.total).toBeGreaterThan(0);
-    expect(b.dataQuality).toEqual({ officialAsOf: expect.any(String), shelterReporting: { reporting: 254, total: 383 } });
+    expect(b.dataQuality).toEqual({ officialAsOf: expect.any(String), shelterReporting: { reporting: 245, total: 383 } });
     expect(b.snapshots!.nine).toBeGreaterThan(b.snapshots!.eleven!);
     expect(b.metrics).toBeUndefined();
   });
@@ -59,7 +60,9 @@ describe('demo backend, Wave 2 contract', () => {
   it('/feeds/current has alerts, occupancy and air', async () => {
     const f = (await get(createMock(), '/feeds/current', 'public')) as { alerts: unknown[]; occupancy: { reporting: number; total: number }; air: { aqi: number; asOf: string } };
     expect(f.alerts.length).toBeGreaterThan(0);
-    expect(f.occupancy).toMatchObject({ reporting: 254, total: 383 });
+    expect(f.occupancy).toMatchObject({ reporting: 245, total: 383 });
+    // one dated figure everywhere: the demo board must equal the official panel's last full night (16 Dec), never an invented number
+    expect((f.occupancy as { reporting: number }).reporting).toBe(dusibStrip().latest?.reporting);
     expect(f.air.aqi).toBe(164);
   });
 

@@ -111,7 +111,7 @@ Each of these really happened.
 
 ## Numbers
 
-- **1,286** automated tests pass, 1 skipped (91 files; the live-AI test needs credentials); `npx vitest run` on 20 Dec 2026. **92** Playwright end-to-end checks pass, 0 fail, at phone and laptop sizes, on the dev server (so they don't cover the installed-app cache); 38 more are skipped by design (the 320 px checks run once). Built entry chunk: 142.8 kB gzip.
+- **1,292** automated tests pass, 1 skipped (92 files; the live-AI test needs credentials); `npx vitest run` on 20 Dec 2026. **92** Playwright end-to-end checks pass, 0 fail, at phone and laptop sizes, on the dev server (so they don't cover the installed-app cache); 38 more are skipped by design (the 320 px checks run once). Built entry chunk: 142.8 kB gzip.
 - Race test on AWS: 50 attempts, **10 won**, stock **0**, need remaining **90**, 2972 ms.
 - Local load test (DynamoDB Local on an M2 MacBook; checks correctness, not AWS throughput): zero oversells and zero duplicate claims; 200 simultaneous claims on 100 units gave exactly 100 wins. See `docs/LOADTEST.md`.
 - Extraction: 93.2% of 44 messages, 0 invented counts.

@@ -9,7 +9,17 @@ Built solo by TeamBreezy for AWS Winter Hacks (WeMakeDevs × AWS), 17–20 Dec 2
 
 **Trust and limits:** [as built](docs/AS-BUILT.md) · [claims ledger](docs/CLAIMS.md) · [safety rules and their tests](docs/SAFETY-RULES.md) · [what the AI may and may not do](docs/AGENT-BOUNDARIES.md) · [who built what, AI tools used](CONTRIBUTIONS.md) · [what happens when something fails](docs/RESILIENCE.md) · [demo runbook](docs/DEMO-RUNBOOK.md) · [how the ranking works](docs/HOW-RANKING-WORKS.md) · [what past winners did](docs/PAST-WINNERS-ANALYSIS.md)
 
-**Judge this in 90 seconds:** (1) open the live app and tap **Try the demo**, no sign-in; (2) follow the [2-minute click path](docs/DEMO-RUNBOOK.md); (3) the proof on AWS: `scripts/race-aws.ts` on the real table printed *50 attempts, 10 won, stock 0*; (4) the checks: 1,286 tests and 92 browser checks pass; (5) each criterion with its evidence: [judging map](docs/JUDGING-MAP.md).
+**Judge this in 90 seconds:** (1) open the live app and tap **Try the demo**, no sign-in; (2) follow the [2-minute click path](docs/DEMO-RUNBOOK.md); (3) the proof on AWS: `scripts/race-aws.ts` on the real table printed *50 attempts, 10 won, stock 0*; (4) the checks: 1,292 tests and 92 browser checks pass; (5) each criterion with its evidence: [judging map](docs/JUDGING-MAP.md).
+**The problem we were given** ([Winter Hacks, Blanket Run](https://wemakedevs.org/aws/winter)): show what each collection point has, what nearby shelters have asked for, and which pickups volunteers have claimed. **The hard part it names:** keep stock accurate when two volunteers claim the same bundle, or a shelter's needs change mid-route. How each piece is covered:
+
+| The problem says | Where it is | How it is proven |
+|---|---|---|
+| What each collection point has | Stock page, per point and per item | `web/test/stock-conservation.test.ts`, `api/test` |
+| What nearby shelters have asked for | Needs page, ranked by code (`docs/HOW-RANKING-WORKS.md`) | `core/test`, `web/test` |
+| Which pickups volunteers have claimed | Runs and "On the way", live | `api/test`, `intake/test` |
+| Two volunteers claim the same bundle | One DynamoDB transaction: stock, need and claim change together or not at all, so one wins and the other is told why | `scripts/race-aws.ts` on the real table; random-order tests |
+| A shelter's needs change mid-route | A lowered ask detaches the newest claims, the volunteer's phone is redirected, and the goods stay counted as on the road, never counted twice | `web/test/stock-conservation.test.ts`: 2,400 random operations, books checked after every one (never negative, stock at each point conserved, no shelter promised more than it asked) |
+
 [Demo video (under 3:00): VIDEO_URL] · [Builder Center post: BLOG_URL] · [Repo](https://github.com/anshul23102/blanket-run)
 
 `[OWNER-ONLY items, including these placeholders: see the owner checklist in docs/SUBMISSION.md. Delete this line before submitting.]`
@@ -22,7 +32,7 @@ Built solo by TeamBreezy for AWS Winter Hacks (WeMakeDevs × AWS), 17–20 Dec 2
 
 **Who.** Rukhsana, a coordinator at a small Delhi NGO (a composite; the night is real).
 
-**The moment.** 9 PM on 15 January 2026. Safdarjung has recorded **2.9°C**, the coldest night of the month ([IMD](https://mausam.imd.gov.in/newdelhi/archive/2026-02-03/press_release_en.pdf)). She is working out which shelter is out *tonight* from phone calls and memory. (Her WhatsApp group and her phone are the picture, not data. The numbers in the demo are simulated and come from the seed: **300 blankets in three collection points** and **15 open requests**, shelters and street spots; the demo has no simulated volunteers.)
+**The moment.** 9 PM on 15 January 2026. Safdarjung has recorded **2.9°C**, the coldest night of the month ([IMD](https://mausam.imd.gov.in/newdelhi/archive/2026-02-03/press_release_en.pdf)). She is working out which shelter is out *tonight* from phone calls and memory. (Her WhatsApp group and her phone are the picture, not data. The numbers in the demo are simulated and come from the seed: **300 blankets in three collection points** and **15 open requests**, shelters and street spots; the demo has two simulated volunteer runs already on the road (10 blankets each), so the "On the way" screen is not empty.)
 
 **The number.** 50 volunteers tap Claim at once on 10 blankets, against the deployed AWS database in Sydney (`scripts/race-aws.ts`). Exactly 10 win:
 
@@ -30,7 +40,7 @@ Built solo by TeamBreezy for AWS Winter Hacks (WeMakeDevs × AWS), 17–20 Dec 2
 race on AWS (ap-southeast-2): 50 attempts, 10 won, stock 0, need remaining 90, 2972 ms
 ```
 
-**Try it in 2 minutes:** open the live link, tap **Try the demo**, then follow the [steps below](#try-it-in-2-minutes). No sign-in; every simulated item is labelled. **1,286 automated tests pass, 1 skipped** (91 test files; the skipped one is the live-AI test, which needs credentials), and **92 end-to-end browser checks pass, 0 fail** (38 more are skipped by design: see [docs/E2E-REPORT.md](docs/E2E-REPORT.md)).
+**Try it in 2 minutes:** open the live link, tap **Try the demo**, then follow the [steps below](#try-it-in-2-minutes). No sign-in; every simulated item is labelled. **1,292 automated tests pass, 1 skipped** (92 test files; the skipped one is the live-AI test, which needs credentials), and **92 end-to-end browser checks pass, 0 fail** (38 more are skipped by design: see [docs/E2E-REPORT.md](docs/E2E-REPORT.md)).
 
 ## What it does
 
@@ -195,7 +205,7 @@ Also tested ([`api/test/repo.test.ts`](api/test/repo.test.ts)): a retried claim 
 
 **Local load test** (DynamoDB Local on an M2 MacBook; this checks correctness under concurrency, **not AWS throughput**): zero oversells and zero duplicate claims across steady, burst (200 claims on 100 units: exactly 100 won) and retry-storm scenarios. Full tables and what is not covered: [docs/LOADTEST.md](docs/LOADTEST.md).
 
-**Tests:** `npx vitest run` on 20 Dec 2026: **1,286 passed, 1 skipped** (91 test files; the skipped one is the live-AI test, which needs AWS credentials); the web app's own tests (`cd web && npx vitest run`) are 612 of those, in 43 files. **End to end:** the Playwright run on 20 Dec 2026 had **92 passed, 38 skipped, 0 failed**, at phone (375 px) and laptop (1200 px) sizes, plus a 320 px layout check, in `web/e2e`. The 38 skipped are the 320 px checks, which run once (on the phone project) and are skipped on the laptop project by design. They run against the Vite dev server, so they prove in-app behaviour, not the installed-app (service worker) cache ([docs/E2E-REPORT.md](docs/E2E-REPORT.md)). The entry chunk of the deployed (live-API) build is **about 124 kB gzip** (20 Dec 2026; the demo backend loads only when someone taps "Try the demo"); the map, directory, dashboard and other pages load as separate chunks. A GitHub Actions workflow (`.github/workflows/ci.yml`) is set up to run the type checks, the tests (including the race test against DynamoDB Local), the web build and the CDK synth on every push.
+**Tests:** `npx vitest run` on 20 Dec 2026: **1,292 passed, 1 skipped** (92 test files; the skipped one is the live-AI test, which needs AWS credentials); the web app's own tests (`cd web && npx vitest run`) are 612 of those, in 43 files. **End to end:** the Playwright run on 20 Dec 2026 had **92 passed, 38 skipped, 0 failed**, at phone (375 px) and laptop (1200 px) sizes, plus a 320 px layout check, in `web/e2e`. The 38 skipped are the 320 px checks, which run once (on the phone project) and are skipped on the laptop project by design. They run against the Vite dev server, so they prove in-app behaviour, not the installed-app (service worker) cache ([docs/E2E-REPORT.md](docs/E2E-REPORT.md)). The entry chunk of the deployed (live-API) build is **about 124 kB gzip** (20 Dec 2026; the demo backend loads only when someone taps "Try the demo"); the map, directory, dashboard and other pages load as separate chunks. A GitHub Actions workflow (`.github/workflows/ci.yml`) is set up to run the type checks, the tests (including the race test against DynamoDB Local), the web build and the CDK synth on every push.
 
 ---
 
