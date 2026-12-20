@@ -16,6 +16,7 @@ import { ShellCtx } from './components/shell/ctx';
 import { useNight } from './components/shell/useNight';
 import { useTheme } from './ui';
 import './shell.css';
+import './rhythm.css';
 
 /** What a page receives: the path segments after its own (`#/needs/42` gives `['42']`). Existing screens ignore it. */
 export interface RouteProps { rest: string[] }

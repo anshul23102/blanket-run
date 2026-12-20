@@ -1,8 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import '../map.css';
-import { api } from '../api';
+import { api, isDemo } from '../api';
 import { CLUSTERS, districtOfPoint, districtOfSpot, POINTS, SHELTERS } from '../data';
-import { useI18n } from '../i18n';
+import { formatTime, useI18n } from '../i18n';
 import { useLive } from '../live';
 import { Button, Field, Ledger, SectionHeader, Skeleton } from '../components/ds';
 import { Icon, type IconName } from '../icons';
@@ -31,7 +31,7 @@ function placeFromHash(): string {
 /** #/map: shelters, collection points and street spots on one map, with the same places in a list for screen readers and keyboards. */
 export default function MapPage() {
   const { lang } = useI18n();
-  const { data, error } = useLive<BoardView>('/board', api.board);
+  const { data, error, updatedAt, refresh } = useLive<BoardView>('/board', api.board);
   const L = (k: string, v?: Record<string, string | number>) => nt(lang, k, v);
   const [layers, setLayers] = useState<ReadonlySet<Layer>>(ALL_LAYERS);
   const [kind, setKind] = useState<ShelterKindFilter>('all');
@@ -89,6 +89,17 @@ export default function MapPage() {
         <h1 lang={lang}>{L('m.title')}</h1>
         <p className="mp-sub" lang={lang}>{L('m.sub')}</p>
       </header>
+
+      <div className="mp-live" role="status" data-state={data && !error ? 'on' : 'off'}>
+        <i className="mp-live-dot" aria-hidden="true" />
+        <span lang={lang}>
+          {data && !error && updatedAt
+            ? L('m.live_on', { time: formatTime(lang, new Date(updatedAt).toISOString()) })
+            : error ? L('m.live_off') : '…'}
+          {isDemo() && data ? ` ${L('m.live_demo')}` : ''}
+        </span>
+        <button type="button" className="mp-live-btn" onClick={refresh} lang={lang}>{L('m.live_refresh')}</button>
+      </div>
 
       <div className="mp-controls">
         <div role="group" aria-label={L('m.layers')} className="mp-layers">

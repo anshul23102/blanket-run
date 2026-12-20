@@ -685,7 +685,8 @@ export class BlanketRunStack extends cdk.Stack {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://tile.openstreetmap.org",
       "font-src 'self' data:",
-      `connect-src 'self' https://*.execute-api.${this.region}.amazonaws.com https://cognito-idp.${this.region}.amazonaws.com`,
+      // tile.openstreetmap.org is here too: the service worker fetches map tiles itself (offline cache), and a worker's fetches follow the connect-src of its own script.
+      `connect-src 'self' https://*.execute-api.${this.region}.amazonaws.com https://cognito-idp.${this.region}.amazonaws.com https://tile.openstreetmap.org`,
       "worker-src 'self'",
       "manifest-src 'self'",
       "object-src 'none'",

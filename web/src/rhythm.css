@@ -1,0 +1,40 @@
+/* ONE vertical rhythm for every page. Loaded last, and every rule is scoped with a parent class so it wins over the page files.
+     16 px  between separate panels (cards, call rows, notices) that sit together
+     24 px  from the page title block to its filters or tabs
+     32 px  between page sections
+   Before this file the gap between sections was 0, 24, 32 or 40 px depending on the page. */
+
+/* ---- framed pages: section gap 32 ---- */
+.sh-main .rn-page > .rn-sec, .sh-main .rn-page > .rn-safety, .sh-main .sk-page > .sk-sec { margin-top: var(--s4, 16px); } /* the page grid already adds 16 */
+.sh-main .rn-page > .fcards { margin-block: var(--s4, 16px) 0; }
+.sh-main .nd-page > .nd-filters { margin: var(--s5, 24px) 0 var(--s6, 32px); }
+.sh-main .mp-page > .mp-head { margin-bottom: var(--s4, 16px); }
+.sh-main .mp-page > .mp-live { margin-bottom: var(--s5, 24px); }
+.sh-main .mp-page > .mp-controls { margin-bottom: var(--s4, 16px); }
+.sh-main .mp-page > .mp-stage { margin-top: var(--s4, 16px); margin-bottom: var(--s5, 24px); }
+.sh-main .mp-page > .mp-notes { margin-bottom: var(--s6, 32px); }
+.sh-main .dir-page > .sechead { margin-top: var(--s6, 32px); }
+.sh-main .rp-page > .tabs { margin-bottom: var(--s5, 24px); }
+.sh-main .hp > .hp-near { margin-top: var(--s6, 32px); }
+
+/* ---- standalone pages (shelter, token card, recorded night, volunteer notice): the bar lines up with the page column ---- */
+@media (min-width: 900px) {
+  .screen > .topbar { padding-inline: max(var(--s4, 16px), calc((100% - 78rem) / 2 + var(--s6, 32px))); }
+}
+
+/* the Shelter page body starts a little below the bar */
+.screen.shelter .shelter-body { padding-top: var(--s5, 24px); }
+
+/* ---- Shelter: 16 px between panels, 32 before the safety notice ---- */
+.screen.shelter .shelter-body .sh2-call, .screen.shelter .shelter-body .sh2-callwrap { margin-block: var(--s4, 16px); }
+.screen.shelter .shelter-body > .fire { margin-block: var(--s6, 32px) var(--s4, 16px); }
+@media (min-width: 900px) {
+  .shelter-body .sh-left, .shelter-body .sh-right { display: grid; gap: var(--s4, 16px); align-content: start; }
+  .screen.shelter .shelter-body .sh-left > *, .screen.shelter .shelter-body .sh-right > * { margin: 0; }
+  .screen.shelter .shelter-body > .sh3-note { margin-block: var(--s4, 16px); }
+}
+
+/* ---- delivery slip: always in the middle of the page, buttons in one row ---- */
+.slip-wrap, .sh-main .rp-slip .slip-wrap { margin-inline: auto; }
+.slip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3, 12px); }
+.slip-actions .slip-hint { flex-basis: 100%; margin: 0; }
