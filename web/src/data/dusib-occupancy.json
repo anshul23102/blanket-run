@@ -1,0 +1,51 @@
+{
+ "source": "docs/research/data/dusib_occupancy_2026-12-18.csv",
+ "origin": "https://delhishelterboard.in/occupancy-report (saved copy, self-reported by shelter operators)",
+ "savedOn": "2026-12-18",
+ "listed": 383,
+ "note": "Counts only, compiled from the saved DUSIB occupancy export of 18 Dec 2026: night head-count per night (the night_<day>dec columns), number of locations that filed a number, and the beds of those locations. No names, agencies or phone numbers. Night of 17 Dec is partial (reports were still coming in) and the 18 Dec column was empty when saved, so six nights, not seven. Not reporting is not the same as empty.",
+ "nights": [
+  {
+   "night": "2026-12-12",
+   "people": 6606,
+   "reporting": 292,
+   "bedsOfReporting": 17864,
+   "partial": false
+  },
+  {
+   "night": "2026-12-13",
+   "people": 6801,
+   "reporting": 282,
+   "bedsOfReporting": 17664,
+   "partial": false
+  },
+  {
+   "night": "2026-12-14",
+   "people": 6650,
+   "reporting": 268,
+   "bedsOfReporting": 17394,
+   "partial": false
+  },
+  {
+   "night": "2026-12-15",
+   "people": 6510,
+   "reporting": 257,
+   "bedsOfReporting": 17174,
+   "partial": false
+  },
+  {
+   "night": "2026-12-16",
+   "people": 6282,
+   "reporting": 245,
+   "bedsOfReporting": 16934,
+   "partial": false
+  },
+  {
+   "night": "2026-12-17",
+   "people": 4810,
+   "reporting": 195,
+   "bedsOfReporting": 14851,
+   "partial": true
+  }
+ ]
+}

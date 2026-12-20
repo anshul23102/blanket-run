@@ -1,47 +1,80 @@
-/* Design tokens. One source for both themes; test/contrast.test.ts reads this file and fails
-   when a text pair drops below its target (7:1 night body, 4.5:1 elsewhere).
+/* Design tokens, "Raat Patti" (docs/DESIGN-V3.md, docs/DESIGN-SYSTEM.md). One source for both themes.
+   test/contrast.test.ts reads this file and fails when a text pair drops below its target
+   (7:1 night text, 4.5:1 day text, 3:1 for borders and focus that carry meaning).
 
-   night = platform indicator board after dark (volunteers, coordinators)
-   day   = high-contrast chart paper (caretakers indoors, print) */
+   night = graphite ground with sodium-lamp amber (volunteers and coordinators outdoors, after dark)
+   day   = tube-light grey-blue ground with pure white paper (caretakers indoors, print)
+
+   Legacy names (--surface, --line, --fs-*, --r-lg, --sh-*, --slot-*, --s-1 ...) are kept as aliases so screens
+   that still use them keep working; new code uses the new names. Hex values stay literal so the test can read them. */
 
 :root {
-  /* ---- type ---- */
-  --font: 'Hind', 'Hind Fallback', 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --digits: 'Plex Mono', 'Plex Mono Fallback', 'IBM Plex Mono', ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, Consolas, monospace;
-  /* scale, rem on a 16 px root: caption, secondary, body, label, heading, title, display */
-  --fs-1: 0.8125rem;  /* 13 */
-  --fs-2: 0.9375rem;  /* 15 */
-  --fs-3: 1.125rem;   /* 18 body */
-  --fs-4: 1.25rem;    /* 20 */
-  --fs-5: 1.5rem;     /* 24 */
-  --fs-6: 1.875rem;   /* 30 */
-  --fs-7: 2.375rem;   /* 38 */
+  /* ---- type: one family, two real weights (400, 700), eight sizes at ratio 1.25 from an 18 px body ---- */
+  --font: 'BR Sans', 'BR Sans Fallback', 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --digits: 'BR Mono', 'BR Mono Fallback', 'IBM Plex Mono', ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+  --t-xs: 0.875rem;   /* 14  as-of, source line, caption, tag. The floor, Hindi too. */
+  --t-sm: 1rem;       /* 16  secondary line, table cell, tab */
+  --t-md: 1.125rem;   /* 18  body, row title, button */
+  --t-lg: 1.375rem;   /* 22  section heading, brand */
+  --t-xl: 1.75rem;    /* 28  page title (phone), secondary numeral */
+  --t-2xl: 2.25rem;   /* 36  page title (desktop) */
+  --t-3xl: 3rem;      /* 48  KPI numeral (phone) */
+  --t-4xl: 4.5rem;    /* 72  KPI numeral (desktop) only */
   --lh-latin: 1.5;
-  --lh-hindi: 1.6;    /* Devanagari matras need room: never below 1.6 */
+  --lh-hindi: 1.65;       /* matras above and below the line need room */
+  --lh-head-latin: 1.2;
+  --lh-head-hindi: 1.35;
+  /* legacy scale aliases (old names, new sizes) */
+  --fs-1: var(--t-xs);
+  --fs-2: var(--t-sm);
+  --fs-3: var(--t-md);
+  --fs-4: var(--t-lg);
+  --fs-5: var(--t-lg);
+  --fs-6: var(--t-xl);
+  --fs-7: var(--t-2xl);
 
   /* ---- space: 4 px base, 8 px rhythm ---- */
-  --s-1: 4px;
-  --s-2: 8px;
-  --s-3: 12px;
-  --s-4: 16px;
-  --s-5: 24px;
-  --s-6: 32px;
-  --s-7: 48px;
-  --s-8: 64px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+  --s-1: var(--s1);
+  --s-2: var(--s2);
+  --s-3: var(--s3);
+  --s-4: var(--s4);
+  --s-5: var(--s5);
+  --s-6: var(--s6);
+  --s-7: var(--s7);
+  --s-8: var(--s8);
 
-  /* ---- shape ---- */
-  --r-1: 4px;     /* indicator tiles, tags */
-  --r: 8px;       /* inputs, chips, small controls */
-  --r-lg: 12px;   /* buttons, cards */
-  --r-xl: 16px;   /* sheets, hero cards */
-  --r-pill: 999px;
+  /* ---- shape: one radius (4 px). No pills, no 12/16 px rounding, no page shadows. Sheet top corners get 8 px. ---- */
+  --r: 4px;
+  --r-sheet: 8px;
+  --r-1: var(--r);
+  --r-lg: var(--r);
+  --r-xl: var(--r);
+  --r-pill: var(--r);
+  --sh-1: none;
+  --sh-2: none;
+  --shadow: none;
 
   /* ---- touch ---- */
-  --hit: 48px;        /* minimum target */
-  --hit-primary: 56px;
-  --hit-step: 64px;
+  --hit: 48px;            /* minimum target */
+  --hit-primary: 56px;    /* the one primary action, helpline calls */
+  --hit-step: 64px;       /* + / - steppers for gloved hands */
 
-  /* ---- motion ---- */
+  /* ---- layout ---- */
+  --nav-w: 248px;
+  --bottom-h: 64px;
+  --band-h: 44px;
+  --content-max: 1240px;
+
+  /* ---- motion: informs, never decorates ---- */
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --dur: 140ms;
 
@@ -49,77 +82,120 @@
   --z-bar: 20;
   --z-sheet: 50;
   --z-toast: 70;
-
-  /* the indicator slot keeps its own palette in both themes */
-  --slot: #070c16;
-  --slot-edge: #2c3d5f;
-  --slot-digit: #ffb23f;
-  --slot-stop: #ff7a6e;
-  --slot-clear: #46d993;
-  --slot-ink-2: #b4bfd3;
 }
 
+/* ===== night: graphite and sodium amber (default) ===== */
 :root,
 [data-theme='night'] {
-  --bg: #0b1220;
-  --surface: #111b2f;
-  --surface-2: #182540;
-  --surface-3: #1f2f4e;
-  --line: #2c3d5f;           /* hairlines, decorative */
-  --line-strong: #5a6e96;    /* control borders: 3:1 against surface */
-  --ink: #f3f1ea;
-  --ink-2: #b4bfd3;
-  --ink-3: #94a1ba;          /* placeholder, disabled labels */
-  --primary: #ffb23f;
-  --primary-ink: #1b1204;
-  --primary-hover: #ffc266;
-  --go: #3fcf8a;
-  --go-ink: #04170d;
-  --stop: #ff7a6e;
-  --stop-ink: #1f0503;
-  --warn: #ffb23f;
-  --move: #6db4ff;
-  --idle: #a3afc6;
-  --stop-bg: #3a1418;
-  --go-bg: #0f2e22;
-  --warn-bg: #3a2a0e;
-  --move-bg: #102a4a;
+  --bg: #101317;
+  --paper: #181c21;
+  --surface-2: #20262c;
+  --surface-3: #272d34;
+  --ink: #eef1f4;
+  --ink-2: #b7c0cb;
+  --ink-3: #a3aebb;            /* captions, placeholders */
+  --rule: #2e353e;             /* hairlines, decorative only */
+  --rule-s: #6f7b89;           /* rules and control borders that carry meaning (3:1) */
+  --primary: #ffb547;
+  --on-primary: #1a1204;
+  --primary-hover: #ffc56f;
+  --go: #52d28c;
+  --go-ink: #06180d;
+  --stop: #ff8b7b;
+  --stop-ink: #1a0805;
+  --warn: #ffb547;
+  --move: #8cc4ff;
+  --idle: #a3aebb;
+  --w-stop: #3b1914;
+  --w-go: #112d20;
+  --w-warn: #3a2a0c;
+  --w-info: #12284a;
+  --badge-ink: #1a0805;
   --focus: #ffd38a;
-  --scrim: rgb(3 7 14 / 0.7);
-  --sh-1: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 6px 18px -10px rgb(0 0 0 / 0.7);
-  --sh-2: 0 18px 40px -14px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.4);
-  --shadow: var(--sh-2);
+  --scrim: rgb(3 5 8 / 0.72);
+  /* IMD cold level, fill and the text on it */
+  --l0: #3fbf7a;
+  --l0-ink: #101317;
+  --l1: #f2c230;
+  --l1-ink: #101317;
+  --l2: #ff8a2b;
+  --l2-ink: #101317;
+  --l3: #ff8272;
+  --l3-ink: #101317;
   color-scheme: dark;
 }
 
+/* ===== day: tube-light ground, white paper ===== */
 [data-theme='day'] {
-  --bg: #f4f5f1;
-  --surface: #ffffff;
-  --surface-2: #ebeef2;
-  --surface-3: #dde3ea;
-  --line: #cfd7e1;
-  --line-strong: #6b788d;
-  --ink: #0e1626;
-  --ink-2: #364358;
-  --ink-3: #566277;
-  --primary: #1d4e89;
-  --primary-ink: #ffffff;
-  --primary-hover: #163f70;
-  --go: #17703f;
+  --bg: #e8edf1;
+  --paper: #ffffff;
+  --surface-2: #f1f4f7;
+  --surface-3: #dde4eb;
+  --ink: #0f1720;
+  --ink-2: #3a4654;
+  --ink-3: #566271;
+  --rule: #c5ceda;
+  --rule-s: #7a8797;
+  --primary: #0a4a96;
+  --on-primary: #ffffff;
+  --primary-hover: #083b78;
+  --go: #14663a;
   --go-ink: #ffffff;
   --stop: #b3261e;
   --stop-ink: #ffffff;
-  --warn: #8a5300;
-  --move: #1d5fb0;
-  --idle: #566277;
-  --stop-bg: #fbe4e2;
-  --go-bg: #def2e6;
-  --warn-bg: #fdf0d8;
-  --move-bg: #e1ecfa;
-  --focus: #1d4e89;
-  --scrim: rgb(14 22 38 / 0.55);
-  --sh-1: 0 1px 2px rgb(14 22 38 / 0.08), 0 4px 14px -8px rgb(14 22 38 / 0.18);
-  --sh-2: 0 18px 40px -14px rgb(14 22 38 / 0.4), 0 2px 6px rgb(14 22 38 / 0.12);
-  --shadow: var(--sh-2);
+  --warn: #8f4a00;
+  --move: #0a4a96;
+  --idle: #566271;
+  --w-stop: #faddda;
+  --w-go: #d6eedf;
+  --w-warn: #fbe9cc;
+  --w-info: #dae6f7;
+  --badge-ink: #ffffff;
+  --focus: #0a4a96;
+  --scrim: rgb(15 23 32 / 0.55);
+  --l0: #1e7b45;
+  --l0-ink: #ffffff;
+  --l1: #f2c230;
+  --l1-ink: #0f1720;
+  --l2: #e8730c;
+  --l2-ink: #0f1720;
+  --l3: #b3261e;
+  --l3-ink: #ffffff;
   color-scheme: light;
+}
+
+/* ===== legacy aliases, resolved per theme (kept as literals so the test can read them) ===== */
+:root,
+[data-theme='night'] {
+  --surface: #181c21;           /* = --paper */
+  --line: #2e353e;              /* = --rule */
+  --line-strong: #6f7b89;       /* = --rule-s */
+  --primary-ink: #1a1204;       /* = --on-primary */
+  --stop-bg: #3b1914;           /* = --w-stop */
+  --go-bg: #112d20;             /* = --w-go */
+  --warn-bg: #3a2a0c;           /* = --w-warn */
+  --move-bg: #12284a;           /* = --w-info */
+  /* the old slot tile is a flat paper cell now: ink digits, no glow */
+  --slot: #181c21;
+  --slot-edge: #2e353e;
+  --slot-digit: #eef1f4;
+  --slot-stop: #ff8b7b;
+  --slot-clear: #52d28c;
+  --slot-ink-2: #b7c0cb;
+}
+[data-theme='day'] {
+  --surface: #ffffff;
+  --line: #c5ceda;
+  --line-strong: #7a8797;
+  --primary-ink: #ffffff;
+  --stop-bg: #faddda;
+  --go-bg: #d6eedf;
+  --warn-bg: #fbe9cc;
+  --move-bg: #dae6f7;
+  --slot: #ffffff;
+  --slot-edge: #c5ceda;
+  --slot-digit: #0f1720;
+  --slot-stop: #b3261e;
+  --slot-clear: #14663a;
+  --slot-ink-2: #3a4654;
 }

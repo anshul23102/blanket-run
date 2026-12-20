@@ -17,7 +17,7 @@ delegated: Vite + React + TypeScript PWA (vite-plugin-pwa), react-leaflet + Open
 - **Coordinator** (e.g. a small Delhi NGO's volunteer lead) on a laptop at 9 PM on a cold-wave night: 40 volunteers on WhatsApp, about 300 blankets in three places, 12 shelters calling. Needs density and an overview, problems first.
 - **Night volunteer**: a student on a cheap phone, outdoors in the cold, often gloved, moving between a collection point and a shelter. Claims a run, picks up, delivers.
 - **Shelter caretaker (रैन बसेरा केयरटेकर)**: often older, low-to-medium literacy, Hindi first, indoors under tube lights. Posts tonight's need in one tap and confirms delivery.
-- **Collection point** (gurudwara, temple, NGO office, college): logs stock.
+- **Collection point** (gurudwara, temple, NGO office, college): logs stock (Stock page).
 - **Homeless person**: never a user of the app. Reached through an anonymous printed token card and posters, and a helper who files "request for someone else".
 
 ## Product Purpose
@@ -30,7 +30,7 @@ Code, not an AI, decides priority, using IMD cold-wave rules plus wet-night, unm
 
 ## Operating Context
 
-Delhi winter nights, 2–6 °C, fog, after-rain wet bedding, patchy 2G/3G. Real data: 237 DUSIB shelters; 6 demo collection points; IMD Safdarjung 2.9 °C on 15 Jan 2026. Angithi (coal brazier) CO deaths recur every winter.
+Delhi winter nights, 2–6 °C, fog, after-rain wet bedding, patchy 2G/3G. Real data: 383 DUSIB locations (20,900 beds on paper; 183 with coordinates); 6 demo collection points; IMD Safdarjung 2.9 °C on 15 Jan 2026. Angithi (coal brazier) CO deaths recur every winter.
 
 ## Capabilities and Constraints
 
@@ -38,20 +38,20 @@ Delhi winter nights, 2–6 °C, fog, after-rain wet bedding, patchy 2G/3G. Real 
 - Hand-off numbers: DUSIB 14461, control room 011-23378789, emergency 112, Delhi ambulance service 102.
 - Store counts only: never names, phones, photos, Aadhaar or individual locations of homeless people.
 - Every simulated piece is labelled "Simulated" / "Demo data".
-- Works offline first (IndexedDB outbox), first load ≤ 200 KB JS gzip, system fonts only for Devanagari.
+- Works offline first (IndexedDB outbox), first load ≤ 200 KB JS gzip (entry chunk 142.8 kB gzip on 20 Dec 2026; the map, directory, dashboard and other pages are separate chunks); fonts are self-hosted (Noto Sans Devanagari 400/700, IBM Plex Sans 400/700, Plex Mono 700 numerals, SIL OFL, 93 KB woff2 in total, precached by the service worker) so Hindi renders offline with no CDN.
 
 ## Evidence on Hand
 
-`data/shelters.json` (237 real DUSIB shelters), `data/collection-points.json` (6 demo points, labelled). No testimonials, partners or usage numbers exist; none may be invented.
+`data/shelters.json` (383 real DUSIB locations, saved 19 Dec 2026), `data/collection-points.json` (6 demo points, labelled). No testimonials, partners or usage numbers exist; none may be invented.
 
 ## Product Principles
 
 1. Nobody being helped needs a phone, internet, reading or ID.
-2. Hindi first, voice and pictures first; English second and smaller.
+2. One language per screen: the one the person chose. Hindi mode is Hindi (proper nouns, units like °C and acronyms such as DUSIB stay Latin), English mode is English. Safety-critical items (helplines, emergency "what to say" scripts, fire and CO warnings, hypothermia check) show both, Hindi first, because many users read little English. Voice and pictures first. See docs/LANGUAGE-POLICY.md.
 3. The cold decides priority; the interface shows why.
 4. Nothing breaks if you tap: offline saves, undo, one confirmation only for actions that hurt someone else.
 5. Safety and a human to call are always one tap away.
 
 ## Accessibility & Inclusion
 
-Low-literacy and first-time smartphone users: icon + Hindi word + small English on every control; + / − steppers, never keyboards; targets ≥ 48 px, primary buttons ≥ 56 px for gloved hands; status never by colour alone; WCAG 2.2 AA, 7:1 in the volunteer night theme; `lang="hi"` / `lang="en"` on mixed text; Latin digits; reduced motion respected.
+Low-literacy and first-time smartphone users: icon + a word in the chosen language on every control (both languages only for the safety pair); + / − steppers, never keyboards; targets ≥ 48 px, primary buttons ≥ 56 px for gloved hands; status never by colour alone; WCAG 2.2 AA, 7:1 in the volunteer night theme; `lang="hi"` / `lang="en"` on mixed text; Latin digits; reduced motion respected.

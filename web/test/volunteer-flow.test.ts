@@ -62,8 +62,9 @@ describe('night and coverage', () => {
   });
 });
 
-describe('Volunteer route wiring', () => {
-  const v = src('routes/Volunteer.tsx');
+describe('Runs route wiring (was routes/Volunteer.tsx)', () => {
+  // The run flow moved from routes/Volunteer.tsx to routes/Runs.tsx plus components/runs/*; the same rules are checked there.
+  const v = ['routes/Runs.tsx', 'components/runs/ActiveRun.tsx', 'components/runs/CoordRuns.tsx', 'components/runs/RunRows.tsx'].map((f) => src(f)).join('\n');
   it('delivering no longer needs a confirm sheet (one tap plus undo)', () => {
     expect(v).not.toMatch(/confirmDeliver/);
     expect(v).toMatch(/onDeliver=\{\(\) => markDelivered\(active\)\}/);

@@ -4,6 +4,7 @@ import { Icon } from '../icons';
 import { useUid } from './ds';
 import { AREAS } from './NearbyHelp';
 import { DISTRICT_HI, searchShelters, type SearchOption } from './shelterLogic';
+import { dt } from './districts/text';
 import hi from '../i18n/shelter2.hi.json';
 import en from '../i18n/shelter2.en.json';
 import '../a11y-extra.css';
@@ -13,6 +14,8 @@ export interface ShelterOption extends SearchOption {
   id: string;
   name: string;
   district?: string;
+  /** false = DUSIB has not published where it is. Still listed: all 383 shelters are choosable. */
+  locationKnown?: boolean;
 }
 
 const DICT = { hi, en } as Record<'hi' | 'en', Record<string, string>>;
@@ -31,7 +34,7 @@ const MAX_ROWS = 40;
 export function ShelterPicker({
   options, value, onChange, labelKey = 'need.your_shelter', recent = [], locked = false,
 }: { options: ShelterOption[]; value: string; onChange: (id: string) => void; labelKey?: string; recent?: string[]; locked?: boolean }) {
-  const { lang, other, t } = useI18n();
+  const { lang, t } = useI18n();
   const noValue = !value || !options.some((o) => o.id === value);
   const [open, setOpen] = useState(noValue);
   const [q, setQ] = useState('');
@@ -51,7 +54,7 @@ export function ShelterPicker({
     setOpen(false);
     setQ('');
   };
-  const district = (d?: string) => (d ? (lang === 'hi' && DISTRICT_HI[d] ? `${DISTRICT_HI[d]} · ${d}` : d) : '');
+  const district = (d?: string) => (d ? (lang === 'hi' && DISTRICT_HI[d] ? DISTRICT_HI[d] : d) : '');
   const areaName = (id?: string) => { const a = AREAS.find((x) => x.id === id); return a ? a[lang] : ''; };
   return (
     <div className="sp">
@@ -61,7 +64,7 @@ export function ShelterPicker({
           <Icon name="shelter" size={24} />
           <span className="sp-current-text" id={`${uid}-c`}>
             <span className="sp-name" lang="en">{current.name}</span>
-            {current.district && <span className="sp-district">{district(current.district)}</span>}
+            {current.district && <span className="sp-district" lang={lang}>{district(current.district)}{current.locationKnown === false && ` · ${dt(lang, 'pick.no_location')}`}</span>}
           </span>
           {!locked && <span className="sp-change">{s2(lang, 's2.change')}<Icon name="chevron_down" size={18} /></span>}
         </button>
@@ -71,7 +74,6 @@ export function ShelterPicker({
             <p className="sp-first">
               <strong>{s2(lang, 's2.pick_first')}</strong>
               <span lang={lang} className="muted"> {s2(lang, 's2.pick_first_hint')}</span>
-              <span lang={other} className="muted sp-second"> {s2(other, 's2.pick_first_hint')}</span>
             </p>
           )}
           <label className="sp-search">
@@ -106,8 +108,9 @@ export function ShelterPicker({
                   <button type="button" aria-pressed={o.id === value} className="sp-opt" onClick={() => pick(o.id)}>
                     <span className="sp-current-text">
                       <span className="sp-name" lang="en">{o.name}</span>
-                      <span className="sp-district">
+                      <span className="sp-district" lang={lang}>
                         {district(o.district)}
+                        {o.locationKnown === false && ` · ${dt(lang, 'pick.no_location')}`}
                         {km !== undefined && ` · ${s2(lang, 's2.near', { km: km.toFixed(1), area: areaName(area) })}`}
                       </span>
                     </span>

@@ -4,7 +4,7 @@ import { pickShelter } from './helpers';
 async function startDemo(page: Page) {
   await page.goto('/');
   await page.getByRole('button', { name: /Try the demo|डेमो चलाएँ/ }).click();
-  await expect(page).toHaveURL(/#\/board/);
+  await expect(page).toHaveURL(/#\/dashboard/);
   await page.waitForTimeout(800);
 }
 
@@ -61,7 +61,7 @@ test('offline: demo stays usable and shows the offline state', async ({ page, co
   await expect(page.getByText('Your run').first()).toBeVisible();
   await page.getByRole('button', { name: /Picked up/ }).click();
   await page.evaluate(() => { location.hash = '#/help'; });
-  await expect(page.locator('a[href="tel:112"]').first()).toBeVisible();
+  await expect(page.locator('a[href="tel:112"]:visible').first()).toBeVisible(); // the side-nav copy is hidden on a phone
   await page.evaluate(() => { location.hash = '#/shelter'; });
   await pickShelter(page);
   await page.getByRole('button', { name: /Blanket \+5/ }).click();

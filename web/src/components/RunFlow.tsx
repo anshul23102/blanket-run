@@ -1,8 +1,8 @@
 import './volunteer2.css';
 import { useEffect, useState } from 'react';
-import { useI18n } from '../i18n';
-import { Check, Moon } from '../icons';
-import { Sheet } from '../ui';
+import { Stacked } from '../i18n';
+import { Icon, Moon } from '../icons';
+import { Button, Sheet } from './ds';
 import en from '../i18n/volunteer2.en.json';
 import hi from '../i18n/volunteer2.hi.json';
 
@@ -18,30 +18,19 @@ export function vt(l: 'en' | 'hi', k: string, v?: Vars): string {
   return (DICT[l][key] ?? DICT.en[key] ?? k).replace(/\{(\w+)\}/g, (_, n: string) => (v && n in v ? String(v[n]) : `{${n}}`));
 }
 
-/** Hindi first, English second, each with its own lang attribute. `en` marks text that must be read in English (place names). */
-export function Vx({ k, v, className }: { k: string; v?: Vars; className?: string }) {
-  const { lang, other } = useI18n();
-  const a = vt(lang, k, v);
-  const b = vt(other, k, v);
-  return (
-    <span className={`bi${className ? ` ${className}` : ''}`}>
-      <span lang={lang} className="bi-1">{a}</span>
-      {a !== b && <span lang={other} className="bi-2">{b}</span>}
-    </span>
-  );
+/** The active language; both only for allow-listed keys (hold-expiry warnings) or `dual`. See lib/langPolicy.ts. */
+export function Vx({ k, v, className, dual }: { k: string; v?: Vars; className?: string; dual?: boolean }) {
+  return <Stacked k={k} dual={dual} className={className} text={(l) => vt(l, k, v)} />;
 }
 
 /** A sentence with a place name in it, in both languages; the name keeps its own lang so a voice reads it right. */
-export function PlaceLine({ k, v, nameEn, nameHi }: { k: string; v?: Vars; nameEn: string; nameHi?: string | null }) {
-  const { lang, other } = useI18n();
-  const line = (l: 'en' | 'hi', cls: string) => {
+export function PlaceLine({ k, v, nameEn, nameHi, dual }: { k: string; v?: Vars; nameEn: string; nameHi?: string | null; dual?: boolean }) {
+  const line = (l: 'en' | 'hi') => {
     const [a, b = ''] = vt(l, k, { ...v, place: '\u0000' }).split('\u0000');
     const hiName = l === 'hi' && nameHi;
-    return (
-      <span lang={l} className={cls}>{a}<span lang={hiName ? 'hi' : 'en'}>{hiName ? nameHi : nameEn}</span>{b}</span>
-    );
+    return <>{a}<span lang={hiName ? 'hi' : 'en'}>{hiName ? nameHi : nameEn}</span>{b}</>;
   };
-  return <span className="bi">{line(lang, 'bi-1')}{line(other, 'bi-2')}</span>;
+  return <Stacked k={k} dual={dual} text={line} />;
 }
 
 /** An English proper noun (a shelter or collection point) inside a Hindi sentence, read by an English voice. */
@@ -83,14 +72,14 @@ export function HoldMeter({ mins, status, onKeep, onRelease }: { mins: number; s
       <div className="hold-bar" role="img" aria-label={vt('en', 'v2.hold_bar', { n: mins })}>
         <span className="hold-fill" style={{ width: `${holdPct(mins)}%` }} />
       </div>
-      <p className="muted hold-cap"><Vx k="v2.hold_bar" v={{ n: mins }} /></p>
+      <p className="hold-cap"><Vx k="v2.hold_bar" v={{ n: mins }} /></p>
       {(st === 'urgent' || st === 'over') && (
         <div className="hold-warn" role="alert">
-          <p className="hold-warn-title"><Vx k={st === 'over' ? 'v2.hold_expired' : 'v2.hold_warn_title'} v={{ n: mins }} /></p>
-          {st === 'urgent' && <p className="note"><Vx k="v2.hold_warn_body" /></p>}
+          <p className="hold-warn-title"><Icon name="alert" size={24} /><Vx k={st === 'over' ? 'v2.hold_expired' : 'v2.hold_warn_title'} v={{ n: mins }} /></p>
+          {st === 'urgent' && <p className="hold-warn-body"><Vx k="v2.hold_warn_body" /></p>}
           <div className="hold-warn-btns">
-            {st === 'urgent' && <button type="button" className="btn btn-primary btn-block btn-xl" onClick={onKeep}><Check size={24} /><Vx k="v2.hold_keep" /></button>}
-            <button type="button" className="btn btn-ghost btn-block btn-xl" onClick={onRelease}><Vx k="v2.hold_release" /></button>
+            {st === 'urgent' && <Button variant="secondary" size="lg" block icon="check" onClick={onKeep}><Vx k="v2.hold_keep" /></Button>}
+            <Button variant="secondary" size="lg" block onClick={onRelease}><Vx k="v2.hold_release" /></Button>
           </div>
         </div>
       )}
@@ -104,32 +93,32 @@ export function ReleaseSheet({ open, mins, onClose, onRelease }: { open: boolean
   useEffect(() => { if (!open) setReason(null); }, [open]);
   return (
     <Sheet open={open} onClose={onClose} labelledBy="release-q">
-      <div className="confirm release">
-        <h2 id="release-q" className="confirm-q"><Vx k="v2.release_title" /></h2>
-        <p className="lede"><Vx k="v2.release_body" /></p>
-        <div className="chips" role="radiogroup" aria-labelledby="release-q">
+      <div className="rf-sheet">
+        <h2 id="release-q" className="rf-sheet-h"><Vx k="v2.release_title" /></h2>
+        <p className="rf-sheet-p"><Vx k="v2.release_body" /></p>
+        <div className="rf-reasons" role="radiogroup" aria-labelledby="release-q">
           {RELEASE_REASONS.map((r) => (
-            <button key={r} type="button" role="radio" aria-checked={reason === r} className={`chip${reason === r ? ' chip-on' : ''}`} onClick={() => setReason(r)}>
-              {reason === r && <Check size={20} />}<Vx k={`v2.reason_${r}`} />
+            <button key={r} type="button" role="radio" aria-checked={reason === r} className={`rf-reason${reason === r ? ' on' : ''}`} onClick={() => setReason(r)}>
+              {reason === r ? <Icon name="check" size={22} /> : <span className="rf-dot" aria-hidden="true" />}<Vx k={`v2.reason_${r}`} />
             </button>
           ))}
         </div>
-        <p className="note"><Vx k="v2.release_note" v={{ n: mins }} /></p>
-        <button type="button" className="btn btn-warn btn-block btn-xl" disabled={!reason} onClick={() => reason && onRelease(reason)}><Vx k="v2.release_confirm" /></button>
-        <button type="button" className="btn btn-ghost btn-block btn-xl" onClick={onClose}><Vx k="v2.release_keep" /></button>
+        <p className="rf-sheet-note"><Vx k="v2.release_note" v={{ n: mins }} /></p>
+        <Button variant="primary" block disabled={!reason} onClick={() => reason && onRelease(reason)}><Vx k="v2.release_confirm" /></Button>
+        <Button variant="secondary" block onClick={onClose}><Vx k="v2.release_keep" /></Button>
       </div>
     </Sheet>
   );
 }
 
-/** Shown before a night drop-off. Safety advice only: partner, share the route, 112. */
+/** Shown before a night drop-off. Safety advice only: partner, share the route, 112. Both languages: it is a safety line. */
 export function NightSafety({ now, shareHref }: { now: number; shareHref?: string }) {
   if (!isNight(now)) return null;
   return (
-    <aside className="night-safety" role="note">
-      <p className="night-title"><Moon size={22} /><Vx k="v2.night_title" /></p>
-      <p><Vx k="v2.night_body" /></p>
-      {shareHref && <a className="btn btn-ghost btn-block" href={shareHref} target="_blank" rel="noreferrer"><Vx k="v2.share_route" /></a>}
+    <aside className="rf-night" role="note">
+      <p className="rf-night-title"><Moon size={22} /><Vx k="v2.night_title" dual /></p>
+      <p className="rf-night-body"><Vx k="v2.night_body" dual /></p>
+      {shareHref && <a className="btn btn-secondary btn-md btn-block" href={shareHref} target="_blank" rel="noreferrer"><Vx k="v2.share_route" /></a>}
     </aside>
   );
 }
@@ -158,12 +147,12 @@ export function useLowPower(): { low: boolean; auto: boolean; manual: boolean; s
 
 export function LowPowerSwitch({ lp }: { lp: ReturnType<typeof useLowPower> }) {
   return (
-    <div className="lowpower">
+    <div className="rf-low">
       <button type="button" className={`switch${lp.low ? ' switch-on' : ''}`} role="switch" aria-checked={lp.low} onClick={() => lp.setManual(!lp.manual)}>
         <span className="switch-track" aria-hidden="true"><span className="switch-thumb" /></span>
         <Vx k="v2.low_title" />
       </button>
-      {lp.low && <p className="muted"><Vx k={lp.auto && !lp.manual ? 'v2.low_auto' : 'v2.low_on'} /></p>}
+      {lp.low && <p className="rf-low-note"><Vx k={lp.auto && !lp.manual ? 'v2.low_auto' : 'v2.low_on'} /></p>}
     </div>
   );
 }

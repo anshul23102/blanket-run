@@ -1,0 +1,115 @@
+/* Help (#/help) and the cards it uses. Owned by P3. Tokens only; every text 14 px or more. Ruled rows, no card boxes. */
+.hp { max-width: 760px; }
+.hp-lede { margin: 0 0 var(--s4); font-size: var(--t-md); color: var(--ink-2); max-width: 36rem; }
+
+/* call first */
+.hp-call { display: grid; gap: var(--s3); margin-bottom: var(--s5); }
+.hp-call .callrow { min-height: 72px; }
+.hp-call .callrow, .hp .callrow { border-radius: var(--r); box-shadow: none; }
+.hp-rule { margin: var(--s2) 0 0; font-size: var(--t-xs); color: var(--ink-2); line-height: 1.5; }
+.sh-page .hp-rule { max-width: 36rem; }
+
+.hp-where { display: grid; gap: var(--s2); margin: var(--s4) 0 0; }
+.hp-where .picker-label { font-weight: 700; font-size: var(--t-sm); }
+.hp-where input { width: 100%; min-height: var(--hit); font-size: var(--t-md); }
+
+.hp-sec { margin-top: var(--s6); }
+.hp-sec > h2 { margin-top: 0; }
+.hp-pair { display: grid; gap: var(--s4); margin-top: var(--s3); }
+
+/* accordion: one section open at a time */
+.hp-acc { margin-top: var(--s6); border-top: 2px solid var(--ink); }
+.hp-acc-item { border-bottom: 1px solid var(--rule-s); }
+.sh-page .hp-acc-head { margin: 0; padding: 0; border: 0; font-size: inherit; }
+.hp-acc-btn { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 64px; padding: var(--s3) 0; cursor: pointer; font-size: var(--t-lg); font-weight: 700; line-height: 1.3; color: var(--ink); }
+.hp-acc-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hp-acc-btn .bi { flex: 1; min-width: 0; }
+.hp-acc-btn .hp-acc-sub { display: block; font-size: var(--t-xs); font-weight: 400; color: var(--ink-2); line-height: 1.4; margin-top: 2px; }
+.hp-acc-caret { flex: none; transition: transform var(--dur) var(--ease); }
+.hp-acc-btn[aria-expanded='true'] .hp-acc-caret { transform: rotate(180deg); }
+.hp-acc-panel { padding: 0 0 var(--s5); display: grid; gap: var(--s4); }
+.hp-acc-panel[hidden] { display: none; }
+
+/* situations: ruled rows, the call row is the action */
+.sits { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule-s); }
+.sit { display: grid; gap: var(--s3); padding: var(--s4) 0; border: 0; border-top: 3px solid var(--rule-s); border-radius: 0; background: transparent; box-shadow: none; }
+.sit-stop { border-top-color: var(--stop); }
+.sit-warn { border-top-color: var(--warn); }
+.sit-go { border-top-color: var(--go); }
+.sit-title { display: flex; align-items: center; gap: var(--s3); font-size: var(--t-md); line-height: 1.35; margin: 0; }
+.sit-icon { background: transparent; width: 32px; height: 32px; }
+.sit-more > summary { display: flex; align-items: center; gap: var(--s2); min-height: var(--hit); cursor: pointer; font-size: var(--t-sm); font-weight: 700; color: var(--primary); list-style: none; }
+.sit-more > summary::-webkit-details-marker { display: none; }
+.sit-more[open] .summary-caret { transform: rotate(180deg); }
+.say { margin: var(--s2) 0 0; padding: 0; background: transparent; border-radius: 0; font-size: var(--t-md); line-height: var(--lh-hindi); white-space: pre-wrap; color: var(--ink); }
+.say-2 { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; margin-top: var(--s1); }
+.sit-do-title { margin: var(--s3) 0 var(--s1); font-size: var(--t-sm); }
+.sit .note, .esc-card .note { font-size: var(--t-sm); color: var(--ink-2); margin: 0; line-height: 1.55; }
+.sit-others { display: grid; gap: var(--s2); margin-top: var(--s3); }
+.sit-num { font-family: var(--digits); font-weight: 700; margin-inline-end: var(--s2); }
+
+/* ID refused and rescue: two ruled blocks */
+.esc { border-top: 0; margin-top: 0; padding-top: 0; }
+.esc-title { font-size: var(--t-lg); }
+.esc-card { padding: var(--s4) 0; border-top: 1px solid var(--rule-s); display: grid; gap: var(--s3); }
+.esc-card h4 { font-size: var(--t-md); margin: 0; }
+.esc-card h5 { font-size: var(--t-sm); margin: var(--s2) 0 0; }
+.routes { display: grid; gap: var(--s4); }
+.route-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.route-card { padding: var(--s4) 0; border-top: 1px solid var(--rule-s); display: grid; gap: var(--s3); background: transparent; border-radius: 0; box-shadow: none; border-inline: 0; border-bottom: 0; }
+.route-card .note { margin: 0; font-size: var(--t-sm); color: var(--ink-2); }
+.call-grid { display: grid; gap: var(--s2); }
+.van-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.van-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); min-height: var(--hit); border-bottom: 1px solid var(--rule); }
+.van-label { font-size: var(--t-sm); }
+
+/* field cards: ruled blocks */
+.fcards { display: grid; gap: 0; }
+.fcard { padding: var(--s4) 0; border-top: 1px solid var(--rule-s); border-radius: 0; background: transparent; box-shadow: none; border-inline: 0; border-bottom: 0; display: grid; gap: var(--s3); }
+.fcard-title { display: flex; align-items: center; gap: var(--s3); font-size: var(--t-md); margin: 0; line-height: 1.35; }
+.fcard .note, .fcard .muted { margin: 0; font-size: var(--t-sm); color: var(--ink-2); line-height: 1.55; }
+.fcard .muted { font-size: var(--t-xs); }
+.id-show { margin: 0; font-size: var(--t-lg); font-weight: 700; line-height: var(--lh-hindi); }
+.id-show-2 { margin: 0; font-size: var(--t-sm); color: var(--ink-2); }
+
+/* SOS builder */
+.sos { display: grid; gap: var(--s4); }
+.sos-cond { border: 0; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.sos-cond legend { font-weight: 700; font-size: var(--t-sm); padding: 0; margin-bottom: var(--s2); }
+.sos .chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.sos-text { margin: 0; padding: var(--s3) 0; border: 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); background: transparent; white-space: pre-wrap; font: inherit; font-size: var(--t-md); line-height: var(--lh-hindi); color: var(--ink); overflow-wrap: anywhere; }
+.sos-actions { display: grid; gap: var(--s2); }
+
+/* donate */
+.donate { display: grid; gap: var(--s3); }
+.donate-rule { display: flex; align-items: flex-start; gap: var(--s2); margin: 0; font-weight: 700; font-size: var(--t-sm); }
+.donate-ngo { display: grid; gap: var(--s2); margin: 0; }
+.donate-ngo > div { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); padding: var(--s2) 0; border-bottom: 1px solid var(--rule); }
+.donate-ngo dt { color: var(--ink-2); font-size: var(--t-sm); min-width: 8rem; }
+.donate-ngo dd { margin: 0; font-weight: 700; }
+.donate-pay { display: grid; gap: var(--s3); justify-items: start; }
+.donate .muted, .donate .note { margin: 0; font-size: var(--t-sm); color: var(--ink-2); line-height: 1.55; }
+.donate-demo { margin: 0; font-size: var(--t-xs); color: var(--ink-2); }
+
+.hp-more { display: grid; gap: var(--s2); margin-top: var(--s6); padding-top: var(--s4); border-top: 2px solid var(--ink); }
+.hp-more p { margin: 0; font-size: var(--t-sm); color: var(--ink-2); max-width: 36rem; }
+
+@media (min-width: 1024px) {
+  .hp-pair { grid-template-columns: 1fr 1fr; gap: var(--s6); align-items: start; }
+  .hp-call { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .hp-acc-caret { transition: none; } }
+
+/* the safety pair on this page: a spine and rules, not boxes */
+.hp .fire { padding: var(--s3) 0; border: 0; border-top: 3px solid var(--stop); border-radius: 0; background: transparent; font-size: var(--t-md); }
+.hp .fire > div { gap: var(--s3); }
+.hp .fire .bi-1 { font-weight: 700; font-size: var(--t-md); }
+.hp .fire .bi-2 { font-size: var(--t-sm); color: var(--ink-2); }
+.hp .hypo { margin: 0; padding: 0; border: 0; border-top: 2px solid var(--ink); border-radius: 0; background: transparent; }
+.hp .hypo > summary { min-height: 64px; font-size: var(--t-md); font-weight: 700; padding-block: var(--s2); }
+.hp .hypo .signs { gap: 0; margin: 0 0 var(--s3); border-bottom: 1px solid var(--rule-s); }
+.hp .sign { border: 0; border-top: 1px solid var(--rule-s); border-radius: 0; background: transparent; padding-inline: 0; min-height: 56px; font-size: var(--t-sm); }
+.hp .sign-on { background: transparent; font-weight: 700; }
+.hp .hypo-alert { border-radius: var(--r); }
+.hp .hypo .note { font-size: var(--t-sm); }
+.hp .hypo .call-grid { margin-bottom: var(--s3); }

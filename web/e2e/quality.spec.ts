@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 
-const ROUTES = ['', 'board', 'volunteer', 'shelter', 'point', 'help', 'token', 'replay', 'onboarding', 'report'];
+const ROUTES = ['', 'dashboard', 'needs', 'runs', 'stock', 'map', 'districts', 'directory', 'reports', 'more', 'board', 'volunteer', 'shelter', 'point', 'help', 'token', 'replay', 'onboarding', 'report'];
 
 test.describe('first load is clean', () => {
   for (const r of ROUTES) {
@@ -59,7 +59,7 @@ test.describe('320px: nothing clipped', () => {
         const page = await ctx.newPage();
         await page.goto('/');
         if (lang === 'en') { await page.getByRole('button', { name: /^English/ }).first().click(); }
-        if (r === 'board') { await page.goto('/'); await page.getByRole('button', { name: /demo|डेमो/i }).first().click(); }
+        if (r === 'dashboard') { await page.goto('/'); await page.getByRole('button', { name: /demo|डेमो/i }).first().click(); }
         else await page.goto('/#/' + r);
         await page.waitForTimeout(1200);
         const problems = await overflow(page);

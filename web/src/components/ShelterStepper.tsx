@@ -9,10 +9,10 @@ import { HOLD_EVERY_MS, HOLD_FIRST_MS, holdStep, stepValue } from './shelterLogi
  * The count is read out by one shared live region on the screen, so each stepper stays quiet (aria-live off).
  */
 export function ShelterStepper({
-  value, onChange, labelKey, icon, min = 0, max = 2000, chips = [], decLabel, incLabel, valueLabel,
+  value, onChange, labelKey, icon, min = 0, max = 2000, chips = [], decLabel, incLabel, valueLabel, className,
 }: {
   value: number; onChange: (n: number) => void; labelKey: string; icon?: ReactNode; min?: number; max?: number; chips?: number[];
-  decLabel: string; incLabel: string; valueLabel: string;
+  decLabel: string; incLabel: string; valueLabel: string; className?: string;
 }) {
   const { t } = useI18n();
   const name = t(labelKey);
@@ -58,7 +58,7 @@ export function ShelterStepper({
   });
 
   return (
-    <div className={`stepper sh2-stepper${value > 0 ? ' stepper-on' : ''}`}>
+    <div className={`stepper sh2-stepper${value > 0 ? ' stepper-on' : ''}${className ? ` ${className}` : ''}`}>
       <div className="stepper-head">
         {icon}
         <Bi k={labelKey} />

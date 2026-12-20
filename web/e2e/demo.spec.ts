@@ -11,7 +11,7 @@ const goEnglish = async (page: Page) => {
 async function startDemo(page: Page) {
   await page.goto('/');
   await page.getByRole('button', { name: /Try the demo|डेमो चलाएँ/ }).click();
-  await expect(page).toHaveURL(/#\/board/);
+  await expect(page).toHaveURL(/#\/dashboard/);
 }
 
 test('1 open, Try the demo, coordinator board loads', async ({ page }) => {
@@ -19,7 +19,7 @@ test('1 open, Try the demo, coordinator board loads', async ({ page }) => {
   await expect(page.locator('main')).toBeVisible();
   await startDemo(page);
   await expect(page.getByText(/Still short now|अभी कितनी कमी है/).first()).toBeVisible();
-  await expect(page.getByText(/Needs now|अभी की ज़रूरत/).first()).toBeVisible();
+  await expect(page.getByText(/What to do first|पहले क्या करें/).first()).toBeVisible();
   // demo must be labelled as simulated
   await expect(page.getByText(/Demo|डेमो/).first()).toBeVisible();
 });
@@ -52,31 +52,33 @@ test('3 shelter: ask for items and send', async ({ page }) => {
   await expect(page.getByText('Your request has reached us').first()).toBeVisible({ timeout: 15000 }) /* a Sending... countdown with Cancel runs first */;
 });
 
-test('4 Help and Nearby: 112, 14461, area picker', async ({ page }) => {
+test('4 Help: 112 and 14461 first, the landmark goes into the scripts, long lists live in the directory', async ({ page }) => {
   await page.goto('/#/help');
   await goEnglish(page);
-  await expect(page.locator('a[href="tel:112"]').first()).toBeVisible();
-  await expect(page.locator('a[href="tel:14461"]').first()).toBeVisible();
-  const picker = page.locator('select').first();
-  const before = await page.locator('main').innerText();
-  await picker.selectOption('saket');
-  await expect(picker).toHaveValue('saket');
-  await expect.poll(async () => (await page.locator('main').innerText()) !== before).toBeTruthy();
-  // after picking an area the list should still carry 112 and 14461 call links
-  await expect(page.locator('a[href="tel:112"]').first()).toBeVisible();
-  await expect(page.locator('a[href="tel:14461"]').first()).toBeVisible();
+  await expect(page.locator('main a[href="tel:112"]').first()).toBeVisible();
+  await expect(page.locator('main a[href="tel:14461"]').first()).toBeVisible();
+  await page.getByRole('textbox').first().fill('near AIIMS subway');
+  await page.getByRole('button', { name: /What to say on the phone/ }).click();
+  await expect(page.getByText(/near AIIMS subway/).first()).toBeVisible();
+  // one section open at a time
+  await page.getByRole('button', { name: /Build an SOS message/ }).click();
+  await expect(page.getByRole('button', { name: /What to say on the phone/ })).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('button', { name: /Build an SOS message/ })).toHaveAttribute('aria-expanded', 'true');
+  // the number rows stay on the page and the directory link is there
+  await expect(page.locator('main a[href="tel:112"]').first()).toBeVisible();
+  await expect(page.locator('main a[href="#/directory"]').first()).toBeVisible();
 });
 
-test('5 language switch keeps place (route, area, scroll)', async ({ page }) => {
+test('5 language switch keeps place (route, typed landmark, scroll)', async ({ page }) => {
   await page.goto('/#/help');
   await goEnglish(page);
-  await page.locator('select').first().selectOption('dwarka');
+  await page.getByRole('textbox').first().fill('Dwarka mor');
   await page.evaluate(() => window.scrollTo(0, 400));
   const y0 = await page.evaluate(() => window.scrollY);
   await page.getByRole('button', { name: 'हिन्दी' }).first().evaluate((b: HTMLElement) => b.click()); // DOM click: no auto-scroll
   await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
   expect(page.url()).toContain('#/help');
-  await expect(page.locator('select').first()).toHaveValue('dwarka');
+  await expect(page.getByRole('textbox').first()).toHaveValue('Dwarka mor');
   const y1 = await page.evaluate(() => window.scrollY);
   expect(Math.abs(y1 - y0), `scrollY ${y0} -> ${y1}`).toBeLessThan(150);
   // and on the shelter route with a typed count

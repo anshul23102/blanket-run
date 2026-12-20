@@ -1,0 +1,48 @@
+/* Districts and Shelters pages (P2). Tokens only; every text size is 14 px or more. */
+.dx-page { max-width: var(--content-max, 1240px); }
+.dx-lead { margin: 0 0 var(--s4, 16px); max-width: 40rem; color: var(--ink-2); font-size: var(--t-md); }
+.dx-back { margin-bottom: var(--s3, 12px); }
+.dx-h3 { margin: var(--s5, 24px) 0 var(--s2, 8px); font-size: var(--t-md); font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2, 8px); }
+.dx-page .sechead { margin-top: var(--s6, 32px); }
+.dx-meta { display: flex; flex-wrap: wrap; gap: var(--s1, 4px) var(--s4, 16px); font-size: var(--t-sm); color: var(--ink-2); }
+.dx-meta .num { color: var(--ink); }
+.dx-asof { margin: var(--s2, 8px) 0 var(--s4, 16px); max-width: 44rem; }
+.dx-meters { display: grid; gap: var(--s4, 16px); margin: var(--s4, 16px) 0; max-width: 44rem; }
+.dx-table { width: 100%; max-width: 44rem; }
+.dx-links { margin-top: var(--s6, 32px); }
+
+/* search and filters */
+.dx-browser { display: grid; gap: var(--s4, 16px); }
+.dx-label { display: block; margin-bottom: var(--s1, 4px); font-size: var(--t-sm); font-weight: 700; color: var(--ink-2); }
+.dx-search-box {
+  display: flex; align-items: center; gap: var(--s2, 8px); min-height: var(--hit, 48px); padding: 0 var(--s3, 12px);
+  border: 2px solid var(--ink); border-radius: var(--r, 4px); background: var(--paper);
+}
+.dx-search-box:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.dx-search-box input {
+  flex: 1; min-width: 0; min-height: 44px; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: var(--t-md);
+}
+.dx-search-box input::placeholder { color: var(--ink-3); }
+.dx-selects { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s3, 12px) var(--s4, 16px); }
+.dx-select {
+  width: 100%; min-height: var(--hit, 48px); padding: 0 var(--s3, 12px); border: 2px solid var(--ink); border-radius: var(--r, 4px);
+  background: var(--paper); color: var(--ink); font: inherit; font-size: var(--t-md);
+}
+.dx-select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.dx-count { margin: 0; font-size: var(--t-sm); color: var(--ink-2); }
+.dx-more { margin-top: var(--s4, 16px); }
+
+/* ground reality */
+.dx-ground { display: grid; gap: var(--s5, 24px); }
+.dx-ground-item .lrow-title { font-weight: 400; }
+.dx-vuln { margin: var(--s3, 12px) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s2, 8px); }
+.dx-vuln li { display: flex; align-items: flex-start; gap: var(--s2, 8px); font-size: var(--t-sm); color: var(--ink-2); }
+.dx-vuln svg { flex: none; margin-top: 2px; color: var(--warn); }
+.dx-sources a { color: var(--primary); text-underline-offset: 3px; }
+.dx-tel { display: inline-flex; align-items: center; gap: var(--s2, 8px); min-height: var(--hit, 48px); color: var(--primary); font-weight: 700; text-underline-offset: 3px; }
+.dx-places .lrow-meta { font-size: var(--t-sm); }
+
+@media (min-width: 1024px) {
+  .dx-selects { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 52rem; }
+  .dx-search { max-width: 36rem; }
+}

@@ -1,4 +1,4 @@
-# E2E report (F1), 19 Dec 2026
+# E2E report, updated 20 Dec 2026
 
 Specs: `web/e2e/` (`demo.spec.ts`, `keyboard-offline.spec.ts`, `quality.spec.ts`, `helpers.ts`, `playwright.config.ts`).
 Run: start `npx vite --port 5180 --strictPort --bypass-lock` in `web/` (the config also starts it if absent), then
@@ -10,56 +10,39 @@ Environment note: `@playwright/test` 1.66.1 was added as a web devDependency (np
 `chromium_headless_shell-1234` (override with `PW_CHROME`). Note this if the machine ever loses that cache: `npx playwright install chromium`
 would then need a download.
 
-## Result (final two full runs, identical): 54 passed, 2 failed (same defect, both viewports), 20 skipped (duplicate 320 px runs)
+## Result, 20 Dec 2026 (full run after the "Raat Patti" redesign): 92 passed, 38 skipped, 0 failed
 
-| Area | Phone 375 | Laptop 1200 |
+Command: `cd web && npx playwright test -c e2e/playwright.config.ts` (130 test cases: 65 per project). Run time about 1.9 minutes.
+
+**Why 38 are skipped.** The 320 px suite (`quality.spec.ts`, "320px: nothing clipped") sets its own 320 px viewport, so one project is enough. It is skipped on the `laptop-1200` project by a `test.skip` on viewport width: 19 routes x 2 languages (Hindi, English) = 38 skipped. The same 38 cases run and pass on `phone-375`. Nothing else is skipped.
+
+| Area | Cases | Result |
 |---|---|---|
-| Open, Try the demo, board loads (Demo label shown) | pass | pass |
-| Volunteer: take run, picked up, delivered | pass | pass |
-| Shelter: pick shelter, ask items, send, confirm, countdown, "reached us" | pass | pass |
-| Help and Nearby: tel:112 and tel:14461 present, area picker changes list | pass | pass |
-| Language switch keeps route, selected area, scroll, shelter entry | pass | pass |
-| Alert bell opens, Escape closes, focus returns to bell, keyboard open | pass | pass |
-| Keyboard-only pass on board (first stop skip link, rings, no trap, wraps) | FAIL D1 | FAIL D1 |
-| Offline (context.setOffline): banner shown, take/pick up, help, shelter send queued | pass | pass |
-| First load of 10 routes: zero console errors/warnings, zero failed requests, zero HTTP >= 400 | pass | pass |
-| 320 px, Hindi and English, 10 routes: no horizontal overflow, no clipped text | pass | n/a |
+| Open, Try the demo, Dashboard loads (Demo label shown) | 1 per project | pass on both |
+| Volunteer: take run, picked up, delivered (via `#/volunteer`, which redirects to Runs) | 1 per project | pass on both |
+| Shelter: pick shelter, ask items, send, confirm, countdown, "reached us" | 1 per project | pass on both |
+| Help: 112 and 14461 first, the landmark goes into the scripts, one section open at a time, link to the Directory | 1 per project | pass on both |
+| Language switch keeps route, typed landmark and scroll | 1 per project | pass on both |
+| Alert bell opens, Escape closes, focus returns to the bell | 1 per project | pass on both |
+| Keyboard-only pass on the Dashboard (first stop is the skip link, focus ring visible, no trap, wraps) | 1 per project | pass on both |
+| Offline (`context.setOffline`): banner shown, take and pick up, Help, shelter send queued | 1 per project | pass on both |
+| First load of 19 routes (the new pages, the retired addresses that now redirect, and the caretaker, Help and print pages): zero console errors or warnings, zero failed requests, zero HTTP 400 or above | 19 per project | pass on both (38) |
+| 320 px, Hindi and English, 19 routes: no horizontal overflow, no clipped text | 38 | pass on `phone-375`; 38 skipped on `laptop-1200` |
 
-## Defects (ranked)
+The 19 routes in `quality.spec.ts` are: Start, `dashboard`, `needs`, `runs`, `stock`, `map`, `districts`, `directory`, `reports`, `more`, the retired `board`, `volunteer`, `point` and `report` (which redirect), and `shelter`, `help`, `token`, `replay`, `onboarding`. `shelters` and `slip` are not in the list.
 
-### D1. Board map circles are 28 unnamed keyboard stops (Medium, still present in the final run)
-- Route: `#/board`, demo data, both viewports.
-- Steps: load board, press Tab repeatedly from the top.
-- Expected: the map costs a handful of stops at most (or none); each stop has an accessible name.
-- Actual: after the district filter buttons, Tab lands on 28 consecutive SVG `path` circle markers (`aria-describedby` set by the Tooltip, no name, no role) before leaving the map. Screen-reader users hear nothing useful; keyboard users must press Tab 28 times to pass the map.
-- Note: `BoardMap.tsx` now has `interactive={false}` on the circle markers, but the paths are still focusable in the dev build I tested. Possibly the Tooltip binding (`aria-describedby`) or Leaflet re-adding tabindex.
-- Owner: `web/src/routes/BoardMap.tsx` (add `tabindex="-1"`/`aria-hidden` to the map container's SVG layer, or give the map `role="img"` with a label and move the data to the table that already exists below it).
-- Test: `keyboard-offline.spec.ts` (soft assertion on map stops <= 8).
+**What this does not show.** The specs run against the Vite dev server in demo mode with mock data, so they prove in-app behaviour, not the deployed AWS API, the installed-app (service worker) cache, notifications on a real phone, or any screen reader. A run does not check that a page looks right, only that it loads cleanly, does not overflow at 320 px, and that the listed flows work. The newer pages (Needs, Stock, Map, Districts, Directory, Reports) are covered by the first-load and 320 px checks only; their interactions are covered by the web unit tests (`cd web && npx vitest run`: 590 tests in 37 files on 20 Dec 2026), not by browser flows.
 
-### D2. Close button on the volunteer toast is 40 px wide (Low)
-- Route `#/volunteer` after taking a run: "बंद करें / Close" measures 40x48, under the 44 px minimum width. Owner: `web/src/ui.tsx` (toast close) or `styles.css`.
-- All other interactive elements on volunteer, shelter, help, point and home measured at 44 px or more at 375 and 1200.
+## Earlier result (19 Dec 2026, old Board screens): 54 passed, 2 failed, 20 skipped
 
-### D3. Bilingual accessible names run together (Low, screen readers)
-- Several controls have names like "देखेंShow me", "सब ठीकAll good2", "कमीShort by▼" (Hindi and English concatenated with no separator, sometimes a trailing count or arrow glyph). Also `a` links such as "14461DUSIB रैन बसेरा हेल्पलाइनDUSIB helpline for s...". Screen readers read them as one run-on word.
-- Owner: `web/src/i18n.tsx` `Bi` component and `components/BoardPanels.tsx`: add a space or `aria-label` with `lang`-tagged parts.
+That run was on the screens that were later retired. It had one defect, seen on both viewports. D1: the old Board map put 28 unnamed SVG circle markers into the keyboard order. D2 to D4 were low-severity items on the old Volunteer toast, bilingual accessible names and header tab order. The Board and its map no longer exist, and D1 to D4 have **not** been re-checked on the new pages. The current keyboard test passes on the Dashboard only; the Map page's keyboard order was not tested separately. See [A11Y-AUDIT.md](A11Y-AUDIT.md).
 
-### D4. Home and Board tab order puts the 14461 pill before the alert bell on laptop, and the focus order differs between 375 and 1200 (Info)
-- Laptop: Home, English, Night mode, 14461 pill, Night report (print), Alert bell, Help. Phone: Home, 14461 call link, Alert bell, Help, English, Night mode. Both reach everything with visible rings; flagged only because order differs from visual order on laptop (language and theme sit left of the helpline pill). Owner: `web/src/App.tsx` / `ui.tsx` header.
-
-### Observations that are not defects
-- The ITERATION-4 header problem (14461 pill wrapping and duplicated "14461" at about 1200 px) is fixed: at 1200 px the pill is 142x52 and the second "call 14461" link is hidden; at 375 only the call link shows.
+## Observations that are not defects
 - Shelter flow now has a pick-shelter step, a "Yes, send" confirm and a Sending countdown with Cancel (a few seconds); the specs wait for it. No defect, but allow about 6 s for the demo path.
 - While a run is taken, the other "Take this run" buttons are correctly disabled with an explanation in a status region.
 - `<html lang>` follows the language switch (hi/en).
 - Offline is tested under `vite dev` after warming the routes online (no service worker in dev), so this proves in-app offline behaviour, not the PWA cache. Verify the production build separately.
 - Some other tests are sensitive to copy: they match English labels ("Take this run", "Blanket +5", "Yes, send", "Open alerts").
-
-## What changed between runs (other agents were editing)
-- First attempt: Vite error overlay, `BoardPanels.tsx` imported `../board-extra.css` before the file existed (about 3 minutes); all board tests failed until it landed.
-- Mid-session, the shelter route gained the shelter picker, the confirm step and the Sending countdown (specs updated).
-- `BoardMap.tsx` gained `interactive={false}` on circle markers during the session; D1 persisted afterwards.
-- Run 1 (after those changes) and run 2 (at the end, with `App.tsx`, `Board.tsx`, `BoardPanels.tsx`, `EmergencySheet.tsx`, slip files and i18n files modified in between) gave identical results: 54 pass, only D1 failing.
 
 ## Method notes
 - The 320 px check flags page-level horizontal overflow, elements outside the viewport, and `overflow:hidden`/ellipsis text that is cut off, skipping `.sr-only`, SVG/map and intentionally line-clamped text with a Show more control.

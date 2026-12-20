@@ -14,6 +14,7 @@ import { attachOutbox, createOutbox, uuid, type EnqueueResult, type Outbox, type
 import { authConfigFromEnv, createAuth, type Auth } from './auth';
 import { createHttpTransport, type Reply, type Transport } from './http-transport';
 import { runsPath } from './paths';
+import { wireBody } from './wire';
 import { createMock, type Mock } from './mock';
 import { normalizeBoard } from './lib/board';
 import type {
@@ -138,7 +139,7 @@ async function send(req: OutboxRequest): Promise<SendResult> {
   let r: Reply;
   try {
     // The outbox id is the retry key: the server turns a repeat of this request into a no-op.
-    r = await transport('POST', req.path, req.body, ROLE_FOR_KIND[req.kind] ?? 'public', { idemKey: req.id });
+    r = await transport('POST', req.path, wireBody(req, isDemo()), ROLE_FOR_KIND[req.kind] ?? 'public', { idemKey: req.id });
   } catch {
     return { status: 'retry' };
   }
@@ -231,6 +232,20 @@ export const api = {
     if (res.status === 'sent') return { kind: 'ok', claim: (res.response as { claim: Claim }).claim };
     if (res.httpStatus === 409) return { kind: 'conflict', reason: ((res.response as { reason?: ClaimReason })?.reason ?? 'stock') };
     return { kind: 'error' };
+  },
+  /**
+   * Coordinator only: clear the "needs review" hold on an over-capacity request so volunteers can see it
+   * (POST /needs/{id}/approve). Sent at once, not queued: the coordinator is looking at the screen and is told the result.
+   * Demo mode runs against the in-browser demo backend and never touches a server.
+   */
+  async approveNeed(needId: string): Promise<'ok' | 'forbidden' | 'offline' | 'error'> {
+    try {
+      const r = await transport('POST', `/needs/${encodeURIComponent(needId)}/approve`, {}, 'coordinator', { idemKey: `approve-${needId}` });
+      if (r.status >= 200 && r.status < 300) return 'ok';
+      return r.status === 401 || r.status === 403 ? 'forbidden' : 'error';
+    } catch {
+      return 'offline';
+    }
   },
   picked: (claimId: string) => write('picked', `/claims/${claimId}/picked`, {}, `picked-${claimId}`),
   delivered: (claimId: string, quiet?: { asleep: number; woke: number; by: string }) =>

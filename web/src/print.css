@@ -1,0 +1,142 @@
+/*
+ * Printables: token card (A6), token poster (A4), how-to-ask poster (A4), the night report and the Reports page frame.
+ * Owned by P3. Copied from board-extra.css (the print rules) so that file can be deleted. Tokens only on screen.
+ * Screen text is never under 14 px (var(--t-xs)); on paper the sizes are in pt and stay legible (8.5 pt card, 11 pt poster).
+ */
+
+/* ---------- token card: screen readability ---------- */
+@media screen {
+  .tk .tk-items, .tk .tk-foot, .tk .tk-en, .tk .tk-brand-en, .tk .tk-code-label, .tk .tk-help, .tk .tk-help [lang='en'], .tk .tk-noid { font-size: var(--t-xs); }
+}
+.tk .tk-item-en { font-size: var(--t-xs); color: #2a3446; }
+.tk .tk-shelter { font-weight: 700; color: #0e1626; }
+.tk .tk-fire span { display: grid; gap: 1mm; }
+.tk-a6 .tk-body .qr { width: 35mm; height: 35mm; }
+.tk-a4 .tk-poster-mid .qr { width: 74mm; height: 74mm; }
+
+/* ---------- "how to ask for a blanket" poster (A4, black and white) ---------- */
+.ask { width: 210mm; height: 297mm; box-sizing: border-box; padding: 9mm 12mm 8mm; display: flex; flex-direction: column; gap: 2.5mm; background: #fff; color: #000; font-family: var(--font); overflow: hidden; }
+.ask-head { display: flex; align-items: center; gap: 3mm; }
+.ask-brand { font-size: 15pt; font-weight: 700; }
+.ask-brand-en { font-size: 11pt; }
+.ask-title { margin: 0; font-size: 34pt; line-height: 1.3; }
+.ask-title-en { margin: 0; font-size: 16pt; font-weight: 700; line-height: 1.3; }
+.ask-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 3mm; }
+.ask-step { display: grid; grid-template-columns: 12mm 20mm minmax(0, 1fr); gap: 3.5mm; align-items: center; padding: 3mm 4mm; border: 0.8mm solid #000; border-radius: 3mm; break-inside: avoid; }
+.ask-num { display: grid; place-items: center; width: 12mm; height: 12mm; border-radius: 50%; background: #000; color: #fff; font: 700 19pt/1 var(--digits); }
+.ask-icon { display: grid; place-items: center; }
+.ask-icon svg { width: 19mm; height: 19mm; }
+.ask-words { display: grid; gap: 0.5mm; }
+.ask-hi { font-size: 17pt; font-weight: 700; line-height: 1.45; }
+.ask-en { font-size: 11.5pt; line-height: 1.3; }
+.ask-numbers { display: grid; gap: 2.5mm; }
+.ask-number { margin: 0; display: grid; grid-template-columns: 12mm auto 1fr; grid-template-rows: auto auto; column-gap: 4mm; align-items: center; padding: 2.2mm 4mm; border: 1.2mm solid #000; border-radius: 3mm; }
+.ask-number svg { grid-row: 1 / 3; width: 12mm; height: 12mm; }
+.ask-number b { grid-row: 1 / 3; font: 700 40pt/1 var(--digits); letter-spacing: 0.02em; }
+.ask-number span { font-size: 11.5pt; line-height: 1.3; }
+.ask-number span[lang='hi'] { font-weight: 700; }
+.ask-free { margin: 0; display: flex; align-items: center; gap: 3mm; font-size: 14pt; font-weight: 700; line-height: 1.4; }
+.ask-free svg { flex: none; width: 11mm; height: 11mm; }
+.ask-foot { margin-top: auto; display: grid; grid-template-columns: 40mm minmax(0, 1fr); gap: 2mm 5mm; align-items: center; padding-top: 2.5mm; border-top: 0.6mm solid #000; font-size: 11pt; line-height: 1.35; }
+.ask-foot .qr { width: 38mm; height: 38mm; grid-row: 1 / 3; }
+.ask-foot p { margin: 0; }
+.ask-safe { display: flex; align-items: center; gap: 3mm; font-weight: 700; }
+.ask-safe svg { flex: none; width: 9mm; height: 9mm; }
+.ask-screen .ask-bar { padding: var(--s-4); display: grid; gap: var(--s-3); }
+.print-ask { overflow-x: auto; padding: var(--s-4); }
+.print-ask .ask { margin-inline: auto; border: 1px solid var(--line-strong); }
+
+/* ---------- the Reports page: previews of paper ---------- */
+/* A fixed-size sheet (A4, A6) is laid out at its true size and shrunk with zoom so a phone can see all of it. */
+.rp-fit { zoom: var(--z, 1); }
+.rp-fit .print-area { padding: 0; }
+.rp-fit .tk-a4 { width: 210mm; min-height: 297mm; padding: 14mm; zoom: 1; }
+.rp-fit .tk-a4 .tk-poster-title { font-size: 3.2rem; }
+.rp-fit .tk-a4 .tk-poster-mid { flex-direction: row; }
+.rp-fit .tk-a4 .tk-code-xl { font-size: 4rem; }
+.rp-fit .tk-a6 { width: 105mm; min-height: 148mm; }
+
+/* ---------- print: a basic black-and-white laser printer ---------- */
+@page ask { size: A4; margin: 0; }
+/* Chrome does not know the A6 keyword (it is not in CSS Paged Media), so the A6 card page fell back to Letter: spell the size out. */
+@page a6 { size: 105mm 148mm; margin: 0; }
+@page a4 { size: 210mm 297mm; margin: 0; }
+@page rep { size: A4; margin: 8mm; }
+@media print {
+  *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .sh-app, .sh-col, .sh-main, .rp-page, .rp-bare { background: #fff !important; color: #000 !important; }
+  a { color: #000 !important; text-decoration: none; }
+  .print-ask { padding: 0; overflow: visible; }
+  .print-ask .ask { page: ask; border: 0; margin: 0; height: 296mm; break-after: avoid; }
+  .ask, .ask * { color: #000 !important; }
+  .ask-num { background: #000 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ask-num { color: #fff !important; }
+  .ask-bar, .ask-screen .topbar { display: none !important; }
+
+  /* token card and poster: pure black on white, no grey text that turns to dots on a laser */
+  .tk, .tk * { color: #000 !important; }
+  .tk .tk-perf { border-top: 0.5mm dashed #000; }
+  .tk .tk-help { border-top: 0.5mm solid #000; }
+  .tk .tk-safety { border: 0.8mm solid #000; }
+  .tk .tk-items { font-size: 8.5pt; }
+  .tk .tk-foot { font-size: 9pt; }
+  .tk .tk-en, .tk .tk-brand-en, .tk .tk-help [lang='en'] { font-size: 8.5pt; }
+  .tk-a6, .tk-a4 { break-inside: avoid; }
+  .tk-a4 { height: 296mm; min-height: 0; overflow: hidden; padding: 11mm 13mm; gap: 4mm; }
+  .tk-a4 .tk-items { font-size: 12pt; }
+  .tk-a4 .tk-en { font-size: 12pt; }
+
+  .skip-link, #auth-gate { display: none !important; }
+  /* one page means one page: the screens are 100dvh tall on a monitor, which pushed a blank second sheet out */
+  body, #root, .screen, .sh-app, .sh-col, .sh-main { min-height: 0 !important; height: auto !important; }
+  .sh-main { padding: 0 !important; }
+  .rp-fit { zoom: 1 !important; }
+  html .print-area .tk, html .print-area .ask, html .rp-slip .slip, html .rp-paper { page: auto !important; }
+
+  /* A6 card: tight enough for 148 mm on one page */
+  .tk-a6 { width: 105mm; height: 147mm; min-height: 0; padding: 5mm; gap: 1.8mm; overflow: hidden; }
+  .tk-a6 .tk-head svg { width: 9mm; height: 9mm; }
+  .tk-a6 .tk-brand { font-size: 12pt; }
+  .tk-a6 .tk-brand-en { font-size: 9pt; }
+  .tk-a6 .tk-code-row { padding: 1mm 3mm; }
+  .tk-a6 .tk-code { font-size: 20pt; }
+  .tk-a6 .tk-code-label { font-size: 9pt; }
+  .tk-a6 .tk-perf { margin: 0 -5mm; }
+  .tk-a6 .tk-body { gap: 3mm; }
+  .tk-a6 .tk-body .qr { width: 36mm; height: 36mm; }
+  .tk-a6 .tk-say { font-size: 9.5pt; gap: 1mm; line-height: 1.5; }
+  .tk-a6 .tk-big { font-size: 11.5pt; }
+  .tk-a6 .tk-items { grid-template-columns: repeat(7, 1fr); gap: 1mm; line-height: 1.2; }
+  .tk-a6 .tk-items svg { width: 9mm; height: 9mm; }
+  .tk-a6 .tk-noid { font-size: 9pt; margin: 0; line-height: 1.4; }
+  .tk-a6 .tk-help { gap: 0.8mm; padding-top: 1.5mm; font-size: 8.5pt; }
+  .tk-a6 .tk-help li { display: grid; grid-template-columns: 4mm 13mm 1fr; column-gap: 1.5mm; align-items: center; line-height: 1.25; }
+  .tk-a6 .tk-help li svg { grid-row: 1 / 3; }
+  .tk-a6 .tk-help li b { grid-row: 1 / 3; font-size: 11pt; min-width: 0; }
+  .tk-a6 .tk-help li span[lang='en'] { font-size: 8.5pt; }
+
+  /* the night report: one A4 sheet, 8 mm margin (most laser printers cannot print closer to the edge than 4 mm) */
+  .rp-paper { page: rep; border: 0 !important; padding: 0 !important; width: auto !important; max-width: none !important; font-size: 8.5pt; line-height: 1.25; gap: 1.5mm !important; }
+  .rp-paper, .rp-paper * { color: #000 !important; background: transparent !important; }
+  .rp-paper h2 { font-size: 11pt !important; margin: 2.5mm 0 1mm !important; padding-bottom: 0.5mm !important; border-bottom: 0.4mm solid #000 !important; }
+  .rp-paper .rp-title { font-size: 16pt !important; }
+  .rp-paper .rp-kpis { grid-template-columns: repeat(4, 1fr) !important; border: 0.3mm solid #000 !important; }
+  .rp-paper .rp-kpi b { font-size: 16pt !important; }
+  .rp-paper .rp-kpi { padding: 1mm 2mm !important; }
+  .rp-paper .rp-head { gap: 0 !important; }
+  .rp-paper .rp-table th, .rp-paper .rp-table td { line-height: 1.2 !important; height: auto !important; }
+  .rp-paper .rp-kpi span, .rp-paper .rp-fine, .rp-paper th, .rp-paper td, .rp-paper .rp-note { font-size: 8.5pt !important; }
+  .rp-paper tr, .rp-paper .rp-kpi { break-inside: avoid; }
+  .rp-paper table { border-top: 0.3mm solid #000; }
+  .rp-paper th, .rp-paper td { border-bottom: 0.2mm solid #000 !important; padding: 0.7mm 1mm !important; }
+  .rp-paper .rp-foot { border-top: 0.4mm solid #000 !important; }
+  .gap-hint, .share, .printlinks, .bfilters, .next { display: none !important; }
+  .rp-bar, .rp-tabs, .rp-subtabs, .rp-controls, .rp-lede, .rp-note-screen { display: none !important; }
+  .rp-page h1 { display: none; }
+  .rp-page, .rp-bare-body { padding: 0 !important; gap: 0 !important; }
+  .rp-preview { gap: 0; }
+}
+
+/* on screen the preview shows the whole poster even if the type runs long; on paper the fixed A4 height above applies */
+@media screen { .rp-fit .ask { height: auto; min-height: 297mm; overflow: visible; } }

@@ -1,4 +1,4 @@
-import './wave2.css';
+import './helpStyles';
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { Bi, translate, useI18n } from '../i18n';
@@ -12,7 +12,7 @@ import { CallButton, FireWarning } from '../ui';
  * Hindi and English, and log each refusal with one tap: a count and a time, nothing about anyone.
  */
 export function IdCard({ shelterId }: { shelterId?: string | null }) {
-  const { t, lang } = useI18n();
+  const { t, lang, other } = useI18n();
   const [n, setN] = useState(0);
   const [queued, setQueued] = useState(false);
   async function log() {
@@ -24,8 +24,8 @@ export function IdCard({ shelterId }: { shelterId?: string | null }) {
   return (
     <article className="fcard fcard-id" aria-labelledby="fc-id">
       <h3 id="fc-id" className="fcard-title"><NoId size={30} /><Bi k="cards.id_title" /></h3>
-      <p className="id-show" lang="hi">{translate('hi', 'cards.id_show')}</p>
-      <p className="id-show-2" lang="en">{translate('en', 'cards.id_show')}</p>
+      <p className="id-show" lang={lang}>{translate(lang, 'cards.id_show')}</p>
+      <p className="id-show-2" lang={other}>{translate(other, 'cards.id_show')}</p>
       <p className="note"><Bi k="cards.id_how" /></p>
       <button type="button" className="btn btn-ghost btn-block" onClick={() => void log()}>
         <Check size={22} /><Bi k="cards.id_log" />
@@ -54,8 +54,8 @@ export function FoodCard() {
   const { t, lang } = useI18n();
   return (
     <article className="fcard" aria-labelledby="fc-food">
-      <h3 id="fc-food" className="fcard-title"><Tea size={30} /><Bi k="cards.food_title" /></h3>
-      <p className="note"><Bi k="cards.food_body" /></p>
+      <h3 id="fc-food" className="fcard-title"><Tea size={30} /><Bi k="cards.food_title" dual={false} /></h3>
+      <p className="note"><Bi k="cards.food_body" dual={false} /></p>
       <p className="muted" lang={lang}>{t('cards.food_src')}</p>
     </article>
   );
@@ -65,17 +65,18 @@ export function FoodCard() {
 export function TbCard() {
   return (
     <article className="fcard" aria-labelledby="fc-tb">
-      <h3 id="fc-tb" className="fcard-title"><Lungs size={30} /><Bi k="cards.tb_title" /></h3>
-      <p className="note"><Bi k="cards.tb_body" /></p>
+      <h3 id="fc-tb" className="fcard-title"><Lungs size={30} /><Bi k="cards.tb_title" dual={false} /></h3>
+      <p className="note"><Bi k="cards.tb_body" dual={false} /></p>
     </article>
   );
 }
 
 /** The four cards a volunteer should have read before going out. */
-export function FieldCards({ shelterId, fire = true }: { shelterId?: string | null; fire?: boolean }) {
+export function FieldCards({ shelterId, fire = true, heading = true }: { shelterId?: string | null; fire?: boolean; heading?: boolean }) {
+  const { t } = useI18n();
   return (
-    <section className="fcards" aria-labelledby="fcards-title">
-      <h2 id="fcards-title" className="section-title"><Bi k="cards.title" /></h2>
+    <section className="fcards" aria-labelledby={heading ? 'fcards-title' : undefined} aria-label={heading ? undefined : t('cards.title')}>
+      {heading && <h2 id="fcards-title" className="section-title"><Bi k="cards.title" dual={false} /></h2>}
       <IdCard shelterId={shelterId} />
       <FoodCard />
       <TbCard />

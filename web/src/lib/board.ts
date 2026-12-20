@@ -129,3 +129,8 @@ export function recordSample(prev: NightSample | null, now: Date, unmet: number)
 export function nightStrip(server: NightSnapshots | undefined, local: NightSample | null, nowUnmet: number): NightStripView {
   return { nine: server?.nine ?? local?.nine ?? null, eleven: server?.eleven ?? local?.eleven ?? null, now: nowUnmet };
 }
+
+/** The latest drop logged at a street spot tonight, if any. */
+export function coverageFor<T extends { spotId: string; at: string }>(spotId: string, coverage: T[] = []): T | undefined {
+  return coverage.filter((c) => c.spotId === spotId).sort((a, b) => b.at.localeCompare(a.at))[0];
+}

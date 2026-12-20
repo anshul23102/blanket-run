@@ -1,0 +1,992 @@
+{
+ "_meta": {
+  "draft": true,
+  "checkedOn": "2026-12-19",
+  "statusKey": "verified = read on an official page by the researcher on checkedOn; secondary = search snippet, news, aggregator or tested earlier; unverified = could not confirm. Never invent numbers; null means none found.",
+  "privacy": "No per-shelter caretaker names or phones, no individual locations."
+ },
+ "entries": [
+  {
+   "id": "erss-112",
+   "nameEn": "Emergency Response (ERSS) 112",
+   "nameHi": "आपातकालीन सेवा 112",
+   "category": "emergency",
+   "services": [
+    "Police, fire, ambulance in one call",
+    "Location sent from Android phones"
+   ],
+   "phone": "112",
+   "whatsapp": null,
+   "hours": "24x7",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://delhipolice.gov.in/telephonedirectory",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Listed on Delhi Police telephone directory 19 Dec 2026 (PCR '112 (24X7) (Toll Free)'). Jan 2026 press reports say Delhi is folding other emergency numbers into 112 (ERSS 2.0); old numbers may stop working, so lead with 112.",
+   "alwaysShow": true
+  },
+  {
+   "id": "police-pcr-landline",
+   "nameEn": "Delhi Police PCR control room (landlines)",
+   "nameHi": "दिल्ली पुलिस पीसीआर कंट्रोल रूम",
+   "category": "police",
+   "services": [
+    "Police control room"
+   ],
+   "phone": "011-27491106; 011-27491115",
+   "whatsapp": null,
+   "hours": "24x7",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://delhipolice.gov.in/telephonedirectory",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Landlines read on the Delhi Police directory page 19 Dec 2026. Use only if 112 fails.",
+   "alwaysShow": false
+  },
+  {
+   "id": "police-100",
+   "nameEn": "Police 100",
+   "nameHi": "पुलिस 100",
+   "category": "police",
+   "services": [
+    "Police emergency (legacy)"
+   ],
+   "phone": "100",
+   "whatsapp": null,
+   "hours": "24x7",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://delhi.gov.in/",
+   "status": "unverified",
+   "checkedOn": "2026-12-19",
+   "note": "Widely listed in secondary sources but NOT on the Delhi Police directory page read 19 Dec 2026. Do not show; use 112.",
+   "alwaysShow": false
+  },
+  {
+   "id": "police-1090",
+   "nameEn": "Delhi Police 1090",
+   "nameHi": "दिल्ली पुलिस 1090",
+   "category": "police",
+   "services": [
+    "Described as a Delhi Police helpline"
+   ],
+   "phone": "1090",
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://dslsa.org/wp-content/uploads/2024/12/AO-final-directory-with-cover.pdf",
+   "status": "unverified",
+   "checkedOn": "2026-12-19",
+   "note": "Only a DSLSA directory and a govt emergency list mention it; function unclear; absent from the police directory page. Hide.",
+   "alwaysShow": false
+  },
+  {
+   "id": "police-1091",
+   "nameEn": "Delhi Police women in distress 1091",
+   "nameHi": "महिला हेल्पलाइन (पुलिस) 1091",
+   "category": "women",
+   "services": [
+    "Women in distress, police response"
+   ],
+   "phone": "1091",
+   "whatsapp": null,
+   "hours": "24x7 (stated by sources, not by the page)",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://delhipolice.gov.in/telephonedirectory",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Number verified on the directory page; hours not stated there.",
+   "alwaysShow": true
+  },
+  {
+   "id": "police-1291",
+   "nameEn": "Delhi Police senior citizens 1291",
+   "nameHi": "वरिष्ठ नागरिक हेल्पलाइन (पुलिस) 1291",
+   "category": "seniors",
+   "services": [
+    "Senior citizen safety, cell coordinates with local police"
+   ],
+   "phone": "1291",
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://delhipolice.gov.in/telephonedirectory",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Number verified on directory page and senior citizen cell page (per emergency.json).",
+   "alwaysShow": true
+  },
+  {
+   "id": "police-1930",
+   "nameEn": "Cyber complaints 1930",
+   "nameHi": "साइबर शिकायत 1930",
+   "category": "police",
+   "services": [
+    "Cyber fraud complaints"
+   ],
+   "phone": "1930",
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://delhipolice.gov.in/telephonedirectory",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Not relevant to street relief; keep out of the main list.",
+   "alwaysShow": false
+  },
+  {
+   "id": "police-1064",
+   "nameEn": "Delhi Police anti-corruption 1064",
+   "nameHi": "भ्रष्टाचार निरोधक हेल्पलाइन 1064",
+   "category": "police",
+   "services": [
+    "Report corruption by officials"
+   ],
+   "phone": "1064",
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://delhipolice.gov.in/telephonedirectory",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Verified; low relevance. Only for bribe demands at shelters or police.",
+   "alwaysShow": false
+  },
+  {
+   "id": "police-station-finder",
+   "nameEn": "Delhi Police station finder and beat officers",
+   "nameHi": "दिल्ली पुलिस थाना खोजें / बीट अधिकारी",
+   "category": "police",
+   "services": [
+    "Find nearest station",
+    "Beat officer lookup"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "portal",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://delhipolice.gov.in/",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Portal exists; I did not open the station list or beat-officer page in this pass, so no per-station numbers are claimed. OSM data/police-stations.json covers 208 points, 8 with phones.",
+   "alwaysShow": false
+  },
+  {
+   "id": "himmat-plus",
+   "nameEn": "Himmat Plus app (Delhi Police SOS)",
+   "nameHi": "हिम्मत प्लस ऐप",
+   "category": "women",
+   "services": [
+    "SOS sends location to police control room"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "24x7 app",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://play.google.com/store/apps/details?id=com.dp.himmat",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Play Store package com.dp.himmat; no API.",
+   "alwaysShow": false
+  },
+  {
+   "id": "women-181",
+   "nameEn": "Women Helpline 181",
+   "nameHi": "महिला हेल्पलाइन 181",
+   "category": "women",
+   "services": [
+    "Counselling, referral, links to 112 and 1098"
+   ],
+   "phone": "181",
+   "whatsapp": null,
+   "hours": "24x7",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1933794",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "PIB (MWCD). Not on the DCW page read 19 Dec 2026 (see conflict note on DCW).",
+   "alwaysShow": true
+  },
+  {
+   "id": "dcw",
+   "nameEn": "Delhi Commission for Women",
+   "nameHi": "दिल्ली महिला आयोग",
+   "category": "women",
+   "services": [
+    "Help desk",
+    "Counselling",
+    "Legal advice",
+    "Complaints"
+   ],
+   "phone": "011-20841044",
+   "whatsapp": "+919217722609 (written complaints only)",
+   "hours": "Mon-Fri 09:30-18:00",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://dcw.delhi.gov.in/",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Read on page 19 Dec 2026. Office: C-Block, 2nd Floor, Vikas Bhawan, I.P. Estate. The page did NOT list 181 or 011-23379181; a widely quoted DCW 181 link is therefore unconfirmed on the DCW site. Office hours only; not an emergency line.",
+   "alwaysShow": false
+  },
+  {
+   "id": "ncw",
+   "nameEn": "National Commission for Women",
+   "nameHi": "राष्ट्रीय महिला आयोग",
+   "category": "women",
+   "services": [
+    "Complaints about violence against women"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://ncw.nic.in/",
+   "status": "unverified",
+   "checkedOn": "2026-12-19",
+   "note": "Site timed out 19 Dec 2026. Search memory of 7827170170 / 14490 NOT confirmed; no number stored.",
+   "alwaysShow": false
+  },
+  {
+   "id": "childline-1098",
+   "nameEn": "Childline 1098",
+   "nameHi": "चाइल्डलाइन 1098",
+   "category": "children",
+   "services": [
+    "Child alone, at risk or on the street"
+   ],
+   "phone": "1098",
+   "whatsapp": null,
+   "hours": "24x7",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://www.childlineindia.org/a/about/childline-india",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Official; linked to 112 and 181 per MWCD.",
+   "alwaysShow": true
+  },
+  {
+   "id": "dcpcr",
+   "nameEn": "Delhi Commission for Protection of Child Rights",
+   "nameHi": "दिल्ली बाल अधिकार संरक्षण आयोग (डीसीपीसीआर)",
+   "category": "children",
+   "services": [
+    "Child rights complaints",
+    "Oversight of child shelters"
+   ],
+   "phone": "011-23862691; +91-9220999390",
+   "whatsapp": null,
+   "hours": "office hours (not stated)",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://dcpcr.delhi.gov.in/",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Read on page 19 Dec 2026. Address: 4th and 5th Floor, ISBT Building, Kashmere Gate. A DCPCR helpline link exists but the number was not on the page.",
+   "alwaysShow": false
+  },
+  {
+   "id": "sbt",
+   "nameEn": "Salaam Baalak Trust",
+   "nameHi": "सलाम बालक ट्रस्ट",
+   "category": "ngo",
+   "services": [
+    "Street children: contact points, shelter homes near railway stations",
+    "24x7 child help desk (own site)"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "central",
+    "new-delhi",
+    "north"
+   ],
+   "sourceUrl": "https://salaambaalaktrust.com/child-helpline.php",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Site lists a 24x7 child help desk; number not captured. Route children via 1098.",
+   "alwaysShow": false
+  },
+  {
+   "id": "cats-102",
+   "nameEn": "CATS ambulance 102 (Delhi)",
+   "nameHi": "सीएटीएस एम्बुलेंस 102",
+   "category": "health",
+   "services": [
+    "Free ambulance, accident and medical emergencies"
+   ],
+   "phone": "102",
+   "whatsapp": null,
+   "hours": "24x7",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://cats.delhi.gov.in/",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Read on page 19 Dec 2026. Alt lines on same page: 7291000071, 7291000078, 7291000093, 7291000094 (94 absent from the address block). CONFLICT: Delhi govt and traffic-police lists show CATS as 1099 and ambulance 102; some media cite 108. cats.delhi.gov.in mentions neither 1099 nor 108.",
+   "alwaysShow": true
+  },
+  {
+   "id": "cats-1099",
+   "nameEn": "CATS 1099",
+   "nameHi": "सीएटीएस 1099",
+   "category": "health",
+   "services": [
+    "Listed as CATS in some govt lists"
+   ],
+   "phone": "1099",
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://traffic.delhipolice.gov.in/node/81",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Appears in Delhi Traffic Police and govt emergency list snippets; absent from cats.delhi.gov.in. Hide until CATS confirms.",
+   "alwaysShow": false
+  },
+  {
+   "id": "amb-108",
+   "nameEn": "Ambulance 108",
+   "nameHi": "एम्बुलेंस 108",
+   "category": "health",
+   "services": [
+    "Ambulance in other states"
+   ],
+   "phone": "108",
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://cats.delhi.gov.in/",
+   "status": "unverified",
+   "checkedOn": "2026-12-19",
+   "note": "Not on the CATS site; only a media mention. emergency.json already says do not add. Hide.",
+   "alwaysShow": false
+  },
+  {
+   "id": "fire-101",
+   "nameEn": "Delhi Fire Service 101",
+   "nameHi": "दिल्ली फायर सर्विस 101",
+   "category": "emergency",
+   "services": [
+    "Fire, rescue"
+   ],
+   "phone": "101",
+   "whatsapp": null,
+   "hours": "24x7",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://dfs.delhi.gov.in/",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Citizen charter and DFS pages say dial 101 (via search result). HQ Connaught Lane 011-23412222 appears in the charter. Smoke or angithi in closed rooms: open air, then 112.",
+   "alwaysShow": true
+  },
+  {
+   "id": "telemanas",
+   "nameEn": "Tele-MANAS 14416",
+   "nameHi": "टेली-मानस 14416",
+   "category": "mental",
+   "services": [
+    "Free mental health counselling"
+   ],
+   "phone": "14416; 1-800-891-4416",
+   "whatsapp": null,
+   "hours": "24x7",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=1866498",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "PIB. Official site gave a TLS error 19 Dec 2026.",
+   "alwaysShow": true
+  },
+  {
+   "id": "deaddiction-14446",
+   "nameEn": "Delhi de-addiction helpline 14446",
+   "nameHi": "नशा मुक्ति हेल्पलाइन 14446",
+   "category": "health",
+   "services": [
+    "Counselling and referral for drug dependence"
+   ],
+   "phone": "14446",
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://theprint.in/india/delhi-govt-to-launch-anti-drug-awareness-campaign-focus-on-treatment-and-rehabilitation/3123194/",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "News report only. CONFLICT: a private rehab page lists 1800-599-0019 as a Delhi helpline; unresolved. Hide until a Delhi Health Dept page confirms.",
+   "alwaysShow": false
+  },
+  {
+   "id": "ntep-tb",
+   "nameEn": "TB helpline (Ni-kshay Sampark, NTEP)",
+   "nameHi": "टीबी हेल्पलाइन 1800-11-6666",
+   "category": "health",
+   "services": [
+    "TB counselling and support",
+    "Ni-kshay queries"
+   ],
+   "phone": "1800-11-6666",
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://tbcindia.mohfw.gov.in/faqs/",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "National line on the Central TB Division site (search result). No Delhi-specific TB contact found. Relevant: TB is common among people sleeping rough.",
+   "alwaysShow": false
+  },
+  {
+   "id": "delhi-sacs",
+   "nameEn": "Delhi State AIDS Control Society",
+   "nameHi": "दिल्ली राज्य एड्स नियंत्रण सोसायटी",
+   "category": "health",
+   "services": [
+    "HIV testing and ART referral"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://delhisacs.delhi.gov.in/",
+   "status": "unverified",
+   "checkedOn": "2026-12-19",
+   "note": "Could not confirm a helpline or current site. The national 1097 number was not confirmed in this pass; not stored.",
+   "alwaysShow": false
+  },
+  {
+   "id": "health-dept",
+   "nameEn": "Delhi Health Dept: mohalla clinics, dispensaries, hospitals",
+   "nameHi": "दिल्ली स्वास्थ्य विभाग (मोहल्ला क्लिनिक, अस्पताल)",
+   "category": "health",
+   "services": [
+    "Primary care",
+    "Emergency at hospitals"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "clinics by schedule",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://health.delhi.gov.in/",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Directorate report names Aam Aadmi Mohalla Clinics, dispensaries, MHUs. No 2026 update confirmed; no single phone. Use data/hospitals.json (845 OSM, only 34 tagged emergency).",
+   "alwaysShow": false
+  },
+  {
+   "id": "dusib-14461",
+   "nameEn": "DUSIB control room 14461 (toll free)",
+   "nameHi": "डूसिब कंट्रोल रूम 14461",
+   "category": "shelter",
+   "services": [
+    "Report a person on the street",
+    "Request rescue van",
+    "Shelter bed enquiry",
+    "Flood/waterlogging line"
+   ],
+   "phone": "14461",
+   "whatsapp": "9871013284",
+   "hours": "stated 24x7 for winter; nightly staffing not confirmed",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://delhishelterboard.in/",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Read on home page 19 Dec 2026 with WhatsApp 9871013284. DoT allocated 14461 as Night Shelter Control Room (dot.gov.in). Home page also gives Rain Basera app missed-call 8826400500.",
+   "alwaysShow": true
+  },
+  {
+   "id": "dusib-landlines",
+   "nameEn": "DUSIB control room landlines",
+   "nameHi": "डूसिब कंट्रोल रूम (लैंडलाइन)",
+   "category": "shelter",
+   "services": [
+    "Same control room, backup lines"
+   ],
+   "phone": "011-23378789; 011-23370560",
+   "whatsapp": null,
+   "hours": "24x7 per reports",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://www.dailypioneer.com/2025/state-editions/government-launches-winter-plan-for-homeless.html",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Not on the DUSIB home page text; reported in news of the 2025-26 plan and the image-only circular. Show labelled unverified beside 14461.",
+   "alwaysShow": true
+  },
+  {
+   "id": "dusib-rescue",
+   "nameEn": "DUSIB rescue teams",
+   "nameHi": "डूसिब रेस्क्यू टीम",
+   "category": "shelter",
+   "services": [
+    "Pick up homeless from site, take to nearest shelter"
+   ],
+   "phone": "via 14461",
+   "whatsapp": null,
+   "hours": "15 teams, 10 pm-4 am nightly (news)",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://www.tribuneindia.com/news/delhi/govt-sets-up-250-winter-shelters-for-homeless",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Team count and hours from news of the winter plan; not confirmed on an official page. No direct team numbers found; always go through 14461.",
+   "alwaysShow": false
+  },
+  {
+   "id": "dusib-sma",
+   "nameEn": "DUSIB shelter management agencies (SMA)",
+   "nameHi": "डूसिब आश्रय प्रबंधन एजेंसी",
+   "category": "shelter",
+   "services": [
+    "Run individual night shelters"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "per shelter",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://delhishelterboard.in/",
+   "status": "unverified",
+   "checkedOn": "2026-12-19",
+   "note": "Searches found nothing on SMAs; no named agency or number. Per-shelter caretaker phones exist on the occupancy page but are deliberately NOT stored (privacy rule).",
+   "alwaysShow": false
+  },
+  {
+   "id": "rain-basera",
+   "nameEn": "Rain Basera app (DUSIB)",
+   "nameHi": "रैन बसेरा ऐप",
+   "category": "shelter",
+   "services": [
+    "Find shelters, report people"
+   ],
+   "phone": "8826400500 (missed call)",
+   "whatsapp": null,
+   "hours": "app",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://delhishelterboard.in/",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Missed-call number read on the home page. No API.",
+   "alwaysShow": false
+  },
+  {
+   "id": "dusib-occupancy",
+   "nameEn": "DUSIB occupancy report",
+   "nameHi": "डूसिब ऑक्यूपेंसी रिपोर्ट",
+   "category": "shelter",
+   "services": [
+    "Nightly counts and capacity per shelter"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "updated by hand, often late",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://www.delhishelterboard.in/occupancy-report/",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Per research note 08. Counts only.",
+   "alwaysShow": false
+  },
+  {
+   "id": "atal-canteen",
+   "nameEn": "Atal Canteens (DUSIB, Rs 5 meal)",
+   "nameHi": "अटल कैंटीन (₹5 भोजन)",
+   "category": "food",
+   "services": [
+    "Full meal for Rs 5, QR token at counter",
+    "Lunch and dinner"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "CONFLICT: lunch 11:30-14:00, dinner 18:30-21:00 (most reports) vs lunch 11:00-16:00, dinner 18:30-21:30 (older Vikaspedia); timings revised at a DUSIB board meeting",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-delhi/atal-canteen-scheme",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Opened 25 Dec 2025 per news, target ~100 sites; replaced Jan Ahaar. No official full list or number fetched. Confirm at the counter. Not a night meal, so it helps day-time access only.",
+   "alwaysShow": true
+  },
+  {
+   "id": "langar-bangla-sahib",
+   "nameEn": "Gurudwara Bangla Sahib langar",
+   "nameHi": "गुरुद्वारा बंगला साहिब लंगर",
+   "category": "food",
+   "services": [
+    "Free meals, open to all"
+   ],
+   "phone": "011-23340174",
+   "whatsapp": null,
+   "hours": "Gurdwara open 24h; langar about 09-15 and 19-22 (one outlier 10-16, 20-23)",
+   "districts": [
+    "central",
+    "new-delhi"
+   ],
+   "sourceUrl": "https://www.incredibleindia.gov.in/en/delhi/delhi/gurudwara-bangla-sahib",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Secondary sources; phone from tourism listings. Confirm by phone. Other gurdwaras not listed here.",
+   "alwaysShow": false
+  },
+  {
+   "id": "goonj",
+   "nameEn": "Goonj (Delhi-NCR dropping centres)",
+   "nameHi": "गूंज",
+   "category": "ngo",
+   "services": [
+    "Clothes and blanket collection",
+    "Bulk material source"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "centre hours vary",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://goonj.org/dropping-centres/",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "21 Delhi-NCR centres in data/goonj-centres.json; tested in note 08.",
+   "alwaysShow": false
+  },
+  {
+   "id": "robin-hood-army",
+   "nameEn": "Robin Hood Army (Delhi chapters)",
+   "nameHi": "रॉबिन हुड आर्मी",
+   "category": "ngo",
+   "services": [
+    "Volunteer food and item drives"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "chapter run",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://robinhoodarmy.com/",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "No central number; chapter leads are the contact.",
+   "alwaysShow": false
+  },
+  {
+   "id": "aaa",
+   "nameEn": "Aashray Adhikar Abhiyan",
+   "nameHi": "आश्रय अधिकार अभियान",
+   "category": "ngo",
+   "services": [
+    "Rights campaign and shelter support for homeless people"
+   ],
+   "phone": "011-22481609; 9312668807",
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "east",
+    "shahdara"
+   ],
+   "sourceUrl": "https://iift.ac.in/iift/docs/ngo/Aashray%20Adhikar%20Abhiyan.pdf",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Address S-442 School Block, Shakarpur. Phone and email from an old IIFT PDF; older presentation shows different mobiles. Confirm before showing.",
+   "alwaysShow": false
+  },
+  {
+   "id": "spym",
+   "nameEn": "Society for Promotion of Youth and Masses (SPYM)",
+   "nameHi": "सोसायटी फॉर प्रमोशन ऑफ यूथ एंड मासेस",
+   "category": "ngo",
+   "services": [
+    "Homeless and drug-use outreach (from memory)"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://spym.org/",
+   "status": "unverified",
+   "checkedOn": "2026-12-19",
+   "note": "Search returned nothing; no contact stored. Hide.",
+   "alwaysShow": false
+  },
+  {
+   "id": "hand-in-hand",
+   "nameEn": "Hand in Hand India",
+   "nameHi": "हैंड इन हैंड इंडिया",
+   "category": "ngo",
+   "services": [
+    "Livelihood work"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://www.hihindia.org/",
+   "status": "unverified",
+   "checkedOn": "2026-12-19",
+   "note": "Search returned nothing; not shown to relate to street shelter in Delhi. Hide.",
+   "alwaysShow": false
+  },
+  {
+   "id": "dslsa",
+   "nameEn": "DSLSA legal aid helpline",
+   "nameHi": "दिल्ली राज्य विधिक सेवा प्राधिकरण",
+   "category": "legal",
+   "services": [
+    "Free legal aid",
+    "ID and rights problems"
+   ],
+   "phone": "1516; 15100; 9870101337",
+   "whatsapp": null,
+   "hours": "24x7 on DSLSA site; older page says 10-17",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://dslsa.org/legal-aid-wing/operation-of-help-line-no-1516/",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "dslsa.org failed TLS check from this machine 19 Dec 2026; numbers come from search snippets of the DSLSA site. Office: 3rd Floor, Rouse Avenue District Court Complex. CONFLICT on hours (24x7 vs office hours). 15100 is the NALSA national line.",
+   "alwaysShow": false
+  },
+  {
+   "id": "ddma",
+   "nameEn": "Delhi Disaster Management Authority",
+   "nameHi": "दिल्ली आपदा प्रबंधन प्राधिकरण",
+   "category": "disaster",
+   "services": [
+    "Disaster coordination"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://ddma.delhi.gov.in/",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "Page read 19 Dec 2026 lists no control room number (only the address 5 Sham Nath Marg). 1077 NOT confirmed. Directory PDF at ddma.delhi.gov.in/sites/default/files/ddma/mom/ddmadir.pdf not read.",
+   "alwaysShow": false
+  },
+  {
+   "id": "sachet",
+   "nameEn": "NDMA SACHET alerts (IMD cold wave, fog)",
+   "nameHi": "एनडीएमए सचेत",
+   "category": "disaster",
+   "services": [
+    "CAP alert feed for Delhi"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "feed",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://sachet.ndma.gov.in/cap_public_website/rss/rss_delhi.xml",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Tested in note 08; not re-fetched today.",
+   "alwaysShow": false
+  },
+  {
+   "id": "imd",
+   "nameEn": "India Meteorological Department API",
+   "nameHi": "भारत मौसम विज्ञान विभाग",
+   "category": "disaster",
+   "services": [
+    "Cold wave warnings"
+   ],
+   "phone": null,
+   "whatsapp": null,
+   "hours": "feed",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://api.imd.gov.in/public/api_reference.html",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Needs a key (401 without it), per note 08.",
+   "alwaysShow": false
+  },
+  {
+   "id": "cm-1902",
+   "nameEn": "CM Jan Sunwai helpline 1902 and portal",
+   "nameHi": "मुख्यमंत्री जन सुनवाई 1902",
+   "category": "civic",
+   "services": [
+    "Grievances about services",
+    "Weekly district camps"
+   ],
+   "phone": "1902",
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://cmjansunwai.delhi.gov.in/",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Portal lists 1902 per search summary. CONFLICT: DoT allotted short code 1076 (Dec 2021) to the CM grievance line; no current source says 1076 works.",
+   "alwaysShow": false
+  },
+  {
+   "id": "cm-1076",
+   "nameEn": "CM grievance short code 1076",
+   "nameHi": "मुख्यमंत्री शिकायत 1076",
+   "category": "civic",
+   "services": [
+    "Older CM grievance number"
+   ],
+   "phone": "1076",
+   "whatsapp": null,
+   "hours": "unknown",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://dot.gov.in/node/19331",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Allotment only. Hide; use 1902.",
+   "alwaysShow": false
+  },
+  {
+   "id": "mcd",
+   "nameEn": "MCD helpline and 311 app",
+   "nameHi": "एमसीडी हेल्पलाइन 155305",
+   "category": "civic",
+   "services": [
+    "Sanitation, garbage, civic complaints, ward offices"
+   ],
+   "phone": "155305",
+   "whatsapp": null,
+   "hours": "stated 24x7 by listings",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://m.indiacustomercare.com/municipal-corporation-delhi-mcd-contact-details",
+   "status": "unverified",
+   "checkedOn": "2026-12-19",
+   "note": "Only aggregator sites; DoT allotted 155305 to the old South MCD; users report no answer. Hide until mcdonline.nic.in confirms. 311 app has complaint-submit problems per reviews.",
+   "alwaysShow": false
+  },
+  {
+   "id": "djb",
+   "nameEn": "Delhi Jal Board customer care",
+   "nameHi": "दिल्ली जल बोर्ड 1916",
+   "category": "civic",
+   "services": [
+    "Water and tanker complaints"
+   ],
+   "phone": "1916; 1800-117-118",
+   "whatsapp": "8383068300",
+   "hours": "24x7 (DJB 2026 document)",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://delhijalboard.delhi.gov.in/hi/node/2389",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "CONFLICT: official contact page gives WhatsApp 8383068300; a DJB 2026 PDF and a third-party site give 9650291021. Both stored here as unresolved; show neither WhatsApp until re-checked.",
+   "alwaysShow": false
+  },
+  {
+   "id": "dtc",
+   "nameEn": "DTC control room and helpline",
+   "nameHi": "डीटीसी नियंत्रण कक्ष",
+   "category": "transport",
+   "services": [
+    "Bus info",
+    "Night bus timetable PDF"
+   ],
+   "phone": "011-23370209; 1800-118-181",
+   "whatsapp": null,
+   "hours": "control room round the clock",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://dtc.delhi.gov.in/hi/node/1681",
+   "status": "secondary",
+   "checkedOn": "2026-12-19",
+   "note": "Numbers from DTC pages via search snippets. Night timetable PDF dated Feb 2024; a Nov 2025 timetable is listed. 011-23365134 NOT found.",
+   "alwaysShow": false
+  },
+  {
+   "id": "social-welfare",
+   "nameEn": "Delhi Dept of Social Welfare (Elderline 14567 connect centre)",
+   "nameHi": "दिल्ली समाज कल्याण विभाग / एल्डरलाइन 14567",
+   "category": "seniors",
+   "services": [
+    "Senior helpline, rescue of homeless elders",
+    "HelpAge India runs call centre in Delhi"
+   ],
+   "phone": "14567",
+   "whatsapp": null,
+   "hours": "stated 8:00-20:00 on some sources; unconfirmed",
+   "districts": [
+    "all"
+   ],
+   "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314163",
+   "status": "verified",
+   "checkedOn": "2026-12-19",
+   "note": "PIB and Delhi social welfare minutes (minutes_elderline.pdf). Hours not confirmed here.",
+   "alwaysShow": true
+  }
+ ]
+}

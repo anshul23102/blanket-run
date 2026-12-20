@@ -13,3 +13,6 @@ web/e2e/results.json
 test-results/
 web/test-results/
 playwright-report/
+
+# local design-tool config (absolute local paths)
+.impeccable/

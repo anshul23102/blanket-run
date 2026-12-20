@@ -1,0 +1,813 @@
+{
+ "meta": {
+  "generated": "2026-12-20",
+  "status": "DRAFT",
+  "districtListSource": "Delhi Cabinet 11 Dec 2025, effective 1 Jan 2026: 13 revenue districts",
+  "shelterAssignment": "point-in-polygon of data/shelters.json lat/lon against OpenStreetMap district relations (admin_level 5); shelters without coordinates are listed under shelterCountNoCoord via legacy name",
+  "capacityNote": "data/shelters.json now holds 383 records summing to 20,900 beds (the DUSIB live occupancy report: 82 permanent, 98 porta cabin, 173 tent, 30 other). The earlier map-page set had 237 records / 15,938 beds; the Winter Action Plan figure is 197 shelters / 7,092 beds (doc 01). Book capacity is about 3x real use (doc 11: about 6,300-6,800 people per night). Never present one total as official.",
+  "osmLicence": "ODbL 1.0, attribution (c) OpenStreetMap contributors"
+ },
+ "districts": [
+  {
+   "id": "outer-north",
+   "nameEn": "Outer North Delhi",
+   "nameHi": "बाहरी उत्तरी दिल्ली",
+   "nameHiVerified": false,
+   "legacyNames": [],
+   "sdmSubdivisions": "Mundka, Narela, Bawana",
+   "shelterCount": 2,
+   "shelterCountWithCoords": 2,
+   "shelterCountNoCoordSameNameLegacy": 0,
+   "capacity": 120,
+   "capacityWithCoords": 120,
+   "legacyDistrictOfShelters": {
+    "North": 1,
+    "North West": 1
+   },
+   "osmRelation": 21181211,
+   "bounds": {
+    "south": 28.638964,
+    "west": 76.9418975,
+    "north": 28.8834464,
+    "east": 77.2236692
+   },
+   "centre": {
+    "lat": 28.7612,
+    "lon": 77.0828,
+    "basis": "centre of OSM relation bounding box, not a population centre"
+   },
+   "hotspots": [
+    {
+     "name": "Narela Sabzi and Anaaj Mandi (100-110 each)",
+     "kind": "mandi",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Bawana JJ Colony",
+     "kind": "settlement",
+     "source": "HLRN-WP",
+     "blur": false
+    }
+   ],
+   "vulnerabilities": [
+    "mandi labour, seasonal migrants",
+    "sparse coverage (unverified)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "old-delhi",
+   "nameEn": "Old Delhi",
+   "nameHi": "पुरानी दिल्ली",
+   "nameHiVerified": false,
+   "legacyNames": [],
+   "sdmSubdivisions": "Sadar Bazar, Chandni Chowk",
+   "shelterCount": 52,
+   "shelterCountWithCoords": 52,
+   "shelterCountNoCoordSameNameLegacy": 0,
+   "capacity": 5350,
+   "capacityWithCoords": 5350,
+   "legacyDistrictOfShelters": {
+    "Central": 49,
+    "North": 3
+   },
+   "osmRelation": 21181212,
+   "bounds": {
+    "south": 28.6260095,
+    "west": 77.1594888,
+    "north": 28.704177,
+    "east": 77.2628718
+   },
+   "centre": {
+    "lat": 28.6651,
+    "lon": 77.2112,
+    "basis": "centre of OSM relation bounding box, not a population centre"
+   },
+   "hotspots": [
+    {
+     "name": "Chandni Chowk / Khari Baoli / Chawri Bazaar / Fatehpuri markets",
+     "kind": "market",
+     "source": "HLRN-WP; SAM:BKS press note",
+     "blur": false
+    },
+    {
+     "name": "Jama Masjid / Meena Bazaar / Urdu Park",
+     "kind": "religious",
+     "source": "doc 11 hotspot table",
+     "blur": false
+    },
+    {
+     "name": "Kashmere Gate ISBT and Monastery Market",
+     "kind": "transport",
+     "source": "HLRN-WP; SAM:BKS",
+     "blur": false
+    },
+    {
+     "name": "Old Delhi station / Lahori Gate / Mori Gate",
+     "kind": "railway",
+     "source": "doc 11",
+     "blur": false
+    },
+    {
+     "name": "Yamuna Pushta / Yamuna Bazaar / Qudsia Ghat (floodplain)",
+     "kind": "floodplain",
+     "source": "HLRN-WP; SAM:BKS",
+     "blur": false
+    },
+    {
+     "name": "Kamla Market / G.B. Road / Ajmeri Gate (Delhi-side markets)",
+     "kind": "market",
+     "source": "HLRN-WP; SAM:BKS",
+     "blur": false
+    },
+    {
+     "name": "Delhi Gate / LNJP and GB Pant hospital gates",
+     "kind": "hospital",
+     "source": "doc 11",
+     "blur": false
+    },
+    {
+     "name": "Women and family spots near Jama Masjid, Urdu Park",
+     "kind": "women-family",
+     "source": "doc 11",
+     "blur": true
+    }
+   ],
+   "vulnerabilities": [
+    "single men night-working at trading markets (not counted by SAM:BKS)",
+    "women and families near religious sites",
+    "TB and addiction (Yamuna Pushta screening 85 per 1,000)",
+    "floodplain damp and demolitions (2023)",
+    "fires and angithi"
+   ],
+   "note": ""
+  },
+  {
+   "id": "central-north",
+   "nameEn": "Central North Delhi",
+   "nameHi": "मध्य-उत्तर दिल्ली",
+   "nameHiVerified": false,
+   "legacyNames": [],
+   "sdmSubdivisions": "Shakur Basti, Shalimar Bagh, Model Town",
+   "shelterCount": 6,
+   "shelterCountWithCoords": 6,
+   "shelterCountNoCoordSameNameLegacy": 0,
+   "capacity": 340,
+   "capacityWithCoords": 340,
+   "legacyDistrictOfShelters": {
+    "North": 3,
+    "North West": 3
+   },
+   "osmRelation": 21181213,
+   "bounds": {
+    "south": 28.6543448,
+    "west": 77.0887464,
+    "north": 28.7316718,
+    "east": 77.2085727
+   },
+   "centre": {
+    "lat": 28.693,
+    "lon": 77.1487,
+    "basis": "centre of OSM relation bounding box, not a population centre"
+   },
+   "hotspots": [
+    {
+     "name": "Majnu Ka Tila / Timarpur / Model Town (verify district)",
+     "kind": "market-settlement",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Azadpur-side Wazirpur and Ashok Vihar belts (verify district)",
+     "kind": "market",
+     "source": "HLRN-WP; SAM:BKS",
+     "blur": false
+    }
+   ],
+   "vulnerabilities": [
+    "mandi workers and rag-pickers (unverified)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "north-west",
+   "nameEn": "North West Delhi",
+   "nameHi": "उत्तर-पश्चिमी दिल्ली",
+   "nameHiVerified": false,
+   "legacyNames": [],
+   "sdmSubdivisions": "Kirari, Nangloi Jat, Rohini",
+   "shelterCount": 32,
+   "shelterCountWithCoords": 12,
+   "shelterCountNoCoordSameNameLegacy": 20,
+   "capacity": 1585,
+   "capacityWithCoords": 945,
+   "legacyDistrictOfShelters": {
+    "North West": 11,
+    "West": 1
+   },
+   "osmRelation": 21181214,
+   "bounds": {
+    "south": 28.6544551,
+    "west": 77.0229987,
+    "north": 28.757742,
+    "east": 77.1438761
+   },
+   "centre": {
+    "lat": 28.7061,
+    "lon": 77.0834,
+    "basis": "centre of OSM relation bounding box, not a population centre"
+   },
+   "hotspots": [
+    {
+     "name": "Rohini (Sector 18, East/West metro), Rithala, Avantika Chowk",
+     "kind": "metro",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Madipur, Keshavpur Mandi, Paschim Vihar",
+     "kind": "mandi",
+     "source": "HLRN-WP; SAM:BKS",
+     "blur": false
+    },
+    {
+     "name": "Mangolpuri, Sultanpuri, Peeragarhi, Nangloi",
+     "kind": "market-road",
+     "source": "HLRN-WP",
+     "blur": false
+    }
+   ],
+   "vulnerabilities": [
+    "metro-station and mandi sleepers",
+    "long distances, few shelters"
+   ],
+   "note": ""
+  },
+  {
+   "id": "west",
+   "nameEn": "West Delhi",
+   "nameHi": "पश्चिमी दिल्ली",
+   "nameHiVerified": false,
+   "legacyNames": [],
+   "sdmSubdivisions": "Vikaspuri, Janakpuri, Rajouri Garden",
+   "shelterCount": 20,
+   "shelterCountWithCoords": 15,
+   "shelterCountNoCoordSameNameLegacy": 5,
+   "capacity": 1000,
+   "capacityWithCoords": 900,
+   "legacyDistrictOfShelters": {
+    "West": 12,
+    "South West": 3
+   },
+   "osmRelation": 21181215,
+   "bounds": {
+    "south": 28.6052539,
+    "west": 77.003649,
+    "north": 28.6771004,
+    "east": 77.1401031
+   },
+   "centre": {
+    "lat": 28.6412,
+    "lon": 77.0719,
+    "basis": "centre of OSM relation bounding box, not a population centre"
+   },
+   "hotspots": [
+    {
+     "name": "Raghubir Nagar (families, about 130)",
+     "kind": "settlement",
+     "source": "HLRN-WP; SAM:BKS quote",
+     "blur": false
+    },
+    {
+     "name": "Uttam Nagar, Tilak Nagar, Kriti Nagar, Tagore Garden metro",
+     "kind": "metro-market",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Raja Garden, Punjabi Bagh, Moti Nagar flyovers",
+     "kind": "flyover",
+     "source": "HLRN-WP",
+     "blur": false
+    }
+   ],
+   "vulnerabilities": [
+    "families in settlements, rickshaw pullers",
+    "flyover dwellers"
+   ],
+   "note": ""
+  },
+  {
+   "id": "south-west",
+   "nameEn": "South West Delhi",
+   "nameHi": "दक्षिण-पश्चिमी दिल्ली",
+   "nameHiVerified": false,
+   "legacyNames": [],
+   "sdmSubdivisions": "Najafgarh, Matiala, Dwarka, Bijwasan",
+   "shelterCount": 13,
+   "shelterCountWithCoords": 8,
+   "shelterCountNoCoordSameNameLegacy": 5,
+   "capacity": 1110,
+   "capacityWithCoords": 460,
+   "legacyDistrictOfShelters": {
+    "South West": 7,
+    "North East": 1
+   },
+   "osmRelation": 21181216,
+   "bounds": {
+    "south": 28.5008314,
+    "west": 76.8388351,
+    "north": 28.6716072,
+    "east": 77.1496612
+   },
+   "centre": {
+    "lat": 28.5862,
+    "lon": 76.9942,
+    "basis": "centre of OSM relation bounding box, not a population centre"
+   },
+   "hotspots": [
+    {
+     "name": "Palam flyover (over 500, families)",
+     "kind": "flyover",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Janakpuri C1, Dabri Mor, Jail Road, Pankha Road",
+     "kind": "market-road",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Najafgarh Anaj Mandi, Dhauli Pyau, Beri Wala Bagh market (verify district)",
+     "kind": "mandi",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Mayapuri and Naseerpur Mandi (verify district)",
+     "kind": "mandi",
+     "source": "HLRN-WP",
+     "blur": false
+    }
+   ],
+   "vulnerabilities": [
+    "families under Palam flyover",
+    "wide area, long distances to shelter"
+   ],
+   "note": ""
+  },
+  {
+   "id": "central",
+   "nameEn": "Central Delhi",
+   "nameHi": "मध्य दिल्ली",
+   "nameHiVerified": false,
+   "legacyNames": [],
+   "sdmSubdivisions": "Patel Nagar, Karol Bagh",
+   "shelterCount": 30,
+   "shelterCountWithCoords": 10,
+   "shelterCountNoCoordSameNameLegacy": 20,
+   "capacity": 2130,
+   "capacityWithCoords": 1260,
+   "legacyDistrictOfShelters": {
+    "Central": 10
+   },
+   "osmRelation": 21181217,
+   "bounds": {
+    "south": 28.6031403,
+    "west": 77.1250384,
+    "north": 28.6737587,
+    "east": 77.2184632
+   },
+   "centre": {
+    "lat": 28.6384,
+    "lon": 77.1718,
+    "basis": "centre of OSM relation bounding box, not a population centre"
+   },
+   "hotspots": [
+    {
+     "name": "Karol Bagh (Hanuman Mandir, Gaffar Market, Liberty Cinema)",
+     "kind": "market",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Rajendra Nagar, Pusa Road, Sir Ganga Ram Hospital",
+     "kind": "hospital",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Jhandewalan metro, Mukherjee Market, Panchkuian Road",
+     "kind": "market",
+     "source": "HLRN-WP",
+     "blur": false
+    }
+   ],
+   "vulnerabilities": [
+    "rickshaw pullers, daily-wage single men",
+    "hospital attendants (Ganga Ram)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "new-delhi",
+   "nameEn": "New Delhi",
+   "nameHi": "नई दिल्ली",
+   "nameHiVerified": true,
+   "legacyNames": [],
+   "sdmSubdivisions": "New Delhi, Delhi Cantonment",
+   "shelterCount": 91,
+   "shelterCountWithCoords": 11,
+   "shelterCountNoCoordSameNameLegacy": 80,
+   "capacity": 2346,
+   "capacityWithCoords": 430,
+   "legacyDistrictOfShelters": {
+    "New Delhi": 11
+   },
+   "osmRelation": 21181218,
+   "bounds": {
+    "south": 28.5382019,
+    "west": 77.0777331,
+    "north": 28.6451844,
+    "east": 77.2436519
+   },
+   "centre": {
+    "lat": 28.5917,
+    "lon": 77.1607,
+    "basis": "centre of OSM relation bounding box, not a population centre"
+   },
+   "hotspots": [
+    {
+     "name": "AIIMS subway, gates 3-5, metro (Ashray camp)",
+     "kind": "hospital",
+     "source": "doc 01 (TOI); SAM:BKS",
+     "blur": false
+    },
+    {
+     "name": "Safdarjung Hospital gate 9 and trauma centre",
+     "kind": "hospital",
+     "source": "doc 11",
+     "blur": false
+    },
+    {
+     "name": "RML Hospital and Lady Hardinge gates",
+     "kind": "hospital",
+     "source": "doc 11",
+     "blur": false
+    },
+    {
+     "name": "Connaught Place Hanuman Mandir, Bangla Sahib, Gole Market",
+     "kind": "religious-market",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "New Delhi station, Paharganj and Ajmeri Gate side (verify district)",
+     "kind": "railway",
+     "source": "doc 01",
+     "blur": false
+    },
+    {
+     "name": "Women and children night spot near CP (demo)",
+     "kind": "women-children",
+     "source": "demo data",
+     "blur": true
+    }
+   ],
+   "vulnerabilities": [
+    "hospital patients and attendants for years",
+    "tents over 100% occupancy at AIIMS, Safdarjung, RML",
+    "elderly and disabled patients",
+    "women in subway"
+   ],
+   "note": ""
+  },
+  {
+   "id": "north",
+   "nameEn": "North Delhi",
+   "nameHi": "उत्तरी दिल्ली",
+   "nameHiVerified": false,
+   "legacyNames": [],
+   "sdmSubdivisions": "Burari, Adarsh Nagar, Badli",
+   "shelterCount": 5,
+   "shelterCountWithCoords": 5,
+   "shelterCountNoCoordSameNameLegacy": 0,
+   "capacity": 830,
+   "capacityWithCoords": 830,
+   "legacyDistrictOfShelters": {
+    "North": 3,
+    "Central": 2
+   },
+   "osmRelation": 21181219,
+   "bounds": {
+    "south": 28.6667834,
+    "west": 77.1234753,
+    "north": 28.7967405,
+    "east": 77.2417724
+   },
+   "centre": {
+    "lat": 28.7318,
+    "lon": 77.1826,
+    "basis": "centre of OSM relation bounding box, not a population centre"
+   },
+   "hotspots": [
+    {
+     "name": "Azadpur Mandi (largest single site in HLRN list, over 800)",
+     "kind": "mandi",
+     "source": "HLRN-WP; SAM:BKS",
+     "blur": false
+    },
+    {
+     "name": "Kamla Nagar / Roshanara / Sabzi Mandi Ghanta Ghar (verify district)",
+     "kind": "market",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Burari, Badli, Alipur edges",
+     "kind": "settlement",
+     "source": "HLRN-WP",
+     "blur": false
+    }
+   ],
+   "vulnerabilities": [
+    "mandi labour (Azadpur)",
+    "extreme cold on open market yards"
+   ],
+   "note": ""
+  },
+  {
+   "id": "north-east",
+   "nameEn": "North East Delhi",
+   "nameHi": "उत्तर-पूर्वी दिल्ली",
+   "nameHiVerified": false,
+   "legacyNames": [],
+   "sdmSubdivisions": "Karawal Nagar, Gokalpuri, Yamuna Vihar, Shahdara",
+   "shelterCount": 24,
+   "shelterCountWithCoords": 15,
+   "shelterCountNoCoordSameNameLegacy": 9,
+   "capacity": 1100,
+   "capacityWithCoords": 920,
+   "legacyDistrictOfShelters": {
+    "North East": 9,
+    "Shahdara": 6
+   },
+   "osmRelation": 21181220,
+   "bounds": {
+    "south": 28.66527,
+    "west": 77.2252178,
+    "north": 28.7712591,
+    "east": 77.3329522
+   },
+   "centre": {
+    "lat": 28.7183,
+    "lon": 77.2791,
+    "basis": "centre of OSM relation bounding box, not a population centre"
+   },
+   "hotspots": [
+    {
+     "name": "Seelampur, Seemapuri, Jhilmil, Gokalpuri (single men)",
+     "kind": "market-transport",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Shahdara, Shastri Park, Yamuna Vihar belt",
+     "kind": "transport",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "GTB Hospital gate",
+     "kind": "hospital",
+     "source": "HLRN-WP Table Two",
+     "blur": false
+    }
+   ],
+   "vulnerabilities": [
+    "single men, migrants, border crossing and rickshaw pullers",
+    "few DUSIB tents (HLRN lists no tents)"
+   ],
+   "note": ""
+  },
+  {
+   "id": "east",
+   "nameEn": "East Delhi",
+   "nameHi": "पूर्वी दिल्ली",
+   "nameHiVerified": false,
+   "legacyNames": [],
+   "sdmSubdivisions": "Gandhi Nagar, Vishwas Nagar, Patparganj",
+   "shelterCount": 33,
+   "shelterCountWithCoords": 15,
+   "shelterCountNoCoordSameNameLegacy": 18,
+   "capacity": 1526,
+   "capacityWithCoords": 840,
+   "legacyDistrictOfShelters": {
+    "East": 11,
+    "Shahdara": 3,
+    "North East": 1
+   },
+   "osmRelation": 21181221,
+   "bounds": {
+    "south": 28.5761741,
+    "west": 77.2350776,
+    "north": 28.674342,
+    "east": 77.3420594
+   },
+   "centre": {
+    "lat": 28.6253,
+    "lon": 77.2886,
+    "basis": "centre of OSM relation bounding box, not a population centre"
+   },
+   "hotspots": [
+    {
+     "name": "Anand Vihar ISBT and station (over 500)",
+     "kind": "transport",
+     "source": "HLRN-WP; doc 11",
+     "blur": false
+    },
+    {
+     "name": "Ghazipur Paper Market and Mandi (families, 130 est.)",
+     "kind": "mandi",
+     "source": "HLRN-WP; SAM:BKS",
+     "blur": false
+    },
+    {
+     "name": "Apsara Border, Geeta Colony, Gandhi Nagar, Laxmi Nagar",
+     "kind": "border-market",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Akshardham, Mayur Vihar",
+     "kind": "metro-transport",
+     "source": "HLRN-WP",
+     "blur": false
+    }
+   ],
+   "vulnerabilities": [
+    "families at Ghazipur paper market",
+    "large ISBT crowd, delayed-bus passengers",
+    "women harassment reports at Anand Vihar"
+   ],
+   "note": ""
+  },
+  {
+   "id": "south-east",
+   "nameEn": "South East Delhi",
+   "nameHi": "दक्षिण-पूर्वी दिल्ली",
+   "nameHiVerified": false,
+   "legacyNames": [],
+   "sdmSubdivisions": "Jangpura, Kalkaji, Badarpur",
+   "shelterCount": 45,
+   "shelterCountWithCoords": 21,
+   "shelterCountNoCoordSameNameLegacy": 24,
+   "capacity": 2463,
+   "capacityWithCoords": 1823,
+   "legacyDistrictOfShelters": {
+    "South East": 18,
+    "South": 2,
+    "Central": 1
+   },
+   "osmRelation": 21181222,
+   "bounds": {
+    "south": 28.4796322,
+    "west": 77.2093363,
+    "north": 28.6515107,
+    "east": 77.3453379
+   },
+   "centre": {
+    "lat": 28.5656,
+    "lon": 77.2773,
+    "basis": "centre of OSM relation bounding box, not a population centre"
+   },
+   "hotspots": [
+    {
+     "name": "Nizamuddin dargah, basti and flyover (over 120)",
+     "kind": "religious",
+     "source": "HLRN-WP; doc 11",
+     "blur": false
+    },
+    {
+     "name": "Sarai Kale Khan ISBT and flyover",
+     "kind": "transport",
+     "source": "HLRN-WP; doc 11",
+     "blur": false
+    },
+    {
+     "name": "Okhla Mandi, Kalkaji, Nehru Place, Badarpur",
+     "kind": "mandi-market",
+     "source": "HLRN-WP; SAM:BKS",
+     "blur": false
+    },
+    {
+     "name": "Sarita Vihar, Jamia Nagar metro (families)",
+     "kind": "metro",
+     "source": "HLRN-WP",
+     "blur": false
+    }
+   ],
+   "vulnerabilities": [
+    "dargah and ISBT crowds",
+    "shelters demolished at Sarai Kale Khan",
+    "mandi workers"
+   ],
+   "note": ""
+  },
+  {
+   "id": "south",
+   "nameEn": "South Delhi",
+   "nameHi": "दक्षिणी दिल्ली",
+   "nameHiVerified": false,
+   "legacyNames": [],
+   "sdmSubdivisions": "Chhatarpur, Malviya Nagar, Deoli, Mehrauli",
+   "shelterCount": 21,
+   "shelterCountWithCoords": 11,
+   "shelterCountNoCoordSameNameLegacy": 10,
+   "capacity": 820,
+   "capacityWithCoords": 630,
+   "legacyDistrictOfShelters": {
+    "South": 4,
+    "South East": 1,
+    "New Delhi": 5,
+    "West": 1
+   },
+   "osmRelation": 21181223,
+   "bounds": {
+    "south": 28.4046285,
+    "west": 77.0932384,
+    "north": 28.5938157,
+    "east": 77.2609176
+   },
+   "centre": {
+    "lat": 28.4992,
+    "lon": 77.1771,
+    "basis": "centre of OSM relation bounding box, not a population centre"
+   },
+   "hotspots": [
+    {
+     "name": "Lajpat Nagar, INA, Saket, Malviya Nagar, Munirka",
+     "kind": "market-metro",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Chhatarpur metro, Vasant Vihar flyover",
+     "kind": "flyover",
+     "source": "HLRN-WP",
+     "blur": false
+    },
+    {
+     "name": "Sarojini Nagar, Moolchand, Barapullah",
+     "kind": "market",
+     "source": "HLRN-WP",
+     "blur": false
+    }
+   ],
+   "vulnerabilities": [
+    "single men near markets and flyovers",
+    "few official tents"
+   ],
+   "note": ""
+  }
+ ],
+ "shelterCountNoCoord": {
+  "total": 200,
+  "byLegacyDistrict": {
+   "South West": 5,
+   "East": 18,
+   "Central": 20,
+   "South East": 24,
+   "North West": 20,
+   "New Delhi": 80,
+   "Unknown": 2,
+   "South": 10,
+   "North East": 9,
+   "Shahdara": 7,
+   "West": 5
+  },
+  "capacityByLegacyDistrict": {
+   "South West": 650,
+   "East": 686,
+   "Central": 870,
+   "South East": 640,
+   "North West": 640,
+   "New Delhi": 1916,
+   "Unknown": 40,
+   "South": 190,
+   "North East": 180,
+   "Shahdara": 140,
+   "West": 100
+  },
+  "note": "Tents (mostly hospital tents at AIIMS, Safdarjung, RML) with no DUSIB coordinates. They are added to the district of the same legacy name; Shahdara (7) and Unknown (2) have no match and are not counted in any district. New Delhi legacy tents are mostly at AIIMS/Safdarjung/RML, which OSM places in New Delhi district."
+ },
+ "legacyMapping": {
+  "Central": "Old Delhi (49), Central (10), North (2), South East (1), no coords (3)",
+  "Shahdara": "North East (6), East (3); the old Shahdara district no longer exists",
+  "New Delhi": "New Delhi (11), South (5), no coords (44)",
+  "North": "Central North 3, North 3, Old Delhi 3, Outer North 1",
+  "North West": "North West 11, Central North 3, Outer North 1"
+ }
+}

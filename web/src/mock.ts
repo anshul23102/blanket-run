@@ -309,6 +309,8 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
   function claim(s: MockState, userId: string, b: { claimId: string; pointId: string; needId: string; item: ItemType; qty: number }): MockResponse {
     const dup = s.claims.find((c) => c.id === b.claimId);
     if (dup) return { status: 200, body: { ok: true, claim: dup } }; // idempotent retry
+    // Same limit as the API (MAX_ACTIVE_CLAIMS in api/src/http.ts).
+    if (s.claims.filter((c) => c.volunteerId === userId && (c.status === 'held' || c.status === 'picked')).length >= 3) return { status: 409, body: { ok: false, reason: 'too_many_active' } };
     const st = s.stock.find((x) => x.pointId === b.pointId);
     const need = s.needs.find((n) => n.id === b.needId);
     if (!st || (st.available[b.item] ?? 0) < b.qty) return { status: 409, body: { ok: false, reason: 'stock' } };
@@ -481,6 +483,14 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
       if (p[0] === 'claims' && p[2] === 'delivered') return deliver(s, req.userId, p[1]!, b as never);
       if (p[0] === 'needs' && p.length === 1) return need(['shelter', 'coordinator']) ?? upsertNeed(s, b as never);
       if (p[0] === 'needs' && p[2] === 'confirm') return need(['shelter']) ?? confirm(s, p[1]!, (b.received ?? {}) as Counts);
+      if (p[0] === 'needs' && p[2] === 'approve') {
+        const denied = need(['coordinator']);
+        if (denied) return denied;
+        const n = s.needs.find((x) => x.id === p[1]);
+        if (!n) return { status: 404, body: { error: 'not_found' } };
+        delete n.needsReview; // the API clears the flag the same way (setNeedReview(id, false))
+        return { status: 200, body: { need: n } };
+      }
       if (p[0] === 'needs' && p[2] === 'close') {
         if (req.role === 'coordinator' && !b.reason) return { status: 400, body: { error: 'reason_required' } };
         const n = s.needs.find((x) => x.id === p[1]);

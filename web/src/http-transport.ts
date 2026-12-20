@@ -37,7 +37,15 @@ export function createHttpTransport(opts: {
     const send = async (tok: string | null): Promise<Response> => {
       const headers: Record<string, string> = {};
       if (tok) headers.authorization = `Bearer ${tok}`;
-      else if (opts.dev) { headers['x-dev-role'] = role; headers['x-dev-user'] = opts.deviceId(); }
+      else if (opts.dev) {
+        headers['x-dev-role'] = role; headers['x-dev-user'] = opts.deviceId();
+        // A dev build against the local server has no Cognito claims: the caretaker's shelter / the point's id
+        // come from localStorage (br-my-shelter, br-my-point), or those roles would always get 403.
+        let sh: string | null | undefined; let pt: string | null | undefined;
+        try { sh = localStorage.getItem('br-my-shelter'); pt = localStorage.getItem('br-my-point'); } catch { /* no storage: no extra headers */ }
+        if (sh) headers['x-dev-shelter'] = sh;
+        if (pt) headers['x-dev-point'] = pt;
+      }
       if (body !== undefined) headers['content-type'] = 'application/json';
       if (method === 'POST') {
         const key = meta?.idemKey ?? (body && typeof body === 'object' && 'claimId' in body ? String((body as { claimId: string }).claimId) : undefined);

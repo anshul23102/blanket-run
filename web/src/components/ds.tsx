@@ -1,20 +1,19 @@
 /**
- * Design-system primitives. Every one has the same states (default, pressed, disabled, loading),
- * the same sizes, a visible focus ring and no colour-only meaning. Screens compose these; they do
- * not restyle them. The CSS is in styles.css under "components".
+ * Design-system primitives, "Raat Patti" (docs/DESIGN-SYSTEM.md). Every one has the same states (default, pressed,
+ * disabled, loading), the same sizes, a visible focus ring and no colour-only meaning. Screens compose these; they do
+ * not restyle them. The CSS is in styles.css (base, buttons, ledger primitives).
  *
- * Button        <Button variant="primary|secondary|quiet|danger|go" size="md|lg|sm" block icon loading />
- * LinkButton    the same look on an <a> (navigation and tel: links)
- * IconButton    48 px square, `label` is required (it becomes aria-label and tooltip)
- * Card          surface with one radius and one shadow; tone="default|raised|info|warn|danger|go"
- * Chip          pill toggle / filter; `selected` sets aria-pressed
- * Tile          the amber slot tile: live number in a dark slot, caption under it
- * Banner        info / warn / danger, always icon + word + text
- * EmptyState, ErrorState, Skeleton
- * Sheet / Modal dialog with focus trap, Esc, scroll lock and focus return
- * CallButton    a tel: link: phone icon, number in the slot font, agency label
+ * Buttons   Button, LinkButton, IconButton, IconLink, CallRow / CallButton (a tel: link, number in Plex Mono)
+ *           variant="primary|secondary|quiet|danger|go": ONE filled primary per screen (56 px); the rest are outlined.
+ * Ledger    Ledger, LedgerRow (spine, rank, title, reason, tag, meta, action), StatusSpine, StatusTag
+ * Numbers   Num, Kpi, Scoreboard (KPIs on one ruled band), Meter (labelled bar, value always printed), LevelBars
+ * Layout    SectionHeader (22 px bold, 2 px rule), Field (label, control, hint, error), FilterTabs, DefList, HeatStrip
+ * Surfaces  Card (the exception: sheet, printed preview, map popup, active run, blocking error), Banner, Chip
+ * States    EmptyState, ErrorState, Skeleton (static bar)
+ * Overlays  Sheet / Modal (focus trap, Esc, scroll lock, focus return), SheetHead
+ * Retired   Tile (the amber slot tile) still works and renders a flat numeral with a caption.
  */
-import { useEffect, useId, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
+import { createElement, useEffect, useId, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
 import { Bi, translate, useI18n } from '../i18n';
 import { numberKey, telHref } from '../lib/emergency';
 import { Icon, type IconName } from '../icons';
@@ -120,7 +119,7 @@ export function Chip({ selected, icon, tone, className, children, ...rest }: { s
   );
 }
 
-/** The signature: a live number in a dark slot with amber digits and its caption below. */
+/** A live number (Plex Mono 700, straight on the ground) with its caption below. Kept for old screens; new code uses Kpi. */
 export function Tile({ value, label, tone, size = 'md', hint, className }: { value: ReactNode; label?: ReactNode; tone?: 'warn' | 'stop' | 'clear'; size?: 'sm' | 'md' | 'lg' | 'xl'; hint?: ReactNode; className?: string }) {
   return (
     <div className={`slot-tile${className ? ` ${className}` : ''}`}>
@@ -270,4 +269,242 @@ export function useMedia(query: string): boolean {
 
 export function useUid(prefix = 'id'): string {
   return `${prefix}-${useId().replace(/:/g, '')}`;
+}
+
+/* =====================================================================================================
+   Raat Patti primitives
+   ===================================================================================================== */
+
+/** Status tone: stop = act now, warn = tonight / expiring, go = done / fine, info = check, idle = open / unknown. */
+export type Tone = 'stop' | 'warn' | 'go' | 'info' | 'idle';
+
+const TONE_ICON: Record<Tone, IconName> = { stop: 'alert', warn: 'clock', go: 'check_circle', info: 'info', idle: 'help_circle' };
+
+/** A number in Plex Mono 700, tabular. Latin digits always. */
+export function Num({ children, className }: { children: ReactNode; className?: string }) {
+  return <span className={`num${className ? ` ${className}` : ''}`}>{children}</span>;
+}
+
+/** Standalone 6 px status bar for custom layouts. Decorative: a word or tag must sit beside it. */
+export function StatusSpine({ tone = 'idle', className }: { tone?: Tone; className?: string }) {
+  return <span className={`spine${className ? ` ${className}` : ''}`} data-s={tone} aria-hidden="true" />;
+}
+
+/** Icon + word, coloured by tone. The word is required: colour is never the only cue. */
+export function StatusTag({ tone = 'idle', icon, children, className }: { tone?: Tone; icon?: IconName; children: ReactNode; className?: string }) {
+  return (
+    <span className={`stag${className ? ` ${className}` : ''}`} data-s={tone}>
+      <Icon name={icon ?? TONE_ICON[tone]} size={18} />
+      {children}
+    </span>
+  );
+}
+
+/** A ruled list. Use `as="ol"` when order matters (ranked needs). Give it an aria-label. */
+export function Ledger({ as = 'ul', className, children, ...rest }: { as?: 'ul' | 'ol' | 'div'; className?: string; children: ReactNode } & Omit<HTMLAttributes<HTMLElement>, 'className'>) {
+  return createElement(as, { className: `ledger${className ? ` ${className}` : ''}`, ...rest }, children);
+}
+
+/**
+ * One ruled row: spine in the status colour, optional rank, title, a reason line, tag, a meta line (icons plus numbers)
+ * and the action on the right. Pass `href` to make the whole row a link, `onSelect` to make it a button; otherwise it
+ * is a plain `li`. `density`: dense (coordinator desktop), default, roomy (caretaker: 24 px rows).
+ */
+export function LedgerRow({ tone, rank, title, why, tag, meta, action, href, onSelect, current, density, titleAs = 'h3', as, className, children }: {
+  tone?: Tone;
+  rank?: number | string;
+  title: ReactNode;
+  why?: ReactNode;
+  tag?: ReactNode;
+  meta?: ReactNode;
+  action?: ReactNode;
+  href?: string;
+  onSelect?: () => void;
+  current?: boolean;
+  density?: 'dense' | 'roomy';
+  titleAs?: 'h2' | 'h3' | 'h4' | 'p';
+  as?: 'li' | 'div';
+  className?: string;
+  children?: ReactNode;
+}) {
+  const cls = `lrow${rank !== undefined ? ' has-rank' : ''}${density ? ` lrow-${density}` : ''}${className ? ` ${className}` : ''}`;
+  const body = (
+    <>
+      {rank !== undefined && <span className="lrow-rank" aria-hidden="true">{rank}</span>}
+      <div className="lrow-main">
+        {createElement(titleAs, { className: 'lrow-title' }, title)}
+        {tag}
+        {why && <p className="lrow-why">{why}</p>}
+        {meta && <div className="lrow-meta">{meta}</div>}
+        {children}
+      </div>
+      {action && <div className="lrow-act">{action}</div>}
+    </>
+  );
+  const common = { className: cls, 'data-s': tone, 'aria-current': current ? ('true' as const) : undefined };
+  if (href) return <li className="lrow-li"><a {...common} href={href}>{body}</a></li>;
+  if (onSelect) return <li className="lrow-li"><button type="button" {...common} onClick={onSelect}>{body}</button></li>;
+  return createElement(as ?? 'li', common, body);
+}
+
+/** A KPI on the scoreboard: label, big Plex Mono number, optional unit and sub-line. `null` shows `unknown`, never 0. */
+export function Kpi({ label, value, unit, sub, asOf, tone, unknown, className }: {
+  label: ReactNode;
+  value: number | string | null | undefined;
+  unit?: ReactNode;
+  sub?: ReactNode;
+  asOf?: ReactNode;
+  tone?: Tone;
+  unknown?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={`kpi${className ? ` ${className}` : ''}`} data-s={tone}>
+      <p className="kpi-label">{label}</p>
+      <span className="kpi-value">
+        {value === null || value === undefined ? <span className="kpi-unknown">{unknown ?? '-'}</span> : <>{value}{unit && <small>{unit}</small>}</>}
+      </span>
+      {sub && <span className="fine">{sub}</span>}
+      {asOf && <span className="fine">{asOf}</span>}
+    </div>
+  );
+}
+
+/** Four numbers on one ruled band (two by two on a phone). Children are `Kpi`. */
+export function Scoreboard({ children, label }: { children: ReactNode; label?: string }) {
+  return <div className="score" role="group" aria-label={label}>{children}</div>;
+}
+
+/** Page section heading: 22 px bold with a 2 px ink rule, optional count and a "see all" slot. */
+export function SectionHeader({ title, count, more, id, level = 2 }: { title: ReactNode; count?: number | string; more?: ReactNode; id?: string; level?: 2 | 3 }) {
+  return (
+    <div className="sechead">
+      {createElement(`h${level}`, { id }, title)}
+      {count !== undefined && <span className="sechead-count">{count}</span>}
+      {more && <span className="sechead-more">{more}</span>}
+    </div>
+  );
+}
+
+interface FieldControlProps { id: string; 'aria-describedby'?: string; 'aria-invalid'?: true; 'aria-required'?: true }
+
+/**
+ * Label above, control, hint and error below. Children is a render function so the control gets the ids:
+ * `<Field label="..." error={e}>{(p) => <input {...p} />}</Field>`. Errors carry an icon and a word, role=alert.
+ */
+export function Field({ label, hint, error, required, children, className }: {
+  label: ReactNode;
+  hint?: ReactNode;
+  error?: ReactNode;
+  required?: boolean;
+  children: (p: FieldControlProps) => ReactNode;
+  className?: string;
+}) {
+  const id = useUid('fld');
+  const hintId = hint ? `${id}-hint` : undefined;
+  const errId = error ? `${id}-err` : undefined;
+  const describedby = [hintId, errId].filter(Boolean).join(' ') || undefined;
+  return (
+    <div className={`field${className ? ` ${className}` : ''}`}>
+      <label className="field-label" htmlFor={id}>{label}</label>
+      {children({ id, 'aria-describedby': describedby, 'aria-invalid': error ? true : undefined, 'aria-required': required ? true : undefined })}
+      {hint && <span className="field-hint" id={hintId}>{hint}</span>}
+      {error && <span className="field-error" id={errId} role="alert"><Icon name="alert" size={18} />{error}</span>}
+    </div>
+  );
+}
+
+/**
+ * A labelled bar. The value is always printed (`valueText`), so the bar is never the only cue. `partial` hatches the fill
+ * for incomplete data (a night still being reported). `tone` colours the fill only.
+ */
+export function Meter({ label, value, max, valueText, tone, partial, className }: {
+  label: ReactNode;
+  value: number;
+  max: number;
+  valueText?: ReactNode;
+  tone?: Tone;
+  partial?: boolean;
+  className?: string;
+}) {
+  const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
+  return (
+    <div className={`meter${partial ? ' meter-partial' : ''}${className ? ` ${className}` : ''}`} data-s={tone}>
+      <div className="meter-head">
+        <span>{label}</span>
+        <span className="meter-value">{valueText ?? `${value} / ${max}`}</span>
+      </div>
+      <div className="meter-track" role="meter" aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-valuetext={typeof valueText === 'string' ? valueText : undefined} aria-label={typeof label === 'string' ? label : undefined}>
+        <div className="meter-fill" style={{ width: `${pct}%` }} />
+      </div>
+    </div>
+  );
+}
+
+/** Cold level 0 to 3 as stacked bars (the word always sits next to it). */
+export function LevelBars({ level }: { level: 0 | 1 | 2 | 3 }) {
+  return (
+    <span className="levelbars" aria-hidden="true">
+      <i className={level >= 1 ? '' : 'off'} />
+      <i className={level >= 2 ? '' : 'off'} />
+      <i className={level >= 3 ? '' : 'off'} />
+    </span>
+  );
+}
+
+/** Filter tabs: text, a 4 px underline on the current one. Buttons with aria-pressed (they filter one list, they do not route). */
+export function FilterTabs<T extends string>({ items, value, onChange, label }: {
+  items: { id: T; label: ReactNode; count?: number }[];
+  value: T;
+  onChange: (id: T) => void;
+  label: string;
+}) {
+  return (
+    <div className="tabs" role="group" aria-label={label}>
+      {items.map((it) => (
+        <button key={it.id} type="button" className="tab" aria-pressed={it.id === value} onClick={() => onChange(it.id)}>
+          {it.label}
+          {it.count !== undefined && <span className="tab-count">{it.count}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Term and detail pairs for a detail pane. */
+export function DefList({ items, className }: { items: [ReactNode, ReactNode][]; className?: string }) {
+  return (
+    <dl className={`deflist${className ? ` ${className}` : ''}`}>
+      {items.map(([k, v], i) => (
+        <div key={i} style={{ display: 'contents' }}>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export interface HeatItem { id: string; name: ReactNode; value: number | string; level: 0 | 1 | 2 | 3; href?: string; /** words for a screen reader, e.g. "Severe, 24 short" */ sr?: string }
+
+/** The one allowed grid: a strip of districts. The number is printed in every cell; level 2 and 3 are hatched, 3 has a top bar. */
+export function HeatStrip({ items, label }: { items: HeatItem[]; label: string }) {
+  return (
+    <ul className="heat" aria-label={label}>
+      {items.map((it) => {
+        const inner = (
+          <>
+            <span className="heat-name">{it.name}</span>
+            <span className="heat-value num">{it.value}</span>
+            {it.sr && <span className="sr-only">{it.sr}</span>}
+          </>
+        );
+        return (
+          <li key={it.id}>
+            {it.href ? <a className="heat-cell" data-h={it.level} href={it.href}>{inner}</a> : <div className="heat-cell" data-h={it.level}>{inner}</div>}
+          </li>
+        );
+      })}
+    </ul>
+  );
 }

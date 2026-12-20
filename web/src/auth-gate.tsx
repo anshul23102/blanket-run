@@ -15,6 +15,7 @@ import signinEn from './i18n/signin.en.json';
 import { CallRow } from './components/ds';
 import { Icon } from './icons';
 import { HELPLINES } from './types';
+import { shouldStack } from './lib/langPolicy';
 import './signin.css';
 import './a11y-extra.css';
 
@@ -26,7 +27,7 @@ function L({ k }: { k: string }) {
   return (
     <span className="bi">
       <span lang={first} className="bi-1">{S[first][k]}</span>
-      <span lang={second} className="bi-2">{S[second][k]}</span>
+      {shouldStack(k) && <span lang={second} className="bi-2">{S[second][k]}</span>}
     </span>
   );
 }
@@ -118,7 +119,7 @@ export default function AuthGate() {
         </label>
         {err && <p id="signin-error" className="signin-err" role="alert"><Icon name="alert" size={22} /><L k={ERROR_KEY[err] ?? 'signin.err.generic'} /></p>}
         <div className="signin-actions">
-          <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={busy}>
+          <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={busy} aria-busy={busy || undefined}>
             <L k={isNew ? 'signin.save' : 'signin.go'} />
           </button>
           {why === 'forbidden' && (

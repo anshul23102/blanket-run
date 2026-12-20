@@ -24,8 +24,7 @@ export function AlertBanner({ alerts, demo, compact, unavailable }: { alerts: Of
   if (alerts.length === 0 && unavailable) {
     return (
       <p className="alert-none muted">
-        <span lang="hi">सरकारी चेतावनी अभी देखी नहीं जा सकी (साइन इन करें)</span>
-        <span lang="en"> Official warnings not checked (sign in)</span>
+        <Bi k="alert.official_unavailable" />
       </p>
     );
   }
@@ -45,7 +44,7 @@ export function AlertBanner({ alerts, demo, compact, unavailable }: { alerts: Of
           <article key={a.id} className={`alert alert-${a.severity.toLowerCase()}`} role={fresh.current.has(a.id) ? urgentRole(a.severity) : undefined}>
             <header className="alert-head">
               <Alert size={22} />
-              <strong lang={lang}>{t('alert.official')}</strong>
+              <strong><Bi k="alert.official" inline /></strong>
               <span className="tag" lang="en">{a.event}</span>
               <span className="tag">{t('alert.until', { time: formatTime(lang, a.expiresAt) })}</span>
             </header>
@@ -60,7 +59,7 @@ export function AlertBanner({ alerts, demo, compact, unavailable }: { alerts: Of
                   </span>
                 </summary>
                 <p className="alert-meta muted" lang={lang}>{t('alert.areas', { areas: a.districts.join(', ') })} · {a.sender}</p>
-                <a className="alert-link" href={a.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${t('alert.source')} (${nt(lang, 'notify.new_tab')})`}>{t('alert.source')} ↗</a>
+                <a className="alert-link" href={a.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${t('alert.source')} (${nt(lang, 'notify.new_tab')})`}><Bi k="alert.source" inline /> ↗</a>
               </details>
             ) : (
               <>
@@ -68,7 +67,7 @@ export function AlertBanner({ alerts, demo, compact, unavailable }: { alerts: Of
                 <p className="alert-meta muted" lang={lang}>
                   {t('alert.areas', { areas: a.districts.join(', ') })} · {a.sender}
                 </p>
-                <a className="alert-link" href={a.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${t('alert.source')} (${nt(lang, 'notify.new_tab')})`}>{t('alert.source')} ↗</a>
+                <a className="alert-link" href={a.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${t('alert.source')} (${nt(lang, 'notify.new_tab')})`}><Bi k="alert.source" inline /> ↗</a>
               </>
             )}
             {demo && <p className="alert-demo"><Bi k="alert.demo" /></p>}

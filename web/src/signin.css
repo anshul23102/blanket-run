@@ -1,42 +1,16 @@
-/* Sign-in overlay (auth-gate.tsx). Uses the app's theme variables. */
-.signin-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: var(--s-4);
-  overflow: auto;
-  background: var(--scrim);
-}
-.signin-card {
-  width: min(440px, 100%);
-  display: grid;
-  gap: var(--s-4);
-  padding: var(--s-5);
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: var(--r-xl);
-  box-shadow: var(--sh-2);
-}
-.signin-card h2 { font-size: var(--fs-5); }
-.signin-card label { display: grid; gap: var(--s-2); }
-.signin-card label .bi-1 { font-size: var(--fs-2); }
-.signin-card input { width: 100%; background: var(--bg); }
-.signin-err,
-.signin-warn {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--s-2);
-  padding: var(--s-3);
-  border-radius: var(--r-lg);
-  font-weight: 600;
-}
-.signin-err { background: var(--stop-bg); color: var(--stop); }
-.signin-warn { background: var(--warn-bg); color: var(--ink); }
+/* Sign-in dialog (auth-gate.tsx). A modal is one of the places a card is allowed. Fields are ruled, one primary button, helplines below. */
+.signin-veil { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: var(--s4); overflow: auto; background: var(--scrim); }
+.signin-card { width: min(440px, 100%); display: grid; gap: var(--s4); padding: var(--s5); background: var(--paper, var(--surface)); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--r-sheet, 8px); }
+.signin-card h2 { font-size: var(--t-lg); line-height: 1.3; margin: 0; }
+.signin-card label { display: grid; gap: var(--s2); font-weight: 700; font-size: var(--t-sm); }
+.signin-card label .bi-2 { font-weight: 400; }
+.signin-card input { width: 100%; min-height: var(--hit-primary, 56px); font-size: var(--t-md); background: var(--bg); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--r, 4px); padding: 0 var(--s3); }
+.signin-card input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.signin-card input[aria-invalid='true'] { border-color: var(--stop); }
+.signin-err, .signin-warn { display: flex; align-items: flex-start; gap: var(--s2); padding: var(--s2) 0; border-top: 3px solid var(--warn); font-weight: 700; font-size: var(--t-sm); margin: 0; }
+.signin-err { border-top-color: var(--stop); color: var(--stop); }
+.signin-warn { color: var(--ink); }
 .signin-err .bi-2 { color: inherit; }
-.signin-actions,
-.signin-calls { display: grid; gap: var(--s-2); }
-.signin-note { color: var(--ink-2); font-size: var(--fs-2); }
-.signin-calls { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.signin-actions, .signin-calls { display: grid; gap: var(--s2); }
+.signin-note { color: var(--ink-2); font-size: var(--t-xs); margin: 0; line-height: 1.5; }
+.signin-calls { padding-top: var(--s4); border-top: 2px solid var(--ink); }

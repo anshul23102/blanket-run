@@ -635,8 +635,12 @@ async function postNeed(c: Ctx): Promise<[number, unknown]> {
   }
   const night = await deps.getNight(now);
   const needsReview = overCapacity(shelter, b.counts, b.peopleTonight);
+  // An edit is the new total: an item the shelter dropped from the list is no longer needed (0), not "unchanged".
+  const before = b.id ? await deps.repo.getNeed(b.id) : null;
+  const remaining: Counts = { ...b.counts };
+  if (before) for (const it of new Set([...Object.keys(before.requested), ...Object.keys(before.remaining)] as ItemType[])) remaining[it] ??= 0;
   const draft = {
-    shelterId: b.shelterId, remaining: b.counts, requested: b.counts, flags: b.flags,
+    shelterId: b.shelterId, remaining, requested: b.counts, flags: b.flags,
     peopleTonight: b.peopleTonight, source: b.source,
     ...(needsReview ? { needsReview: true } : {}),
   };

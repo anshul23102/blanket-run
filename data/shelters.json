@@ -1,13 +1,18 @@
 [
  {
   "id": "S001",
-  "name": "Delhi Gate GF -Handicapped FF SF -Children Drug Rehabilitation Centre",
+  "name": "Delhi Gate GF -Handicapped FF & SF -Children Drug Rehabilitation Centre",
   "district": "Central",
   "purpose": "deaddiction",
   "capacity": 150,
   "lat": 28.642341758139,
   "lon": 77.238889375174,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S002",
@@ -17,7 +22,12 @@
   "capacity": 310,
   "lat": 28.67036955,
   "lon": 77.2009162,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S003",
@@ -27,7 +37,12 @@
   "capacity": 60,
   "lat": 28.6773037,
   "lon": 77.2894055,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S004",
@@ -37,7 +52,12 @@
   "capacity": 200,
   "lat": 28.71963,
   "lon": 77.1672,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C11",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S005",
@@ -47,7 +67,12 @@
   "capacity": 220,
   "lat": 28.72668568,
   "lon": 77.16776549,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S006",
@@ -57,7 +82,12 @@
   "capacity": 70,
   "lat": 28.65216355,
   "lon": 77.20389757,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S007",
@@ -67,7 +97,12 @@
   "capacity": 350,
   "lat": 28.65771,
   "lon": 77.2181,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S008",
@@ -77,7 +112,12 @@
   "capacity": 130,
   "lat": 28.6548,
   "lon": 77.12438,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C04",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S009",
@@ -87,7 +127,12 @@
   "capacity": 190,
   "lat": 28.692429999999,
   "lon": 77.085566666666,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S010",
@@ -97,7 +142,12 @@
   "capacity": 300,
   "lat": 28.591781666666,
   "lon": 77.240886666666,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S011",
@@ -107,7 +157,12 @@
   "capacity": 450,
   "lat": 28.66077,
   "lon": 77.22433,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S013",
@@ -117,7 +172,12 @@
   "capacity": 90,
   "lat": 28.65129706,
   "lon": 77.21088028,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S014",
@@ -127,7 +187,12 @@
   "capacity": 70,
   "lat": 28.65112,
   "lon": 77.21199,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S015",
@@ -137,7 +202,12 @@
   "capacity": 100,
   "lat": 28.65181,
   "lon": 77.21393,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S016",
@@ -147,7 +217,12 @@
   "capacity": 80,
   "lat": 28.6515143,
   "lon": 77.21395121,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S018",
@@ -157,7 +232,12 @@
   "capacity": 110,
   "lat": 28.64868,
   "lon": 77.18602,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S019",
@@ -167,7 +247,12 @@
   "capacity": 120,
   "lat": 28.69640205,
   "lon": 77.31310376,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S020",
@@ -177,7 +262,12 @@
   "capacity": 110,
   "lat": 28.67325762,
   "lon": 77.20891628,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S021",
@@ -187,7 +277,12 @@
   "capacity": 60,
   "lat": 28.66589833,
   "lon": 77.21140562,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S022",
@@ -197,17 +292,27 @@
   "capacity": 250,
   "lat": 28.6616028,
   "lon": 77.1390953,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S023",
-  "name": "759 1 Chabi Ganj Community center",
+  "name": "759/1 Chabi Ganj Community center",
   "district": "Central",
   "purpose": "general",
   "capacity": 280,
   "lat": 28.66488381,
   "lon": 77.22789303,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S024",
@@ -217,17 +322,27 @@
   "capacity": 80,
   "lat": 28.57484243,
   "lon": 77.2237176,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S025",
-  "name": "At Property No 1546-51 VIII Gali Borian Ajmere Gate",
+  "name": "At Property No 1546-51/VIII Gali Borian Ajmere Gate",
   "district": "Central",
   "purpose": "general",
   "capacity": 120,
   "lat": 28.64153,
   "lon": 77.23611,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S026",
@@ -237,7 +352,12 @@
   "capacity": 210,
   "lat": 28.66226931,
   "lon": 77.237259,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S027",
@@ -247,7 +367,12 @@
   "capacity": 100,
   "lat": 28.66422039,
   "lon": 77.2256287,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S028",
@@ -257,37 +382,57 @@
   "capacity": 540,
   "lat": 28.65183907,
   "lon": 77.2080388,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S029",
-  "name": "Chamelian Road 6562 XIV",
+  "name": "Chamelian Road 6562/XIV",
   "district": "Central",
   "purpose": "general",
   "capacity": 60,
   "lat": 28.65693544,
   "lon": 77.20488414,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S030",
-  "name": "Property No 9090 XV Gali No 2 Multani Dhanda Pahar Ganj",
+  "name": "Property No 9090/XV Gali No 2 Multani Dhanda Pahar Ganj",
   "district": "Central",
   "purpose": "general",
   "capacity": 30,
   "lat": 28.64631,
   "lon": 77.210788333333,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S032",
-  "name": "9386-87 XV Pahar Ganj",
+  "name": "9386-87/XV Pahar Ganj",
   "district": "Central",
   "purpose": "general",
   "capacity": 50,
   "lat": 28.65095029,
   "lon": 77.21223154,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S034",
@@ -297,7 +442,12 @@
   "capacity": 220,
   "lat": 28.67060991,
   "lon": 77.19537192,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S035",
@@ -307,7 +457,12 @@
   "capacity": 210,
   "lat": 28.66850316,
   "lon": 77.20292207,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S036",
@@ -317,7 +472,12 @@
   "capacity": 90,
   "lat": 28.57724,
   "lon": 77.26316,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C05",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S037",
@@ -327,7 +487,12 @@
   "capacity": 50,
   "lat": 28.64993,
   "lon": 77.1832,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S038",
@@ -337,7 +502,12 @@
   "capacity": 30,
   "lat": 28.647553333333,
   "lon": 77.210046666666,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S039",
@@ -347,7 +517,12 @@
   "capacity": 20,
   "lat": 28.66764059,
   "lon": 77.19147715,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C10",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S041",
@@ -357,7 +532,12 @@
   "capacity": 70,
   "lat": 28.60840432,
   "lon": 77.05198156,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S042",
@@ -367,7 +547,12 @@
   "capacity": 70,
   "lat": 28.61203693,
   "lon": 77.0435881,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S043",
@@ -377,7 +562,12 @@
   "capacity": 70,
   "lat": 28.59398,
   "lon": 77.07211,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S045",
@@ -387,7 +577,12 @@
   "capacity": 70,
   "lat": 28.80496,
   "lon": 77.05312,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S046",
@@ -397,27 +592,42 @@
   "capacity": 70,
   "lat": 28.73981,
   "lon": 77.11242,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S048",
-  "name": "Site Services Plots at HMP Khayala",
+  "name": "Site & Services Plots at HMP Khayala",
   "district": "West",
   "purpose": "general",
   "capacity": 50,
   "lat": 28.65947,
   "lon": 77.10831,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C02",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S049",
-  "name": "At open air theater Community Hall at 2541-51 VIII Gali Lajpat Shankar Gali",
+  "name": "At open air theater Community Hall at 2541-51/VIII Gali Lajpat Shankar Gali",
   "district": "Central",
   "purpose": "general",
   "capacity": 130,
   "lat": 28.64367,
   "lon": 77.22837,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S050",
@@ -427,37 +637,57 @@
   "capacity": 110,
   "lat": 28.6708578,
   "lon": 77.300312,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C09",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S051",
-  "name": "At property No 2819 VIII Turkman Gate Gali Shanker",
+  "name": "At property No 2819/VIII Turkman Gate Gali Shanker",
   "district": "Central",
   "purpose": "women",
   "capacity": 20,
   "lat": 28.64356,
   "lon": 77.22852,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S053",
-  "name": "At property No 797 VIII Kundewalan",
+  "name": "At property No 797/VIII Kundewalan",
   "district": "Central",
   "purpose": "general",
   "capacity": 40,
   "lat": 28.64313,
   "lon": 77.2241,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S054",
-  "name": "3329-30 XI Delhi Gate",
+  "name": "3329-30/XI Delhi Gate",
   "district": "Central",
   "purpose": "general",
   "capacity": 50,
   "lat": 28.642296535211,
   "lon": 77.239446362109,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S055",
@@ -467,27 +697,41 @@
   "capacity": 110,
   "lat": 28.52305169,
   "lon": 77.23950018,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C06",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S056",
-  "name": "At Ist floor property no 1675 VIII Himmat Garh",
+  "name": "At Ist floor property no 1675/VIII Himmat Garh",
   "district": "Central",
   "purpose": "general",
   "capacity": 20,
   "lat": 28.64146,
   "lon": 77.23606,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S058",
-  "name": "811 1 Kashmere Gate",
+  "name": "811/1 Kashmere Gate",
   "district": "Central",
   "purpose": "children",
   "capacity": 20,
   "lat": 28.66345692,
   "lon": 77.22846559,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
  },
  {
   "id": "S059",
@@ -497,7 +741,12 @@
   "capacity": 100,
   "lat": 28.69895,
   "lon": 77.22536,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S062",
@@ -507,7 +756,12 @@
   "capacity": 90,
   "lat": 28.57974,
   "lon": 77.26266,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C05",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S063",
@@ -517,7 +771,12 @@
   "capacity": 80,
   "lat": 28.53036967,
   "lon": 77.25718014,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C05",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S064",
@@ -527,7 +786,12 @@
   "capacity": 50,
   "lat": 28.68694851,
   "lon": 77.3280843,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S065",
@@ -537,7 +801,12 @@
   "capacity": 80,
   "lat": 28.57489,
   "lon": 77.22376,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S066",
@@ -547,7 +816,12 @@
   "capacity": 150,
   "lat": 28.66076,
   "lon": 77.22473,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S067",
@@ -557,7 +831,12 @@
   "capacity": 150,
   "lat": 28.692429999999,
   "lon": 77.085566666666,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S068",
@@ -567,7 +846,12 @@
   "capacity": 70,
   "lat": 28.688844,
   "lon": 77.1924608,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S069",
@@ -577,7 +861,12 @@
   "capacity": 40,
   "lat": 28.59845029,
   "lon": 77.30541172,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S070",
@@ -587,7 +876,12 @@
   "capacity": 80,
   "lat": 28.67605792,
   "lon": 77.26924079,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S071",
@@ -597,7 +891,12 @@
   "capacity": 40,
   "lat": 28.66906478,
   "lon": 77.30323371,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C09",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S072",
@@ -607,7 +906,12 @@
   "capacity": 30,
   "lat": 28.69885,
   "lon": 77.07457,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S074",
@@ -617,7 +921,12 @@
   "capacity": 50,
   "lat": 28.57911967,
   "lon": 77.02272868,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S075",
@@ -627,7 +936,12 @@
   "capacity": 80,
   "lat": 28.615390254105,
   "lon": 77.115778135182,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S076",
@@ -637,7 +951,11 @@
   "capacity": 90,
   "lat": 28.68158,
   "lon": 77.08949,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
  },
  {
   "id": "S077",
@@ -647,7 +965,12 @@
   "capacity": 50,
   "lat": 28.7031211,
   "lon": 77.28281732,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S078",
@@ -657,7 +980,11 @@
   "capacity": 200,
   "lat": 28.71433,
   "lon": 77.16732,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C11",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
  },
  {
   "id": "S080",
@@ -667,7 +994,12 @@
   "capacity": 50,
   "lat": 28.70529069,
   "lon": 77.26821298,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S081",
@@ -677,7 +1009,12 @@
   "capacity": 50,
   "lat": 28.69834739,
   "lon": 77.22443184,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S083",
@@ -687,7 +1024,12 @@
   "capacity": 50,
   "lat": 28.64304428034,
   "lon": 77.227396174232,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S084",
@@ -697,7 +1039,12 @@
   "capacity": 50,
   "lat": 28.62786,
   "lon": 77.20935,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S085",
@@ -707,7 +1054,12 @@
   "capacity": 50,
   "lat": 28.62769,
   "lon": 77.20932,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S086",
@@ -717,7 +1069,12 @@
   "capacity": 50,
   "lat": 28.58955215,
   "lon": 77.22779031,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S088",
@@ -727,7 +1084,12 @@
   "capacity": 50,
   "lat": 28.550444,
   "lon": 77.2545642,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S089",
@@ -737,7 +1099,11 @@
   "capacity": 50,
   "lat": 28.66374,
   "lon": 77.2198,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
  },
  {
   "id": "S090",
@@ -747,7 +1113,12 @@
   "capacity": 50,
   "lat": 28.62733,
   "lon": 77.0797,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S091",
@@ -757,7 +1128,12 @@
   "capacity": 50,
   "lat": 28.58023,
   "lon": 77.21135,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S092",
@@ -767,7 +1143,12 @@
   "capacity": 50,
   "lat": 28.63911,
   "lon": 77.09774,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S093",
@@ -777,7 +1158,12 @@
   "capacity": 50,
   "lat": 28.632229368,
   "lon": 77.110545700576,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S094",
@@ -787,7 +1173,12 @@
   "capacity": 50,
   "lat": 28.55283206,
   "lon": 77.18101067,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S095",
@@ -797,7 +1188,12 @@
   "capacity": 50,
   "lat": 28.62318,
   "lon": 77.27689,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S096",
@@ -807,7 +1203,12 @@
   "capacity": 50,
   "lat": 28.67486101,
   "lon": 77.29811305,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S098",
@@ -817,7 +1218,12 @@
   "capacity": 50,
   "lat": 28.6614,
   "lon": 77.24495,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S099",
@@ -827,7 +1233,12 @@
   "capacity": 50,
   "lat": 28.650719133681,
   "lon": 77.236082096273,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S101",
@@ -837,7 +1248,12 @@
   "capacity": 50,
   "lat": 28.651901146036,
   "lon": 77.236041552277,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S104",
@@ -847,7 +1263,12 @@
   "capacity": 50,
   "lat": 28.62797,
   "lon": 77.20929,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S106",
@@ -857,7 +1278,12 @@
   "capacity": 50,
   "lat": 28.56884,
   "lon": 77.18324,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S107",
@@ -867,7 +1293,12 @@
   "capacity": 50,
   "lat": 28.5568791,
   "lon": 77.26835762,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C06",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S108",
@@ -877,7 +1308,12 @@
   "capacity": 50,
   "lat": 28.71139,
   "lon": 77.16805,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C11",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S110",
@@ -887,7 +1323,12 @@
   "capacity": 50,
   "lat": 28.638825416564,
   "lon": 77.06107199192,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S111",
@@ -897,7 +1338,12 @@
   "capacity": 50,
   "lat": 28.590781,
   "lon": 77.2983822,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S112",
@@ -907,7 +1353,12 @@
   "capacity": 50,
   "lat": 28.6018824,
   "lon": 77.0922608,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S113",
@@ -917,7 +1368,12 @@
   "capacity": 50,
   "lat": 28.651836120132,
   "lon": 77.236104607025,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S114",
@@ -927,7 +1383,12 @@
   "capacity": 50,
   "lat": 28.650581439602,
   "lon": 77.236151917103,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S116",
@@ -937,7 +1398,12 @@
   "capacity": 50,
   "lat": 28.66101821,
   "lon": 77.23753759,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S117",
@@ -947,7 +1413,12 @@
   "capacity": 50,
   "lat": 28.62783,
   "lon": 77.20916,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S118",
@@ -957,7 +1428,12 @@
   "capacity": 50,
   "lat": 28.59768477,
   "lon": 77.27929896,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S119",
@@ -967,7 +1443,12 @@
   "capacity": 50,
   "lat": 28.65487,
   "lon": 77.12451,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C04",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S122",
@@ -977,7 +1458,12 @@
   "capacity": 50,
   "lat": 28.56782,
   "lon": 77.29163,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S124",
@@ -987,7 +1473,12 @@
   "capacity": 50,
   "lat": 28.70546736,
   "lon": 77.17437009,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C04",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S125",
@@ -997,7 +1488,12 @@
   "capacity": 50,
   "lat": 28.6748913,
   "lon": 77.29815762,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S127",
@@ -1007,7 +1503,12 @@
   "capacity": 50,
   "lat": 28.55088304,
   "lon": 77.25852605,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S128",
@@ -1017,7 +1518,12 @@
   "capacity": 50,
   "lat": 28.5524954,
   "lon": 77.24766873,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S129",
@@ -1027,7 +1533,12 @@
   "capacity": 50,
   "lat": 28.55248634,
   "lon": 77.24768441,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S130",
@@ -1037,7 +1548,12 @@
   "capacity": 50,
   "lat": 28.65398,
   "lon": 77.26386,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S131",
@@ -1047,7 +1563,12 @@
   "capacity": 50,
   "lat": 28.62051843,
   "lon": 77.27818647,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S132",
@@ -1057,7 +1578,12 @@
   "capacity": 50,
   "lat": 28.67173143,
   "lon": 77.25605826,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S136",
@@ -1067,7 +1593,12 @@
   "capacity": 50,
   "lat": 28.66538918,
   "lon": 77.22210035,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S137",
@@ -1077,7 +1608,12 @@
   "capacity": 50,
   "lat": 28.65062,
   "lon": 77.12429,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C04",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S138",
@@ -1087,7 +1623,12 @@
   "capacity": 50,
   "lat": 28.6982198,
   "lon": 77.1157515,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S141",
@@ -1097,7 +1638,12 @@
   "capacity": 50,
   "lat": 28.68952,
   "lon": 77.3076,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S142",
@@ -1107,7 +1653,12 @@
   "capacity": 50,
   "lat": 28.59052505,
   "lon": 77.28617273,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S143",
@@ -1117,7 +1668,12 @@
   "capacity": 50,
   "lat": 28.5927135,
   "lon": 77.0400769,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S144",
@@ -1127,7 +1683,12 @@
   "capacity": 50,
   "lat": 28.66762,
   "lon": 77.11952,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C04",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S145",
@@ -1137,7 +1698,12 @@
   "capacity": 50,
   "lat": 28.62217177,
   "lon": 77.28538037,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S146",
@@ -1147,7 +1713,12 @@
   "capacity": 50,
   "lat": 28.67575683,
   "lon": 77.27984914,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S150",
@@ -1157,7 +1728,12 @@
   "capacity": 50,
   "lat": 28.5905721,
   "lon": 77.28571747,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S160",
@@ -1167,7 +1743,12 @@
   "capacity": 50,
   "lat": 28.651889360757,
   "lon": 77.235982294066,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S161",
@@ -1177,7 +1758,12 @@
   "capacity": 70,
   "lat": 28.66666709,
   "lon": 77.22490296,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S175",
@@ -1187,7 +1773,12 @@
   "capacity": 70,
   "lat": 28.63902,
   "lon": 77.09783,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S176",
@@ -1197,7 +1788,12 @@
   "capacity": 290,
   "lat": 28.643206263499,
   "lon": 77.229871715339,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S177",
@@ -1207,7 +1803,12 @@
   "capacity": 60,
   "lat": 28.66235025,
   "lon": 77.23733766,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S178",
@@ -1217,7 +1818,12 @@
   "capacity": 160,
   "lat": 28.649756666666,
   "lon": 77.239736666666,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S179",
@@ -1227,7 +1833,12 @@
   "capacity": 50,
   "lat": 28.70344095,
   "lon": 77.0995455,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S180",
@@ -1237,7 +1848,12 @@
   "capacity": 70,
   "lat": 28.65398,
   "lon": 77.10602,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C02",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S181",
@@ -1247,17 +1863,27 @@
   "capacity": 120,
   "lat": 28.694443333333,
   "lon": 77.073435,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S182",
-  "name": "Community Hall at A B C Block Mangolpuri",
+  "name": "Community Hall at A B & C Block Mangolpuri",
   "district": "North West",
   "purpose": "general",
   "capacity": 100,
   "lat": 28.6936909,
   "lon": 77.0918891,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S183",
@@ -1267,7 +1893,12 @@
   "capacity": 25,
   "lat": 28.70143423,
   "lon": 77.0832661,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S191",
@@ -1277,7 +1908,11 @@
   "capacity": 100,
   "lat": 28.6731734,
   "lon": 77.20893596,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
  },
  {
   "id": "S192",
@@ -1287,7 +1922,12 @@
   "capacity": 160,
   "lat": 28.61998,
   "lon": 77.32933,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S193",
@@ -1297,7 +1937,72 @@
   "capacity": 50,
   "lat": 28.71408811,
   "lon": 77.06110236,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S194",
+  "name": "Dwarka Sector-3 Phase-III Second Floor",
+  "district": "South West",
+  "purpose": "general",
+  "capacity": 150,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "permanent",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S195",
+  "name": "Dwarka Sector-3 Phase-III Third Floor Family",
+  "district": "South West",
+  "purpose": "family",
+  "capacity": 150,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "permanent",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S196",
+  "name": "Geeta Colony Ground Floor",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 104,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "permanent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S197",
+  "name": "Geeta Colony Third Floor Family",
+  "district": "East",
+  "purpose": "family",
+  "capacity": 104,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "permanent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S198",
@@ -1307,7 +2012,12 @@
   "capacity": 123,
   "lat": 28.591781666666,
   "lon": 77.240886666666,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "permanent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S201",
@@ -1317,7 +2027,12 @@
   "capacity": 50,
   "lat": 28.589385,
   "lon": 77.0667742,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S202",
@@ -1327,7 +2042,12 @@
   "capacity": 50,
   "lat": 28.67727779,
   "lon": 77.26219878,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S203",
@@ -1337,7 +2057,12 @@
   "capacity": 50,
   "lat": 28.67582727,
   "lon": 77.25965166,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S204",
@@ -1347,7 +2072,12 @@
   "capacity": 50,
   "lat": 28.61294961,
   "lon": 77.31085653,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S205",
@@ -1357,7 +2087,12 @@
   "capacity": 50,
   "lat": 28.69322488,
   "lon": 77.32750637,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S206",
@@ -1367,7 +2102,12 @@
   "capacity": 50,
   "lat": 28.697405,
   "lon": 77.114823333333,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S207",
@@ -1377,7 +2117,12 @@
   "capacity": 50,
   "lat": 28.640328996017,
   "lon": 77.232998998524,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S209",
@@ -1387,7 +2132,12 @@
   "capacity": 50,
   "lat": 28.651836120132,
   "lon": 77.236104607025,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S210",
@@ -1397,7 +2147,12 @@
   "capacity": 50,
   "lat": 28.66666641,
   "lon": 77.22484411,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S211",
@@ -1407,7 +2162,12 @@
   "capacity": 50,
   "lat": 28.65442894,
   "lon": 77.20353107,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C10",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S212",
@@ -1417,7 +2177,12 @@
   "capacity": 50,
   "lat": 28.727521742135,
   "lon": 77.150450290616,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C11",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S213",
@@ -1427,7 +2192,12 @@
   "capacity": 50,
   "lat": 28.4902,
   "lon": 77.3007,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C06",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S214",
@@ -1437,7 +2207,12 @@
   "capacity": 50,
   "lat": 28.64335614,
   "lon": 77.31618172,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C09",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S215",
@@ -1447,7 +2222,12 @@
   "capacity": 50,
   "lat": 28.6629468,
   "lon": 77.23690164,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S218",
@@ -1457,7 +2237,12 @@
   "capacity": 50,
   "lat": 28.58947236,
   "lon": 77.22784109,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S220",
@@ -1467,7 +2252,12 @@
   "capacity": 50,
   "lat": 28.55304461,
   "lon": 77.1809127,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S221",
@@ -1477,7 +2267,12 @@
   "capacity": 50,
   "lat": 28.643333189656,
   "lon": 77.227191808416,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S222",
@@ -1487,7 +2282,12 @@
   "capacity": 50,
   "lat": 28.63913,
   "lon": 77.09788,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S223",
@@ -1497,7 +2297,12 @@
   "capacity": 50,
   "lat": 28.68331863,
   "lon": 77.14774571,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C02",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S224",
@@ -1507,7 +2312,12 @@
   "capacity": 50,
   "lat": 28.62829682,
   "lon": 77.07484394,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S225",
@@ -1517,7 +2327,12 @@
   "capacity": 50,
   "lat": 28.6772849,
   "lon": 77.26207887,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S226",
@@ -1527,7 +2342,12 @@
   "capacity": 70,
   "lat": 28.68317,
   "lon": 77.147691666666,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C02",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S228",
@@ -1537,7 +2357,12 @@
   "capacity": 50,
   "lat": 28.66108996,
   "lon": 77.23741687,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S229",
@@ -1547,7 +2372,12 @@
   "capacity": 50,
   "lat": 28.60840827,
   "lon": 77.05207919,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S230",
@@ -1557,7 +2387,12 @@
   "capacity": 50,
   "lat": 28.628337979316,
   "lon": 77.074912190437,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S233",
@@ -1567,7 +2402,12 @@
   "capacity": 50,
   "lat": 28.62767,
   "lon": 77.20966,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S234",
@@ -1577,7 +2417,12 @@
   "capacity": 50,
   "lat": 28.62741,
   "lon": 77.20942,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S236",
@@ -1587,7 +2432,12 @@
   "capacity": 180,
   "lat": 28.588171666666,
   "lon": 77.256288333333,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S237",
@@ -1597,7 +2447,12 @@
   "capacity": 50,
   "lat": 28.56274,
   "lon": 77.25122,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S238",
@@ -1607,7 +2462,12 @@
   "capacity": 50,
   "lat": 28.508438333333,
   "lon": 77.18536,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S242",
@@ -1617,7 +2477,12 @@
   "capacity": 50,
   "lat": 28.64336427,
   "lon": 77.31619892,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C09",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S243",
@@ -1627,7 +2492,11 @@
   "capacity": 210,
   "lat": 28.67598342,
   "lon": 77.23149958,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
  },
  {
   "id": "S244",
@@ -1637,7 +2506,11 @@
   "capacity": 210,
   "lat": 28.67595492,
   "lon": 77.23145479,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
  },
  {
   "id": "S245",
@@ -1647,7 +2520,12 @@
   "capacity": 50,
   "lat": 28.55308305,
   "lon": 77.18091156,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S246",
@@ -1657,7 +2535,12 @@
   "capacity": 50,
   "lat": 28.54783381,
   "lon": 77.2884527,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S248",
@@ -1667,7 +2550,12 @@
   "capacity": 70,
   "lat": 28.494523242115,
   "lon": 77.164864093065,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S249",
@@ -1677,7 +2565,12 @@
   "capacity": 50,
   "lat": 28.58813,
   "lon": 77.2563,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S250",
@@ -1687,7 +2580,12 @@
   "capacity": 150,
   "lat": 28.58813,
   "lon": 77.2563,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S251",
@@ -1697,7 +2595,72 @@
   "capacity": 50,
   "lat": 28.58813,
   "lon": 77.2563,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S252",
+  "name": "Porta Cabin-1 Dangal Maidan Parking near Town Hall Chandni Chowk",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 100,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S253",
+  "name": "Porta Cabin-2 Dangal Maidan Parking near Town Hall Chandni Chowk",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 130,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "porta-cabin",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S254",
+  "name": "Sarai Kale Khan in Parking Family",
+  "district": "South East",
+  "purpose": "family",
+  "capacity": 50,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S255",
+  "name": "Sarai Kale Khan in Parking Family",
+  "district": "South East",
+  "purpose": "family",
+  "capacity": 100,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "porta-cabin",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S258",
@@ -1707,7 +2670,85 @@
   "capacity": 50,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "porta-cabin",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S259",
+  "name": "Nangloi Railway Station Nangloi Phase-II",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 100,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "porta-cabin",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
+ },
+ {
+  "id": "S501",
+  "name": "AIIMS near Footover Bridge Gate No 3 Opposite Side",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S502",
+  "name": "Sarai Kale Khan Parking Side near NS 662 - 1",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S505",
+  "name": "Raja Garden under flyover 1",
+  "district": "Unknown",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C04",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": false
+ },
+ {
+  "id": "S507",
+  "name": "Nehru Place DDA Park near Flyover",
+  "district": "South",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S509",
@@ -1717,7 +2758,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S520",
@@ -1727,7 +2773,11 @@
   "capacity": 20,
   "lat": 28.704574,
   "lon": 77.130588,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "tent",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
  },
  {
   "id": "S536",
@@ -1737,7 +2787,26 @@
   "capacity": 20,
   "lat": 28.5651,
   "lon": 77.21348,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S539",
+  "name": "Nizamuddin near Flyover Tikona Park-1",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S540",
@@ -1747,7 +2816,129 @@
   "capacity": 20,
   "lat": 28.652065,
   "lon": 77.236023,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
+ },
+ {
+  "id": "S544",
+  "name": "Britannia Chowk near NS 223",
+  "district": "North West",
+  "purpose": "family",
+  "capacity": 10,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C02",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": false
+ },
+ {
+  "id": "S546",
+  "name": "Bangla Sahib Gurudwara 1",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S547",
+  "name": "Bangla Sahib Gurudwara 2",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S550",
+  "name": "AIIMS near Footover Bridge Gate No 3 Opposite Side",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S555",
+  "name": "Old Yamuna Bridge Iron Brigde behind NS 98",
+  "district": "North East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S557",
+  "name": "Nizamuddin near Flyover Tikona Park-2",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S564",
+  "name": "GTB Hospital-1",
+  "district": "Shahdara",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": false
+ },
+ {
+  "id": "S571",
+  "name": "Bangla Sahib Gurudwara 7",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S574",
@@ -1757,7 +2948,11 @@
   "capacity": 20,
   "lat": 28.566572,
   "lon": 77.207988,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
  },
  {
   "id": "S575",
@@ -1767,7 +2962,26 @@
   "capacity": 20,
   "lat": 28.563815,
   "lon": 77.207749,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S576",
+  "name": "Jama Masjid Meena Bazar 2",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
  },
  {
   "id": "S579",
@@ -1777,17 +2991,157 @@
   "capacity": 20,
   "lat": 28.563832,
   "lon": 77.207777,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S581",
+  "name": "Lal Bahadur Shastri Hospital Khichripur",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S582",
+  "name": "Sarai Kale Khan Parking Side -1 near NS 662 - 2",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S584",
+  "name": "AIIMS Metro Gate No 2",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 30,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S588",
+  "name": "GTB Hospital-2",
+  "district": "Shahdara",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": false
+ },
+ {
+  "id": "S591",
+  "name": "Welcome-1 near Metro Station",
+  "district": "North East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": false
+ },
+ {
+  "id": "S600",
+  "name": "AIIMS near Footover Bridge Gate No 3",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S601",
+  "name": "AIIMS near Footover Bridge Gate No 3",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S605",
+  "name": "Bangla Sahib Gurudwara 8",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S608",
+  "name": "AIIMS Safdarjung Road Side outside Raj Griha Vishram Sadan Gate No 5",
+  "district": "New Delhi",
+  "purpose": "other",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
  },
  {
   "id": "S609",
-  "name": "Asif Ali Road Plot No 1 2 Police Station",
+  "name": "Asif Ali Road Plot No 1 & 2 Police Station",
   "district": "Central",
   "purpose": "general",
   "capacity": 30,
   "lat": 28.64549,
   "lon": 77.22488,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
  },
  {
   "id": "S614",
@@ -1797,27 +3151,903 @@
   "capacity": 20,
   "lat": 28.55094,
   "lon": 77.25849,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S616",
+  "name": "Lalita Park near Flyover DM Office East Pusta Road Geeta Colony",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S618",
+  "name": "Delhi Police Apartment Noida Link Road",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S619",
+  "name": "AIIMS near Gate No 3",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S620",
+  "name": "AIIMS near Gate No 3",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S621",
+  "name": "AIIMS near HANGER Behind Hanger",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S622",
+  "name": "AIIMS near Footover Bridge Gate No 3",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S626",
+  "name": "Haj Manzil Asaf Ali Road Basement & Ground Floor",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 230,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C07",
+  "agency": "Rachna Womens Development Association",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S628",
+  "name": "Community Hall at Parda Bagh Ground Floor",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 30,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S629",
-  "name": "Community Hall at 759 Ward-I Chabi Ganj 1st 2nd Floor",
+  "name": "Community Hall at 759/Ward-I Chabi Ganj 1st & 2nd Floor",
   "district": "Central",
   "purpose": "general",
   "capacity": 100,
   "lat": 28.66488381,
   "lon": 77.22789303,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "other",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S630",
-  "name": "CFC at Phool Mandi 1st 2nd Floor",
+  "name": "CFC at Phool Mandi 1st & 2nd Floor",
   "district": "Central",
   "purpose": "general",
   "capacity": 100,
   "lat": 28.6616028,
   "lon": 77.1390953,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "other",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S635",
+  "name": "Munirka Near R K Puram SEC 3",
+  "district": "South",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S637",
+  "name": "LNJP Hospital",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
+ },
+ {
+  "id": "S638",
+  "name": "Noida Link Road Mayur Vihar Phase-I",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S639",
+  "name": "IIT Flyover East",
+  "district": "South",
+  "purpose": "other",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S640",
+  "name": "Geeta Colony Shamshan Ghat",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S641",
+  "name": "Ganesh Nagar",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 10,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S642",
+  "name": "Chand Cinema",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
+ },
+ {
+  "id": "S644",
+  "name": "Avantika Rohini",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 10,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
+ },
+ {
+  "id": "S650",
+  "name": "Parda Bagh",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S652",
+  "name": "Kali Mandir Sector-3 Rohini",
+  "district": "North West",
+  "purpose": "other",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
+ },
+ {
+  "id": "S653",
+  "name": "Kali Mandir Sector-3 Rohini",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
+ },
+ {
+  "id": "S655",
+  "name": "D-4 Sultanpuri BVK Courtyard NS-72",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
+ },
+ {
+  "id": "S656",
+  "name": "Ramleela Maidan Jalebi Chowk Sultanpuri Mazra",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
+ },
+ {
+  "id": "S657",
+  "name": "A Block Sultanpuri Courtyard NS 181",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
+ },
+ {
+  "id": "S661",
+  "name": "Nizamuddin near Flyover Tikona Park-3",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S662",
+  "name": "Sarai Kale Khan Parking Side Hanger",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 60,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "Janpahal",
+  "reported": false
+ },
+ {
+  "id": "S664",
+  "name": "Raja Garden under flyover 2",
+  "district": "West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C04",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": false
+ },
+ {
+  "id": "S667",
+  "name": "Bangla Sahib Gurudwara 3",
+  "district": "New Delhi",
+  "purpose": "other",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S668",
+  "name": "Bangla Sahib Gurudwara 4",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S669",
+  "name": "Nizamuddin near Flyover Tikona Park-4",
+  "district": "South East",
+  "purpose": "family",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S671",
+  "name": "Chatterpur NS 238",
+  "district": "South",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S672",
+  "name": "Kalkaji Mandir 1",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 40,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S673",
+  "name": "Kalkaji Mandir 2 near Kalkaji Metro Station",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S674",
+  "name": "Modi Floor Mill-1 near T C S under flyover Mathura Road",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S675",
+  "name": "Okhla Mandi-2",
+  "district": "South",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S676",
+  "name": "Lodhi Road-1 Footover Bridge Sai Baba Temple",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-17"
+ },
+ {
+  "id": "S679",
+  "name": "Mori Gate Terminal Khoa Mandi near NS 210",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S681",
+  "name": "Asaf Ali Road Opposite Delhi Stock Exchange",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
+ },
+ {
+  "id": "S685",
+  "name": "Jama Masjid Meena Bazar Hanger",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 60,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
+ },
+ {
+  "id": "S687",
+  "name": "A B & C Block Mangolpuri",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
+ },
+ {
+  "id": "S691",
+  "name": "Anand Vihar ISBT",
+  "district": "Shahdara",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Rachna Womens Development Association",
+  "reported": false
+ },
+ {
+  "id": "S693",
+  "name": "Delhi Gate 1 Asaf Ali Road Stock Exchange",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
+ },
+ {
+  "id": "S695",
+  "name": "Bangla Sahib Gurudwara 5",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S696",
+  "name": "Bangla Sahib Gurudwara 6",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S697",
+  "name": "Sant Nagar",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S698",
+  "name": "Nehru Place DDA Park",
+  "district": "South",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S701",
+  "name": "Dwarka Sector-3 Phase-III Ground Floor",
+  "district": "South West",
+  "purpose": "general",
+  "capacity": 150,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S702",
+  "name": "Dwarka Sector-3 Phase-III First Floor",
+  "district": "South West",
+  "purpose": "general",
+  "capacity": 150,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C01",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S703",
+  "name": "Geeta Colony First Floor",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 104,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S704",
+  "name": "Geeta Colony Second Floor",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 104,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S705",
+  "name": "Bikaji Kama Place Opposite Hayat Hotel",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-17"
+ },
+ {
+  "id": "S706",
+  "name": "R K Puram Near Hayat Hotel",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-17"
+ },
+ {
+  "id": "S707",
+  "name": "Old Yamuna Bridge 2",
+  "district": "North East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S708",
+  "name": "Pandav Nagar",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S709",
+  "name": "Badarpur near Girl School NTPC",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S710",
+  "name": "IHBAS Mental Hospital-1 near GTB Hospital",
+  "district": "Shahdara",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": false
+ },
+ {
+  "id": "S711",
+  "name": "Mayur Vihar Phase-I near Metro Station",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S712",
+  "name": "R K Puram Sector 12 near Vasant Vihar",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-17"
+ },
+ {
+  "id": "S713",
+  "name": "Old Yamuna Bridge 3",
+  "district": "North East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S714",
+  "name": "Old Yamuna Bridge 4",
+  "district": "North East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S717",
+  "name": "Holiday Inn Hotel Mayur Vihar",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S722",
@@ -1827,7 +4057,336 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S727",
+  "name": "R K Puram Sector 12 near Auxilium Convent School",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-17"
+ },
+ {
+  "id": "S728",
+  "name": "Lodhi Road-2 near Bus Stop Sai Baba Temple",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-17"
+ },
+ {
+  "id": "S730",
+  "name": "Rohini Avantika Sector 1 First Floor",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 50,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S731",
+  "name": "Rohini Avantika Sector 1 Second Floor",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 50,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S732",
+  "name": "Rohini Avantika Sector 1 Third Floor",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 50,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S733",
+  "name": "Sector-22 Rohini First Floor",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 50,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S734",
+  "name": "Sector-22 Rohini Second Floor",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 50,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S735",
+  "name": "Sector-22 Rohini Third Floor",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 50,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S736",
+  "name": "Kalkaji Mandir 3",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S739",
+  "name": "Modi Floor Mill-2",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S740",
+  "name": "Okhla Mandi-3",
+  "district": "South",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S741",
+  "name": "AIIMS near Yusuf Sarai",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S742",
+  "name": "Lodhi Road-3 near Sai Baba Mandir",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-17"
+ },
+ {
+  "id": "S743",
+  "name": "Nizamuddin near Flyover Tikona Park-5",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S744",
+  "name": "Welcome-4",
+  "district": "North East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": false
+ },
+ {
+  "id": "S745",
+  "name": "Chacha Nehru Hospital near Geeta Colony Flyover",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S746",
+  "name": "Chacha Nehru Hospital near Petrol Pump",
+  "district": "East",
+  "purpose": "family",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S747",
+  "name": "Under DND Flyover Mayur Vihar",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C09",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S748",
+  "name": "IHBAS Mental Hospital-2 near GTB Hospital",
+  "district": "Shahdara",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": false
+ },
+ {
+  "id": "S752",
+  "name": "B Block Mangolpuri",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C03",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
+ },
+ {
+  "id": "S754",
+  "name": "Keshav Puram near Britannia Chowk",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C02",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": false
+ },
+ {
+  "id": "S755",
+  "name": "Britannia Chowk near NS 226",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C02",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": false
  },
  {
   "id": "S756",
@@ -1837,7 +4396,12 @@
   "capacity": 50,
   "lat": 28.69895,
   "lon": 77.22536,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "other",
+  "division": "C07",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S757",
@@ -1847,7 +4411,252 @@
   "capacity": 30,
   "lat": 28.647553333333,
   "lon": 77.210046666666,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "other",
+  "division": "C10",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S758",
+  "name": "Sarai Basti Ground Floor",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 40,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C10",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S759",
+  "name": "Welcome-5",
+  "district": "North East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": false
+ },
+ {
+  "id": "S761",
+  "name": "Gulabi Bagh 1 near Pratap Nagar Metro Station",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C10",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": false
+ },
+ {
+  "id": "S762",
+  "name": "Gulabi Bagh 2 near Pratap Nagar Metro Station",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C10",
+  "agency": "Jyoti Samajik Sewa Sanstha",
+  "reported": false
+ },
+ {
+  "id": "S764",
+  "name": "Rohini Sector 5 near Rithala Metro Station",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
+ },
+ {
+  "id": "S765",
+  "name": "Rohini Sector 22 near Amar Vihar Thana",
+  "district": "North West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C12",
+  "agency": "Maa Astha Samajik Vikas Sewa Sansthan",
+  "reported": false
+ },
+ {
+  "id": "S771",
+  "name": "Lodhi Road-4 near Sai Baba Mandir",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 10,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-17"
+ },
+ {
+  "id": "S773",
+  "name": "AIIMS Gate No 3",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S774",
+  "name": "GTB Hospital-3",
+  "district": "Shahdara",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": false
+ },
+ {
+  "id": "S775",
+  "name": "IHBAS Mental Hospital-3 near GTB Hospital",
+  "district": "Shahdara",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": false
+ },
+ {
+  "id": "S776",
+  "name": "Welcome-2",
+  "district": "North East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": false
+ },
+ {
+  "id": "S777",
+  "name": "Welcome-3",
+  "district": "North East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C08",
+  "agency": "Rachna Womens Development Association",
+  "reported": false
+ },
+ {
+  "id": "S778",
+  "name": "Shivaji Park-1 Metro Station",
+  "district": "West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C04",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": false
+ },
+ {
+  "id": "S779",
+  "name": "Shivaji Park-2 near Metro Station",
+  "district": "East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C04",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": false
+ },
+ {
+  "id": "S780",
+  "name": "Madipur-2 near Metro Station",
+  "district": "West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C04",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": false
+ },
+ {
+  "id": "S781",
+  "name": "Madipur-3 near Metro Station",
+  "district": "West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C04",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": false
+ },
+ {
+  "id": "S783",
+  "name": "Sarai Kale Khan Parking Side - 3",
+  "district": "South East",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
  },
  {
   "id": "S784",
@@ -1857,7 +4666,54 @@
   "capacity": 20,
   "lat": 28.563815,
   "lon": 77.207749,
-  "locationKnown": true
+  "locationKnown": true,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S785",
+  "name": "Old Hanuman Mandir-1",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": false
+ },
+ {
+  "id": "S786",
+  "name": "Old Hanuman Mandir-2",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": false
+ },
+ {
+  "id": "S787",
+  "name": "Old Hanuman Mandir-3",
+  "district": "Central",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sadik Masih Medical Social Servant Society",
+  "reported": false
  },
  {
   "id": "S788",
@@ -1867,7 +4723,11 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
  },
  {
   "id": "S789",
@@ -1877,17 +4737,25 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
  },
  {
   "id": "S790",
   "name": "GB Pant Hospital-3 near Gate No 9",
-  "district": "",
+  "district": "Unknown",
   "purpose": "general",
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
  },
  {
   "id": "S791",
@@ -1897,7 +4765,11 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C07",
+  "agency": "Sofia Educational and Welfare Society",
+  "reported": false
  },
  {
   "id": "S792",
@@ -1907,7 +4779,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S793",
@@ -1917,7 +4794,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S794",
@@ -1927,7 +4809,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S795",
@@ -1937,7 +4824,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S796",
@@ -1947,7 +4839,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S797",
@@ -1957,7 +4854,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S798",
@@ -1967,7 +4869,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S799",
@@ -1977,7 +4884,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S800",
@@ -1987,7 +4899,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S812",
@@ -1997,7 +4914,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S813",
@@ -2007,7 +4929,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S814",
@@ -2017,7 +4944,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S815",
@@ -2027,7 +4959,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S816",
@@ -2037,7 +4974,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S817",
@@ -2047,7 +4989,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S818",
@@ -2057,7 +5004,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S819",
@@ -2067,7 +5019,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S820",
@@ -2077,7 +5034,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S821",
@@ -2087,7 +5049,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S822",
@@ -2097,7 +5064,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S823",
@@ -2107,7 +5079,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S824",
@@ -2117,7 +5094,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S825",
@@ -2127,7 +5109,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S826",
@@ -2137,7 +5124,26 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
+ },
+ {
+  "id": "S827",
+  "name": "Raja Garden under flyover 3",
+  "district": "West",
+  "purpose": "general",
+  "capacity": 20,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C04",
+  "agency": "Safe Approach for Nascent Termination of Social Hazard",
+  "reported": false
  },
  {
   "id": "S828",
@@ -2147,7 +5153,11 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": false
  },
  {
   "id": "S829",
@@ -2157,7 +5167,11 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": false
  },
  {
   "id": "S830",
@@ -2167,7 +5181,11 @@
   "capacity": 10,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C06",
+  "agency": "Janpahal",
+  "reported": false
  },
  {
   "id": "S831",
@@ -2177,7 +5195,12 @@
   "capacity": 0,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S832",
@@ -2187,7 +5210,179 @@
   "capacity": 30,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S833",
+  "name": "Laxmi Bai Nagar Community Hall NDMC",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 50,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S834",
+  "name": "Moti Bagh Community Hall NDMC",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 80,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S835",
+  "name": "Mandir Marg Community Hall NDMC",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 30,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S836",
+  "name": "Kaka Nagar Community Hall NDMC",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 70,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S837",
+  "name": "Bapu Dham Community Hall NDMC",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 50,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S838",
+  "name": "Khan Market Community Hall NDMC",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 46,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S839",
+  "name": "Lodhi Road Community Hall NDMC",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 55,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S840",
+  "name": "Green Park Community Hall MCD",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 50,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S841",
+  "name": "Primary Co Ed School Green Park School MCD",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 25,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S842",
+  "name": "Primary Co Ed School Arjun Nagar School MCD",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 35,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S843",
+  "name": "Primary Co Ed School Gautam Nagar School MCD",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 40,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
+ },
+ {
+  "id": "S844",
+  "name": "Primary Co Ed School Humayunpur School MCD",
+  "district": "New Delhi",
+  "purpose": "general",
+  "capacity": 25,
+  "lat": null,
+  "lon": null,
+  "locationKnown": false,
+  "kind": "other",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": false
  },
  {
   "id": "S845",
@@ -2197,7 +5392,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S846",
@@ -2207,7 +5407,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S847",
@@ -2217,7 +5422,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S848",
@@ -2227,7 +5437,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S849",
@@ -2237,7 +5452,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S850",
@@ -2247,7 +5467,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S851",
@@ -2257,7 +5482,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S852",
@@ -2267,7 +5497,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S853",
@@ -2277,7 +5512,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S854",
@@ -2287,7 +5527,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S855",
@@ -2297,7 +5542,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S856",
@@ -2307,7 +5557,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S857",
@@ -2317,7 +5572,11 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "Rachna Womens Development Association",
+  "reported": false
  },
  {
   "id": "S858",
@@ -2327,7 +5586,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S859",
@@ -2337,7 +5601,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S860",
@@ -2347,7 +5616,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S861",
@@ -2357,7 +5631,12 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  },
  {
   "id": "S862",
@@ -2367,6 +5646,11 @@
   "capacity": 20,
   "lat": null,
   "lon": null,
-  "locationKnown": false
+  "locationKnown": false,
+  "kind": "tent",
+  "division": "C05",
+  "agency": "SPYM",
+  "reported": true,
+  "lastReported": "2026-12-18"
  }
 ]

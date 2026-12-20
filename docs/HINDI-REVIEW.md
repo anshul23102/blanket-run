@@ -255,3 +255,111 @@ Every Hindi string changed in the copy pass of 19 Dec 2026, with its English mea
 | `group.children` | बच्चों के लिए | For children | was: बच्चे (a bare noun above two items). English was "Children". NS? |
 
 The other 15 item names and the "Warmth / गर्माहट" and "Hygiene and health / सफ़ाई और सेहत" group names were reviewed and left as they are.
+
+
+## Redesign pages (added 20 Dec 2026): strings that still need a native Hindi reader
+
+The redesign ("Raat Patti", `docs/DESIGN-V3.md`) added new Hindi text for the Dashboard, Needs, Runs, Stock, Map, Districts and shelters, Directory, Reports and Help pages. **None of it has been read by a native Hindi speaker.** This section does not copy all of it (about 900 keys). It lists what needs a reader, in priority order, and points at the files to open. Every file has a matching `.en.json`, so a reviewer can read both side by side.
+
+### Where the strings are
+
+| Page | Hindi file (`web/src/i18n/`) | Keys |
+|---|---|---|
+| Navigation, language switch, Night Strip | `shell.hi.json` | 35 |
+| Dashboard | `dashboard.hi.json` | 151 |
+| Needs | `needs.hi.json` | 106 |
+| Runs | `runs.hi.json` (plus `volunteer2.hi.json` for the take, picked up and hand back buttons) | 47 (43) |
+| Stock | `stock.hi.json` | 49 |
+| Map | `map.hi.json` | 79 |
+| Districts and shelters | `districts.hi.json` | 176 |
+| Directory (texts; entry names are in `data/directory.json`) | `directory.hi.json` | 149 |
+| Reports and print | `reports.hi.json` | 54 |
+| Help (scripts, cards, SOS) | `help.hi.json` | 149 |
+| District names and hotspot names | `data/districts.json` (`nameHi`) | see below |
+
+### 1. Phone scripts (highest priority: a person reads these aloud to a dispatcher)
+
+`help.hi.json`, eight `help.sit.*.say` keys (not responding, hypothermia, child alone, woman in danger, brazier smoke, elderly person, very distressed, needs a bed), and the matching `help.sit.*.do` "until help comes" lines. `{where}` is filled with the landmark the person typed. Examples:
+
+| Key | Hindi | English |
+|---|---|---|
+| `help.sit.not_responding.say` (help.hi.json) | मैं {where} पर हूँ। यहाँ एक व्यक्ति बेहोश है और आवाज़ देने पर जवाब नहीं दे रहा। एम्बुलेंस भेजें। | I am at {where}. A person is unconscious and does not answer when I call. Please send an ambulance. |
+| `help.sit.hypothermia.say` (help.hi.json) | मैं {where} पर हूँ। एक व्यक्ति पर ठंड का बहुत बुरा असर हुआ है: बहुत काँपना, बोली लड़खड़ाना, बहुत नींद। एम्बुलेंस चाहिए। | I am at {where}. A person is badly affected by the cold: shivering, slurred speech, very sleepy. We need an ambulance. |
+| `help.sit.child_alone.say` (help.hi.json) | मैं {where} पर हूँ। यहाँ रात में एक बच्चा अकेला है। चाइल्डलाइन की मदद चाहिए। | I am at {where}. A child is alone here at night. We need Childline help. |
+| `help.sit.needs_bed.say` (help.hi.json) | मैं {where} पर हूँ। यहाँ लोग खुले में सो रहे हैं। रैन बसेरा या रेस्क्यू वैन चाहिए। | I am at {where}. People are sleeping in the open here. We need a night shelter or the rescue van. |
+
+Please check: is "बेहोश" the right word for "unconscious", is "चाइल्डलाइन" how a caller would say it, and does each line sound natural when spoken on a phone.
+
+### 2. District names (13 revenue districts and DUSIB's labels)
+
+`data/districts.json`. The file marks each Hindi name `nameHiVerified`. Only "नई दिल्ली" is marked true; the other 12 are translations. The DUSIB labels (`legacy`) have Hindi too, plus "Unknown / अज्ञात".
+
+| English | Hindi | Marked confirmed |
+|---|---|---|
+| Outer North Delhi | बाहरी उत्तरी दिल्ली | no |
+| Old Delhi | पुरानी दिल्ली | no |
+| Central North Delhi | मध्य-उत्तर दिल्ली | no |
+| North West Delhi | उत्तर-पश्चिमी दिल्ली | no |
+| West Delhi | पश्चिमी दिल्ली | no |
+| South West Delhi | दक्षिण-पश्चिमी दिल्ली | no |
+| Central Delhi | मध्य दिल्ली | no |
+| New Delhi | नई दिल्ली | yes |
+| North Delhi | उत्तरी दिल्ली | no |
+| North East Delhi | उत्तर-पूर्वी दिल्ली | no |
+| East Delhi | पूर्वी दिल्ली | no |
+| South East Delhi | दक्षिण-पूर्वी दिल्ली | no |
+| South Delhi | दक्षिणी दिल्ली | no |
+
+DUSIB labels: Central / मध्य दिल्ली, East / पूर्वी दिल्ली, New Delhi / नई दिल्ली, North / उत्तरी दिल्ली, North East / उत्तर-पूर्वी दिल्ली, North West / उत्तर-पश्चिमी दिल्ली, Shahdara / शाहदरा, South / दक्षिणी दिल्ली, South East / दक्षिण-पूर्वी दिल्ली, South West / दक्षिण-पश्चिमी दिल्ली, West / पश्चिमी दिल्ली, Unknown / अज्ञात.
+
+Check especially "मध्य-उत्तर दिल्ली" (Central North), "बाहरी उत्तरी दिल्ली" (Outer North) and "शाहदरा" (Shahdara, reported to be dissolved), and the note `d.note13` that explains why two district lists appear on one page.
+
+### 3. Hotspot names ("where people sleep rough")
+
+`data/districts.json`, `districts[].hotspots[].nameHi`: 48 entries across the 13 districts, 44 with a Hindi name (the 4 blurred ones deliberately carry no name). Several end with "(ज़िला जाँचें)" ("verify the district"). These are place names from NGO and OpenStreetMap sources, so spelling of Hindi place names (for example "फ़तेहपुरी", "आज़ादपुर", "मॉनेस्ट्री मार्केट") should be checked against how Delhi people write them. The "who is most at risk" lines (`vuln.*` in `districts.hi.json`) are also sensitive wording: please read them for tone.
+
+### 4. Runs, Stock, Needs, Map, Directory: wording to check
+
+| Key | Hindi | English |
+|---|---|---|
+| `nav.runs` (shell.hi.json) | काम | Runs |
+| `nav.directory` (shell.hi.json) | हेल्पलाइन | Directory |
+| `nav.tonight` (shell.hi.json) | आज रात की ज़रूरत | Tonight's need |
+| `lang.both_label` (shell.hi.json) | दोनों भाषाएँ दिखाएँ | Show both languages |
+| `rn.why_shelter` (runs.hi.json) | {place} में {item} की कमी है। {point} से उठाएँ। | {place} is short of {item}. Collect at {point}. |
+| `rn.handback_hint` (runs.hi.json) | वापस करना सिर्फ़ इसी फ़ोन पर होता है। होल्ड अपने आप खत्म हो जाता है। | Handing back works on this phone only. The hold ends by itself. |
+| `rn.released_more` (runs.hi.json) | यह सिर्फ़ इस फ़ोन को पता है। समन्वयक को खबर नहीं जाती, और होल्ड अपने आप खत्म हो जाता है। | Only this phone knows. The coordinator is not told, and the hold ends by itself. |
+| `rn.c_note` (runs.hi.json) | जिनका होल्ड सबसे पहले खत्म होगा वे ऊपर हैं। होल्ड अपने आप खत्म होता है; ऐप में रद्द करने का बटन नहीं है। | Holds that end soonest come first. A hold ends by itself; the app has no cancel. |
+| `rn.c_why_held` (runs.hi.json) | {point} पर होल्ड है, {place} के लिए। अभी उठाया नहीं गया। | Held at {point} for {place}. Not picked up yet. |
+| `sk.cover_h` (stock.hi.json) | कितनी रातें चलेगा, सबसे कम पहले | Nights of cover, lowest first |
+| `sk.cover_note` (stock.hi.json) | स्टॉक को आज रात की खुली माँगों से भाग देकर निकाला गया है। मान लिया गया है कि हर रात इतनी ही माँग होगी। | Stock divided by what open requests ask for tonight. It assumes every night asks as much as tonight. |
+| `sk.tag_short` (stock.hi.json) | कम पड़ेगा | Short |
+| `sk.tag_low` (stock.hi.json) | कम है | Low |
+| `sk.confirm_zero` (stock.hi.json) | हर गिनती शून्य है। सहेजने पर यह केंद्र खाली दिखेगा। | Every count is zero. Saving will show this point as empty. |
+| `n.f_review` (needs.hi.json) | जाँच ज़रूरी | Needs review |
+| `n.why_review` (needs.hi.json) | गिनती ज़्यादा लगती है, पहले जाँचें | counts look too high, check first |
+| `n.district_note` (needs.hi.json) | सड़क का ठिकाना सबसे पास के रैन बसेरे के ज़िले में गिना जाता है। | A street spot is counted in the district of the nearest shelter. |
+| `m.leg_shelter` (map.hi.json) | रैन बसेरा: गोल। जितना बड़ा और गरम रंग का गोला, उतना ज़्यादा सामान कम। | Shelter: round. A bigger, warmer round means more items missing. |
+| `m.leg_area` (map.hi.json) | महिलाओं और बच्चों का ठिकाना: चौड़ा धुंधला इलाक़ा, कभी एक बिंदु नहीं। | Women and children spot: a wide blurred area, never a pin. |
+| `d.row_why` (districts.hi.json) | {n} आश्रय, काग़ज़ पर {beds} बिस्तर | {n} shelters, {beds} beds on paper |
+| `d.new13_foot` (districts.hi.json) | {n} आश्रयों की जगह प्रकाशित नहीं है, इसलिए वे इस सूची में नहीं हैं। उनकी जगह का अंदाज़ा नहीं लगाया जाता। | {n} shelters have no published location, so they are not in this view. They are never guessed. |
+| `status.few_reports` (districts.hi.json) | कम रिपोर्ट | Few reports |
+| `press.none` (districts.hi.json) | रिपोर्ट नहीं आई | Not reported |
+| `status.secondary` (directory.hi.json) | अन्य स्रोत | Other source |
+| `tag.conflict` (directory.hi.json) | स्रोत आपस में अलग | Sources disagree |
+| `hidden_why.conflict` (directory.hi.json) | इसके लिए स्रोत अलग-अलग नंबर देते हैं। हम वह दिखाते हैं जो आधिकारिक साइट पर है, यह छिपा रखा है। | Sources give different numbers for this. We show the one the official site lists and keep this one hidden. |
+| `call.via` (directory.hi.json) | कंट्रोल रूम के ज़रिए | through the control room |
+| `foot` (directory.hi.json) | हर प्रविष्टि {date} को उसके स्रोत से मिलाई गई। नंबर बदल सकते हैं: कॉल न लगे तो 112 लगाएँ। | Every entry was checked against its source on {date}. Numbers can change: if a call does not connect, dial 112. |
+| `dash.att_report_why` (dashboard.hi.json) | रिपोर्ट नहीं आई का मतलब खाली नहीं है। मानने से पहले फ़ोन करें। | Not reported is not empty. Call before you assume. |
+| `dash.att_silent_why` (dashboard.hi.json) | सबसे पुराना: {name}। चुप्पी का मतलब ज़रूरत नहीं, ऐसा नहीं है। | Oldest: {name}. Silence does not mean no need. |
+| `rp.why_slip` (reports.hi.json) | रैन बसेरे के दरवाज़े पर हाथ से भरें। स्वयंसेवक और केयरटेकर दोनों दस्तख़त करें। | Fill in by hand at the shelter door. Volunteer and caretaker both sign. |
+
+Points for the reviewer, found while writing this section (not yet fixed):
+
+- **Term drift.** The style rules above fix रैन बसेरा (shelter), वॉलंटियर (volunteer) and कलेक्शन पॉइंट (collection point). The new files also use "आश्रय" for shelter (`d.lead`, `d.row_why`), "स्वयंसेवक" for volunteer (`rp.why_slip`), "समन्वयक" for coordinator (`rn.released_more`; the older files use कोऑर्डिनेटर), and "केंद्र" or "संग्रह केंद्र" for collection point (`sk.confirm_zero`, `m.sub`). Please pick one word for each and say which.
+- **Nuqta.** The style rules say no nuqta on ख, ग, क. The new files mix "नक्शा" (`nav.map`) with "नक़्शे" (`d.new13_sub`) and "इलाका/इलाक़ा".
+- **"Runs" is "काम"** in the navigation, as in the older screens ("दौड़" is avoided on purpose, see `docs/A11Y-AUDIT.md`, finding 17).
+- **"होल्ड"** (the 45-minute hold) is used in the Runs strings. Is there a plainer word?
+- **"Hand back" and "I can't make it"** are in `volunteer2.hi.json` (`v2.cant_make`, `v2.release_confirm`). The new `rn.released_more` says in Hindi that only this phone knows and that the hold ends by itself: please check it is clear that nothing is cancelled for the coordinator.
+- **Directory labels** "पुष्ट / अन्य स्रोत / अपुष्ट" (verified, other source, unverified): will a non-expert understand "अन्य स्रोत"?
+- **Nights of cover** ("कितनी रातें चलेगा") in Stock is a new idea; please check that the sentence in `sk.cover_note` reads as arithmetic, not a promise.

@@ -1,4 +1,5 @@
-import { useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { getShowBoth, shouldStack, subscribeShowBoth } from './lib/langPolicy';
 import { I18nCtx as Ctx, type I18nValue } from './i18n-context';
 import hi from './i18n/hi.json';
 import en from './i18n/en.json';
@@ -124,14 +125,47 @@ export function useI18n(): I18n {
   return v;
 }
 
+/** Reactive "Show both languages" setting (localStorage `br-dual`); see lib/langPolicy.ts. */
+export function useShowBoth(): boolean {
+  return useSyncExternalStore(subscribeShowBoth, getShowBoth, () => false);
+}
+
 /**
- * A bilingual label: the chosen language first, the other one smaller below.
- * Each line carries its own lang attribute so screen readers switch voice.
+ * The one place that decides single versus stacked. Every local helper (Tx, Tx2, Sx, Vx, SlipTx, ...) renders through this.
+ * `text(l)` returns the line in language l. Single: only the active language. Stacked (policy): active first, the
+ * other secondary (class bi-2), each line with its own lang attribute so screen readers switch voice.
  */
-export function Bi({ k, vars, keyVars, timeVars, dateVars, inline, className }: {
-  k: string; vars?: Vars; keyVars?: Record<string, string>; timeVars?: Record<string, When>; dateVars?: Record<string, When>; inline?: boolean; className?: string;
+export function Stacked({ k, text, dual, inline, className }: {
+  k?: string; text: (l: Lang) => ReactNode; dual?: boolean; inline?: boolean; className?: string;
 }) {
   const { lang, other } = useI18n();
+  const showBoth = useShowBoth();
+  const stack = shouldStack(k, dual, showBoth);
+  const cls = `bi${inline ? ' bi-inline' : ''}${stack ? '' : ' bi-single'}${className ? ` ${className}` : ''}`;
+  const first = text(lang);
+  if (!stack) return <span className={cls}><span lang={lang} className="bi-1">{first}</span></span>;
+  const second = text(other);
+  const same = typeof first === 'string' && first === second;
+  return (
+    <span className={cls}>
+      <span lang={lang} className="bi-1">{first}</span>
+      {!same && (
+        <>
+          <span className="sr-only"> / </span>
+          <span lang={other} className="bi-2">{second}</span>
+        </>
+      )}
+    </span>
+  );
+}
+
+/**
+ * A label: the active language only, unless `dual` is passed or the key is on the safety allow-list (lib/langPolicy.ts).
+ * When stacked, the other language is the smaller second line.
+ */
+export function Bi({ k, vars, keyVars, timeVars, dateVars, inline, className, dual }: {
+  k: string; vars?: Vars; keyVars?: Record<string, string>; timeVars?: Record<string, When>; dateVars?: Record<string, When>; inline?: boolean; className?: string; dual?: boolean;
+}) {
   /**
    * keyVars are themselves string keys, translated into each line's own language.
    * timeVars and dateVars are moments, formatted for each line's own language ("9:00 PM" / "रात 9:00 बजे").
@@ -144,17 +178,5 @@ export function Bi({ k, vars, keyVars, timeVars, dateVars, inline, className }: 
     for (const [name, w] of Object.entries(dateVars ?? {})) out[name] = formatDate(l, w);
     return out;
   };
-  const first = translate(lang, k, varsFor(lang));
-  const second = translate(other, k, varsFor(other));
-  return (
-    <span className={`bi${inline ? ' bi-inline' : ''}${className ? ` ${className}` : ''}`}>
-      <span lang={lang} className="bi-1">{first}</span>
-      {second !== first && (
-        <>
-          <span className="sr-only"> / </span>
-          <span lang={other} className="bi-2">{second}</span>
-        </>
-      )}
-    </span>
-  );
+  return <Stacked k={k} dual={dual} inline={inline} className={className} text={(l) => translate(l, k, varsFor(l))} />;
 }

@@ -1,26 +1,26 @@
 <!--
 Draft for AWS Builder Center. Target ~1,000 words in the body.
 Title options:
-  1. Ten blankets, fifty volunteers: who gets them on Delhi's coldest night?
-  2. The coldest night of the month, replayed: getting donated blankets to Delhi's shelters on AWS
+  1. Ten blankets, fifty volunteers: who gets them on a cold Delhi night?
+  2. A cold Delhi night, replayed: getting donated blankets to Delhi's shelters on AWS
 Description field (one sentence):
   Donated blankets pile up in one place while a shelter across Delhi runs out. How I built a supply layer on AWS that can't double-claim a blanket, reads Hindi and Hinglish requests, and re-routes volunteers mid-drive. Built solo for WeMakeDevs x AWS Winter Hacks.
 Tags: hackathon, amazon-dynamodb, aws-lambda, amazon-bedrock, amazon-polly, aws-amplify, aws-cdk
 Images (each with a one-line factual caption):
-  - board.png: "Tonight's board in demo mode: simulated needs on real DUSIB shelters."  [TO ADD]
-  - nearby.png: "Help near you: nearest hospitals, police and shelters with space; location stays on the phone."  [TO ADD]
+  - dashboard.png: "The Dashboard in demo mode: simulated needs on real DUSIB shelters."  [TO ADD]
+  - directory.png: "The Directory: 48 helplines and organisations, each labelled verified, other source or unverified."  [TO ADD]
   - redirect.png: "A volunteer's phone after the shelter's need was met mid-route."  [TO ADD]
   - architecture.svg/png: "One CDK stack in ap-southeast-2. Bedrock in us-east-1."  [TO ADD]
-Before publishing, replace the OWNER placeholders in the text (spend, narration source, links, the Telegram sentence) and add the images.
+Before publishing, replace the OWNER placeholders in the text (spend, narration source, links) and add the images. The Telegram sentence is already worded as "built and tested, not live"; change it only after you have seen the bot answer. `docs/architecture.svg` now exists (a first version drawn from `infra/`): export it as a PNG for the post.
 -->
 
-# Ten blankets, fifty volunteers: who gets them on Delhi's coldest night?
+# Ten blankets, fifty volunteers: who gets them on a cold Delhi night?
 
-On 15 January 2026, Safdarjung recorded **2.9°C**, the coldest night of the month, in dense fog ([IMD](https://mausam.imd.gov.in/newdelhi/archive/2026-02-03/press_release_en.pdf)). Picture Rukhsana, a volunteer coordinator at a small Delhi NGO, at 9 PM that night. (She is a composite; the night is real.) She has about 300 donated blankets in three places, 40 volunteers in a WhatsApp group, and twelve shelters calling. She doesn't know which one is out *tonight*.
+On 15 January 2026, Safdarjung recorded **2.9°C**, the coldest night of the month, in dense fog ([IMD](https://mausam.imd.gov.in/newdelhi/archive/2026-02-03/press_release_en.pdf)). Picture Rukhsana, a volunteer coordinator at a small Delhi NGO, at 9 PM that night. (She is a composite; the night is real.) She is juggling donated blankets in a few places and shelters calling, and she doesn't know which one is out *tonight*. (In the demo, simulated from the seed: 300 blankets in three collection points and 15 open requests.)
 
-Delhi's shelter board has 7,092 beds in 197 shelters ([DUSIB](https://delhishelterboard.in/main/wp-content/uploads/2025/11/Final-Winter-Action-Plan-2025-26.pdf)). An NGO headcount estimates about 3 lakh homeless people ([SAM:BKS](https://hlrn.org.in/documents/Press_Note_Homeless_Headcount_2024_SAM_BKS.pdf)). A donation blanket costs ₹100-300 ([IndiaMART](https://www.indiamart.com/proddetail/donation-blanket-2849472023433.html)). Money isn't the bottleneck. Logistics is.
+Delhi's shelter board has 7,092 beds in 197 shelters in its Winter Action Plan ([DUSIB](https://delhishelterboard.in/main/wp-content/uploads/2025/11/Final-Winter-Action-Plan-2025-26.pdf)); its live list is bigger (383 locations, 20,900 beds on paper) and I have not reconciled the two. An NGO headcount estimates about 3 lakh homeless people ([SAM:BKS](https://hlrn.org.in/documents/Press_Note_Homeless_Headcount_2024_SAM_BKS.pdf)). A donation blanket costs ₹100-300 ([IndiaMART](https://www.indiamart.com/proddetail/donation-blanket-2849472023433.html)). Money isn't the bottleneck. Logistics is.
 
-I built **Blanket Run** solo, as a final-year student, for WeMakeDevs × AWS Winter Hacks (team TeamBreezy). Try it with no sign-in: <https://main.d380llrm3jsq1m.amplifyapp.com> (it opens in Hindi; tap "Try the demo"). The Telegram bot is at <https://t.me/BlanketRunDelhi_bot> (OWNER: keep this sentence only if you confirmed the bot answers; the code is deployed but needs its token and webhook set).
+I built **Blanket Run** solo, as a final-year student, for WeMakeDevs × AWS Winter Hacks (team TeamBreezy). Try it with no sign-in: <https://main.d380llrm3jsq1m.amplifyapp.com> (it opens in Hindi; tap "Try the demo"). The Telegram intake handler and its demo reply are built and tested, and the handler is deployed as a Lambda, but the bot does not answer yet: I never set its token or webhook (owner checklist), so I do not claim it is live.
 
 ## The idea
 
@@ -28,25 +28,29 @@ Blanket Run is a supply layer. It doesn't run shelters or rescue; DUSIB already 
 
 - **Needs ranked by the cold.** IMD's cold-wave rules, the official NDMA SACHET alert feed (which can raise the night's level, never lower it), unmet count, and women/children, elderly and wet-night flags.
 - **Claims that can't overbook.** Two volunteers can never take the same blanket.
-- **Hindi and Hinglish requests.** A caretaker taps counts in the app, reads them back and says yes, or (once the bot is set up) types "30 kambal chahiye, 8 bachche hain" on Telegram and confirms a card.
+- **Hindi and Hinglish requests.** A caretaker taps counts in the app, reads them back and says yes, or (once the bot token and webhook are set; not live today) types "30 kambal chahiye, 8 bachche hain" on Telegram and confirms a card.
 - **Mid-route redirect.** If a shelter gets enough while you're driving, your phone sends you to the next one, and the alert stays in a bell in the header. Alerts are opt-in and need the app open or in the background: there is no push to a closed app, and on iPhone they need the app on the Home Screen.
 - **A token card** so someone with no phone can be helped through any helper.
 - **Real feeds:** DUSIB's daily occupancy (counts and capacity only), Open-Meteo forecast and air quality, Goonj drop-off centres, an emergency sheet with `tel:` links. No government system offers an inbound API, so the link to 112 or helplines is a dial link, not an integration. Blanket Run doesn't call for you.
 
-## What changed in the last 24 hours
+## What changed in the last 48 hours
 
-The last day went into making it usable on a bad night, not into new AWS services:
+The last two days went into making it usable on a bad night, not into new AWS services. On 19 and 20 December I redesigned the whole web app ("Raat Patti", the night strip) after measuring that the old Board page was 11,238 px tall on a phone. It is now separate pages, each with its own address: Dashboard, Needs, Runs, Stock, Map, Districts and shelters, Directory, Reports and print, Help, plus the caretaker's Shelter flow.
 
-- **Help near you.** Nearest emergency hospitals, police and DUSIB shelters with space, with call, navigate and SMS buttons. The location stays on the phone. Anything I could not confirm says "unverified" (police stations always; hospitals unless emergency care is confirmed). Shelter bed counts show how old they are.
-- **Helplines on every run:** 112, 102, 1091, 181, 1098, each marked official or unverified from the government pages I read on 19 Dec. I have not phoned them, and two official Delhi pages disagree on the ambulance number (the app shows 102).
+- **One language per screen.** Each screen shows the language you chose. Both languages appear together only for safety items (helplines, what to say on the phone, rescue and ID-refused cards, hold-expiry warnings), or when you tap "Both". The design doc and policy are in the repo.
+- **All 383 DUSIB locations.** I had been using 237. The saved DUSIB list has 383 locations and 20,900 beds on paper. 183 have coordinates and appear on the map. In the latest occupancy report I saved (18 Dec), 292 locations filed a head count and 91 did not; the app says "not reported", never "empty". DUSIB's own districts are its older 11 labels; a 13-district view (Delhi's new districts, from 1 January 2026) is derived by me from the coordinates and covers only shelters that have them.
+- **A Directory** of 48 helplines and organisations, each labelled verified (19), from another source (20) or unverified (9). Unverified and conflicting entries are hidden unless you ask. Two official Delhi pages disagree on the ambulance number; the app shows 102.
+- **Helplines on every run:** 112, 102, 1091, 181, 1098, each marked official or unverified from the government pages I read on 19 Dec. I have not phoned them.
 - **One temperature.** An audit found different screens showing 7.5, 3 and 2.9°C. Now one function decides the number, its source and its age, and demo values say "Simulated / Demo".
-- **Board:** a "What to do first" strip worked out by code (not a model), district and item filters, and a counts-only status text for the WhatsApp group.
-- **Fewer taps.** Caretaker bundles with a read-back and a 6-second cancel; volunteer take, picked up and delivered with a 6-second undo and a hold meter. "I can't make it" hides the run on that phone only, because the server has no release call: the 45-minute hold still ends by itself.
-- **Hindi Listen button**, shown only when the phone has a Hindi voice, a night-safety line and a low-battery mode.
+- **Dashboard and Needs:** a "What to do first" list worked out by code (not a model), every open request ranked with the reason it ranks there, and a counts-only text for the WhatsApp group.
+- **Runs and Stock:** open runs for volunteers; for a coordinator, runs on the way and how long each hold has left; each collection point's stock as "nights of cover". Caretaker bundles come with a read-back and a Cancel window; a volunteer's take, picked up and delivered have an undo and a hold meter. "Hand back" hides the run on that phone only, because the server has no release call: the 45-minute hold still ends by itself.
+- **Hindi Listen button**, shown only when the phone has a Hindi voice.
 - **Paper:** a delivery slip (not an official DUSIB form) and an A4 "how to ask" poster, plus "ID refused" and "needs rescue tonight" cards that prefill what to say on the phone.
-- **Offline shell and install hint**, and an accessibility audit with fixes (`docs/A11Y-AUDIT.md` in the repo).
+- **Offline shell and install hint**, and an accessibility audit with fixes. That audit was done before the redesign and has not been repeated on the new pages (`docs/A11Y-AUDIT.md` in the repo).
 - **Telegram demo reply:** a chat that isn't linked gets a labelled demo card and "nothing was saved".
 - **Alarm forwarding, written but not deployed:** CDK code that sends the dead-letter-queue alarm, Lambda error alarms and the budget alert to an operator Telegram chat. It needs two SSM parameters I haven't created, so today an alarm reaches a person only if a budget email was set.
+
+The "Help near you" lookup (nearest hospitals, police and shelters with space) now sits on the Help page, below the accordions. It sorts by distance only after you tap "use my location" or pick an area, and the location stays on the phone.
 
 ## Code decides, AI only reads
 
@@ -93,7 +97,7 @@ race on AWS (ap-southeast-2): 50 attempts, 10 won, stock 0, need remaining 90, 2
 
 Each of these really happened.
 
-**1. The shelter map had its coordinates swapped.** DUSIB's public map data had latitude and longitude the wrong way round, and after fixing that, 54 of 237 shelters still landed outside Delhi. I cleaned the data and flagged those shelters "location unknown" rather than send a volunteer to a point outside the city. *Lesson:* never trust a public dataset's coordinates; check them against the city's bounding box.
+**1. The shelter map had its coordinates swapped.** DUSIB's public map data had latitude and longitude the wrong way round, and after fixing that, many shelters still had no usable location (today, 200 of 383). I flagged those "location unknown" and left them off the map rather than send a volunteer to a point outside the city, or guess. *Lesson:* never trust a public dataset's coordinates; check them against the city's bounding box.
 
 **2. The first deploy rolled back.** The API stage's per-route throttles were created before the routes they name. Explicit dependencies between the stage and the routes fixed it. *Lesson:* CloudFormation order is not obvious; read the failure event, not the summary.
 
@@ -107,7 +111,7 @@ Each of these really happened.
 
 ## Numbers
 
-- **996** automated tests pass, 1 skipped (73 files; the live-AI test needs credentials); `npx vitest run` on 19 Dec 2026. **56** Playwright end-to-end checks pass at phone and laptop sizes, on the dev server (so they don't cover the installed-app cache). Built entry chunk: about 131 KB gzip.
+- **1,234** automated tests pass, 1 skipped (84 files; the live-AI test needs credentials); `npx vitest run` on 20 Dec 2026. **92** Playwright end-to-end checks pass, 0 fail, at phone and laptop sizes, on the dev server (so they don't cover the installed-app cache); 38 more are skipped by design (the 320 px checks run once). Built entry chunk: 142.8 kB gzip.
 - Race test on AWS: 50 attempts, **10 won**, stock **0**, need remaining **90**, 2972 ms.
 - Local load test (DynamoDB Local on an M2 MacBook; checks correctness, not AWS throughput): zero oversells and zero duplicate claims; 200 simultaneous claims on 100 units gave exactly 100 wins. See `docs/LOADTEST.md`.
 - Extraction: 93.2% of 44 messages, 0 invented counts.
@@ -116,12 +120,12 @@ Each of these really happened.
 
 ## Honest limits
 
-It's not piloted with any NGO. Needs on real shelters are simulated and labelled; official feeds are real. The Hindi hasn't been read by a native speaker, and the accessibility audit used Chrome, not a real screen reader. Notifications don't reach a closed app, and I haven't tried them on a real iPhone. There is no Indian phone number, SMS, WhatsApp or USSD, because SMS to Indian numbers needs DLT registration an NGO partner would have to hold. Hindi voice notes in are blocked on this account. The priority weights are my judgement. Hindi and English only. Next: one NGO for the rest of this winter.
+It's not piloted with any NGO. Needs on real shelters are simulated and labelled; official feeds are real. The Hindi hasn't been read by a native speaker (the 13 district names are translations, and only New Delhi's is marked confirmed), and the accessibility audit used Chrome, not a real screen reader, and was run before the redesign. Notifications don't reach a closed app, and I haven't tried them on a real iPhone. There is no Indian phone number, SMS, WhatsApp or USSD, because SMS to Indian numbers needs DLT registration an NGO partner would have to hold. Hindi voice notes in are blocked on this account. The priority weights are my judgement. Hindi and English only. Next: one NGO for the rest of this winter.
 
 ## How I built it
 
 Solo, 17-20 December. Claude Code (Claude Opus 5.5 and Sonnet 5.5) wrote most of the code, tests and research from a plan I wrote. I checked the AI-written code by running the tests and live checks. I decided the problem, the "code decides, AI only reads" rule, counts-only privacy, the weights, the architecture, and what to cut. The video narration is NARRATION_SOURCE_TO_BE_CONFIRMED_BY_OWNER (own voice, or name the text-to-speech tool).
 
-**Links:** [Video: VIDEO_URL] · [Repo: REPO_URL] · [Live app](https://main.d380llrm3jsq1m.amplifyapp.com) · [Telegram bot](https://t.me/BlanketRunDelhi_bot)
+**Links:** [Video: VIDEO_URL] · [Repo: REPO_URL] · [Live app](https://main.d380llrm3jsq1m.amplifyapp.com) · Telegram bot (not live yet; handler and tests are in the repo)
 
 *Built for AWS Winter Hacks, part of the WeMakeDevs × AWS Builder Center Bharat Builds Tour.*

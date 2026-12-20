@@ -1,48 +1,41 @@
-/* Volunteer run flow: gloved, one-handed, night. Targets 64 px or more; no colour-only status. */
-.vol-bar {
-  position: sticky;
-  bottom: 0;
-  z-index: 5;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.5rem;
-  padding: 0.6rem 0 max(0.6rem, env(safe-area-inset-bottom));
-  background: linear-gradient(to top, var(--bg) 80%, transparent);
-  scroll-margin-bottom: 120px;
-}
-.vol-bar.has-undo { grid-template-columns: 1fr auto; }
-.vol-bar .btn { min-height: 72px; font-size: 1.25rem; }
-.vol-bar .btn-undo { min-width: 112px; }
-.next-step {
-  display: grid;
-  gap: 0.2rem;
-  padding: 0.75rem 0.9rem;
-  border: 2px solid var(--primary, currentColor);
-  border-radius: 0.9rem;
-  margin: 0.6rem 0;
-}
-.next-step .next-label { font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.85; }
-.next-step .next-line { font-size: 1.2rem; font-weight: 700; }
-.hold { display: grid; gap: 0.35rem; margin: 0.5rem 0; }
-.hold-bar { height: 14px; border-radius: 7px; border: 2px solid currentColor; overflow: hidden; }
-.hold-fill { display: block; height: 100%; background: currentColor; transition: width 0.4s linear; }
-.hold-urgent .hold-bar, .hold-over .hold-bar { border-style: dashed; border-width: 3px; }
-.hold-cap { margin: 0; }
-.hold-warn { border: 3px solid var(--stop, currentColor); border-radius: 0.9rem; padding: 0.75rem; display: grid; gap: 0.5rem; }
-.hold-warn-title { margin: 0; font-weight: 800; font-size: 1.15rem; }
-.hold-warn-title::before { content: '\26A0\FE0E '; }
-.hold-warn-btns { display: grid; gap: 0.5rem; }
-.release .chips { display: grid; gap: 0.5rem; }
-.release .chip { min-height: 56px; justify-content: flex-start; text-align: start; }
-.night-safety { border: 2px solid currentColor; border-radius: 0.9rem; padding: 0.7rem 0.9rem; margin: 0.6rem 0; display: grid; gap: 0.4rem; }
-.night-safety p { margin: 0; }
-.night-title { display: flex; gap: 0.5rem; align-items: center; font-weight: 800; }
-.done-card { border: 3px solid var(--go, currentColor); border-radius: 1rem; padding: 1rem; display: grid; gap: 0.6rem; margin: 0.8rem 0; }
-.done-card h2 { margin: 0; }
-.done-people { font-size: 1.25rem; font-weight: 700; margin: 0; }
-.lowpower { margin: 0.6rem 0; display: grid; gap: 0.3rem; }
+/* Run-flow pieces: hold meter, release sheet, night safety line, low-battery switch. Raat Patti: flat, ruled, no radius above 4 px, text 14 px or more. */
+.hold { display: grid; gap: var(--s2, 8px); }
+.hold-bar { height: 12px; border: 2px solid var(--ink); border-radius: var(--r, 4px); overflow: hidden; background: transparent; }
+.hold-fill { display: block; height: 100%; background: var(--ink); }
+.hold-ok .hold-fill { background: var(--go); }
+.hold-soon .hold-fill { background: var(--warn); }
+.hold-urgent .hold-fill, .hold-over .hold-fill { background: var(--stop); }
+.hold-urgent .hold-bar, .hold-over .hold-bar { border-color: var(--stop); }
+.hold-cap { margin: 0; font-size: var(--t-sm, 16px); color: var(--ink-2); }
+.hold-warn { border: 2px solid var(--stop); border-radius: var(--r, 4px); padding: var(--s3, 12px); display: grid; gap: var(--s3, 12px); background: var(--w-stop); }
+.hold-warn-title { margin: 0; display: flex; gap: var(--s2, 8px); align-items: flex-start; font-weight: 700; font-size: var(--t-md, 18px); }
+.hold-warn-title > .ic { color: var(--stop); flex: none; }
+.hold-warn-body { margin: 0; font-size: var(--t-sm, 16px); color: var(--ink); }
+.hold-warn-btns { display: grid; gap: var(--s2, 8px); }
+
+/* release sheet */
+.rf-sheet { display: grid; gap: var(--s3, 12px); padding: var(--s4, 16px) var(--s4, 16px) var(--s5, 24px); }
+.rf-sheet-h { margin: 0; font-size: var(--t-lg, 22px); line-height: 1.3; }
+.rf-sheet-p, .rf-sheet-note { margin: 0; font-size: var(--t-sm, 16px); color: var(--ink-2); }
+.rf-reasons { display: grid; border-top: 2px solid var(--ink); }
+.rf-reason { display: flex; align-items: center; gap: var(--s3, 12px); min-height: 56px; padding: 0 var(--s2, 8px); border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); font: inherit; font-size: var(--t-md, 18px); text-align: start; cursor: pointer; }
+.rf-reason:hover { background: var(--surface-2); }
+.rf-reason.on { font-weight: 700; background: var(--surface-2); }
+.rf-dot { width: 20px; height: 20px; border: 2px solid var(--ink-2); border-radius: 50%; flex: none; }
+
+/* night safety: a rule and words, not a box */
+.rf-night { border-top: 2px solid var(--warn); border-bottom: 1px solid var(--rule); padding: var(--s3, 12px) 0; display: grid; gap: var(--s2, 8px); }
+.rf-night p { margin: 0; }
+.rf-night-title { display: flex; gap: var(--s2, 8px); align-items: center; font-weight: 700; color: var(--warn); font-size: var(--t-md, 18px); }
+.rf-night-body { font-size: var(--t-sm, 16px); }
+.rf-night .bi-2 { font-size: var(--t-sm, 16px); color: var(--ink-2); }
+
+/* low-battery switch */
+.rf-low { display: grid; gap: var(--s1, 4px); }
+.rf-low-note { margin: 0; font-size: var(--t-xs, 14px); color: var(--ink-3); }
+
 /* Low-battery mode: nothing moves, nothing glows. */
-.volunteer.lowpower-on *, .volunteer.lowpower-on *::before, .volunteer.lowpower-on *::after {
+.lowpower-on *, .lowpower-on *::before, .lowpower-on *::after {
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;

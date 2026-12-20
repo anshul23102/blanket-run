@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api, isDemo, onSettled } from '../api';
 import { officialOccupancy, pointName, SHELTERS, spot } from '../data';
-import { Bi, formatDate, formatTime, useI18n } from '../i18n';
+import { Bi, Stacked, formatDate, formatTime, useI18n, useShowBoth } from '../i18n';
 import { ITEM_META, moreItemsByGroup, POPULAR_ITEMS } from '../items';
 import { Icon, Check, Droplet, Elderly, ItemIcon, People, Phone, Scooter, WomanVolunteer, WomenChildren, Wet } from '../icons';
 import { useLive } from '../live';
@@ -13,30 +13,24 @@ import {
   KEY_SHELTER, PRESETS, cleanCounts, itemsPhrase, maxFor, pushRecent, readLast, readRecent, totalOf, writeLast, type LastNeed,
 } from '../components/shelterLogic';
 import '../components/shelter2.css';
+import '../shelter3.css';
 
 const MY_SHELTER = KEY_SHELTER;
 /** Seconds the caretaker can still cancel after saying Yes. */
 const UNDO_SECONDS = 6;
 const NO_FLAGS: NeedFlags = { womenChildren: false, elderly: false, wetNight: false, womanVolunteer: false, washShelterBlankets: false };
-const located = SHELTERS.filter((s) => s.locationKnown).sort((a, b) => a.name.localeCompare(b.name));
+const located = SHELTERS.slice().sort((a, b) => a.name.localeCompare(b.name));
 
-/** Hindi first, English second, from the screen's own strings (no ui.ts wiring needed). */
-function Sx({ k, v, className }: { k: string; v?: Record<string, string | number>; className?: string }) {
-  const { lang, other } = useI18n();
-  const a = s2(lang, k, v);
-  const b = s2(other, k, v);
-  return (
-    <span className={`bi${className ? ` ${className}` : ''}`}>
-      <span lang={lang} className="bi-1">{a}</span>
-      {a !== b && <span lang={other} className="bi-2">{b}</span>}
-    </span>
-  );
+/** The active language from the screen's own strings; both only per lib/langPolicy.ts. */
+function Sx({ k, v, className, dual }: { k: string; v?: Record<string, string | number>; className?: string; dual?: boolean }) {
+  return <Stacked k={k} dual={dual} className={className} text={(l) => s2(l, k, v)} />;
 }
 
 interface Draft { counts: Counts; people: number; flags: NeedFlags }
 
 export default function Shelter({ someoneElse = false, presetShelter }: { someoneElse?: boolean; presetShelter?: string }) {
-  const { t, lang } = useI18n();
+  const { t, lang, other } = useI18n();
+  const both = useShowBoth();
   const [theme, toggleTheme] = useTheme('shelter', 'day');
   /* No silent default: a first-time caretaker must choose their own shelter before anything can be sent. */
   const [shelterId, setShelterId] = useState(() => presetShelter ?? localStorage.getItem(MY_SHELTER) ?? '');
@@ -215,12 +209,10 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
       <div className="sh2-sr" role="status" aria-live="polite" aria-atomic="true" lang={lang}>{spoken}</div>
 
       {someoneElse ? (
-        <div className="callout">
+        <p className="sh3-intro">
           <People size={32} />
-          <div>
-            <p className="lede"><Bi k="need.for_someone_else_hint" /></p>
-          </div>
-        </div>
+          <span><Bi k="need.for_someone_else_hint" /></span>
+        </p>
       ) : null}
 
       <div className="pad"><ShelterPicker
@@ -232,7 +224,7 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
         onChange={(id) => { setShelterId(id); setPrefilled(null); setNote(null); }}
       /></div>
 
-      {note && <p className="callout sh2-note-box" role="status">{note}</p>}
+      {note && <p className="sh3-note" role="status" lang={lang}>{note}</p>}
 
       {!shelterId ? (
         <a className="sh2-call" href={`tel:${HELPLINES.dusib}`}>
@@ -303,7 +295,7 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
 
           {!someoneElse && need && (
             <div className="recv-row">
-              <button type="button" className="btn btn-go btn-block" onClick={() => setRecvOpen(true)}>
+              <button type="button" className="btn btn-secondary btn-lg btn-block" onClick={() => setRecvOpen(true)}>
                 <Check size={24} /><Bi k="recv.button" />
               </button>
             </div>
@@ -326,7 +318,7 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
                     <ItemIcon item={first} size={36} />
                     <span>
                       <span lang={lang}>{itemsPhrase(lang, p.counts)}</span>
-                      <small lang={lang === 'hi' ? 'en' : 'hi'}>{itemsPhrase(lang === 'hi' ? 'en' : 'hi', p.counts)}</small>
+                      {both && <small lang={other}>{itemsPhrase(other, p.counts)}</small>}
                     </span>
                   </button>
                 );
@@ -341,7 +333,7 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
               {POPULAR_ITEMS.map((item: ItemType) => stepper(item))}
             </div>
             <button
-              type="button" className="btn btn-ghost btn-block more-items-toggle"
+              type="button" className="btn btn-secondary btn-block more-items-toggle"
               aria-expanded={moreOpen} aria-controls="more-items" onClick={() => setMoreOpen((o) => !o)}
             >
               <Bi k={moreOpen ? 'need.fewer_items' : 'need.more_items'} />{!moreOpen && moreCount > 0 && <span className="muted"> ({moreCount})</span>}
@@ -376,11 +368,11 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
             {hold && (
             <div className="sh2-hold-bar">
               <p lang={lang}>{s2(lang, 's2.sending', { n: hold.left })}</p>
-              <button type="button" className="btn btn-stop btn-xl" onClick={undo}>{s2(lang, 's2.undo')}<span className="muted"> · {s2(lang === 'hi' ? 'en' : 'hi', 's2.undo')}</span></button>
+              <button type="button" className="btn btn-danger btn-lg" onClick={undo}>{s2(lang, 's2.undo')}{both && <span lang={other}> · {s2(other, 's2.undo')}</span>}</button>
             </div>
           )}
               {!hold && (
-                <button type="submit" className="btn btn-primary btn-block btn-xl">
+                <button type="submit" className="btn btn-primary btn-lg btn-block">
                   <Bi k="need.send" />
                   {total > 0 && <Cell size="sm">{total}</Cell>}
                 </button>
@@ -389,20 +381,20 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
           </form>
 
           {!someoneElse && (
-            <a className="btn btn-ghost btn-block someone" href="#/shelter/else">
+            <a className="btn btn-secondary btn-block someone" href="#/shelter/else">
               <People size={24} /><Bi k="need.for_someone_else" />
             </a>
           )}
         </>
       )}
 
-      <section className="sh2-callwrap" aria-labelledby="sh2-call-t">
+      {shelterId && <section className="sh2-callwrap" aria-labelledby="sh2-call-t">
         <h2 id="sh2-call-t" className="sh2-note"><Sx k="s2.call_title" /></h2>
         <a className="sh2-call" href={`tel:${HELPLINES.dusib}`}>
           <Phone size={32} />
           <span><strong>{s2(lang, 's2.call')}</strong><small>{s2(lang, 's2.call_sub')}</small></span>
         </a>
-      </section>
+      </section>}
 
       <FireWarning />
 
@@ -435,6 +427,7 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
 /** "आपने मांगा: 30 कंबल. भेजें?" The plain read-back that stands between a tap and a send. */
 function ReadBack({ draft, shelterName, replaces, onYes, onChange }: { draft: Draft | null; shelterName: string; replaces: boolean; onYes: (d: Draft) => void; onChange: () => void }) {
   const { lang, other } = useI18n();
+  const both = useShowBoth();
   const d = draft ?? { counts: {}, people: 0, flags: NO_FLAGS };
   const sentence = (l: 'hi' | 'en') => `${s2(l, 's2.asked')} ${itemsPhrase(l, d.counts)}${l === 'hi' ? '।' : '.'} ${s2(l, 's2.send_q')}`;
   const flagText = (l: 'hi' | 'en') => [
@@ -456,7 +449,7 @@ function ReadBack({ draft, shelterName, replaces, onYes, onChange }: { draft: Dr
     <Sheet open={!!draft} onClose={onChange} labelledBy="rb-title">
       <div className="sh2-sheet">
         <h2 id="rb-title" className="sh2-readback" lang={lang}>{sentence(lang)}</h2>
-        <p className="sh2-readback-en" lang={other}>{sentence(other)}</p>
+        {both && <p className="sh2-readback-en" lang={other}>{sentence(other)}</p>}
         <ul className="sh2-readback-list">
           {ITEM_ORDER.filter((k) => (d.counts[k] ?? 0) > 0).map((k) => (
             <li key={k}><ItemIcon item={k} size={40} /><Cell size="md">{d.counts[k]}</Cell><Bi k={`item.${k}`} /></li>
@@ -466,9 +459,9 @@ function ReadBack({ draft, shelterName, replaces, onYes, onChange }: { draft: Dr
         {flagText(lang) && <p className="sh2-note" lang={lang}>{s2(lang, 's2.flags_line', { flags: flagText(lang) })}</p>}
         {shelterName && <p className="sh2-note">{s2(lang, 's2.for_shelter')} <span lang="en">{shelterName}</span></p>}
         {replaces && <p className="sh2-note"><Sx k="s2.replaces" /></p>}
-        <button type="button" className="btn btn-primary btn-block btn-xl" onClick={() => draft && onYes(draft)}><Check size={26} /><Sx k="s2.yes_send" /></button>
-        <button type="button" className="btn btn-ghost btn-block" onClick={onChange}><Sx k="s2.change_it" /></button>
-        {canSpeak && <button type="button" className="btn btn-ghost btn-block" onClick={speak}>{s2(lang, 's2.listen')}</button>}
+        <button type="button" className="btn btn-primary btn-lg btn-block" onClick={() => draft && onYes(draft)}><Check size={26} /><Sx k="s2.yes_send" /></button>
+        <button type="button" className="btn btn-secondary btn-block" onClick={onChange}><Sx k="s2.change_it" /></button>
+        {canSpeak && <button type="button" className="btn btn-quiet btn-block" onClick={speak}>{s2(lang, 's2.listen')}</button>}
       </div>
     </Sheet>
   );
@@ -496,9 +489,9 @@ function ReceiveSheet({ open, onClose, expected, onConfirm }: { open: boolean; o
         </ul>
         {!partial ? (
           <>
-            <button type="button" className="btn btn-go btn-block btn-xl" onClick={() => onConfirm(expected)}><Bi k="recv.yes" /></button>
-            <button type="button" className="btn btn-ghost btn-block" onClick={() => setPartial(true)}><Bi k="recv.partial" /></button>
-            <button type="button" className="btn btn-ghost btn-block btn-stop-ghost" onClick={() => onConfirm({})}><Bi k="recv.no" /></button>
+            <button type="button" className="btn btn-go btn-lg btn-block" onClick={() => onConfirm(expected)}><Bi k="recv.yes" /></button>
+            <button type="button" className="btn btn-secondary btn-block" onClick={() => setPartial(true)}><Bi k="recv.partial" /></button>
+            <button type="button" className="btn btn-quiet btn-block" onClick={() => onConfirm({})}><Bi k="recv.no" /></button>
           </>
         ) : (
           <>
@@ -506,7 +499,7 @@ function ReceiveSheet({ open, onClose, expected, onConfirm }: { open: boolean; o
             {items.map((k) => (
               <Stepper key={k} labelKey={`item.${k}`} icon={<ItemIcon item={k} size={36} />} value={got[k] ?? 0} max={expected[k]} chips={[]} onChange={(n) => setGot((g) => ({ ...g, [k]: n }))} />
             ))}
-            <button type="button" className="btn btn-primary btn-block btn-xl" onClick={() => onConfirm(got)}><Check size={24} /><Bi k="gen.yes" /></button>
+            <button type="button" className="btn btn-primary btn-lg btn-block" onClick={() => onConfirm(got)}><Check size={24} /><Bi k="gen.yes" /></button>
           </>
         )}
       </div>

@@ -6,9 +6,11 @@ import { HELPLINES, type Claim, type ColdNight, type ItemType } from './types';
 import { Icon, ItemIcon, type IconName } from './icons';
 import { temperatureCaption, temperatureReading } from './lib/temperature';
 import { CallButton, IconButton, IconLink, Sheet, SheetHead, stripGlyph, useMedia } from './components/ds';
+import { useShell, useShowBoth } from './components/shell/ctx';
 
 // The design-system primitives live in components/ds.tsx; screens import everything from here.
 export * from './components/ds';
+export { useShowBoth } from './components/shell/ctx';
 
 /* ---------- formatting: Latin digits everywhere ---------- */
 
@@ -311,7 +313,18 @@ export function DemoBadge() {
  */
 export function TopBar({ titleKey, theme, onTheme, onBack, right }: { titleKey: string; theme?: Theme; onTheme?: () => void; onBack?: () => void; right?: ReactNode; wrap?: boolean }) {
   const { lang, t } = useI18n();
+  const { inShell } = useShell();
   const wide = useMedia('(min-width: 640px)');
+  // Inside the shell the language switch, day/night, bell, help and navigation already sit in the shell header.
+  if (inShell) {
+    return (
+      <div className="topbar topbar-shell">
+        {onBack && <IconButton icon="back" label={t('gen.back')} onClick={onBack} />}
+        <h1 className="topbar-title" lang={lang}>{t(titleKey)}</h1>
+        {right}
+      </div>
+    );
+  }
   const themeBtn = onTheme && (
     <IconButton icon={theme === 'night' ? 'sun' : 'moon'} label={theme === 'night' ? t('gen.theme_day') : t('gen.theme_night')} onClick={onTheme} />
   );
@@ -411,25 +424,29 @@ export function Toast({ msg, onClose }: { msg: ToastMsg | null; onClose: () => v
 
 export function NightBanner({ night, compact, past }: { night: ColdNight | null; compact?: boolean; past?: boolean }) {
   const { t, t2, lang, other } = useI18n();
+  const { inShell } = useShell();
+  const both = useShowBoth();
   const now = useNow(60_000);
+  if (inShell && !past) return null; // the shell's Night Strip already says it
   if (!night) return <div className="night night-loading" aria-busy="true" />;
   const level = t(`night.${night.level}`);
   const reading = temperatureReading(night, { demo: isDemo(), past });
   const cap = temperatureCaption(reading, now);
   const tone = night.level === 'severe_cold_wave' || night.level === 'cold_wave' ? 'stop' : night.level === 'cold' ? 'warn' : undefined;
+  // One language (the active one). The other shows only when the person turned on "Show both languages".
   return (
     <div className={`night night-${night.level}${compact ? ' night-compact' : ''}`}>
       <Icon name="thermo" size={compact ? 22 : 28} />
       <span className="night-text">
         <span lang={lang} className="bi-1">{t(past ? 'night.banner_past' : 'night.banner', { level })}</span>
-        {!compact && <span lang={other} className="bi-2">{t2(past ? 'night.banner_past' : 'night.banner', { level: t2(`night.${night.level}`) })}</span>}
+        {both && <span lang={other} className="bi-2">{t2(past ? 'night.banner_past' : 'night.banner', { level: t2(`night.${night.level}`) })}</span>}
       </span>
-      <span className="night-temp" style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-end', gap: 2 }} data-simulated={reading.simulated ? 'true' : 'false'}>
+      <span className="night-temp night-temp-col" data-simulated={reading.simulated ? 'true' : 'false'}>
         <Cell size={compact ? 'sm' : 'md'} tone={tone} label={`${reading.value}°C, ${cap[lang]}`}>
           {reading.value}°C
         </Cell>
-        <small className="night-src" lang={lang} style={{ fontSize: 12, lineHeight: 1.25, textAlign: 'right', maxWidth: compact ? 150 : 240, fontWeight: reading.simulated ? 700 : 400 }}>{cap[lang]}</small>
-        {!compact && <small className="night-src muted" lang={other} style={{ fontSize: 12, lineHeight: 1.25, textAlign: 'right', maxWidth: 240 }}>{cap[other]}</small>}
+        <small className={`night-src${reading.simulated ? ' night-src-sim' : ''}`} lang={lang}>{cap[lang]}</small>
+        {both && !compact && <small className="night-src muted" lang={other}>{cap[other]}</small>}
       </span>
       {night.wet && <span className="status status-problem"><Icon name="wet" size={16} />{t('night.wet')}</span>}
     </div>

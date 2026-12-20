@@ -293,3 +293,15 @@ describe('routes the web app polls', () => {
     expect((await call('GET', '/coverage', { who: shelter1 })).status).toBe(403);
   });
 });
+
+describe('POST /needs edit (phase 3)', () => {
+  it('an item dropped from the edited list goes to 0 remaining instead of staying open', async () => {
+    const created = await call('POST', '/needs', { who: shelter1, body: { shelterId: 'S1', counts: { blanket: 10, socks: 6 }, flags, peopleTonight: 20 } });
+    expect(created.status).toBe(201);
+    const id = created.body.need.id as string;
+    const edited = await call('POST', '/needs', { who: shelter1, body: { id, shelterId: 'S1', counts: { blanket: 4 }, flags, peopleTonight: 20 } });
+    expect(edited.status).toBe(201);
+    const now = await repo.getNeed(id);
+    expect(now!.remaining).toMatchObject({ blanket: 4, socks: 0 });
+  });
+});

@@ -1,0 +1,188 @@
+{
+ "source": {
+  "file": "docs/research/data/dusib_shelters_live_2026-12-19.csv",
+  "occupancyFile": "docs/research/data/dusib_occupancy_2026-12-18.csv",
+  "origin": "https://delhishelterboard.in/night-shelter/map/ (saved copy)",
+  "date": "2026-12-19"
+ },
+ "totals": {
+  "locations": 383,
+  "capacity": 20900,
+  "coordinatesKnown": 183,
+  "coordinatesUnknown": 200,
+  "reportedInOccupancyExport": 292
+ },
+ "tentsVersusPermanent": {
+  "tent": {
+   "locations": 173,
+   "capacity": 3510
+  },
+  "permanent": {
+   "locations": 82,
+   "capacity": 9586
+  },
+  "porta-cabin": {
+   "locations": 98,
+   "capacity": 5830
+  },
+  "other": {
+   "locations": 30,
+   "capacity": 1974
+  }
+ },
+ "byDistrict": {
+  "Central": {
+   "locations": 82,
+   "capacity": 7770
+  },
+  "East": {
+   "locations": 29,
+   "capacity": 1336
+  },
+  "New Delhi": {
+   "locations": 96,
+   "capacity": 2566
+  },
+  "North": {
+   "locations": 10,
+   "capacity": 940
+  },
+  "North East": {
+   "locations": 20,
+   "capacity": 770
+  },
+  "North West": {
+   "locations": 35,
+   "capacity": 1715
+  },
+  "Shahdara": {
+   "locations": 16,
+   "capacity": 710
+  },
+  "South": {
+   "locations": 16,
+   "capacity": 550
+  },
+  "South East": {
+   "locations": 43,
+   "capacity": 2283
+  },
+  "South West": {
+   "locations": 15,
+   "capacity": 1210
+  },
+  "Unknown": {
+   "locations": 2,
+   "capacity": 40
+  },
+  "West": {
+   "locations": 19,
+   "capacity": 1010
+  }
+ },
+ "byPurpose": {
+  "children": {
+   "locations": 4,
+   "capacity": 360
+  },
+  "deaddiction": {
+   "locations": 4,
+   "capacity": 500
+  },
+  "disabled": {
+   "locations": 1,
+   "capacity": 290
+  },
+  "family": {
+   "locations": 24,
+   "capacity": 1707
+  },
+  "general": {
+   "locations": 326,
+   "capacity": 16133
+  },
+  "other": {
+   "locations": 4,
+   "capacity": 80
+  },
+  "recovery": {
+   "locations": 3,
+   "capacity": 360
+  },
+  "women": {
+   "locations": 17,
+   "capacity": 1470
+  }
+ },
+ "byKind": {
+  "other": {
+   "locations": 30,
+   "capacity": 1974
+  },
+  "permanent": {
+   "locations": 82,
+   "capacity": 9586
+  },
+  "porta-cabin": {
+   "locations": 98,
+   "capacity": 5830
+  },
+  "tent": {
+   "locations": 173,
+   "capacity": 3510
+  }
+ },
+ "byAgency": {
+  "Janpahal": {
+   "locations": 21,
+   "capacity": 850
+  },
+  "Jyoti Samajik Sewa Sanstha": {
+   "locations": 30,
+   "capacity": 3020
+  },
+  "Maa Astha Samajik Vikas Sewa Sansthan": {
+   "locations": 66,
+   "capacity": 3611
+  },
+  "Rachna Womens Development Association": {
+   "locations": 40,
+   "capacity": 2820
+  },
+  "Sadik Masih Medical Social Servant Society": {
+   "locations": 35,
+   "capacity": 2580
+  },
+  "Safe Approach for Nascent Termination of Social Hazard": {
+   "locations": 40,
+   "capacity": 2340
+  },
+  "Sofia Educational and Welfare Society": {
+   "locations": 14,
+   "capacity": 790
+  },
+  "SPYM": {
+   "locations": 137,
+   "capacity": 4889
+  }
+ },
+ "districtSpellingsInSource": {
+  "Central": 82,
+  "North East": 20,
+  "North": 10,
+  "West": 19,
+  "North West": 35,
+  "South East": 43,
+  "Shahdara": 16,
+  "South West": 15,
+  "South": 16,
+  "East": 29,
+  "New Delhi": 96,
+  "(blank)": 2
+ },
+ "unplacedDistrict": [
+  "S505",
+  "S790"
+ ],
+ "noCoordinatesNote": "Coordinates are never guessed. Locations without them are listed by name only."
+}

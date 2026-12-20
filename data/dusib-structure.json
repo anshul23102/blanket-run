@@ -1,0 +1,138 @@
+{
+  "_meta": {
+    "purpose": "Small structured summary of DUSIB for Blanket Run. Organisation-level facts only: no personal phone numbers, no caretaker or officer contact details.",
+    "researched": "2026-12-19",
+    "tags": "fetched = read from the page or PDF in this pass; snippet = search-result text only; unverified = not confirmed",
+    "full_write_up": "docs/research/17-dusib-deep-dive.md"
+  },
+  "legal": {
+    "name": "Delhi Urban Shelter Improvement Board (DUSIB)",
+    "act": "Delhi Urban Shelter Improvement Board Act, 2010; passed 1 Apr 2010, in force 1 Jul 2010",
+    "act_url": "https://delhishelterboard.in/main/?page_id=148",
+    "act_pdf_url": "https://delhishelterboard.in/main/wp-content/uploads/2012/02/DUSIB-ACT-2010.pdf",
+    "tag_act": "fetched (about page); PDF link from Wikipedia citation, not opened",
+    "controlled_by": "Government of NCT of Delhi; the Winter Action Plan calls it 'an independent department under Govt. of NCT of Delhi'",
+    "chair": "Chief Minister (chairperson); Minister of Urban Development (vice chairperson, per Wikipedia)",
+    "tag_chair": "chair: fetched (about page); vice chair: fetched (Wikipedia, secondary)",
+    "named_ministry_on_site": null,
+    "night_shelter_scheme_since": "1984-85 (Plan scheme for operation, maintenance and management of night shelters)",
+    "scheme_url": "https://delhishelterboard.in/main/wp-content/uploads/2023/11/SOP-for-donation.pdf"
+  },
+  "structure": {
+    "ceo_office": "Chief Executive Officer (IAS) heads the Board executive and chairs the JAAC",
+    "wing_for_shelters": "Office of the Director (Night Shelter), Punarwas Bhawan, I.P. Estate, New Delhi-110002",
+    "director_night_shelter_role": "Nodal officer for the donation programme; issues the Winter Action Plan notification",
+    "other_posts_named_in_plan_circulation": ["Member (Admin)", "Chief Engineer (Night Shelter)", "Principal Director", "Dy. Directors (Night Shelter)", "Executive Engineers (Civil/Electrical), who act as divisional engineers", "Executive Engineer (Coordination), who frames the duty roster"],
+    "engineering_divisions": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12"],
+    "clusters": "Shelters are grouped in numbered clusters (for example Cluster-6, Cluster-14) and each cluster is run by one SMA; rescue teams are listed by cluster number",
+    "revenue_districts_in_live_report": ["Central", "East", "New Delhi", "North", "North East", "North West", "Shahdara", "South", "South East", "South West", "West"],
+    "zonal_offices_listed_on_contact_page": ["East Zone-A (Kalyanpuri)", "East Zone-B (Seelampur)", "Jahangirpuri", "North Zone-A (Jawala Puri)", "North Zone-B (Shakur Pur)", "South (Dakshin Puri)", "West (Tilak Nagar)"],
+    "tag": "fetched (contact page, WAP 2025-26 and 2026-27, live report). Contact page footer is dated Sep 2025, so post holders may be stale."
+  },
+  "monitoring": {
+    "JAAC": "Joint Apex Advisory Committee, headed by CEO DUSIB: executive members, SMA/NGO representatives, nodal officers of DJB, Health, MCD, Police and others. 2026-27 adds AIIMS, Safdarjung, LNJP and Lady Hardinge representatives.",
+    "supreme_court_monitoring_committee": "Headed by Sh. Ramesh Negi (Retd. IAS) per both plans",
+    "divisional_engineers": "Check upkeep; fortnightly undertaking on shelter condition",
+    "inspection_teams": "Constituted by the Coordination section under the Chief Engineer, daily inspections",
+    "nodal_officer_list_2026_27": {
+      "url": "https://delhishelterboard.in/main/wp-content/uploads/2026/11/Nodal-Officer-List-2026-27.pdf",
+      "agencies_covered": ["NDMC Welfare", "DMRC", "AIIMS Medical Social Welfare and Engineering", "BSES Rajdhani", "BSES Yamuna", "DGHS", "Delhi Jal Board", "DDA", "Tata Power-DDL", "Lady Hardinge", "Delhi Police (HQ and Traffic)", "VMMC and Safdarjung", "MCD", "Women and Child Development"],
+      "count_rows": 20,
+      "tag": "fetched (scanned PDF, OCR by us); names and phones deliberately not copied"
+    }
+  },
+  "shelters": {
+    "winter_plan_2025_26": {"shelters": 197, "rcc": 82, "porta_cabin": 115, "capacity": 7092, "extra_tents": "about 250 pagoda tents, about 2,500 persons", "rescue_teams": 15, "period": "2025-11-15 to 2026-03-15", "notified": "2025-10-16", "url": "https://delhishelterboard.in/main/wp-content/uploads/2025/11/Final-Winter-Action-Plan-2025-26.pdf", "tag": "fetched (OCR)"},
+    "winter_plan_2026_27": {"shelters": 197, "rcc": 82, "porta_cabin": 115, "capacity": 7092, "extra_tents": "about 400 pagoda tents (waterproof, fire-retardant), about 4,000 persons, total capacity more than 11,000", "rescue_teams_in_text": 15, "rescue_teams_in_list": 13, "period": "2026-11-15 to 2027-03-15", "notified": "2026-10-30", "special_focus": "vicinity of major hospitals; preventing biomass burning; AIIMS, Safdarjung, LNJP, Lady Hardinge added to JAAC", "url": "https://delhishelterboard.in/main/wp-content/uploads/2026/11/D-636-Winter-Action-Plan-2026-27.pdf", "tag": "fetched (OCR)"},
+    "categories_in_sop": ["General (gents)", "Children", "Disabled persons", "Women", "Family", "Drug addicts (de-addiction)", "Recovery (patients after hospital discharge)"],
+    "structure_types_in_live_report": ["RCC BUILDING", "PORTA CABIN", "SPECIAL DRIVE", "TEMPORARY BUILDING", "TENT", "Summer Shelters"],
+    "live_report_2026_12_19_2003_ist": {
+      "RCC BUILDING": {"locations": 82, "capacity": 9586, "last_night": 1582, "reporting": 67},
+      "PORTA CABIN": {"locations": 98, "capacity": 5830, "last_night": 1889, "reporting": 89},
+      "SPECIAL DRIVE": {"locations": 10, "capacity": 808, "last_night": 302, "reporting": 10},
+      "TEMPORARY BUILDING": {"locations": 7, "capacity": 580, "last_night": 86, "reporting": 5},
+      "TENT": {"locations": 173, "capacity": 3510, "last_night": 1305, "reporting": 77},
+      "Summer Shelters": {"locations": 13, "capacity": 586, "last_night": 0, "reporting": 0},
+      "total": {"locations": 383, "capacity": 20900, "last_night": 5164, "last_day": 2893, "reporting": 248},
+      "night_of": "2026-12-18",
+      "url": "https://www.delhishelterboard.in/occupancy-report/",
+      "tag": "fetched by curl and parsed; sums checked (1582+1889+302+86+1305 = 5164; reporting 67+89+10+5+77 = 248)"
+    },
+    "map_page": {"url": "https://delhishelterboard.in/night-shelter/map/", "markers": 1233, "shelters": 237, "food_centres": 996, "division_filter": "?div=C01..C12", "tag": "fetched by curl; marker count 1233 re-verified 19 Dec 2026, split 237/996 from earlier pass (01)"},
+    "known_inconsistencies": [
+      "Plans say about 197 shelters and 7,092 capacity; live report lists 383 locations and 20,900 capacity; the HC was told 300+ shelters and 19,000 beds (see doc 11).",
+      "2026-27 plan text says 15 rescue teams; the published 2026-27 list shows 13 vehicles (clusters 3,4,5,6,7,9,10,11,12,13,14,15,16).",
+      "Tent rows say '(2 Tents)' at one location, so 173 tent locations is not 173 tents.",
+      "Control room is Room 35 in the Nov 2025 circular; the donation SOP lists Room 57 for the Director (Night Shelter) office."
+    ]
+  },
+  "rescue": {
+    "window": "10 PM to 4 AM every day of the winter plan",
+    "team": "one vehicle, one driver, two attendants; works inside its SMA's jurisdiction",
+    "teams_2026_27_list": 13,
+    "teams_2026_27_list_url": "https://delhishelterboard.in/main/wp-content/uploads/2026/11/Rescue-Teams-2026-27.pdf",
+    "list_format": "iPhone scan, no text layer; contains driver and helper mobile numbers (not copied)",
+    "smas_2026_27": ["Sadik Masih Medical Social Servant Society (clusters 3, 9)", "Jyoti Samajik Sewa Sanstha (4, 5)", "Safe Approach for Nascent Termination of Social Hazard (6, 7)", "Rachna Women's Development Association (10, 11)", "Maa Astha Samajik Vikas Sewa Sansthan (12, 16)", "SPYM (13, 14)", "Janpahal (15)"],
+    "smas_url": "https://delhishelterboard.in/main/wp-content/uploads/2026/11/SMAs-Details-2026-27.pdf",
+    "tag": "fetched (OCR)"
+  },
+  "control_room": {
+    "location": "Room 35, Punarwas Bhawan, I.P. Estate, New Delhi-110002",
+    "hours": "24x7",
+    "toll_free": "14461",
+    "landlines": ["011-23378789", "011-23370560"],
+    "whatsapp": "9871013284",
+    "email": "dusibnightshelter@gmail.com",
+    "rain_basera_missed_call": "8826400500",
+    "intake_sources": "General public, Police, SMAs/NGOs",
+    "routing": "Control room forwards to the SMA, HRC and rescue team of the area, tells the nearby shelter caretaker to receive the person; the SMA is responsible for picking up with police help if needed",
+    "sources": ["https://delhishelterboard.in/main/wp-content/uploads/2025/11/D-469-26-11-2025.pdf", "https://delhishelterboard.in/main/wp-content/uploads/2026/11/D-636-Winter-Action-Plan-2026-27.pdf", "https://delhishelterboard.in/main/"],
+    "tag": "fetched. Note the circular (Nov 2025) lists only the landlines and email; 14461 and WhatsApp appear in the 2026-27 plan and on the homepage."
+  },
+  "donation_sop": {
+    "url": "https://delhishelterboard.in/main/wp-content/uploads/2023/11/SOP-for-donation.pdf",
+    "who": "Any member of the public",
+    "where": "Nearest DUSIB shelter home, handed to the caretaker engaged by the SMA",
+    "items": "Usable mattresses, blankets, durries, mats; food only with an undertaking",
+    "slip": "Caretaker issues a donation slip to the donor; slips go weekly to the Night Shelter section; items are entered in a stock register",
+    "food_undertaking": ["not prohibited and not contaminated", "veg and non-veg clearly marked", "no beef or pork", "hygienic", "non-alcoholic"],
+    "nodal_officer": "Director (Night Shelter), Room 57, Punarwas Bhawan; phones 011-23378789 and 011-23370560",
+    "donor_data_on_undertaking": "name, address and phone are written on the food undertaking form",
+    "tag": "fetched (11-page PDF, text layer)"
+  },
+  "grievance": {
+    "shelter_complaint_page": "https://delhishelterboard.in/main/?page_id=10931",
+    "page_content_found": "Heading and footer only; no numbers or procedure on the fetched text",
+    "in_shelter": "Complaint box listed among facilities in the Winter Action Plan",
+    "app": "Rain Basera app tracks complaint status and action taken (per the plan)",
+    "control_room": "14461 / landlines / WhatsApp / email above",
+    "cm_helpline": "unverified: no CM helpline number or route was found on DUSIB pages; web search was unavailable at the end of this pass",
+    "tag": "fetched (no procedure published) and unverified (CM helpline)"
+  },
+  "public_data": {
+    "occupancy_report": {"url": "https://www.delhishelterboard.in/occupancy-report/", "format": "one HTML table (~1.1 MB)", "cadence": "refreshed through the day (stamps seen 15:45 on 18 Dec, 20:03 on 19 Dec 2026), figures for the night are entered next morning", "window": "last 7 days, day and night per shelter", "detail_page": "ns-detail.php?nsid=N gives status, capacity, type, cluster, purpose, area in sq ft, revenue district, division, agency and a 30-day occupancy percentage chart (marked Beta)", "export": "none found (no CSV or API)", "licence": "no open-data licence stated"},
+    "shelter_map": {"url": "https://delhishelterboard.in/night-shelter/map/", "format": "HTML with embedded addMarker calls, BETA label"},
+    "documents": ["Winter Action Plan 2026-27 (scan PDF)", "Rescue teams and NGO details 2026-27 (scan PDF)", "SMA details 2026-27 (scan PDF)", "Nodal officers list 2026-27 (scan PDF)", "Circular and order archive", "Rescue report archive (2019-20 seen)", "Tenders and e-tender links", "RTI page with PIO list and 17 manuals", "Citizen Charter (2022 PDF)"],
+    "data_gov_in": "no DUSIB night shelter dataset found in the search that ran; unverified",
+    "other_systems_linked_from_homepage": ["Night Shelter Monitoring System (ns.dusibassets.in)", "Project Monitoring System (pms.dusibmis.com)", "JSC/SBM monitoring (jsc.dusibassets.in)", "Delhi e-procurement portal"]
+  },
+  "rain_basera_app": {
+    "package": "com.dusib.renbaseranightshelter",
+    "play_url": "https://play.google.com/store/apps/details?id=com.dusib.renbaseranightshelter",
+    "apk_on_dusib_site": "https://delhishelterboard.in/RainBaseraDusib.apk",
+    "function": "Citizen photographs a person sleeping outside; control room locates by GPS and alerts rescue team; app tracks complaint status; also finds nearest shelter",
+    "status": "Plan 2025-26 says operational from 10 Nov 2025; 2026-27 plan says 'made operational'. Earlier pass (doc 06) read 500+ installs and 2 reviews on Play. No API found.",
+    "tag": "fetched (plans, homepage); install counts from doc 06"
+  },
+  "ngo_partnering": {
+    "formal_route_for_running_shelters": "Competitive RFP/EOI for Shelter Management Agencies (2014 RFP and 2015 EOI documents seen in search results; none found for 2025-26 or 2026-27)",
+    "route_for_giving_things": "Donation SOP: hand items to caretaker, get a slip",
+    "route_for_data_or_programme_partnership": "No published MoU template or registration form found; write to Director (Night Shelter) and ask; unverified whether a formal MoU is needed",
+    "tag": "snippet for RFP/EOI; unverified for the rest"
+  },
+  "integration_levels": {
+    "read_today": ["occupancy report (daily, polite single scrape)", "shelter map markers", "ns-detail 30-day chart (optional)", "plans, SMA, rescue-team PDFs (type in by hand once)"],
+    "needs_letter": ["CSV or JSON export of occupancy, shelter master list with correct coordinates", "list of shelters that want donations and stock needs", "scheduled use of caretaker-reported counts", "any shared dashboard with the control room"],
+    "never_automate": ["auto-calling or auto-filing rescue requests on a person's behalf", "photos or faces of sleeping people", "writing into DUSIB's occupancy report or complaint system", "storing or republishing caretaker, SMA, driver or officer phone numbers", "claiming DUSIB endorsement", "ID or Aadhaar collection from recipients", "hammering the DUSIB servers"]
+  }
+}

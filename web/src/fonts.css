@@ -1,41 +1,45 @@
 /* Self-hosted fonts (SIL OFL 1.1, notices in /fonts/OFL-*.txt). No CDN: nothing is requested from Google,
    and the files are precached by the service worker, so Hindi renders offline.
-   Subsets: Devanagari block + ZWJ/ZWNJ; Latin ASCII + common punctuation; Plex Mono digits and capitals. */
+   One family, "BR Sans", declared four times so the browser picks the face per character:
+     Noto Sans Devanagari 400/700 over the Devanagari block, IBM Plex Sans 400/700 over Latin.
+   A mixed line ("रैन बसेरा, Sarai Kale Khan") needs no markup.
+   "BR Mono" = IBM Plex Mono 700, for numerals that are the hero (KPI, rank, temperature, helplines).
+   Total payload: 34.9 + 37.8 + 7.7 + 7.9 + 4.7 = 93.0 KB woff2. */
 
 @font-face {
-  font-family: 'Hind';
+  font-family: 'BR Sans';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/hind-devanagari-400.woff2') format('woff2');
-  unicode-range: U+0900-097F, U+200C-200D, U+25CC, U+20B9;
+  src: url('/fonts/noto-dev-400.woff2') format('woff2');
+  unicode-range: U+0900-0970, U+200C-200D, U+25CC;
 }
 @font-face {
-  font-family: 'Hind';
+  font-family: 'BR Sans';
   font-style: normal;
-  font-weight: 600;
+  font-weight: 700;
   font-display: swap;
-  src: url('/fonts/hind-devanagari-600.woff2') format('woff2');
-  unicode-range: U+0900-097F, U+200C-200D, U+25CC, U+20B9;
+  src: url('/fonts/noto-dev-700.woff2') format('woff2');
+  unicode-range: U+0900-0970, U+200C-200D, U+25CC;
 }
 @font-face {
-  font-family: 'Hind';
+  font-family: 'BR Sans';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/hind-latin-400.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2192, U+2212, U+2248;
+  src: url('/fonts/plex-400.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0, U+00B0, U+00D7, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2192, U+2212, U+20B9;
 }
 @font-face {
-  font-family: 'Hind';
+  font-family: 'BR Sans';
   font-style: normal;
-  font-weight: 600;
+  font-weight: 700;
   font-display: swap;
-  src: url('/fonts/hind-latin-600.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2192, U+2212, U+2248;
+  src: url('/fonts/plex-700.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0, U+00B0, U+00D7, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2192, U+2212, U+20B9;
 }
 @font-face {
-  font-family: 'Plex Mono';
+  font-family: 'BR Mono';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -43,18 +47,18 @@
   unicode-range: U+0020-007E, U+00B0, U+00D7, U+2212, U+2248;
 }
 
-/* Metric-matched fallbacks so the swap does not move the layout.
-   Hind: x-height 0.505, ascent 1.055, descent 0.546 (per em). Roboto/Arial x-height is about 0.52. */
+/* Metric-matched fallbacks so the swap does not move the layout (Plex Sans: x-height 0.516, ascent 1.025,
+   descent 0.275 per em; Arial/Roboto are close, a little narrower). */
 @font-face {
-  font-family: 'Hind Fallback';
+  font-family: 'BR Sans Fallback';
   src: local('Roboto'), local('Arial'), local('Helvetica Neue'), local('Helvetica');
-  size-adjust: 97%;
-  ascent-override: 108%;
-  descent-override: 56%;
+  size-adjust: 101%;
+  ascent-override: 101%;
+  descent-override: 27%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Plex Mono Fallback';
+  font-family: 'BR Mono Fallback';
   src: local('Menlo'), local('Roboto Mono'), local('Courier New');
   size-adjust: 100%;
   ascent-override: 102%;

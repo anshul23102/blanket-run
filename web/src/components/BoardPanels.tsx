@@ -1,7 +1,7 @@
 import './wave2.css';
 import '../board-extra.css';
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Bi, formatDate, formatDateTime, formatTime, useI18n, type Lang } from '../i18n';
+import { Bi, Stacked, formatDate, formatDateTime, formatTime, useI18n, type Lang } from '../i18n';
 import { Alert, Clock, ItemIcon, Phone, Point, Flag, Printer } from '../icons';
 import { ITEM_TYPES, itemName } from '../items';
 import { dataQualityParts, districtGaps, fmtRatio, holdsExpiringSoon, nightStrip, unmetUnits, type NightSample } from '../lib/board';
@@ -17,13 +17,12 @@ import type { BoardView, ItemType } from '../types';
 type Slice = Pick<BoardView, 'needs' | 'stock' | 'activeClaims'>;
 
 /**
- * Hindi first, English second, each line with its own lang attribute (local to the board, so ui.ts needs no wiring).
+ * The active language; both only per lib/langPolicy.ts (allow-listed keys or `dual`). Each line has its own lang attribute.
  * A var may be a function of the line's language: used for place names, which are wrapped in lang="en" so a Hindi voice
  * does not mangle them. Plain strings and numbers fill in as usual.
  */
 type Slot = string | number | ((l: Lang) => ReactNode);
-export function Tx2({ k, v, inline, className }: { k: string; v?: Record<string, Slot>; inline?: boolean; className?: string }) {
-  const { lang, other } = useI18n();
+export function Tx2({ k, v, inline, className, dual }: { k: string; v?: Record<string, Slot>; inline?: boolean; className?: string; dual?: boolean }) {
   const line = (l: Lang): ReactNode[] => {
     const plain: V2 = {};
     for (const [n, x] of Object.entries(v ?? {})) if (typeof x !== 'function') plain[n] = x;
@@ -33,14 +32,7 @@ export function Tx2({ k, v, inline, className }: { k: string; v?: Record<string,
       return typeof slot === 'function' ? <span key={i}>{slot(l)}</span> : part;
     });
   };
-  const a = b2(lang, k, Object.fromEntries(Object.entries(v ?? {}).filter(([, x]) => typeof x !== 'function')) as V2);
-  const b = b2(other, k, Object.fromEntries(Object.entries(v ?? {}).filter(([, x]) => typeof x !== 'function')) as V2);
-  return (
-    <span className={`bi${inline ? ' bi-inline' : ''}${className ? ` ${className}` : ''}`}>
-      <span lang={lang} className="bi-1">{line(lang)}</span>
-      {a !== b && <span lang={other} className="bi-2">{line(other)}</span>}
-    </span>
-  );
+  return <Stacked k={k} dual={dual} inline={inline} className={className} text={line} />;
 }
 
 /** A place name: the English name carries lang="en"; a street spot has a Hindi name too. */

@@ -1,0 +1,79 @@
+/* Dashboard (#/dashboard). Page styles only; tokens come from tokens.css. No text under 14 px. */
+.dash { padding: var(--s5) var(--s4) var(--s6); display: flex; flex-direction: column; gap: var(--s6); }
+.dash-head h1 { margin: 0; font-size: var(--t-xl); line-height: 1.2; letter-spacing: -0.01em; }
+.dash-head h1:lang(hi) { line-height: var(--lh-head-hindi, 1.35); letter-spacing: 0; }
+.dash-sub { margin: var(--s2) 0 0; max-width: 38rem; color: var(--ink-2); font-size: var(--t-md); }
+.dash-asof { margin: var(--s2) 0 0; display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+@media (min-width: 1024px) { .dash { padding: var(--s6) var(--s6) var(--s7); } .dash-head h1 { font-size: var(--t-2xl); } }
+
+.dash-sec { min-width: 0; }
+.dash-sec > .fine, .dash-note { margin: var(--s3) 0 0; max-width: 46rem; }
+.dash-simline { margin: var(--s2) 0 0; }
+.dash-h3 { margin: var(--s5) 0 var(--s2); font-size: var(--t-md); line-height: 1.3; display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.dash-h3:first-of-type { margin-top: var(--s4); }
+
+/* two-column layout on desktop: 7 / 5 for the first, even for the others */
+.dash-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); align-items: start; }
+.dash-col-main, .dash-col-side { min-width: 0; display: flex; flex-direction: column; gap: var(--s6); }
+@media (min-width: 1024px) {
+  .dash-cols { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s7); }
+  .dash-cols-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* tags: icon + word, never colour alone */
+.dash-sim, .dash-real { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-xs); font-weight: 700; line-height: 1.3; padding: 2px 8px; border: 1px solid currentColor; border-radius: var(--r); white-space: nowrap; }
+.dash-sim { color: var(--warn); background: var(--w-warn); }
+.dash-real { color: var(--go); background: var(--w-go); }
+.dash-flag { display: inline-flex; align-items: center; gap: 4px; color: var(--stop); font-weight: 700; }
+.dash-unk { font-size: var(--t-lg); color: var(--ink-2); font-weight: 400; }
+
+/* what to do first */
+.dash-act { display: inline-flex; align-items: center; gap: var(--s1); min-height: var(--hit); color: var(--primary); font-weight: 700; font-size: var(--t-sm); text-decoration: underline; text-underline-offset: 4px; }
+.dash-calm { display: flex; gap: var(--s3); align-items: flex-start; padding: var(--s4) 0; border-bottom: 1px solid var(--rule); color: var(--go); }
+.dash-calm > div { color: var(--ink); }
+.dash-calm-t { margin: 0; font-weight: 700; font-size: var(--t-md); }
+.dash-calm .fine { margin: var(--s1) 0 0; }
+
+/* tonight so far: three numbers, no chart */
+.dash-tonight { list-style: none; margin: var(--s3) 0 0; padding: var(--s3) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.dash-tonight li { position: relative; display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.dash-tonight-when { font-size: var(--t-sm); color: var(--ink-2); font-weight: 700; }
+.dash-tonight-v { font-size: var(--t-xl); line-height: 1.1; }
+.dash-tonight-v .num { font-size: var(--t-xl); }
+.dash-tonight-arrow { position: absolute; inset-inline-end: 0; top: 4px; color: var(--ink-3); }
+
+/* official DUSIB strip */
+.dash-official { margin: var(--s3) 0 var(--s3); font-weight: 700; font-size: var(--t-md); }
+.dash-defs { margin-top: var(--s3); }
+.dash-defs .deflist dt { font-size: var(--t-sm); }
+.dash-defs .deflist dd { font-size: var(--t-sm); }
+.dash-blank { margin: var(--s3) 0 var(--s2); display: flex; gap: var(--s2); align-items: flex-start; font-weight: 700; font-size: var(--t-sm); color: var(--ink); }
+.dash-blank .ic { flex: none; margin-top: 3px; color: var(--primary); }
+
+/* heat strip: 12 cells (11 districts + not given), six across from tablet up */
+.dash-heat .heat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .dash-heat .heat { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .dash-heat .heat { grid-template-columns: repeat(6, minmax(0, 1fr)); } .dash-heat .heat-cell { min-height: 112px; } .dash-heat .heat-name { font-size: var(--t-sm); } }
+.dash-heat-sub { display: block; margin-top: 2px; font-size: var(--t-xs); font-weight: 400; line-height: 1.3; opacity: 0.9; }
+
+/* meters */
+.dash-meters { list-style: none; margin: var(--s3) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--s4); }
+.dash-meter-label { display: inline-flex; align-items: flex-start; gap: var(--s2); }
+.dash-meter-sub { display: block; }
+.dash-nodata { margin: var(--s2) 0 0; display: flex; gap: var(--s2); align-items: flex-start; color: var(--ink-2); font-size: var(--t-sm); }
+.dash-nodata .ic { flex: none; margin-top: 3px; }
+
+/* share and freshness */
+.dash-share-label { display: block; margin: var(--s3) 0 var(--s1); font-size: var(--t-sm); font-weight: 700; }
+.dash-share-text { width: 100%; box-sizing: border-box; min-height: 12rem; padding: var(--s3); font: inherit; font-size: var(--t-sm); line-height: 1.5; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: var(--r); resize: vertical; }
+.dash-share-actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s3); }
+.dash-share-msg { min-height: 1.5em; margin: var(--s2) 0 0; }
+.dash-share-msg.is-fail { color: var(--stop); font-weight: 700; }
+.dash-fresh { list-style: none; margin: var(--s3) 0 0; padding: 0; display: flex; flex-direction: column; }
+.dash-fresh li { padding: var(--s2) 0; border-bottom: 1px solid var(--rule); font-size: var(--t-sm); }
+.dash-wait { max-width: 40rem; }
+.dash-defs .deflist { display: block; }
+.dash-defs .deflist dt { margin: var(--s3) 0 0; color: var(--ink-2); }
+.dash-defs .deflist dd { margin: 0 0 var(--s1); padding-bottom: var(--s2); border-bottom: 1px solid var(--rule); }
+.dash-meters .meter-head { flex-wrap: wrap; gap: 0 var(--s3); }
+.dash-meters .meter-head > span:first-child { white-space: nowrap; }

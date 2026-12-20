@@ -4,6 +4,8 @@ export type Counts = Partial<Record<ItemType, number>>;
 
 export type ShelterPurpose = 'general' | 'women' | 'family' | 'children' | 'disabled' | 'deaddiction' | 'recovery' | 'other';
 
+export type ShelterKind = 'permanent' | 'porta-cabin' | 'tent' | 'other';
+
 export interface Shelter {
   id: string;
   name: string;
@@ -13,6 +15,16 @@ export interface Shelter {
   lat: number | null;
   lon: number | null;
   locationKnown: boolean;
+  /** Building type from DUSIB: tent, porta cabin, RCC building (permanent), or other (temporary, summer, special drive). */
+  kind?: ShelterKind;
+  /** DUSIB cluster/division code, e.g. 'C07'. */
+  division?: string;
+  /** Operating agency (SMA organisation name only, no person or phone). */
+  agency?: string;
+  /** Did the shelter file an occupancy report in the saved DUSIB export. */
+  reported?: boolean;
+  /** Date (YYYY-MM-DD) of its last occupancy report. */
+  lastReported?: string;
 }
 
 export interface CollectionPoint { id: string; name: string; lat: number; lon: number; }

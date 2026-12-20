@@ -11,6 +11,7 @@ import { ItemIcon, Pause, Play } from '../icons';
 import { coldLevel } from '@br/core';
 import type { ColdNight, ItemType } from '../types';
 import '../a11y-extra.css';
+import '../reports.css';
 import { Cell, NightBanner, TopBar, useTheme } from '../ui';
 
 type EvType = 'need' | 'stock' | 'claim' | 'picked' | 'delivered' | 'reduce' | 'cover' | 'warning' | 'redirect';
@@ -48,9 +49,9 @@ function clock(lang: Lang, t: number): string {
 
 const SPEEDS = [10, 60, 300];
 
-export default function Replay() {
+/** The recorded-night player: used on #/reports/replay and on the old #/replay page. */
+export function ReplayPlayer() {
   const { t, lang } = useI18n();
-  const [theme, toggleTheme] = useTheme('replay', 'night');
   const [events, setEvents] = useState<ReplayEvent[] | null>(null);
   const [fileNight, setFileNight] = useState<ColdNight | null>(null);
   const [isSample, setIsSample] = useState(false);
@@ -145,15 +146,14 @@ export default function Replay() {
   const night: ColdNight = fileNight ?? { date: '2026-01-15', minTempC: 2.9, departureC: null, wet: false, level: coldLevel(2.9, null) };
 
   return (
-    <div className="screen replay">
-      <TopBar titleKey="replay.title" theme={theme} onTheme={toggleTheme} />
-      <div className="pad replay-body">
-        <p className="lede"><Bi k="replay.sub" /> <span className="tag">{t('demo.simulated')}</span></p>
-        {isSample && <p className="note"><Bi k="replay.missing" /></p>}
+    <div className="replay rp-replay">
+      <div className="replay-body">
+        <p className="rp-lede"><Bi k="replay.sub" /> <span className="stag" data-s="warn">{t('demo.simulated')}</span></p>
+        {isSample && <p className="rp-fine"><Bi k="replay.missing" /></p>}
         <NightBanner night={night} past />
 
         <div className="player">
-          <button type="button" className="btn btn-primary player-play" onClick={() => { if (pos >= end) setPos(0); setPlaying((p) => !p); }}>
+          <button type="button" className="btn btn-primary btn-lg player-play" onClick={() => { if (pos >= end) setPos(0); setPlaying((p) => !p); }}>
             {playing ? <Pause size={26} /> : <Play size={26} />}
             <Bi k={playing ? 'replay.pause' : 'replay.play'} />
           </button>
@@ -182,7 +182,7 @@ export default function Replay() {
           <li><Cell size="lg" tone="warn">{stats.redirects}</Cell><Bi k="replay.redirects" /></li>
         </ul>
 
-        <h2 className="section-title"><Bi k="replay.events" /> <Cell size="sm">{shownR.length}</Cell></h2>
+        <h2 className="rp-h2"><Bi k="replay.events" /> <Cell size="sm">{shownR.length}</Cell></h2>
         <ol className="feed" aria-live="off">
           {shownR.filter((e) => e.type !== 'stock' || e.t > 0).slice(-14).reverse().map((e, i) => {
             const sp = e.spotId ? spot(e.spotId) : null;
@@ -199,6 +199,17 @@ export default function Replay() {
           })}
         </ol>
       </div>
+    </div>
+  );
+}
+
+/** #/replay: the old address, kept as a deep link. The same player lives at #/reports/replay. */
+export default function Replay() {
+  const [theme, toggleTheme] = useTheme('replay', 'night');
+  return (
+    <div className="screen replay-screen rp-bare">
+      <TopBar titleKey="replay.title" theme={theme} onTheme={toggleTheme} onBack={() => (location.hash = '#/reports/replay')} />
+      <div className="rp-bare-body"><ReplayPlayer /></div>
     </div>
   );
 }

@@ -5,7 +5,8 @@ import {
 } from '../../../core/src/nearby';
 import { api } from '../api';
 import type { LatLon } from '../../../core/src/geo';
-import { useI18n } from '../i18n';
+import { Stacked, useI18n } from '../i18n';
+import { dt } from './districts/text';
 import { Icon, type IconName } from '../icons';
 import { Banner, Button, CallRow, Card, LinkButton, Skeleton } from './ds';
 import en from '../i18n/nearby2.en.json';
@@ -26,17 +27,9 @@ const DICT: Record<'en' | 'hi', Dict> = { en, hi };
 const fmt = (l: 'en' | 'hi', k: string, v?: Record<string, string | number>) =>
   (DICT[l][k] ?? DICT.en[k] ?? k).replace(/\{(\w+)\}/g, (_, n: string) => (v && n in v ? String(v[n]) : `{${n}}`));
 
-/** Hindi first, English second, each line with its own lang attribute. Local to this file so the screen needs no ui.ts wiring. */
-export function Tx({ k, v, className }: { k: string; v?: Record<string, string | number>; className?: string }) {
-  const { lang, other } = useI18n();
-  const a = fmt(lang, k, v);
-  const b = fmt(other, k, v);
-  return (
-    <span className={`bi${className ? ` ${className}` : ''}`}>
-      <span lang={lang} className="bi-1">{a}</span>
-      {a !== b && <span lang={other} className="bi-2">{b}</span>}
-    </span>
-  );
+/** The active language; both (active first) only for allow-listed safety keys or `dual` (lib/langPolicy.ts). */
+export function Tx({ k, v, className, dual }: { k: string; v?: Record<string, string | number>; className?: string; dual?: boolean }) {
+  return <Stacked k={k} dual={dual} className={className} text={(l) => fmt(l, k, v)} />;
 }
 
 /** Neighbourhood centres for people who deny location. Approximate (to about 1 km); the UI says so. */
@@ -291,6 +284,11 @@ function Live() {
               {asOfText ? <Tx k="nearby2.asof" v={{ when: asOfText }} /> : <Tx k="nearby2.asof_none" />}
               {occ?.cached && <>{' · '}<Tx k="nearby2.cached" /></>}
             </p>
+            {lists && lists.shelters.some((x) => x.locationKnown === false) && (
+              <p className="muted nearby-kind" lang={lang}>
+                {dt(lang, 'nb.unlocated', { n: lists.shelters.filter((x) => x.locationKnown === false).length, total: lists.shelters.length })}
+              </p>
+            )}
             <CallRow number="14461" tone="go" />
           </Group>
         </div>

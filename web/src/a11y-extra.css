@@ -1,6 +1,28 @@
-/* Extra accessibility rules for Report, Replay, Board map, sign-in (owned by the route files, not styles.css). */
-.report-head .report-title { margin: 0; font-size: 1.6rem; }
-@media (max-width: 480px) { .report-head .report-title { font-size: 1.3rem; } }
+/* Extra accessibility rules for Report, Replay, Board map, sign-in (owned by the route files, not styles.css),
+   plus the cross-cutting rules of the Raat Patti system: reduced motion, forced colours, 48 px targets, focus never hidden. */
+.report-head .report-title { margin: 0; font-size: var(--t-xl); }
+@media (max-width: 480px) { .report-head .report-title { font-size: var(--t-lg); } }
 .gap-scroll:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .sp-opt[aria-pressed='true'] { background: var(--surface-2); }
 .signin-err, .signin-warn { scroll-margin: 1rem; }
+
+/* sticky bars never cover a focused control */
+html { scroll-padding-bottom: 160px; }
+
+/* reduced motion: no transitions, no animation, no smooth scroll (instant focus ring is already instant) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* forced colours: status never relies on a background that the system removes */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; }
+  .btn, .chip, .pill, .help-link, .help-btn { border: 2px solid ButtonText; forced-color-adjust: none; }
+  .btn-primary { background: Highlight; color: HighlightText; border-color: Highlight; }
+  .banner, .card, .sheet, .stepper { border: 2px solid CanvasText; }
+  .status, .tag, .stag { border: 1px solid CanvasText; }
+}

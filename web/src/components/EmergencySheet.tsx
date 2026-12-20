@@ -10,6 +10,7 @@ import { waShareUrl } from '../lib/share';
 import { SlipTx } from '../print/DeliverySlip';
 import { slipText } from '../lib/slip';
 import '../slip.css';
+import './helpStyles';
 import { Button, CallRow, LinkButton } from './ds';
 
 export { CallRow };
@@ -52,8 +53,8 @@ function EscalationCard({ id, where }: { id: EscId; where: string }) {
       <p className="say say-2" lang={lang === 'hi' ? 'en' : 'hi'}>{lines[1]}</p>
       <p className="note"><SlipTx k="help.esc.no_personal" /></p>
       <div className="esc-actions">
-        <LinkButton variant="secondary" size="sm" icon="phone" href={escalationWaUrl(hiSay, ESC[id].whatsapp)} target="_blank" rel="noopener noreferrer"><SlipTx k="help.esc.wa" /></LinkButton>
-        <Button variant="secondary" size="sm" icon={copied ? 'check' : 'copy'} onClick={async () => { if (await copyText(`${hiSay}\n${enSay}`)) { setCopied(true); setTimeout(() => setCopied(false), 2500); } }}>
+        <LinkButton variant="secondary" size="md" icon="phone" href={escalationWaUrl(hiSay, ESC[id].whatsapp)} target="_blank" rel="noopener noreferrer"><SlipTx k="help.esc.wa" /></LinkButton>
+        <Button variant="secondary" size="md" icon={copied ? 'check' : 'copy'} onClick={async () => { if (await copyText(`${hiSay}\n${enSay}`)) { setCopied(true); setTimeout(() => setCopied(false), 2500); } }}>
           <Bi k={copied ? 'help.copied' : 'help.say_copy'} />
         </Button>
       </div>
@@ -106,7 +107,7 @@ const SIT_ICON: Record<SituationId, IconName> = {
 };
 
 /** One card per situation. The first number is the big row; the rest and the "what to say" are one tap deeper. */
-export function EmergencySheet({ where }: { where: string }) {
+export function EmergencySheet({ where, escalation = true, scriptsOpen = false }: { where: string; escalation?: boolean; scriptsOpen?: boolean }) {
   const { t, t2, lang, other } = useI18n();
   const [copied, setCopied] = useState<string | null>(null);
   const here = where.trim() || '…';
@@ -131,14 +132,14 @@ export function EmergencySheet({ where }: { where: string }) {
             </h3>
             <CallRow number={first!} tone={s.tone} />
             {numberStatus(first!) !== 'official' && <UnverifiedTag number={first!} />}
-            <details className="sit-more">
+            <details className="sit-more" open={scriptsOpen || undefined}>
               <summary>
                 <Bi k="help.say_title" />
                 <Icon name="chevron_down" size={20} className="summary-caret" />
               </summary>
               <p className="say" lang={lang}>{t(k.say, { where: here })}</p>
               <p className="say say-2" lang={other}>{t2(k.say, { where: here })}</p>
-              <Button variant="secondary" size="sm" icon={copied === s.id ? 'check' : 'copy'} onClick={() => void copySay(s.id, k.say)}>
+              <Button variant="secondary" size="md" icon={copied === s.id ? 'check' : 'copy'} onClick={() => void copySay(s.id, k.say)}>
                 <Bi k={copied === s.id ? 'help.copied' : 'help.say_copy'} />
               </Button>
               <h4 className="sit-do-title"><Bi k="help.do_title" inline /></h4>
@@ -146,7 +147,7 @@ export function EmergencySheet({ where }: { where: string }) {
               {rest.length > 0 && (
                 <div className="sit-others">
                   {rest.map((n) => (
-                    <LinkButton key={n} variant="secondary" size="sm" icon="phone" href={telHref(n)} className="btn-call">
+                    <LinkButton key={n} variant="secondary" size="md" icon="phone" href={telHref(n)} className="btn-call">
                       <span className="sit-num">{n}</span><Bi k={numberKey(n)} /><UnverifiedTag number={n} />
                     </LinkButton>
                   ))}
@@ -157,7 +158,7 @@ export function EmergencySheet({ where }: { where: string }) {
         );
       })}
     </ul>
-    <EscalationSection where={where} />
+    {escalation && <EscalationSection where={where} />}
     </>
   );
 }

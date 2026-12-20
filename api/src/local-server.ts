@@ -30,10 +30,14 @@ import { createNightStore } from './cold-check.js';
 import { createGetNight } from './night.js';
 import type { Claim, Counts, ItemType } from '../../core/src/types.js';
 
-const ALLOWED_ORIGINS = new Set(['http://localhost:5173', 'http://127.0.0.1:5173']);
+// Extra dev origins (e.g. a Vite server on another port) via DEV_ALLOWED_ORIGINS=http://localhost:5199,...
+const ALLOWED_ORIGINS = new Set([
+  'http://localhost:5173', 'http://127.0.0.1:5173',
+  ...(process.env.DEV_ALLOWED_ORIGINS ?? '').split(',').map((o) => o.trim()).filter(Boolean),
+]);
 const CORS_HEADERS = {
-  'access-control-allow-methods': 'GET,POST,OPTIONS',
-  'access-control-allow-headers': 'content-type,authorization,idempotency-key,if-none-match,x-dev-role,x-dev-sub,x-dev-user,x-dev-shelter,x-dev-point',
+  'access-control-allow-methods': 'GET,POST,DELETE,OPTIONS', // DELETE /me
+  'access-control-allow-headers': 'content-type,authorization,idempotency-key,if-none-match,x-client-at,x-dev-role,x-dev-sub,x-dev-user,x-dev-shelter,x-dev-point',
   'access-control-expose-headers': 'etag,retry-after',
   'access-control-max-age': '600',
 };

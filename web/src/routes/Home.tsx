@@ -1,114 +1,80 @@
-import { useEffect, useState } from 'react';
-import { api, getMock, isDemo, setDemo } from '../api';
+import { getMock, isDemo, setDemo } from '../api';
 import { useI18n } from '../i18n';
-import { Icon, Mark, type IconName } from '../icons';
-import type { ColdNight } from '../types';
-import { AlertBanner } from '../components/AlertBanner';
+import { Icon, Mark } from '../icons';
 import { AppStatus } from '../components/AppStatus';
-import { useFeeds } from '../lib/feeds';
-import { Button, Cell, HelpLink, IconButton, LangButton, LinkButton, NightBanner, useTheme } from '../ui';
+import { PageHeader } from '../components/shell/PageHeader';
+import { NightStrip } from '../components/shell/NightStrip';
+import { setRole, useRole } from '../components/shell/RoleGate';
+import { useNight } from '../components/shell/useNight';
+import { useShowBoth } from '../components/shell/ctx';
+import { ROLES, ROLE_HOME, ROLE_ICON, type Role } from '../paths';
+import { Button, useTheme } from '../ui';
 
-const ROLES: { role: string; href: string; icon: IconName }[] = [
-  { role: 'coordinator', href: '#/board', icon: 'map' },
-  { role: 'volunteer', href: '#/volunteer', icon: 'scooter' },
-  { role: 'shelter', href: '#/shelter', icon: 'shelter' },
-  { role: 'point', href: '#/point', icon: 'point' },
-];
-const SEEN = 'br-seen-home';
-
+/** Start page: one primary action (the demo), four role choices as ruled rows, one privacy line. */
 export default function Home() {
   const { lang, other, t, t2 } = useI18n();
+  const both = useShowBoth();
   const [theme, toggleTheme] = useTheme('home', 'night');
-  const [night, setNight] = useState<ColdNight | null>(null);
-  const [nightFailed, setNightFailed] = useState(false);
-  const feeds = useFeeds();
-  // First visit: the demo leads. After that the four roles lead, because people come back to work.
-  const [firstVisit] = useState(() => !localStorage.getItem(SEEN));
-  useEffect(() => {
-    api.night().then(setNight).catch(() => { setNight(null); setNightFailed(true); });
-    localStorage.setItem(SEEN, '1');
-  }, []);
+  const { night, failed } = useNight();
+  const [saved] = useRole();
 
   const startDemo = () => {
     setDemo(true);
     getMock().reset();
-    location.hash = '#/board';
+    if (!saved) setRole('coordinator');
+    location.hash = '#/dashboard';
   };
-
-  const demo = (
-    <section className="start" aria-labelledby="start-h">
-      <h2 id="start-h" lang={lang}>{t('home.step_title')}</h2>
-      <ol className="start-steps">
-        {[1, 2, 3].map((n) => (
-          <li key={n}>
-            <Cell size="md">{n}</Cell>
-            <span lang={lang}>{t(`home.step${n}`)}</span>
-          </li>
-        ))}
-      </ol>
-      <Button variant="primary" size="lg" block icon="play" onClick={startDemo} labelKey="home.demo" />
-      <p className="start-sub" lang={lang}>{t('home.demo_sub')}</p>
-    </section>
-  );
-
-  const roles = (
-    <section aria-labelledby="who">
-      <h2 id="who" className="section-title" lang={lang}>{t('home.who')}</h2>
-      <ul className="roles">
-        {ROLES.map(({ role, href, icon }) => (
-          <li key={role}>
-            <a className="role" href={href}>
-              <span className="role-icon"><Icon name={icon} size={30} /></span>
-              <span className="role-text">
-                <span className="role-title" lang={lang}>{t(`role.${role}`)}</span>
-                <span className="role-name-en" lang={other}>{t2(`role.${role}`)}</span>
-                <span className="role-sub" lang={lang}>{t(`role.${role}.sub`)}</span>
-              </span>
-              <Icon name="chevron_right" size={24} className="role-go" />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+  const choose = (r: Role) => setRole(r);
 
   return (
-    <div className="home">
-      <div className="home-bar">
-        <div className="home-bar-tools">
-          <LangButton />
-          <IconButton icon={theme === 'night' ? 'sun' : 'moon'} label={theme === 'night' ? t('gen.theme_day') : t('gen.theme_night')} onClick={toggleTheme} />
-          <HelpLink />
-        </div>
+    <div className="start-page">
+      <NightStrip night={night} failed={failed} />
+      <PageHeader theme={theme} onTheme={toggleTheme} showHome={false} />
+
+      <div className="start-body">
+        <header className="start-hero">
+          <Mark size={56} />
+          <div>
+            <h1 lang={lang}>{t('home.title')}</h1>
+            <p className="start-tag" lang={lang}>{t('home.tagline')}</p>
+          </div>
+        </header>
+
+        <section className="start-act">
+          <Button variant="primary" size="lg" block icon="play" onClick={startDemo} labelKey="home.demo" />
+          <p className="start-sub" lang={lang}>{t('home.demo_sub')}</p>
+        </section>
+
+        <section aria-labelledby="who" className="start-roles-wrap">
+          <h2 id="who" lang={lang}>{t('home.who')}</h2>
+          <ul className="start-roles">
+            {ROLES.map((role) => (
+              <li key={role}>
+                <a className="start-role" href={ROLE_HOME[role]} onClick={() => choose(role)} aria-current={saved === role ? 'true' : undefined}>
+                  <Icon name={ROLE_ICON[role]} size={28} />
+                  <span className="start-role-text">
+                    <span className="start-role-name" lang={lang}>{t(`role.${role}`)}</span>
+                    {both && <span className="start-role-name2" lang={other}>{t2(`role.${role}`)}</span>}
+                    <span className="start-role-sub" lang={lang}>{t(`role.${role}.sub`)}</span>
+                  </span>
+                  <Icon name="chevron_right" size={22} className="start-go" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <p className="start-privacy"><Icon name="lock" size={20} /><span lang={lang}>{t('home.privacy')}</span></p>
+
+        <footer className="start-foot">
+          <AppStatus />
+          <span className="start-foot-links" lang={lang}>
+            <a href="#/token">{t('home.token')}</a>
+            <a href="#/replay">{t('home.replay')}</a>
+          </span>
+          {isDemo() && <p className="start-demo-line"><Icon name="info" size={18} /><span lang={lang}>{t('home.demo_note')}</span></p>}
+        </footer>
       </div>
-
-      <header className="home-hero">
-        <Mark size={64} />
-        <div className="home-name">
-          <h1>
-            <span lang={lang}>{t('home.title')}</span>
-          </h1>
-          <p className="home-tag" lang={lang}>{t('home.tagline')}</p>
-        </div>
-      </header>
-
-      {!nightFailed && <NightBanner night={night} />}
-      {feeds.alerts.length > 0 && <div className="home-alerts"><AlertBanner alerts={feeds.alerts} demo={feeds.demo} compact /></div>}
-
-      <div className="home-grid">
-        {firstVisit ? <>{demo}{roles}</> : <>{roles}{demo}</>}
-      </div>
-
-      <div className="home-links">
-        <LinkButton variant="secondary" icon="printer" href="#/token" labelKey="home.token" />
-        <LinkButton variant="secondary" icon="play" href="#/replay" labelKey="home.replay" />
-      </div>
-
-      <footer className="home-foot">
-        <div><AppStatus /></div>
-        <p><Icon name="lock" size={20} /><span lang={lang}>{t('home.privacy')}</span></p>
-        {isDemo() && <p className="demo-line"><Icon name="info" size={20} /><span lang={lang}>{t('home.demo_note')}</span></p>}
-      </footer>
     </div>
   );
 }

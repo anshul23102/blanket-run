@@ -1,4 +1,5 @@
-.listen-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; min-width: 48px; padding: 0 16px; font: inherit; font-weight: 700; font-size: 1.05rem; border-radius: 12px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
-.listen-btn:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.listen-btn[aria-pressed="true"] { background: rgba(0, 0, 0, 0.08); }
+/* "Listen" button: outlined, 48 px, one radius. */
+.listen-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2, 8px); min-height: var(--hit, 48px); min-width: var(--hit, 48px); padding: 0 var(--s4, 16px); font: inherit; font-weight: 700; font-size: var(--t-sm, 1rem); border-radius: var(--r, 4px); border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.listen-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.listen-btn[aria-pressed="true"] { background: var(--surface-3, rgba(0, 0, 0, 0.08)); }
 .listen-btn svg { width: 22px; height: 22px; flex: none; }

@@ -155,11 +155,11 @@ describe('tel and sms hand-offs', () => {
 
 describe('nearestEmergencyHospitals', () => {
   const hs = [
-    { id: 'clinic', lat: here.lat + 0.001, lon: here.lon, kind: 'clinic', emergency: true },
-    { id: 'no', lat: here.lat + 0.002, lon: here.lon, kind: 'hospital', emergency: false },
-    { id: 'unk-near', lat: here.lat + 0.005, lon: here.lon, kind: 'hospital', emergency: null },
-    { id: '24h', lat: here.lat + 0.02, lon: here.lon, kind: 'hospital', emergency: null, openingHours: '24/7' },
-    { id: 'yes-far', lat: here.lat + 0.05, lon: here.lon, kind: 'hospital', emergency: true },
+    { id: 'clinic', name: 'clinic', lat: here.lat + 0.001, lon: here.lon, kind: 'clinic', emergency: true },
+    { id: 'no', name: 'no', lat: here.lat + 0.002, lon: here.lon, kind: 'hospital', emergency: false },
+    { id: 'unk-near', name: 'unk-near', lat: here.lat + 0.005, lon: here.lon, kind: 'hospital', emergency: null },
+    { id: '24h', name: '24h', lat: here.lat + 0.02, lon: here.lon, kind: 'hospital', emergency: null, openingHours: '24/7' },
+    { id: 'yes-far', name: 'yes-far', lat: here.lat + 0.05, lon: here.lon, kind: 'hospital', emergency: true },
   ];
   it('orders confirmed, then 24/7, then unknown; drops clinics and emergency=no', () => {
     const r = nearestEmergencyHospitals(here, hs, 5);

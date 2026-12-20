@@ -1,62 +1,134 @@
-# Blanket Run design system
+# Blanket Run design system, v3 "Raat Patti" (रात पट्टी, the night strip)
 
-Direction: a railway departure board. After dark (volunteers, coordinators) it is an ink-blue board with amber slot digits; by day (caretakers, print) it is high-contrast chart paper. Live numbers always sit in a slot tile (dark slot, amber Plex Mono digits, split-flap seam). Everything else is flat, calm and aligned to a 4/8 px grid. Hindi first; English is the small second line.
+Source of truth for tokens, type, primitives and rules. The reasoning, page map and migration plan are in `docs/DESIGN-V3.md`; the language rules are in `docs/LANGUAGE-POLICY.md`.
+Files: `web/src/tokens.css` (tokens, both themes), `fonts.css` (@font-face), `styles.css` (base, buttons, type, ledger primitives, plus page-specific legacy rules that page owners are moving out), `a11y-extra.css` (reduced motion, forced colours), `components/ds.tsx` (primitives), `icons.tsx`, `ui.tsx` (app chrome, owned by the shell). Tests: `web/test/contrast.test.ts` (reads `tokens.css`), `web/test/ds-primitives.test.ts`.
 
-Files: `web/src/tokens.css` (tokens, both themes), `fonts.css` (@font-face), `styles.css` (base and components), `components/ds.tsx` (primitives), `icons.tsx`, `ui.tsx` (re-exports ds and holds the app chrome: TopBar, Toast, Stepper, NightBanner ...), `docs/icons.html` (icon contact sheet; regenerate with `npx tsx --tsconfig web/tsconfig.json web/scripts/gen-icon-sheet.tsx`).
+One idea: every screen starts with a strip in tonight's IMD cold-level colour (the shell builds it); everything under it is quiet ruled rows on a flat ground with a thick spine in the status colour where a row needs attention. Not a dashboard of boxes.
 
-## Tokens
+## Rules (the reviewer checklist)
 
-| Group | Tokens |
-|---|---|
-| Type scale (rem, 16 px root) | `--fs-1` 13, `--fs-2` 15, `--fs-3` 18 (body), `--fs-4` 20, `--fs-5` 24, `--fs-6` 30, `--fs-7` 38. Line height 1.5 Latin, `--lh-hindi` 1.6 for every `:lang(hi)`. No letter-spacing and no uppercase on Hindi. |
-| Space (4 px base) | `--s-1` 4, `--s-2` 8, `--s-3` 12, `--s-4` 16, `--s-5` 24, `--s-6` 32, `--s-7` 48, `--s-8` 64 |
-| Radius | `--r-1` 4 (tiles, tags), `--r` 8, `--r-lg` 12 (buttons, cards), `--r-xl` 16 (sheets), `--r-pill` |
-| Elevation | `--sh-1` (cards), `--sh-2` (toast, sheet, hero card); layers `--z-bar` 20, `--z-sheet` 50, `--z-toast` 70 |
-| Touch | `--hit` 48, `--hit-primary` 56, `--hit-step` 64 |
-| Surfaces | `--bg` < `--surface` < `--surface-2` < `--surface-3` (hover, pressed); `--line` hairline, `--line-strong` control border (3:1) |
-| Text | `--ink`, `--ink-2` (secondary), `--ink-3` (placeholder) |
-| Meaning | `--primary` (+`-ink`, `-hover`), `--go`, `--stop`, `--warn`, `--move`, `--idle`, each with `-bg` tints; `--focus` |
-| Slot | `--slot`, `--slot-edge`, `--slot-digit`, `--slot-stop`, `--slot-clear` (same in both themes) |
-| Fonts | `--font` Hind then metric-matched fallback; `--digits` Plex Mono 700 |
+1. No card grids. Lists are ruled rows (`Ledger`). A grid of equal boxes is a bug unless it is the district `HeatStrip`.
+2. One radius: 4 px (`--r`). No pills, no 12 or 16 px rounding, no shadows. Sheet top corners 8 px (`--r-sheet`). `--r-lg`, `--r-xl`, `--r-pill`, `--sh-*` are kept only as aliases (4 px, `none`) so old screens keep working.
+3. Two weights only, 400 and 700, both real font files. Hierarchy by size, space and rules. `font-weight: 600` still resolves to the 700 face.
+4. One language per string, chosen by the toggle. Both languages stacked only for the safety pair (helplines, emergency scripts, angithi/CO, hypothermia check): Hindi first at body size, English under it at 16 px in `--ink-2`.
+5. Colour is rationed: the cold strip, status spines and tags, and the one primary button. The rest is ink on ground.
+6. No gradients, no glow, no glassmorphism, no emoji, no decorative icons. An icon never stands alone (a word beside it, or an `aria-label`).
+7. One filled primary button per screen (56 px). Everything else is outlined (2 px ink) or a quiet underlined link. `go` (helpline) and `danger` are filled by meaning.
+8. At most four distinct sizes and at most three bordered or filled containers on one screen. A card is allowed only for: a sheet or modal, a printed artifact preview, a map popup, the active run, a blocking error.
+9. Status is never colour alone: word, icon shape, spine position (and bar count for the cold level).
+10. Every target is 48 px or more; the primary action and helpline calls 56 px; steppers 64 px.
 
-Theme: `data-theme="night"` or `"day"` on `<html>`. One remembered choice for the whole app (`localStorage br-theme`); the screen only supplies the first-visit default (`useTheme(scope, fallback)`).
+## Tokens (`tokens.css`)
 
-Contrast is enforced by `web/test/contrast.test.ts`, which reads `tokens.css`: night body text 7:1, everything else 4.5:1, focus ring and control borders 3:1. Colour never carries meaning alone: status uses icon shape + word + colour.
+Default theme is night (`:root, [data-theme='night']`); `data-theme='day'` overrides. Hex values stay literal so the contrast test can read them.
 
-## Components (`components/ds.tsx`, re-exported by `ui.tsx`)
+### Type
 
-| Component | API |
-|---|---|
-| `Button` | `variant` primary / secondary / quiet / danger / go; `size` sm 48, md 56, lg 64; `block`; `icon`; `labelKey` or children; `loading`; disabled. Primary is the amber/blue block. |
-| `LinkButton` | same look on an `<a>` |
-| `IconButton`, `IconLink` | `icon`, required `label` (aria-label and tooltip), 48 px |
-| `CallRow`, `CallButton` | `number`, `tone`; prints the number big in a slot tile with the agency name (`help.num.<digits>`); always a `tel:` link |
-| `Card` | `tone` default / raised / info / warn / danger / go |
-| `Chip` | `selected` (aria-pressed), `icon`, `tone` |
-| `Tile` | `value`, `label`, `tone`, `size`, `hint`: the slot tile with caption |
-| `Banner` | `tone` info / warn / danger: icon + word + text |
-| `EmptyState`, `ErrorState`, `Skeleton` | ErrorState always carries a retry and the 112 and 14461 call rows |
-| `Sheet`, `Modal`, `SheetHead` | focus trap, Esc, scroll lock, focus return, drag handle on phones |
-| `StatusTag` | open (dashed circle), claimed (clock), on the way (arrow in circle), delivered (check in circle), problem (triangle) |
-| `Stepper` | 64 px - and +, slot value, +5 / +10 chips |
-| `Toast` + `useToast` | bottom sheet above the safe area and the sticky action bar (`--toast-lift`, 96 px), Undo for 6 s |
-| `TopBar` | one sticky row: back, title, Help link. Language ("हिन्दी" / "English") and theme sit in a quiet row under it on phones and join the row from 640 px. Help is a neutral life-ring link, never a green phone. |
-| `ShelterPicker` | searchable list, names wrap, never truncate |
-| `NearbyHelp` | the "help near you" slot; pass `items` when the data wave has them |
+One family, `BR Sans`: Noto Sans Devanagari 400/700 over `U+0900-0970`, IBM Plex Sans 400/700 over Latin. The browser picks the face per character, so a mixed line needs no markup. `BR Mono` is IBM Plex Mono 700 for numerals that are the hero.
 
-## Fonts
+| Token | px | Use |
+|---|---|---|
+| `--t-xs` | 14 | as-of, source line, caption, tag. The floor, Hindi too. |
+| `--t-sm` | 16 | secondary line, table cell, tab |
+| `--t-md` | 18 | body, row title, button |
+| `--t-lg` | 22 | section heading, brand |
+| `--t-xl` | 28 | page title (phone), secondary numeral |
+| `--t-2xl` | 36 | page title (desktop) |
+| `--t-3xl` | 48 | KPI numeral (phone) |
+| `--t-4xl` | 72 | KPI numeral (desktop) only |
 
-Self-hosted from `web/public/fonts/` (no CDN, no request to Google; precached by the service worker).
+Line height: Latin 1.5 body, 1.2 headings; Hindi (`:lang(hi)`) 1.65 body (`--lh-hindi`), 1.35 headings (`--lh-head-hindi`). Letter spacing -0.01em on Latin headings from 22 px, always 0 for Hindi. Latin digits everywhere; numerals use `.num` or `Num` (Plex Mono 700, tabular, slashed zero). Legacy `--fs-1..7` map onto the new scale (13 became 14, 15 became 16, 20 and 24 became 22, 30 became 28, 38 became 36). Set `lang="hi"` or `lang="en"` on every text run.
+
+### Space, layout, touch, motion
+
+Space `--s1..--s9` = 4, 8, 12, 16, 24, 32, 48, 64, 96 px (legacy `--s-1..--s-8` are the same values). Layout `--nav-w` 248, `--bottom-h` 64, `--band-h` 44, `--content-max` 1240. Touch `--hit` 48, `--hit-primary` 56, `--hit-step` 64. Motion `--dur` 140 ms, `--ease` `cubic-bezier(.2,0,0,1)`, opacity and transform only; reduced motion removes all of it.
+
+### Colour (computed contrast, WCAG 2.x, enforced by `contrast.test.ts`)
+
+| Token | Day | Night | Role |
+|---|---|---|---|
+| `--bg` | `#E8EDF1` | `#101317` | ground (tube-light grey-blue; graphite) |
+| `--paper` | `#FFFFFF` | `#181C21` | raised surface, printed paper (legacy `--surface`) |
+| `--surface-2`, `--surface-3` | `#F1F4F7`, `#DDE4EB` | `#20262C`, `#272D34` | hover and pressed fills |
+| `--ink` | `#0F1720` | `#EEF1F4` | text. 15.3 on bg (day), 16.4 (night) |
+| `--ink-2` | `#3A4654` | `#B7C0CB` | secondary. 8.2 / 10.1 |
+| `--ink-3` | `#566271` | `#A3AEBB` | captions, placeholders. 5.3 / 8.3 |
+| `--primary` | `#0A4A96` | `#FFB547` | the one filled button, links, current tab. 7.3 / 10.6 as text |
+| `--go`, `--stop`, `--warn` | `#14663A`, `#B3261E`, `#8F4A00` | `#52D28C`, `#FF8B7B`, `#FFB547` | status text and spines. day at least 5.5, night at least 7.5 |
+| `--w-stop/go/warn/info` | `#FADDDA`, `#D6EEDF`, `#FBE9CC`, `#DAE6F7` | `#3B1914`, `#112D20`, `#3A2A0C`, `#12284A` | washes behind tags (legacy `--stop-bg` ...) |
+| `--rule` | `#C5CEDA` | `#2E353E` | hairline, decorative only |
+| `--rule-s` | `#7A8797` | `#6F7B89` | rule or border that carries meaning: 3.1 (day on bg), 4.3 (night) |
+| `--focus` | `#0A4A96` | `#FFD38A` | 3 px focus ring, 2 px offset |
+
+Buttons: `--on-primary` on `--primary` 8.6 (day), 10.6 (night); `--go-ink` on `--go` 7.0 / 9.6; `--stop-ink` on `--stop` 6.5 / 8.5.
+
+Cold level (IMD scale, strip and heat strip): `--l0..--l3` with `--lN-ink`.
+
+| Level | Day fill / text | Contrast | Night fill / text | Contrast |
+|---|---|---|---|---|
+| 0 normal, green | `#1E7B45` / `#FFFFFF` | 5.28 | `#3FBF7A` / `#101317` | 7.93 |
+| 1 cold, yellow | `#F2C230` / `#0F1720` | 10.77 | `#F2C230` / `#101317` | 11.12 |
+| 2 cold wave, orange | `#E8730C` / `#0F1720` | 5.92 | `#FF8A2B` / `#101317` | 7.91 |
+| 3 severe, red | `#B3261E` / `#FFFFFF` | 6.54 | `#FF8272` / `#101317` | 7.71 |
+
+Legacy colour aliases (`--surface`, `--line`, `--line-strong`, `--primary-ink`, `--stop-bg`, `--go-bg`, `--warn-bg`, `--move`, `--move-bg`, `--idle`, `--slot*`) still resolve; the test asserts each equals its new name. The old slot tile palette is now flat: `--slot` is paper, `--slot-digit` is ink.
+
+Test targets: night text 7:1 (ink, ink-2, ink-3, primary, go, stop, warn on bg and paper), night washes 6.5 to 7:1, day text 4.5:1 (ink and ink-2 7:1), rules and focus 3:1, every button and level pair 4.5:1 (7:1 at night). 151 generated cases plus alias and scale checks.
+
+## Primitives (`components/ds.tsx`)
+
+Import from `../components/ds`. Page agents compose these and do not restyle them; ask V1 for a missing one or build a local component in your own folder.
+
+| Primitive | Props that matter | Notes |
+|---|---|---|
+| `Button`, `LinkButton` | `variant` primary / secondary / quiet / danger / go, `size` sm / md / lg, `block`, `icon`, `labelKey`, `loading` | Secondary is the 2 px ink outline. Primary is the one filled button, 56 px. Quiet is underlined text. `labelKey` renders `Bi` (language policy applies). |
+| `IconButton`, `IconLink` | `icon`, `label` (required) | 48 px square. |
+| `CallRow`, `CallButton` | `number`, `tone` | A `tel:` link; the number is printed in Plex Mono. Never places a call itself. |
+| `Ledger` | `as` ul / ol / div, `aria-label` | The ruled list. Use `ol` for ranked needs. |
+| `LedgerRow` | `tone`, `rank`, `title`, `why`, `tag`, `meta`, `action`, `href` or `onSelect`, `current`, `density` dense / roomy, `titleAs` | Spine, rank, title, reason, tag, meta line, action. `href` makes the whole row a link, `onSelect` a button. Roomy is the caretaker density (24 px, 56 px targets). |
+| `StatusSpine` | `tone` | Standalone 6 px bar; decorative. |
+| `StatusTag` | `tone`, `icon`, children (the word) | Icon plus word, coloured by tone. Default icons: stop alert, warn clock, go check_circle, info info, idle help_circle. |
+| `Kpi`, `Scoreboard` | `label`, `value`, `unit`, `sub`, `asOf`, `tone`, `unknown` | Scoreboard is one ruled band (2 by 2 on phone, 4 across on desktop). `value={null}` prints `unknown`, never 0; `0` is a real value. |
+| `Num` | children | Plex Mono 700 tabular numeral. |
+| `Meter` | `label`, `value`, `max`, `valueText`, `tone`, `partial` | Labelled bar; the value is always printed. `partial` hatches incomplete data. `role="meter"`. |
+| `LevelBars` | `level` 0 to 3 | Stacked bars for the strip; the word always sits beside it. |
+| `SectionHeader` | `title`, `count`, `more`, `level` | 22 px bold, 2 px ink rule. |
+| `Field` | `label`, `hint`, `error`, `required`, render-prop children | Wires `id`, `aria-describedby`, `aria-invalid`. Errors carry an icon, a word and `role="alert"`. |
+| `FilterTabs` | `items`, `value`, `onChange`, `label` | Buttons with `aria-pressed`; 4 px underline on the current one. Use real links with `aria-current` (class `tab`) for route tabs. |
+| `DefList` | `items` | Term and detail pairs for detail panes. |
+| `HeatStrip` | `items` (`id`, `name`, `value`, `level`, `href`, `sr`) | The one allowed grid: 11 districts. Number in every cell; level 2 and 3 hatched, 3 has a top bar. |
+| `Card`, `Banner`, `Chip` | as before | Card only for the five allowed cases. Banner has a 6 px start rule. |
+| `EmptyState`, `ErrorState`, `Skeleton` | as before | Left-aligned rows under a 2 px rule. Skeleton is a static bar. ErrorState always carries the 112 and 14461 call rows. |
+| `Sheet`, `Modal`, `SheetHead` | as before | Focus trap, Esc, scroll lock, focus return. Scrim, no shadow. |
+| `Tile` (retired) | `value`, `label` | Still works; renders a flat numeral. Use `Kpi`. |
+
+CSS-only helpers (`styles.css`): `.num`, `.fine` (14 px caption in `--ink-3`), `.tbl` (ruled table, numbers right-aligned with `.r`), `.tabs` and `.tab`, `.pair` (the safety pair shape), `.badge` (count badge, digits only), `.stack-s/-m/-l` (vertical rhythm), `.sr-only`.
+
+Class names that still exist for old screens: `.btn*`, `.chip*`, `.status*`, `.tag*`, `.card*`, `.banner*`, `.state*`, `.cell*` (flat numerals), `.slot-tile*`, `.sheet*`, `.toast*`, `.night*`, `.topbar*`, `.stepper*`, `.toggle*`, and all page rules in `styles.css`. They are restyled through the tokens; page owners replace them with primitives and delete the rule when the last use is gone. `.btn-quiet` is now the underlined text link; the volunteer quiet-mode counter keeps its large look through `.quiet .btn-quiet`.
+
+## Layout and hierarchy
+
+Phone under 1024 px: single column, 16 px sides, bottom navigation 64 px plus safe area, sticky action bar above it (paper, 2 px ink top rule), page title 28 px. Desktop: side navigation 248 px, content max 1240 px with 32 px gutters, 12-column grid with 48 px gap for two-column pages (7/5 on the dashboard, list plus 360 px detail on Needs), page title 36 px. Group with space (24 or 32 px) before a rule, a rule before a field, a field before a border. Number right-aligns in tables and left-aligns as the hero in a KPI. No centred body text. Size encodes importance in this order: KPI numeral, page title, row title, section heading, body, caption.
+
+## Motion
+
+120 to 160 ms, opacity and transform only. Allowed: sheet slide-up, a new row fading in without moving others, a KPI cross-fade, toast in and out. Not allowed: bounce, parallax, looping animation, shimmer, page transitions. `prefers-reduced-motion` sets every animation and transition to none (`a11y-extra.css`).
+
+## Accessibility
+
+Visible 3 px focus ring with 2 px offset; skip link; `scroll-padding-bottom: 160px` so focus never hides under sticky bars; `forced-colors` keeps spines, borders and the current tab visible; `lang` on every text run; targets and contrast as above.
+
+## Fonts (`public/fonts/`)
 
 | File | Content | Size |
 |---|---|---|
-| `hind-devanagari-400.woff2`, `-600` | Devanagari block (U+0900-097F minus rare Vedic marks), ZWJ/ZWNJ, with conjunct shaping features | 35.6 KB, 35.0 KB |
-| `hind-latin-400.woff2`, `-600` | ASCII + common punctuation | 4.8 KB, 4.9 KB |
-| `plex-mono-700.woff2` | digits, capitals, signs for the slot tiles and token codes | 4.7 KB |
+| `noto-dev-400.woff2`, `noto-dev-700.woff2` | Noto Sans Devanagari, `U+0900-0970`, ZWJ/ZWNJ, dotted circle, with conjunct features | 34.9 KB, 37.8 KB |
+| `plex-400.woff2`, `plex-700.woff2` | IBM Plex Sans Latin: ASCII, punctuation, degree, rupee, arrow, minus, with `tnum` | 7.7 KB, 7.9 KB |
+| `plex-mono-700.woff2` | IBM Plex Mono 700: digits, capitals, signs (KPI, rank, temperature, helplines, token codes) | 4.7 KB |
 
-Total 84.96 KB (under the 85 KB budget). `font-display: swap`; only the two Devanagari Hind files are preloaded; `Hind Fallback` (Roboto/Arial with `size-adjust: 97%` and ascent/descent overrides) keeps the layout from jumping. Hind 400 and 600 only; `font-synthesis: none`, so a 700 is never faked. Source: `@fontsource/hind` and `@fontsource/ibm-plex-mono` (devDependencies), subset with `pyftsubset` (fonttools in a throw-away venv).
+Total 93.0 KB woff2 (budget 95 KB). `font-display: swap`; `BR Sans Fallback` and `BR Mono Fallback` carry `size-adjust` and ascent and descent overrides so the swap does not move the layout. `font-synthesis: none`. Subsetting commands are in DESIGN-V3.md section 2.6. Sources: `@fontsource/noto-sans-devanagari` and `@fontsource/ibm-plex-sans`.
 
-Licences: Hind (c) 2014 Indian Type Foundry, IBM Plex Mono (c) 2017 IBM Corp., both SIL Open Font License 1.1. The full texts are shipped at `/fonts/OFL-Hind.txt` and `/fonts/OFL-IBM-Plex-Mono.txt`.
+Licences: Noto Sans Devanagari (c) The Noto Project Authors, IBM Plex Sans and IBM Plex Mono (c) IBM Corp., all SIL Open Font License 1.1. The full texts are shipped at `/fonts/OFL-Noto-Sans-Devanagari.txt`, `/fonts/OFL-IBM-Plex-Sans.txt` and `/fonts/OFL-IBM-Plex-Mono.txt`. Hind (the previous face) is no longer referenced by any stylesheet; its four files and `OFL-Hind.txt` stay in `public/fonts/` only until `index.html` stops preloading them (the shell owner changes the two preload links to `/fonts/noto-dev-400.woff2` and `/fonts/noto-dev-700.woff2`), then they are deleted.
 
 ## Icons
 

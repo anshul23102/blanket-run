@@ -3,37 +3,32 @@
  * NOT an official DUSIB form and NOT an 80G certificate; the slip says both. Mount it anywhere:
  *   <DeliverySlip from="..." to="..." items={{ blanket: 20 }} at={isoTime} simulated />
  */
-import { useI18n } from '../i18n';
+import { Stacked, useI18n } from '../i18n';
 import { itemName } from '../items';
 import { SLIP_MIN_ROWS, slipRows, slipText, slipTotal, slipWhen, type SlipInput } from '../lib/slip';
 import '../slip.css';
 
-/** Hindi first, English second, each with its own lang attribute. Local lookup, no ui.ts wiring needed. */
-export function SlipTx({ k, v, className }: { k: string; v?: Record<string, string | number>; className?: string }) {
-  const { lang, other } = useI18n();
-  const a = slipText(lang, k, v);
-  const b = slipText(other, k, v);
-  return (
-    <span className={`bi${className ? ` ${className}` : ''}`}>
-      <span lang={lang} className="bi-1">{a}</span>
-      {a !== b && <span lang={other} className="bi-2">{b}</span>}
-    </span>
-  );
+/** The active language; both only for allow-listed slip lines (disclaimers, title) or `dual`. See lib/langPolicy.ts. */
+export function SlipTx({ k, v, className, dual }: { k: string; v?: Record<string, string | number>; className?: string; dual?: boolean }) {
+  return <Stacked k={k} dual={dual} className={className} text={(l) => slipText(l, k, v)} />;
 }
 
-export function DeliverySlip({ items, from, to, at, simulated, onBack }: SlipInput & { onBack?: () => void }) {
-  const { lang, other } = useI18n();
+/** `actions` false hides the print row: the Reports page has its own single print button. */
+export function DeliverySlip({ items, from, to, at, simulated, onBack, actions = true }: SlipInput & { onBack?: () => void; actions?: boolean }) {
+  const { lang } = useI18n();
   const rows = slipRows(items);
   const total = slipTotal(rows);
   const when = slipWhen(at);
   const blanks = Math.max(0, SLIP_MIN_ROWS - rows.length);
   return (
     <div className="slip-wrap">
-      <div className="slip-actions">
-        <button type="button" className="btn btn-primary" onClick={() => window.print()}><SlipTx k="slip.print" /></button>
-        {onBack && <button type="button" className="btn btn-secondary" onClick={onBack}><SlipTx k="slip.back" /></button>}
-        <p className="note"><SlipTx k="slip.print_hint" /></p>
-      </div>
+      {actions && (
+        <div className="slip-actions no-print">
+          <button type="button" className="btn btn-primary btn-lg" onClick={() => window.print()}><SlipTx k="slip.print" /></button>
+          {onBack && <button type="button" className="btn btn-secondary" onClick={onBack}><SlipTx k="slip.back" /></button>}
+          <p className="slip-hint"><SlipTx k="slip.print_hint" /></p>
+        </div>
+      )}
       <article className="slip" aria-label={slipText(lang, 'slip.title')}>
         <h1><SlipTx k="slip.title" /></h1>
         <p className="slip-sub"><SlipTx k="slip.sub" /></p>
@@ -52,7 +47,7 @@ export function DeliverySlip({ items, from, to, at, simulated, onBack }: SlipInp
           <tbody>
             {rows.map((r) => (
               <tr key={r.item}>
-                <td><span lang={lang}>{itemName(r.item, lang)}</span> <span lang={other}>/ {itemName(r.item, other)}</span></td>
+                <td><Stacked text={(l) => itemName(r.item, l)} /></td>
                 <td className="n">{r.count}</td>
               </tr>
             ))}

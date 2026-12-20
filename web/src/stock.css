@@ -1,0 +1,64 @@
+/* Stock page (#/stock, #/stock/:pointId). Raat Patti: a ruled table, cover as ledger rows, a flat stepper form. 14 px floor, one radius. */
+.sh-page.sk-page p { max-width: none; margin: 0; color: inherit; }
+.sh-page.sk-page { display: grid; gap: var(--s4, 16px); align-content: start; }
+.sh-page.sk-page > h1 { margin: 0; }
+.sh-page.sk-page h2 { margin: 0; padding: 0; border: 0; font-size: var(--t-lg, 22px); }
+.sk-sub { color: var(--ink-2) !important; font-size: var(--t-md, 18px); }
+.sk-demo { display: flex; align-items: flex-start; gap: var(--s2, 8px); font-size: var(--t-xs, 14px); color: var(--ink-2) !important; }
+.sk-demo .ic, .sk-open .ic { flex: none; margin-top: 2px; }
+.sk-open { display: flex; gap: var(--s2, 8px); align-items: flex-start; }
+.sk-sec { display: grid; gap: var(--s2, 8px); margin-top: var(--s5, 24px); }
+.sk-note { color: var(--ink-2) !important; padding: var(--s3, 12px) 0; border-bottom: 1px solid var(--rule); }
+.sk-err { display: flex; flex-wrap: wrap; gap: var(--s3, 12px); align-items: center; border: 2px solid var(--stop); border-radius: var(--r, 4px); padding: var(--s3, 12px); }
+.sk-nights { display: inline-flex; align-items: baseline; gap: 6px; }
+.sk-nights .num { font-size: var(--t-xl, 28px); }
+.sk-pt { font-size: var(--t-xl, 28px) !important; line-height: 1.25; }
+.sk-item { display: inline-flex; align-items: center; gap: var(--s3, 12px); }
+.sk-count { font-size: var(--t-lg, 22px); }
+.sk-back { margin-top: var(--s3, 12px); }
+.sk-pick { display: grid; gap: var(--s1, 4px); max-width: 28rem; }
+.sk-pick select { min-height: var(--hit, 48px); padding: 0 var(--s3, 12px); font: inherit; font-size: var(--t-md, 18px); color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: var(--r, 4px); }
+
+/* table: items by column, point name pinned on the left, scrolls sideways on a phone */
+.sk-scroll { overflow-x: auto; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule-s); }
+.sk-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sk-table { border-collapse: collapse; width: 100%; min-width: max-content; }
+.sk-table th, .sk-table td { padding: var(--s3, 12px) var(--s3, 12px); border-bottom: 1px solid var(--rule); vertical-align: middle; font-size: var(--t-sm, 16px); }
+.sk-table thead th { font-weight: 700; color: var(--ink-2); text-align: start; vertical-align: bottom; }
+.sk-table thead th.r { text-align: end; }
+.sk-col { min-width: 96px; }
+.sk-col .ic { display: block; margin-inline-start: auto; margin-bottom: 4px; }
+.sk-col > span { display: block; font-size: var(--t-xs, 14px); line-height: 1.3; }
+.sk-sticky { position: sticky; inset-inline-start: 0; background: var(--bg); text-align: start; min-width: 168px; max-width: 220px; z-index: 1; }
+.sk-table tbody th { font-weight: 700; }
+.sk-table tbody th a { color: var(--ink); text-underline-offset: 4px; display: inline-block; min-height: var(--hit, 48px); line-height: var(--hit, 48px); }
+.sk-table tbody th a:hover { color: var(--primary); }
+.sk-row-note { display: block; }
+.sk-table td .num { font-size: var(--t-md, 18px); }
+.sk-table tr[data-empty] td .num { color: var(--ink-3); }
+
+/* log stock: flat stepper rows, a sticky bar with the one primary */
+.sk-log { padding-bottom: calc(var(--s9, 96px)); }
+.sk-steps { display: grid; border-top: 2px solid var(--ink); }
+.sk-more > summary { min-height: var(--hit, 48px); display: flex; align-items: center; cursor: pointer; font-weight: 700; font-size: var(--t-md, 18px); }
+.sk-group-h { margin: var(--s4, 16px) 0 var(--s1, 4px); font-size: var(--t-md, 18px); color: var(--ink-2); }
+.sk-stepper.stepper { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s2, 8px) var(--s3, 12px); padding: var(--s3, 12px) 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: transparent; }
+.sk-stepper.stepper-on { background: var(--surface-2); }
+.sk-stepper .stepper-head { display: flex; align-items: center; gap: var(--s3, 12px); font-size: var(--t-md, 18px); font-weight: 700; min-width: 0; }
+.sk-stepper .stepper-row { display: grid; grid-template-columns: var(--hit-step, 64px) minmax(64px, auto) var(--hit-step, 64px); gap: var(--s1, 4px); align-items: center; }
+.sk-stepper .step-btn { border-radius: var(--r, 4px); background: transparent; border: 2px solid var(--ink); touch-action: manipulation; }
+.sk-stepper .step-val { font-size: var(--t-xl, 28px); text-align: center; border-bottom: 0; }
+.sk-stepper .chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s2, 8px); }
+.sk-bar { position: fixed; z-index: 19; inset-inline: 0; bottom: calc(var(--bottom-h, 64px) + env(safe-area-inset-bottom)); padding: var(--s3, 12px) var(--s4, 16px); background: var(--paper); border-top: 2px solid var(--ink); }
+.sk-bar .btn { min-height: var(--hit-primary, 56px); }
+.sk-bar .num { margin-inline-start: var(--s3, 12px); }
+@media (min-width: 640px) { .sk-bar { padding-inline: var(--s5, 24px); } }
+@media (min-width: 1024px) {
+  .sk-bar { inset-inline-start: var(--nav-w, 248px); bottom: 0; padding-inline: var(--s6, 32px); }
+  .sk-bar > * { max-width: 40rem; }
+  .sk-steps, .sk-more, .sk-log > p { max-width: 48rem; }
+}
+
+/* the toast sits above the Review bar */
+.sh-app .sk-page .toast-dock { --toast-lift: calc(var(--bottom-h, 64px) + 96px); }
+@media (min-width: 1024px) { .sh-app .sk-page .toast-dock { --toast-lift: 104px; } }

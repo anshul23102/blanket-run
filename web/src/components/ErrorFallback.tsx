@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from 'react';
 import { translate, type Lang } from '../i18n';
+import { shouldStack } from '../lib/langPolicy';
 import { HELPLINES } from '../types';
 
 export const lang = (): Lang => ((localStorage.getItem('br-lang') as Lang) === 'en' ? 'en' : 'hi');
@@ -22,10 +23,11 @@ function Icon({ name, size }: { name: keyof typeof G; size: number }) {
 export function L({ k }: { k: string }) {
   const first = lang();
   const second: Lang = first === 'hi' ? 'en' : 'hi';
+  // Crash screen: the app itself is broken, so every line stays in both languages (allow-listed 'ui.error_', 'ui.reload').
   return (
     <span className="bi">
       <span lang={first} className="bi-1">{translate(first, k)}</span>
-      <span lang={second} className="bi-2">{translate(second, k)}</span>
+      {shouldStack(k, true) && <span lang={second} className="bi-2">{translate(second, k)}</span>}
     </span>
   );
 }

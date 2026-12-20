@@ -135,5 +135,17 @@
   "help.donate_link": "Donate",
   "donate.receipt_money": "Receipt: issued by the NGO itself (with 80G only if the NGO has it).",
   "onboard.delete_done_local": "This phone's data is deleted ✔ The request to delete it from the server is not connected yet. Ask the organiser if you need it removed there too.",
-  "onboard.bar": "Volunteer notice"
+  "onboard.bar": "Volunteer notice",
+  "alert.official_unavailable": "Official warnings not checked (sign in)",
+  "help.pair_title": "Fire and cold: stay safe tonight",
+  "help.where_short": "Where are you? Type a landmark (it goes into the scripts below)",
+  "help.dir_title": "More numbers and organisations",
+  "help.dir_body": "Shelter board, NGOs, hospitals, police and food, by district. One page, with Call buttons.",
+  "help.dir_go": "Open the directory",
+  "help.acc_hint": "Tap a heading to open it. Only one stays open.",
+  "help.acc_say": "What to say on the phone",
+  "help.acc_rescue": "ID refused, or needs rescue tonight",
+  "help.acc_cards": "Field cards",
+  "help.acc_sos": "Build an SOS message",
+  "help.acc_donate": "Donate"
 }
