@@ -1,7 +1,9 @@
 /* Caretaker flow (#/shelter, #/shelter/else, #/t/:code), Raat Patti: ruled rows instead of boxes, one 56 px primary,
    64 px steppers. Loaded after shelter2.css; rules are scoped to .shelter so they win. Owned by P3. */
-.shelter { max-width: 640px; padding-bottom: 8rem; }
-.shelter > .sh3-intro, .shelter > .sh3-note { margin-inline: var(--s4); }
+.shelter { padding-bottom: 0; }
+/* The top bar spans the whole window like every other standalone page; the page body is the constrained column. */
+.shelter-body { max-width: 640px; padding-bottom: 8rem; }
+.shelter-body > .sh3-intro, .shelter-body > .sh3-note { margin-inline: var(--s4); }
 .sh3-intro { display: flex; gap: var(--s3); align-items: flex-start; margin-block: var(--s4); font-size: var(--t-md); line-height: 1.55; border-top: 2px solid var(--ink); padding-top: var(--s3); }
 .sh3-intro > span { min-width: 0; }
 .sh3-note { margin-block: var(--s3); font-weight: 700; font-size: var(--t-md); border-top: 3px solid var(--warn); padding-top: var(--s2); }
@@ -69,7 +71,7 @@
 .shelter .counts-shelter { margin-inline: var(--s4); }
 .shelter .recv-row { margin-inline: var(--s4); }
 .shelter .someone { margin-top: var(--s4); width: auto; }
-.shelter > a.someone { margin-inline: var(--s4); }
+.shelter-body > a.someone { margin-inline: var(--s4); }
 .shelter .shelter-name { margin-inline: var(--s4); font-size: var(--t-xs); }
 
 /* the read-back sheet: one sentence, big */
@@ -87,7 +89,7 @@
 .shelter .sh-left > .sh3-note, .shelter .sh-right > a.someone { margin-inline: var(--s4); }
 .shelter .sh-right > a.btn-block.someone { width: auto; }
 @media (min-width: 900px) {
-  .shelter { max-width: 78rem; padding-inline: var(--s6); box-sizing: border-box; }
+  .shelter-body { max-width: 78rem; padding-inline: var(--s6); box-sizing: border-box; }
   .sh-cols { display: grid; grid-template-columns: minmax(300px, 26rem) minmax(0, 1fr); column-gap: var(--s7); align-items: start; }
   .sh-left, .sh-right { display: block; min-width: 0; }
   .shelter .sh-left > *, .shelter .sh-right > * { margin-inline: 0; }

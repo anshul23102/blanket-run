@@ -34,9 +34,10 @@ export function OnboardingScreen({ onDeleteMyData, onDone }: { onDeleteMyData: (
   }
 
   return (
-    <div className="screen phone help onboarding">
+    <div className="screen onboarding">
       <TopBar titleKey="onboard.bar" theme={theme} onTheme={toggleTheme} />
       <NetStrip />
+      <div className="phone help onboarding-body">
       <p className="lede help-pad"><Bi k="onboard.lead" /></p>
 
       <section className="help-block card" aria-labelledby="dpdp">
@@ -101,6 +102,7 @@ export function OnboardingScreen({ onDeleteMyData, onDone }: { onDeleteMyData: (
         {result === 'failed' && <p className="note note-stop" role="alert"><Bi k="onboard.delete_failed" /></p>}
         <p className="muted onb-step"><Phone size={20} /><Bi k="onboard.skip_ok" /></p>
       </section>
+      </div>
     </div>
   );
 }

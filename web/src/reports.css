@@ -1,6 +1,6 @@
 /* Reports page (#/reports), the old #/token, #/slip, #/replay pages, and the paper previews. Owned by P3. Tokens only; screen text 14 px or more. */
 
-.rp-page { max-width: 1000px; }
+.rp-page { max-width: none; } /* same width as every other page (the shell sets --content-max) */
 .rp-lede, .rp-lede.rp-lede { margin: 0 0 var(--s4); max-width: 40rem; color: var(--ink-2); font-size: var(--t-md); }
 .rp-fine { margin: 0; font-size: var(--t-xs); color: var(--ink-2); line-height: 1.5; }
 .rp-fine:lang(hi), .rp-fine :lang(hi) { line-height: var(--lh-hindi); }

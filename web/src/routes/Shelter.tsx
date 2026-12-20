@@ -203,9 +203,10 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
   const statusTone = !myLast ? '' : myLast.state === 'rejected' ? 'stop' : myLast.state === 'queued' ? 'warn' : 'go';
 
   return (
-    <div className="screen phone shelter">
+    <div className="screen shelter">
       <TopBar titleKey={someoneElse ? 'need.for_someone_else' : 'role.shelter'} theme={theme} onTheme={toggleTheme} />
       <NetStrip />
+      <div className="phone shelter-body">
       <div className="sh2-sr" role="status" aria-live="polite" aria-atomic="true" lang={lang}>{spoken}</div>
 
       {someoneElse ? (
@@ -408,6 +409,7 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
       </div>
 
       <FireWarning />
+      </div>
 
       {need && (
         <ReceiveSheet

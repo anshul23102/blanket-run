@@ -1,5 +1,5 @@
 /* Help (#/help) and the cards it uses. Owned by P3. Tokens only; every text 14 px or more. Ruled rows, no card boxes. */
-.hp { max-width: 760px; }
+.hp { max-width: none; } /* the shell caps every page at --content-max; Help follows the same width as the other pages */
 .hp-lede { margin: 0 0 var(--s4); font-size: var(--t-md); color: var(--ink-2); max-width: 36rem; }
 
 /* call first */
