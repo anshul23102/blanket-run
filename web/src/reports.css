@@ -94,3 +94,16 @@
 .rp-table thead th { vertical-align: bottom; }
 .rp-table th:first-child { width: 34%; }
 @media (max-width: 480px) { .rp-kpi b { font-size: var(--t-2xl); } }
+
+/* ---------- standalone pages (token card, recorded night) on a wide screen: same 78rem column as Shelter ---------- */
+.replay-main, .replay-feed { display: grid; gap: var(--s4); align-content: start; min-width: 0; }
+@media (min-width: 900px) {
+  .rp-bare-body { max-width: 78rem; padding-inline: var(--s6); box-sizing: border-box; }
+  .rp-bare .replay-body { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--s7); align-items: start; }
+  .token .rp-bare-body { grid-template-columns: minmax(300px, 26rem) minmax(0, 1fr); column-gap: var(--s7); align-items: start; }
+  .token .rp-bare-body > .rp-lede { grid-column: 1 / -1; }
+  .token .rp-bare-body > .rp-controls { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+  .token .rp-bare-body > .rp-controls > .btn { grid-column: 1; grid-row: auto; justify-self: stretch; width: 100%; }
+  .token .rp-bare-body > .rp-preview { grid-column: 2; grid-row: 2 / span 2; }
+  .token .rp-bare-body > p.no-print:last-child { grid-column: 1; grid-row: 3; }
+}

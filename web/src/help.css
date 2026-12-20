@@ -510,3 +510,10 @@
 .onb-step {
   align-items: flex-start;
 }
+
+/* Volunteer notice on a wide screen: the three cards side by side, the lede, the start button and the delete block across the page. */
+@media (min-width: 900px) {
+  .onboarding-body.help { max-width: 78rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s6); align-items: start; padding-inline: var(--s6); box-sizing: border-box; }
+  .onboarding-body.help > * { margin-inline: 0; }
+  .onboarding-body.help > .lede, .onboarding-body.help > .actionbar, .onboarding-body.help > .danger-zone, .onboarding-body.help > .hypo-card { grid-column: 1 / -1; }
+}

@@ -148,6 +148,7 @@ export function ReplayPlayer() {
   return (
     <div className="replay rp-replay">
       <div className="replay-body">
+        <div className="replay-main">
         <p className="rp-lede"><Bi k="replay.sub" /> <span className="stag" data-s="warn">{t('demo.simulated')}</span></p>
         {isSample && <p className="rp-fine"><Bi k="replay.missing" /></p>}
         <NightBanner night={night} past />
@@ -181,7 +182,9 @@ export function ReplayPlayer() {
           <li><Cell size="lg" tone="clear">{stats.delivered}</Cell><Bi k="replay.delivered" /></li>
           <li><Cell size="lg" tone="warn">{stats.redirects}</Cell><Bi k="replay.redirects" /></li>
         </ul>
+        </div>
 
+        <div className="replay-feed">
         <h2 className="rp-h2"><Bi k="replay.events" /> <Cell size="sm">{shownR.length}</Cell></h2>
         <ol className="feed" aria-live="off">
           {shownR.filter((e) => e.type !== 'stock' || e.t > 0).slice(-14).reverse().map((e, i) => {
@@ -198,6 +201,7 @@ export function ReplayPlayer() {
             );
           })}
         </ol>
+        </div>
       </div>
     </div>
   );

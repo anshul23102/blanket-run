@@ -229,12 +229,7 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
 
       {note && <p className="sh3-note" role="status" lang={lang}>{note}</p>}
 
-      {!shelterId ? (
-        <a className="sh2-call" href={`tel:${HELPLINES.dusib}`}>
-          <Phone size={32} />
-          <span><strong>{s2(lang, 's2.call')}</strong><small>{s2(lang, 's2.call_sub')}</small></span>
-        </a>
-      ) : (
+      {shelterId && (
         <>
           {showStatus && myLast && (
             <section className={`sh2-status sh2-status-${statusTone}`} aria-labelledby="sh2-status-t">
@@ -309,6 +304,12 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
       </div>
 
       <div className="sh-right">
+      {!shelterId && (
+        <a className="sh2-call" href={`tel:${HELPLINES.dusib}`}>
+          <Phone size={32} />
+          <span><strong>{s2(lang, 's2.call')}</strong><small>{s2(lang, 's2.call_sub')}</small></span>
+        </a>
+      )}
       {shelterId && (
         <>
           <section className="sh2-quick" aria-labelledby="sh2-quick-t">
