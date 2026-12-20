@@ -126,6 +126,6 @@ It's not piloted with any NGO. Needs on real shelters are simulated and labelled
 
 Solo, 17-20 December. Claude Code (Claude Opus 5.5 and Sonnet 5.5) wrote most of the code, tests and research from a plan I wrote. I checked the AI-written code by running the tests and live checks. I decided the problem, the "code decides, AI only reads" rule, counts-only privacy, the weights, the architecture, and what to cut. The video narration is NARRATION_SOURCE_TO_BE_CONFIRMED_BY_OWNER (own voice, or name the text-to-speech tool).
 
-**Links:** [Video: VIDEO_URL] · [Repo](https://github.com/anshul23102/blanket-run) · [Live app](https://main.d380llrm3jsq1m.amplifyapp.com) · Telegram bot: https://t.me/BlanketRunDelhi_bot
+**Links:** [Video: https://youtu.be/c2gKNJWiKNo] · [Repo](https://github.com/anshul23102/blanket-run) · [Live app](https://main.d380llrm3jsq1m.amplifyapp.com) · Telegram bot: https://t.me/BlanketRunDelhi_bot
 
 *Built for AWS Winter Hacks, part of the WeMakeDevs × AWS Builder Center Bharat Builds Tour.*

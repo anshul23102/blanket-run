@@ -19,7 +19,7 @@ Test counts, the Directory, Districts and Map pages, the language policy and oth
 - Live app (no sign-in, tap "Try the demo"): https://main.d380llrm3jsq1m.amplifyapp.com
 - Telegram bot: https://t.me/BlanketRunDelhi_bot (live; answered on 20 Dec 2026)
 - Repo: `https://github.com/anshul23102/blanket-run` (must be public before you submit)
-- Video: `[VIDEO_URL]`
+- Video: https://youtu.be/c2gKNJWiKNo
 - Builder Center post: `[BLOG_URL]`
 
 ---
@@ -35,7 +35,7 @@ Official deadline: submission closes Sun 20 Dec, midnight IST (wemakedevs.org/aw
 - [x] **Telegram bot: done.** Live and answering (checked on 20 Dec 2026: it read `30 kambal chahiye, 8 bachche hain` and returned a confirm card). Never paste the token or secret in chat or the video.
 
 **2. Things only you can fill or decide**
-- [ ] Replace placeholders: `VIDEO_URL`, `BLOG_URL`, `REPO_URL` (README top and "Run it locally"), `SCREENSHOTS_AND_DIAGRAM_TO_BE_ADDED_BY_OWNER` (`docs/screens/*.png` and `docs/screens/*.png` do not exist yet; `docs/architecture.svg` now exists as a first version drawn from `infra/`, check it against what you deployed), `SPEND_TO_BE_ADDED_BY_OWNER_FROM_COST_EXPLORER` and `NARRATION_SOURCE_TO_BE_CONFIRMED_BY_OWNER` in the blog, and the `[OWNER: ...]` marks in the README and writeup. Search to confirm none remain.
+- [ ] Replace placeholders: `https://youtu.be/c2gKNJWiKNo`, `BLOG_URL`, `REPO_URL` (README top and "Run it locally"), `SCREENSHOTS_AND_DIAGRAM_TO_BE_ADDED_BY_OWNER` (`docs/screens/*.png` and `docs/screens/*.png` do not exist yet; `docs/architecture.svg` now exists as a first version drawn from `infra/`, check it against what you deployed), `SPEND_TO_BE_ADDED_BY_OWNER_FROM_COST_EXPLORER` and `NARRATION_SOURCE_TO_BE_CONFIRMED_BY_OWNER` in the blog, and the `[OWNER: ...]` marks in the README and writeup. Search to confirm none remain.
 - [ ] Narration: record your own voice or name the text-to-speech tool; say which in the YouTube description, README and blog.
 - [ ] Spend: read the Cost Explorer figure and put it in the blog.
 - [ ] Screenshots: Dashboard, Needs, a volunteer redirect card, Map, Directory, the bell open, the poster and slip, plus the architecture diagram.
