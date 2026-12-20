@@ -72,9 +72,24 @@ export interface AirQuality {
   fetchedAt: string;
 }
 
+export interface WeatherNow {
+  source: 'open-meteo';
+  /** ISO local time of the reading (IST). */
+  time: string;
+  tempC: number;
+  feelsLikeC: number | null;
+  humidityPct: number | null;
+  windKmh: number | null;
+  /** WMO weather code. */
+  code: number | null;
+  isDay: boolean | null;
+  fetchedAt: string;
+}
+
 /** Where the feeds job writes. Implemented over DynamoDB in dynamo-store.ts; faked in tests. */
 export interface FeedStore {
   putAlerts(alerts: SachetAlert[], fetchedAt: string): Promise<void>;
   putOccupancy(snapshot: OccupancySnapshot): Promise<void>;
   putAir(air: AirQuality): Promise<void>;
+  putWeather(w: WeatherNow): Promise<void>;
 }

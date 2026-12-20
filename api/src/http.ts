@@ -12,6 +12,7 @@
 //   POST /stock/{pointId}              coordinator, point    putStock
 //   GET  /tokens/{code}                public                token card -> shelter page
 //   GET  /night                        public                tonight's ColdNight
+//   GET  /weather                      public                live Delhi conditions: temperature, feels-like, humidity, wind, air quality
 //   GET  /clusters                     volunteer, coordinator street clusters + tonight's coverage (DESIGN 9b)
 //   POST /clusters/{id}/coverage       volunteer, coordinator log "covered tonight" (quiet mode)
 //   POST /clusters/{id}/sighting       volunteer, coordinator "eviction / moved / cleared seen here" (counts only)
@@ -39,7 +40,7 @@ import { principalFrom, hasAnyRole, type Principal, type Role } from './auth.js'
 import { Logger } from '@aws-lambda-powertools/logger';
 import { type Cluster, type Coverage, type ClusterStore, type Sighting, SIGHTING_KINDS, NEARBY_KM } from './cluster-store.js';
 import type { Snapshot } from './snapshot.js';
-import { EMPTY_FEEDS, type FeedReader, type FeedsCurrent } from './feeds/reader.js';
+import { EMPTY_FEEDS, type FeedReader, type FeedsCurrent, type LiveConditions } from './feeds/reader.js';
 import { nightKey } from './night.js';
 import { lazy } from './lazy.js';
 import { tokenForShelter, normaliseToken, createTokenResolver, createDynamoTokenStore, loadTokenKey, type TokenStore } from './tokens.js';
@@ -261,6 +262,7 @@ function match(template: string, path: string): Record<string, string> | null {
 
 const routes: Route[] = [
   { method: 'GET', path: '/night', roles: 'public', run: async ({ deps, now }) => [200, await deps.getNight(now)] },
+  { method: 'GET', path: '/weather', roles: 'public', run: liveWeather },
   { method: 'GET', path: '/board', roles: ['coordinator'], run: board, etag: true },
   { method: 'GET', path: '/runs', roles: ['volunteer'], run: runs, etag: true },
   { method: 'GET', path: '/claims/mine', roles: ['volunteer'], run: myClaims },
@@ -355,7 +357,7 @@ function lowerHeaders(h: APIGatewayProxyEventV2['headers'] | undefined): Record<
 // Short in-container cache of the shared reads (open needs + stock, and the audit window).
 // Stale reads are safe: every claim is guarded by DynamoDB conditions, never by what the board showed.
 interface Slot<T> { at: number; value: Promise<T> }
-interface ReadCache { open?: Slot<[NeedRecord[], Stock[]]>; events?: Slot<AuditEvent[]>; feeds?: Slot<FeedsCurrent> }
+interface ReadCache { open?: Slot<[NeedRecord[], Stock[]]>; events?: Slot<AuditEvent[]>; feeds?: Slot<FeedsCurrent>; weather?: Slot<LiveConditions> }
 const caches = new WeakMap<Deps, ReadCache>();
 
 function invalidateCache(deps: Deps) { caches.delete(deps); }
@@ -873,6 +875,14 @@ async function postSighting(c: Ctx): Promise<[number, unknown]> {
   // Counts only: which cluster and what kind. No author, no description of anyone.
   if (created) await deps.repo.logEvent('sighting', { clusterId: cluster.id, kind: b.kind }, now, clientAtOf(c, bodyAt));
   return [201, { sighting: { id: sighting.id, clusterId: sighting.clusterId, kind: sighting.kind, seenAt: sighting.seenAt } }];
+}
+
+/** Public: the latest current-weather and air readings the feeds job stored. Never errors; nothing stored = nulls. */
+async function liveWeather({ deps, now }: Ctx): Promise<[number, unknown]> {
+  const empty = { weather: null, air: null, at: now.toISOString() };
+  const read = deps.feeds?.conditions;
+  if (!read) return [200, empty];
+  try { return [200, await cachedRead(deps, 'weather', now, () => read.call(deps.feeds, now))]; } catch { return [200, empty]; }
 }
 
 async function feedsCurrent({ deps, now }: Ctx): Promise<[number, unknown]> {

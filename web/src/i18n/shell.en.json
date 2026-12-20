@@ -33,5 +33,13 @@
  "more.pages": "Pages",
  "more.settings": "Settings",
  "more.start": "Start page",
- "more.start_sub": "Choose a role again, or try the demo"
+ "more.start_sub": "Choose a role again, or try the demo",
+ "live.label": "Live conditions in Delhi",
+ "live.now": "Delhi now",
+ "live.feels": "feels like",
+ "live.humidity": "humidity",
+ "live.wind": "wind",
+ "live.src": "Open-Meteo model reading",
+ "live.old": "old, no fresh reading",
+ "live.demo": "Simulated / Demo"
 }

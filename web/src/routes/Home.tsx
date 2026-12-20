@@ -4,6 +4,7 @@ import { Icon, Mark } from '../icons';
 import { AppStatus } from '../components/AppStatus';
 import { PageHeader } from '../components/shell/PageHeader';
 import { NightStrip } from '../components/shell/NightStrip';
+import { LiveConditions } from '../components/shell/LiveConditions';
 import { setRole, useRole } from '../components/shell/RoleGate';
 import { useNight } from '../components/shell/useNight';
 import { useShowBoth } from '../components/shell/ctx';
@@ -32,6 +33,7 @@ export default function Home() {
   return (
     <div className="start-page">
       <NightStrip night={night} failed={failed} />
+      <LiveConditions />
       <PageHeader theme={theme} onTheme={toggleTheme} showHome={false} />
 
       <div className="start-body">

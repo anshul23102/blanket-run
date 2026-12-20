@@ -2,14 +2,16 @@
 //   { "job": "sachet" }     every 15 min
 //   { "job": "occupancy" }  twice a day
 //   { "job": "air" }        hourly
+//   { "job": "weather" }    every 10 min (current temperature, feels-like, humidity, wind)
 //   { "job": "all" }        default; runs everything (used for a manual refresh)
 // Each job is isolated: one failing feed never blocks the others, and the failure is reported, not hidden.
 import { fetchSachet } from './sachet.js';
 import { fetchOccupancy } from './dusib-occupancy.js';
 import { fetchAirQuality } from './air-quality.js';
+import { fetchWeather } from './weather.js';
 import type { FeedStore, SachetAlert, TextFetch } from './types.js';
 
-export type FeedJob = 'sachet' | 'occupancy' | 'air';
+export type FeedJob = 'sachet' | 'occupancy' | 'air' | 'weather';
 export interface FeedEvent { job?: FeedJob | 'all' }
 export interface JobResult { job: FeedJob; ok: boolean; count?: number; error?: string }
 
@@ -22,7 +24,7 @@ export async function runFeeds(
   },
 ): Promise<JobResult[]> {
   const now = deps.now ?? (() => new Date());
-  const jobs: FeedJob[] = job === 'all' ? ['sachet', 'occupancy', 'air'] : [job];
+  const jobs: FeedJob[] = job === 'all' ? ['sachet', 'occupancy', 'air', 'weather'] : [job];
   const out: JobResult[] = [];
   for (const j of jobs) {
     try {
@@ -35,6 +37,10 @@ export async function runFeeds(
         const snap = await fetchOccupancy(deps.fetchFn, { now: now() });
         await deps.store.putOccupancy(snap);
         out.push({ job: j, ok: true, count: snap.shelters.length });
+      } else if (j === 'weather') {
+        const w = await fetchWeather(deps.fetchFn, { now: now() });
+        await deps.store.putWeather(w);
+        out.push({ job: j, ok: true, count: 1 });
       } else {
         const air = await fetchAirQuality(deps.fetchFn, { now: now() });
         await deps.store.putAir(air);

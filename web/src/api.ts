@@ -9,6 +9,7 @@
  * "Try the demo" → the in-browser demo backend (mock.ts), labelled "Demo data" in the UI,
  * which never talks to a server.
  */
+import type { ConditionsReply } from './lib/conditions';
 import type { Counts, ItemType } from '@br/core';
 import { attachOutbox, createOutbox, uuid, type EnqueueResult, type Outbox, type OutboxRequest, type SendResult } from './outbox';
 import { authConfigFromEnv, createAuth, type Auth } from './auth';
@@ -202,6 +203,8 @@ export interface ClaimInput {
 
 export const api = {
   night: () => get<ColdNight & NightExtras>('/night', 'public'),
+  /** Live Delhi conditions (public): current temperature, feels-like, humidity, wind, air quality. */
+  weather: () => get<ConditionsReply>('/weather', 'public'),
   board: () => get<unknown>('/board', 'coordinator').then(normalizeBoard),
   runs: (from?: { lat: number; lon: number }) =>
     get<RunsView | RunsView['runs']>(runsPath(from), 'volunteer').then(

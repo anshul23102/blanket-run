@@ -33,5 +33,13 @@
  "more.pages": "पेज",
  "more.settings": "सेटिंग",
  "more.start": "शुरुआती पेज",
- "more.start_sub": "भूमिका दोबारा चुनें, या डेमो देखें"
+ "more.start_sub": "भूमिका दोबारा चुनें, या डेमो देखें",
+ "live.label": "दिल्ली का मौसम अभी",
+ "live.now": "दिल्ली अभी",
+ "live.feels": "महसूस",
+ "live.humidity": "नमी",
+ "live.wind": "हवा",
+ "live.src": "Open-Meteo मॉडल का आँकड़ा",
+ "live.old": "पुराना, नया नहीं मिला",
+ "live.demo": "सिम्युलेटेड / डेमो"
 }

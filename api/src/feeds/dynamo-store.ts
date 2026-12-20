@@ -6,7 +6,7 @@
 //   FEED#occupancy / META      asOf, fetchedAt, reporting counts, byShelter {nsCode: {capacity, dayCount, nightCount} | null}
 //   OCC#S001 / LATEST          one per shelter: capacity and latest day/night count (null = unknown)
 import { BatchWriteCommand, PutCommand, type BatchWriteCommandOutput, type DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
-import type { AirQuality, FeedStore, OccupancySnapshot, SachetAlert } from './types.js';
+import type { AirQuality, FeedStore, OccupancySnapshot, SachetAlert, WeatherNow } from './types.js';
 
 const HOUR = 3600;
 const ttlIn = (seconds: number, now = Date.now()) => Math.floor(now / 1000) + seconds;
@@ -19,6 +19,9 @@ export function createDynamoFeedStore(client: DynamoDBDocumentClient, table: str
     },
     async putAir(air: AirQuality) {
       await put({ PK: 'FEED#air', SK: 'CURRENT', entity: 'feed', ...air, ttl: ttlIn(6 * HOUR) });
+    },
+    async putWeather(w: WeatherNow) {
+      await put({ PK: 'FEED#weather', SK: 'CURRENT', entity: 'feed', ...w, ttl: ttlIn(3 * HOUR) });
     },
     async putOccupancy(s: OccupancySnapshot) {
       const lastDate = s.shelters.flatMap((x) => x.nights.map((n) => n.date)).sort().pop() ?? null;

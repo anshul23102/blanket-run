@@ -83,7 +83,7 @@ describe('raiseStoredNight (15-minute path from the feeds job)', () => {
 
 describe('runFeeds calls onAlerts after the sachet job', () => {
   it('hands the fetched alerts to onAlerts and survives its failure', async () => {
-    const store: FeedStore = { putAlerts: async () => {}, putOccupancy: async () => {}, putAir: async () => {} };
+    const store: FeedStore = { putAlerts: async () => {}, putOccupancy: async () => {}, putAir: async () => {}, putWeather: async () => {} };
     const sachetFeed = readFileSync(new URL('./fixtures/feeds/sachet-delhi-feed.html', import.meta.url), 'utf8');
     const cap = readFileSync(new URL('./fixtures/feeds/cap-1794187147049022.xml', import.meta.url), 'utf8');
     const f: TextFetch = async (url) => ({ ok: true, status: 200, text: async () => (url.includes('FetchXMLFile') ? cap : sachetFeed) });

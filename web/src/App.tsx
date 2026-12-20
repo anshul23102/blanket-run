@@ -10,6 +10,7 @@ import { RoleGate } from './components/shell/RoleGate';
 import { SideNav } from './components/shell/SideNav';
 import { BottomNav } from './components/shell/BottomNav';
 import { NightStrip } from './components/shell/NightStrip';
+import { LiveConditions } from './components/shell/LiveConditions';
 import { PageHeader } from './components/shell/PageHeader';
 import { ShellCtx } from './components/shell/ctx';
 import { useNight } from './components/shell/useNight';
@@ -150,6 +151,7 @@ function Shell({ path }: { path: string }) {
                 <div className="sh-col">
                   <header className="sh-head">
                     <NightStrip night={night} failed={failed} />
+                    <LiveConditions />
                     <PageHeader theme={theme} onTheme={toggleTheme} />
                   </header>
                   <OfflineBanner />

@@ -6,7 +6,8 @@ import { createDynamoFeedStore } from '../src/feeds/dynamo-store.js';
 import { FEED_URL } from '../src/feeds/sachet.js';
 import { OCCUPANCY_URL, parseOccupancy } from '../src/feeds/dusib-occupancy.js';
 import { airQualityUrl } from '../src/feeds/air-quality.js';
-import type { AirQuality, FeedStore, OccupancySnapshot, SachetAlert, TextFetch } from '../src/feeds/types.js';
+import type { AirQuality, FeedStore, OccupancySnapshot, SachetAlert, TextFetch, WeatherNow } from '../src/feeds/types.js';
+import { weatherUrl } from '../src/feeds/weather.js';
 import { client } from './helpers.js';
 import { TABLE_NAME } from '../src/table.js';
 
@@ -14,11 +15,12 @@ const fx = (n: string) => readFileSync(new URL(`./fixtures/feeds/${n}`, import.m
 const now = () => new Date('2026-11-09T02:00:00Z');
 
 function memStore() {
-  const s = { alerts: null as SachetAlert[] | null, occ: null as OccupancySnapshot | null, air: null as AirQuality | null };
+  const s = { alerts: null as SachetAlert[] | null, occ: null as OccupancySnapshot | null, air: null as AirQuality | null, weather: null as WeatherNow | null };
   const store: FeedStore = {
     putAlerts: async (a) => { s.alerts = a; },
     putOccupancy: async (o) => { s.occ = o; },
     putAir: async (a) => { s.air = a; },
+    putWeather: async (w) => { s.weather = w; },
   };
   return { s, store };
 }
@@ -26,6 +28,7 @@ const routes: Record<string, string> = {
   [FEED_URL]: fx('sachet-delhi-feed.html'),
   [OCCUPANCY_URL]: fx('dusib-occupancy.html'),
   [airQualityUrl()]: fx('air-quality.json'),
+  [weatherUrl()]: fx('weather-current.json'),
   'https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1794187147049022': fx('cap-1794187147049022.xml'),
 };
 const fetchFn: TextFetch = async (url) => (url in routes ? { ok: true, status: 200, text: async () => routes[url]! } : { ok: false, status: 404, text: async () => '' });
@@ -34,7 +37,8 @@ describe('runFeeds', () => {
   it('runs every job and writes through the injected store', async () => {
     const { s, store } = memStore();
     const r = await runFeeds('all', { fetchFn, store, now });
-    expect(r).toEqual([{ job: 'sachet', ok: true, count: 1 }, { job: 'occupancy', ok: true, count: 4 }, { job: 'air', ok: true, count: 1 }]);
+    expect(r).toEqual([{ job: 'sachet', ok: true, count: 1 }, { job: 'occupancy', ok: true, count: 4 }, { job: 'air', ok: true, count: 1 }, { job: 'weather', ok: true, count: 1 }]);
+    expect(s.weather!.tempC).toBe(11.4);
     expect(s.alerts![0]!.event).toBe('Very Dense Fog');
     expect(s.occ!.shelters).toHaveLength(4);
     expect(s.air!.usAqi).toBe(164);
@@ -43,7 +47,7 @@ describe('runFeeds', () => {
     const { s, store } = memStore();
     const broken: TextFetch = (u, i) => (u === OCCUPANCY_URL ? Promise.resolve({ ok: false, status: 503, text: async () => '' }) : fetchFn(u, i));
     const r = await runFeeds('all', { fetchFn: broken, store, now });
-    expect(r.map((x) => x.ok)).toEqual([true, false, true]);
+    expect(r.map((x) => x.ok)).toEqual([true, false, true, true]);
     expect(r[1]!.error).toMatch(/503/);
     expect(s.air).not.toBeNull();
     expect(s.occ).toBeNull();

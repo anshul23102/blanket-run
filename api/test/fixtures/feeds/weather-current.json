@@ -1,0 +1,1 @@
+{"_note":"TEST FIXTURE in the Open-Meteo response shape. The numbers are made up for tests, not a real reading.","latitude":28.61,"longitude":77.21,"timezone":"Asia/Kolkata","current":{"time":"2026-12-20T06:30","interval":900,"temperature_2m":11.4,"apparent_temperature":9.8,"relative_humidity_2m":87,"wind_speed_10m":6.2,"weather_code":45,"is_day":1}}

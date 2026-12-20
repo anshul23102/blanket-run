@@ -416,6 +416,12 @@ export function createMock(opts: { storage?: KV; now?: () => Date; onChange?: ()
 
     if (req.method === 'GET') {
       if (p[0] === 'night') return { status: 200, body: s.night };
+      // Demo only: a simulated reading (the screens label it "Simulated / Demo"), never a real one.
+      if (p[0] === 'weather') {
+        const t = s.night.minTempC;
+        const iso = new Date().toISOString();
+        return { status: 200, body: { weather: { source: 'open-meteo', time: iso, tempC: t + 2, feelsLikeC: t, humidityPct: 82, windKmh: 7, code: 45, isDay: false, fetchedAt: iso }, air: { aqi: 164, asOf: iso }, at: iso } };
+      }
       if (p[0] === 'board') return need(['coordinator']) ?? { status: 200, body: board(s) };
       if (p[0] === 'runs') {
         const lat = Number(q.get('lat'));

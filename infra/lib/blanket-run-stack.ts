@@ -523,7 +523,7 @@ export class BlanketRunStack extends cdk.Stack {
     if (feedsFn) {
       table.grantReadWriteData(feedsFn); // feed items, and a read + raise of tonight's NIGHT# item after a SACHET poll
       feedsFn.configureAsyncInvoke({ retryAttempts: 2, onFailure: new SqsDestination(dlq) });
-      const feedTarget = (job: 'sachet' | 'occupancy' | 'air') => new schedulerTargets.LambdaInvoke(feedsFn, {
+      const feedTarget = (job: 'sachet' | 'occupancy' | 'air' | 'weather') => new schedulerTargets.LambdaInvoke(feedsFn, {
         role: schedulerRole,
         deadLetterQueue: dlq,
         retryAttempts: 2,
@@ -541,6 +541,11 @@ export class BlanketRunStack extends cdk.Stack {
           target: feedTarget('occupancy'),
         });
       }
+      new scheduler.Schedule(this, 'FeedWeather10Min', {
+        description: 'Blanket Run: live Delhi conditions (Open-Meteo current) every 10 minutes',
+        schedule: scheduler.ScheduleExpression.rate(cdk.Duration.minutes(10)),
+        target: feedTarget('weather'),
+      });
       new scheduler.Schedule(this, 'FeedAirHourly', {
         description: 'Blanket Run: hourly Open-Meteo air quality for Delhi',
         schedule: scheduler.ScheduleExpression.cron({ minute: '20', timeZone: cdk.TimeZone.ASIA_KOLKATA }),
@@ -635,6 +640,7 @@ export class BlanketRunStack extends cdk.Stack {
       const authorizer = new HttpUserPoolAuthorizer('CognitoJwt', userPool, { userPoolClients: [userPoolClient] });
       // Public (no login): tonight's cold level and token-card lookups.
       httpRoutes.push(...httpApi.addRoutes({ path: '/night', methods: [apigw.HttpMethod.GET], integration }));
+      httpRoutes.push(...httpApi.addRoutes({ path: '/weather', methods: [apigw.HttpMethod.GET], integration }));
       httpRoutes.push(...httpApi.addRoutes({ path: '/tokens/{code}', methods: [apigw.HttpMethod.GET], integration }));
       // Hot routes get their own route key so they can carry their own throttle (see below).
       httpRoutes.push(...httpApi.addRoutes({ path: '/claims', methods: [apigw.HttpMethod.POST], integration, authorizer }));
@@ -660,6 +666,7 @@ export class BlanketRunStack extends cdk.Stack {
         'GET /board': perRoute(20, 50),
         'GET /tokens/{code}': perRoute(5, 10),
         'GET /night': perRoute(20, 50),
+        'GET /weather': perRoute(20, 50),
         // 800 volunteers polling /runs every ~20 s is ~40 rps (ETag 304s); 150 caretakers poll their view.
         'GET /runs': perRoute(150, 300),
         'GET /shelters/{id}/view': perRoute(40, 80),
