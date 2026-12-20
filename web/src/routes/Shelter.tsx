@@ -215,6 +215,8 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
         </p>
       ) : null}
 
+      <div className="sh-cols">
+      <div className="sh-left">
       <div className="pad"><ShelterPicker
         options={located}
         value={shelterId}
@@ -301,6 +303,13 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
             </div>
           )}
 
+        </>
+      )}
+      </div>
+
+      <div className="sh-right">
+      {shelterId && (
+        <>
           <section className="sh2-quick" aria-labelledby="sh2-quick-t">
             <h2 id="sh2-quick-t"><Sx k="s2.quick" /></h2>
             <p className="sh2-note"><Sx k="s2.quick_hint" /></p>
@@ -395,6 +404,8 @@ export default function Shelter({ someoneElse = false, presetShelter }: { someon
           <span><strong>{s2(lang, 's2.call')}</strong><small>{s2(lang, 's2.call_sub')}</small></span>
         </a>
       </section>}
+      </div>
+      </div>
 
       <FireWarning />
 

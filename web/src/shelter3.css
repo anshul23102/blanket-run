@@ -78,3 +78,21 @@
 .sh2-sheet .sh2-readback-en { font-size: var(--t-sm); color: var(--ink-2); }
 .sh2-sheet .sh2-readback-list li { font-size: var(--t-lg); }
 .sh2-sheet .sh2-note { font-size: var(--t-sm); }
+
+/* Two columns on a wide screen: left = which shelter, status, incoming; right = the quick presets and the request form.
+   Below 900px the two wrappers are transparent, so a phone sees the same single column in the same order as before. */
+.sh-cols, .sh-left, .sh-right { display: contents; }
+.shelter .sh-left > section, .shelter .sh-left > .counts, .shelter .sh-left > .incoming,
+.shelter .sh-right > section, .shelter .sh-right > .need-form, .shelter .sh-right > .someone { margin: 1rem; }
+.shelter .sh-left > .sh3-note, .shelter .sh-right > a.someone { margin-inline: var(--s4); }
+.shelter .sh-right > a.btn-block.someone { width: auto; }
+@media (min-width: 900px) {
+  .shelter { max-width: 78rem; padding-inline: var(--s6); box-sizing: border-box; }
+  .sh-cols { display: grid; grid-template-columns: minmax(300px, 26rem) minmax(0, 1fr); column-gap: var(--s7); align-items: start; }
+  .sh-left, .sh-right { display: block; min-width: 0; }
+  .shelter .sh-left > *, .shelter .sh-right > * { margin-inline: 0; }
+  .shelter .sh-left > .pad { padding-inline: 0; }
+  .shelter .sh-right > .sh2-quick:first-child { margin-top: 0; }
+  .shelter .steppers { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s6); }
+  .shelter .actionbar-sticky { margin-inline: 0; padding-inline: 0; }
+}
