@@ -9,6 +9,7 @@
  * "Try the demo" → the in-browser demo backend (mock.ts), labelled "Demo data" in the UI,
  * which never talks to a server.
  */
+import { importWithRetry } from './lib/lazy-retry';
 import type { ConditionsReply } from './lib/conditions';
 import type { Counts, ItemType } from '@br/core';
 import { attachOutbox, createOutbox, uuid, type EnqueueResult, type Outbox, type OutboxRequest, type SendResult } from './outbox';
@@ -89,7 +90,8 @@ channel?.addEventListener('message', () => changeListeners.forEach((fn) => fn())
 /** The in-browser demo backend is its own chunk (it carries the shelter data): a live visitor who never taps "Try the demo" never downloads it. */
 let mockLoading: Promise<Mock> | null = null;
 export function loadMock(): Promise<Mock> {
-  mockLoading ??= import('./mock').then(({ createMock }) => {
+  // importWithRetry: a tab left open across a deploy asks for a hashed file that is gone; retry once, then reload once to get the new build.
+  mockLoading ??= importWithRetry(() => import('./mock')).then(({ createMock }) => {
     mock ??= createMock({
       storage: localStorage,
       onChange: () => {
