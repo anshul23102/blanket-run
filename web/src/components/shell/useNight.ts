@@ -8,7 +8,9 @@ export function useNight(): { night: ColdNight | null; failed: boolean } {
   const [failed, setFailed] = useState(false);
   // Demo and live are different sources: when the visitor taps "Try the demo" (or leaves it), drop the old reading so a live
   // night is never shown under a "Simulated / Demo" label.
-  const demo = isDemo();
+  const [demoTick, setDemoTick] = useState(0);
+  useEffect(() => { const f = () => setDemoTick((n) => n + 1); window.addEventListener('br-demo-change', f); return () => window.removeEventListener('br-demo-change', f); }, []);
+  const demo = `${isDemo()}-${demoTick}`;
   useEffect(() => {
     let live = true;
     setNight(null);

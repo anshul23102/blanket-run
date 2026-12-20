@@ -11,15 +11,21 @@ let inflight: Promise<void> | null = null;
 let lastTry = 0;
 const subs = new Set<(c: ConditionsReply | null) => void>();
 
+let inflightDemo = false;
+
 function load(force = false): Promise<void> {
-  if (inflight) return inflight;
+  if (inflight && inflightDemo === isDemo()) return inflight;
   if (!force && Date.now() - lastTry < 30_000) return Promise.resolve(); // several screens mounting at once: one call
   lastTry = Date.now();
-  inflight = api.weather()
-    .then((c) => { current = c; currentDemo = isDemo(); subs.forEach((f) => f(c)); })
+  const asked = isDemo();
+  inflightDemo = asked;
+  const mine: Promise<void> = api.weather()
+    // A reply that arrives after the visitor switched between live and demo is thrown away: never a live reading under a Demo label.
+    .then((c) => { if (asked !== isDemo()) return; current = c; currentDemo = asked; subs.forEach((f) => f(c)); })
     .catch(() => { /* keep the last good reading; its age tells the truth */ })
-    .finally(() => { inflight = null; });
-  return inflight;
+    .finally(() => { if (inflight === mine) inflight = null; });
+  inflight = mine;
+  return mine;
 }
 
 export function useConditions(): ConditionsReply | null {
@@ -31,9 +37,11 @@ export function useConditions(): ConditionsReply | null {
     void load(stale);
     const id = setInterval(() => void load(true), REFRESH_MS);
     const wake = () => { if (document.visibilityState !== 'hidden') void load(); };
+    const switched = () => { current = null; lastTry = 0; setC(null); void load(true); };
+    window.addEventListener('br-demo-change', switched);
     document.addEventListener('visibilitychange', wake);
     window.addEventListener('online', wake);
-    return () => { subs.delete(setC); clearInterval(id); document.removeEventListener('visibilitychange', wake); window.removeEventListener('online', wake); };
+    return () => { window.removeEventListener('br-demo-change', switched); subs.delete(setC); clearInterval(id); document.removeEventListener('visibilitychange', wake); window.removeEventListener('online', wake); };
   }, []);
   return c;
 }

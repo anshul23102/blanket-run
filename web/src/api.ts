@@ -32,6 +32,8 @@ export function isDemo(): boolean {
 export function setDemo(on: boolean) {
   if (on) localStorage.setItem(DEMO_KEY, '1');
   else localStorage.removeItem(DEMO_KEY);
+  // Tell screens that hold a reading (night strip, live weather) to drop it and fetch from the other source.
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('br-demo-change'));
 }
 
 /** A random per-device id. Not a person: no name, no phone. */
