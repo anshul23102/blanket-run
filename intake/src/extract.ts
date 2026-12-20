@@ -4,7 +4,7 @@
 // number can back only one field, and a number attached to people ("40 log") never backs an item.
 // Anything else turns into a follow-up question: the bot never invents a count.
 import { BedrockRuntimeClient, ConverseCommand, type ConverseCommandInput, type ConverseCommandOutput, type Tool } from '@aws-sdk/client-bedrock-runtime';
-import { z } from 'zod';
+import * as z from 'zod'; // namespace import so esbuild can drop zod's unused locales
 import { ITEM_TYPES, type Counts, type ItemType, type Need } from '@br/core';
 import { firstItemIn, itemMentions, itemsNamedIn, numberMentions, type NumberMention } from './numbers.js';
 import { followUpFor, type Lang } from './i18n.js';
@@ -101,7 +101,7 @@ const isItem = (s: string): s is ItemType => (ITEM_TYPES as readonly string[]).i
 const validCount = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= MAX_COUNT;
 
 export function bedrockConverse(client?: BedrockRuntimeClient): ConverseFn {
-  const c = client ?? new BedrockRuntimeClient({ region: process.env.BEDROCK_REGION ?? 'us-east-1' });
+  const c = client ?? new BedrockRuntimeClient({ region: process.env.BEDROCK_REGION ?? 'us-east-1', maxAttempts: 2, requestHandler: { connectionTimeout: 3_000, requestTimeout: 20_000 } });
   return (input) => c.send(new ConverseCommand(input));
 }
 

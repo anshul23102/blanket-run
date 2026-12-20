@@ -3,7 +3,8 @@
  * is saved to IndexedDB first, then sent. A network failure or a 5xx/429 leaves it queued;
  * it is retried when the app opens, on the browser's `online` event, when the tab becomes visible,
  * and on a timer: exponential backoff with full jitter (250 ms to 60 s), never sooner than the
- * server's Retry-After. A claim still queued after 10 minutes is dropped (the volunteer is asked again).
+ * server's Retry-After. A claim still queued after 10 minutes is dropped (the volunteer is asked again);
+ * any other request after 48 hours (dead-letter, reported through onSettled as 410).
  *
  * The queue key is the request id (for a claim, the claimId), so a double tap
  * or a retry after a flaky 2G round trip never creates a second request, and
@@ -41,6 +42,13 @@ const STORE = 'outbox';
 
 /** A claim that could not be sent for this long is stale: the stock was probably given to someone else. */
 export const CLAIM_MAX_QUEUE_MS = 10 * 60_000;
+
+/**
+ * Dead-letter for everything else (picked, delivered, need, stock...): after 48 hours of failing the request is
+ * given up with a 410 `queued_too_long`, through the same `onSettled` path as a claim, so the UI can say so.
+ * A request the server keeps answering with 5xx would otherwise retry for ever (once a minute at most).
+ */
+export const MAX_QUEUE_MS = 48 * 3_600_000;
 
 /** Full jitter: a random delay up to min(60 s, 1 s x 2^attempts), at least 250 ms. */
 export function backoffDelay(attempts: number, random: () => number = Math.random): number {
@@ -136,7 +144,8 @@ export function createOutbox(opts: {
     for (const req of await pending()) {
       const group = groupOf(req);
       if (blocked.has(group)) continue; // keep order inside a group; other requests go on
-      if (req.kind === 'claim' && now() - req.createdAt > CLAIM_MAX_QUEUE_MS) {
+      const age = now() - req.createdAt;
+      if ((req.kind === 'claim' && age > CLAIM_MAX_QUEUE_MS) || age > MAX_QUEUE_MS) {
         await settle(db, req, { status: 'rejected', httpStatus: 410, response: { error: 'queued_too_long' } });
         continue;
       }

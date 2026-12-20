@@ -19,7 +19,11 @@ html { scroll-padding-bottom: 160px; }
 .night-strip[data-level='1'] { background: var(--l1); color: var(--l1-ink); }
 .night-strip[data-level='2'] { background: var(--l2); color: var(--l2-ink); }
 .night-strip[data-level='3'] { background: var(--l3); color: var(--l3-ink); }
-.night-strip-loading { min-height: var(--band-h, 44px); background: var(--surface-3, #dde4eb); color: var(--ink); }
+.night-strip-loading { min-height: 105px; background: var(--surface-3, #dde4eb); color: var(--ink); }
+/* Placeholder height = the loaded strip's height (measured at 320 to 1280 px), so the page below does not jump when tonight's level arrives (CLS 0.10 before). */
+html[lang='hi'] .night-strip-loading { min-height: 131px; }
+@media (min-width: 640px) { .night-strip-loading { min-height: 74px; } html[lang='hi'] .night-strip-loading { min-height: 93px; } }
+@media (min-width: 1024px) { .night-strip-loading { min-height: 82px; } html[lang='hi'] .night-strip-loading { min-height: 106px; } }
 .night-strip-in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s2, 8px) var(--s3, 12px); max-width: calc(var(--content-max, 1240px) + 2 * var(--s6, 32px)); margin: 0 auto; padding: var(--s3, 12px) var(--s4, 16px); }
 .night-strip-ic { flex: none; }
 .night-strip-words { min-width: 0; }

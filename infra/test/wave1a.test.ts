@@ -46,13 +46,17 @@ describe('table and throttles', () => {
   it('stage throttle 300/600', () => {
     t.hasResourceProperties('AWS::ApiGatewayV2::Stage', { DefaultRouteSettings: Match.objectLike({ ThrottlingRateLimit: 300, ThrottlingBurstLimit: 600 }) });
   });
-  it('route-level throttles: claims 100/300, board 20/50, token lookup 5/10, night 20/50', () => {
+  it('route-level throttles: claims 100/300, board 20/50, token lookup 5/10, night 20/50, runs 150/300, shelter view 40/80, needs 30/60, feeds 20/40', () => {
     t.hasResourceProperties('AWS::ApiGatewayV2::Stage', {
       RouteSettings: {
         'POST /claims': { ThrottlingRateLimit: 100, ThrottlingBurstLimit: 300 },
         'GET /board': { ThrottlingRateLimit: 20, ThrottlingBurstLimit: 50 },
         'GET /tokens/{code}': { ThrottlingRateLimit: 5, ThrottlingBurstLimit: 10 },
         'GET /night': { ThrottlingRateLimit: 20, ThrottlingBurstLimit: 50 },
+        'GET /runs': { ThrottlingRateLimit: 150, ThrottlingBurstLimit: 300 },
+        'GET /shelters/{id}/view': { ThrottlingRateLimit: 40, ThrottlingBurstLimit: 80 },
+        'POST /needs': { ThrottlingRateLimit: 30, ThrottlingBurstLimit: 60 },
+        'GET /feeds/current': { ThrottlingRateLimit: 20, ThrottlingBurstLimit: 40 },
       },
     });
   });

@@ -51,7 +51,9 @@ export function createHttpTransport(opts: {
         const key = meta?.idemKey ?? (body && typeof body === 'object' && 'claimId' in body ? String((body as { claimId: string }).claimId) : undefined);
         if (key) headers['idempotency-key'] = key;
       }
-      return doFetch(`${base}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+      // A request that never answers must not stall the outbox (it drains one request at a time): give up and let it retry.
+      const signal = typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(method === 'GET' ? 15_000 : 20_000) : undefined;
+      return doFetch(`${base}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), ...(signal ? { signal } : {}) });
     };
 
     let res = await send(token);

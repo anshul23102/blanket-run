@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { IDBFactory } from 'fake-indexeddb';
-import { attachOutbox, backoffDelay, createOutbox, CLAIM_MAX_QUEUE_MS, type OutboxRequest, type SendResult } from '../src/outbox';
+import { attachOutbox, backoffDelay, createOutbox, CLAIM_MAX_QUEUE_MS, MAX_QUEUE_MS, type OutboxRequest, type SendResult } from '../src/outbox';
 import { jitter, nextPollDelay, onlineDelay } from '../src/live';
 
 function fakeTimers() {
@@ -84,6 +84,26 @@ describe('outbox timer retry', () => {
     t += CLAIM_MAX_QUEUE_MS * 5;
     await outbox.flush();
     expect(await outbox.pending()).toHaveLength(1);
+  });
+
+  it('dead-letters any request that has failed for 48 hours (410 queued_too_long), sending nothing more', async () => {
+    let t = 1_000_000;
+    const sent: string[] = [];
+    const settled: { id: string; httpStatus: number }[] = [];
+    const outbox = createOutbox({
+      dbName: 'w5b', idb: new IDBFactory(), now: () => t, schedule: () => () => {},
+      send: async (r) => { sent.push(r.id); return { status: 'retry' }; },
+      onSettled: (r, res) => { if (res.status === 'rejected') settled.push({ id: r.id, httpStatus: res.httpStatus }); },
+    });
+    await outbox.enqueue({ id: 'd1', kind: 'delivered', path: '/claims/C1/delivered', body: {} });
+    t += MAX_QUEUE_MS - 1_000;
+    await outbox.flush();
+    expect(await outbox.pending()).toHaveLength(1); // still inside the window
+    t += 2_000;
+    await outbox.flush();
+    expect(settled).toEqual([{ id: 'd1', httpStatus: 410 }]);
+    expect(await outbox.pending()).toHaveLength(0);
+    expect(sent.length).toBe(2); // not sent again once expired
   });
 
   it('one stuck request does not block unrelated ones, but a claim and its picked stay in order', async () => {

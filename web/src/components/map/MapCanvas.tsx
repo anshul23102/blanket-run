@@ -6,7 +6,7 @@
  */
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Circle, CircleMarker, MapContainer, Marker, TileLayer, Tooltip, ZoomControl, useMap } from 'react-leaflet';
 import { markerRadius, needBand, type Place } from '../../lib/map-view';
 import type { Lang } from '../../i18n';
@@ -28,6 +28,46 @@ function QuietMarkers() {
     map.on('layeradd zoomend moveend', quiet);
     return () => { map.off('layeradd zoomend moveend', quiet); };
   }, [map]);
+  return null;
+}
+
+/**
+ * Phones: one finger scrolls the page, two fingers move and zoom the map (the map is a big block on a long page, so a one-finger drag
+ * must not trap the scroll). A one-finger drag on the map shows a short hint. Mouse: the wheel zooms only after the map was clicked,
+ * and stops when the pointer leaves, so scrolling the page past the map never zooms it by accident.
+ */
+function Gestures({ hint }: { hint: () => void }) {
+  const map = useMap();
+  useEffect(() => {
+    const c = map.getContainer();
+    const coarse = L.Browser.touch && !!window.matchMedia?.('(pointer: coarse)').matches;
+    const offs: (() => void)[] = [];
+    if (coarse) {
+      map.dragging.disable();
+      let moved = false;
+      const start = (e: TouchEvent) => {
+        moved = false;
+        if (e.touches.length >= 2) map.dragging.enable();
+      };
+      const move = (e: TouchEvent) => { if (e.touches.length === 1 && !moved) { moved = true; hint(); } };
+      const end = (e: TouchEvent) => { if (e.touches.length === 0) map.dragging.disable(); };
+      c.addEventListener('touchstart', start, { passive: true });
+      c.addEventListener('touchmove', move, { passive: true });
+      c.addEventListener('touchend', end, { passive: true });
+      c.addEventListener('touchcancel', end, { passive: true });
+      offs.push(() => { c.removeEventListener('touchstart', start); c.removeEventListener('touchmove', move); c.removeEventListener('touchend', end); c.removeEventListener('touchcancel', end); });
+    } else {
+      const on = () => map.scrollWheelZoom.enable();
+      const off = () => map.scrollWheelZoom.disable();
+      c.addEventListener('mousedown', on);
+      c.addEventListener('mouseleave', off);
+      offs.push(() => { c.removeEventListener('mousedown', on); c.removeEventListener('mouseleave', off); });
+    }
+    // The block can change size without a window resize (a side panel opens, a font loads): keep the tiles in step.
+    let ro: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(() => map.invalidateSize({ animate: false })); ro.observe(c); }
+    return () => { offs.forEach((f) => f()); ro?.disconnect(); };
+  }, [map, hint]);
   return null;
 }
 
@@ -67,12 +107,25 @@ export default function MapCanvas({
   places: Place[]; selected: Place | null; active: Place | null; onSelect: (id: string) => void; lang: Lang; labelOf: (p: Place) => string;
 }) {
   const colors = useTokenColors();
+  const [tileFail, setTileFail] = useState(false);
+  const [touchHint, setTouchHint] = useState(false);
+  const hintTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const hint = useRef(() => { setTouchHint(true); clearTimeout(hintTimer.current); hintTimer.current = setTimeout(() => setTouchHint(false), 2500); }).current;
+  useEffect(() => () => clearTimeout(hintTimer.current), []);
+  const tiles = useRef({ ok: 0, bad: 0 }).current;
   const drawn = places.filter((p) => p.lat !== null && p.lon !== null);
   return (
+    <>
     <MapContainer center={[28.625, 77.215]} zoom={11} scrollWheelZoom={false} keyboard={false} zoomControl={false} className="mp-map" attributionControl>
       <QuietMarkers />
+      <Gestures hint={hint} />
       <ZoomControl position="topright" zoomInTitle={nt(lang, 'm.zoom_in')} zoomOutTitle={nt(lang, 'm.zoom_out')} />
-      <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' maxZoom={18} />
+      <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' maxZoom={18} crossOrigin="anonymous"
+        eventHandlers={{
+          // crossOrigin: the service worker can cache CORS tile responses (opaque ones are not cached), so tiles seen once work offline.
+          tileload: () => { tiles.ok++; setTileFail(false); },
+          tileerror: () => { tiles.bad++; if (tiles.ok === 0 && tiles.bad >= 3) setTileFail(true); },
+        }} />
       {drawn.map((p) => {
         const at: [number, number] = [p.lat!, p.lon!];
         const tip = labelOf(p);
@@ -108,6 +161,9 @@ export default function MapCanvas({
       <FlyTo place={selected} />
       <ActiveTip place={active} text={active ? labelOf(active) : ''} />
     </MapContainer>
+    {tileFail && <p className="mp-overlay mp-overlay-warn" role="status" lang={lang}>{nt(lang, 'm.tiles_failed')}</p>}
+    {touchHint && <p className="mp-overlay mp-overlay-hint" role="status" lang={lang}>{nt(lang, 'm.touch_hint')}</p>}
+    </>
   );
 }
 

@@ -28,6 +28,7 @@ import { readFile } from 'node:fs/promises';
 import type { Claim, CollectionPoint, ColdNight, Counts, ItemType, Shelter } from '../../core/src/types.js';
 import { ITEM_TYPES } from '../../core/src/types.js';
 import { rankRuns, type Run } from '../../core/src/rank.js';
+import { lazy } from './lazy.js';
 import type { Repo } from './repo.js';
 import type { ScheduleExpiry } from './expiry.js';
 
@@ -147,8 +148,14 @@ export async function onStreamRecords(records: StreamRecordLike[], deps: FanoutD
   }
 
   // 1. Board: one publish per batch.
+  // Best effort: the board also polls, and a slow or failing AppSync must not block the expiry schedules and
+  // redirects below (a thrown error would retry the whole batch and then park it in the DLQ).
   if (board.size) {
-    await deps.publish('/board', { type: 'board', at: now.toISOString(), changes: [...board.values()] });
+    try {
+      await deps.publish('/board', { type: 'board', at: now.toISOString(), changes: [...board.values()] });
+    } catch (e) {
+      console.warn(JSON.stringify({ level: 'WARN', message: 'board publish failed', service: 'blanket-run-fanout', errorName: (e as Error)?.name ?? 'error' }));
+    }
   }
 
   // 3. Expiry schedules for new claims.
@@ -236,22 +243,21 @@ export function createMarkRedirected(client: DynamoDBDocumentClient, table: stri
   };
 }
 
-let lambdaDeps: Promise<FanoutDeps> | undefined;
+const lambdaDeps = lazy(async (): Promise<FanoutDeps> => {
+  const [{ createRepo }, { makeDocClient, TABLE_NAME }, { createPublisher }, expiry, cold] = await Promise.all([
+    import('./repo.js'), import('./table.js'), import('./publish-appsync.js'), import('./expiry.js'), import('./cold-check.js'),
+  ]);
+  const client = makeDocClient();
+  const nights = cold.createNightStore(client, TABLE_NAME);
+  return {
+    repo: createRepo(client, TABLE_NAME),
+    publish: createPublisher(),
+    markRedirected: createMarkRedirected(client, TABLE_NAME),
+    ...(process.env.SCHEDULER_TARGET_ARN ? { scheduleExpiry: expiry.createAwsScheduleExpiry() } : {}),
+    context: async () => loadDefaultContext((await nights.latest()) ?? undefined),
+  };
+});
 /** Lambda entry for the DynamoDB Streams event source mapping. */
 export async function handler(event: { Records: StreamRecordLike[] }) {
-  lambdaDeps ??= (async () => {
-    const [{ createRepo }, { makeDocClient, TABLE_NAME }, { createPublisher }, expiry, cold] = await Promise.all([
-      import('./repo.js'), import('./table.js'), import('./publish-appsync.js'), import('./expiry.js'), import('./cold-check.js'),
-    ]);
-    const client = makeDocClient();
-    const nights = cold.createNightStore(client, TABLE_NAME);
-    return {
-      repo: createRepo(client, TABLE_NAME),
-      publish: createPublisher(),
-      markRedirected: createMarkRedirected(client, TABLE_NAME),
-      ...(process.env.SCHEDULER_TARGET_ARN ? { scheduleExpiry: expiry.createAwsScheduleExpiry() } : {}),
-      context: async () => loadDefaultContext((await nights.latest()) ?? undefined),
-    };
-  })();
-  return onStreamRecords(event.Records, await lambdaDeps);
+  return onStreamRecords(event.Records, await lambdaDeps());
 }

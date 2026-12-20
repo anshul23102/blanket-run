@@ -85,6 +85,10 @@ const MAX_TX_ATTEMPTS = 40;
 export const CLAIM_BUDGET_MS = 3000;
 export interface RepoOptions { claimBudgetMs?: number }
 const DAY_S = 86_400;
+/** A need nobody touched for this long is long dead (a season is about 120 nights): DynamoDB TTL removes it, so the table and the open-needs list do not grow all winter. Refreshed on every edit. */
+const NEED_TTL_DAYS = 45;
+/** A closed need is kept this long for the audit trail, then removed. */
+const CLOSED_NEED_TTL_DAYS = 14;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const backoff = (attempt: number) => sleep(Math.random() * Math.min(250, 8 * 2 ** Math.min(attempt, 5)));
 const epoch = (d: Date) => Math.floor(d.getTime() / 1000);
@@ -189,7 +193,7 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
         ...keys.need(id), ...gsi.need('open', priority, id), entity: 'need', priority,
         id, shelterId: input.shelterId, remaining, requested: cleanCounts(input.requested),
         flags: input.flags, peopleTonight: input.peopleTonight, source: input.source,
-        status: 'open', version: 1, createdAt: now.toISOString(), delivered: {}, received: {},
+        status: 'open', version: 1, createdAt: now.toISOString(), delivered: {}, received: {}, ttl: epoch(now) + NEED_TTL_DAYS * DAY_S,
         ...(input.needsReview ? { needsReview: true } : {}),
       };
       try {
@@ -209,10 +213,11 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
     // (including units already en route), exactly like reduceNeed.
     await client.send(new UpdateCommand({
       TableName: table, Key: keys.need(id),
-      UpdateExpression: 'SET requested = :rq, flags = :f, peopleTonight = :p, #src = :s, priority = :pr, GSI1SK = :g, needsReview = :nr, version = version + :one',
+      UpdateExpression: 'SET requested = :rq, flags = :f, peopleTonight = :p, #src = :s, priority = :pr, GSI1SK = :g, needsReview = :nr, version = version + :one, #ttl = :ttl',
       ConditionExpression: 'attribute_exists(PK)',
-      ExpressionAttributeNames: { '#src': 'source' },
+      ExpressionAttributeNames: { '#src': 'source', '#ttl': 'ttl' },
       ExpressionAttributeValues: {
+        ':ttl': epoch(now) + NEED_TTL_DAYS * DAY_S,
         ':rq': cleanCounts(input.requested), ':f': input.flags, ':p': input.peopleTonight, ':s': input.source,
         ':pr': priority, ':g': gsi.need('open', priority, id).GSI1SK, ':one': 1, ':nr': input.needsReview === true,
       },
@@ -229,10 +234,10 @@ export function createRepo(client: DynamoDBDocumentClient, table: string, opts: 
           {
             Update: {
               TableName: table, Key: keys.need(needId),
-              UpdateExpression: 'SET #status = :closed, GSI1PK = :g, closedReason = :r, version = version + :one',
+              UpdateExpression: 'SET #status = :closed, GSI1PK = :g, closedReason = :r, version = version + :one, #ttl = :ttl',
               ConditionExpression: 'attribute_exists(PK)',
-              ExpressionAttributeNames: { '#status': 'status' },
-              ExpressionAttributeValues: { ':closed': 'closed', ':g': 'NEEDS#closed', ':r': reason ?? null, ':one': 1 },
+              ExpressionAttributeNames: { '#status': 'status', '#ttl': 'ttl' },
+              ExpressionAttributeValues: { ':closed': 'closed', ':g': 'NEEDS#closed', ':r': reason ?? null, ':one': 1, ':ttl': epoch(now) + CLOSED_NEED_TTL_DAYS * DAY_S },
             },
           },
           eventPut(now, 'need_closed', { needId, reason: reason ?? null }),

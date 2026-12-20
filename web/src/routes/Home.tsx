@@ -1,4 +1,4 @@
-import { getMock, isDemo, setDemo } from '../api';
+import { isDemo, loadMock, setDemo } from '../api';
 import { useI18n } from '../i18n';
 import { Icon, Mark } from '../icons';
 import { AppStatus } from '../components/AppStatus';
@@ -20,9 +20,12 @@ export default function Home() {
 
   const startDemo = () => {
     setDemo(true);
-    getMock().reset();
-    if (!saved) setRole('coordinator');
-    location.hash = '#/dashboard';
+    // The demo backend loads on demand; reset it, then go. A failed chunk load leaves the person on Start to tap again.
+    loadMock().then((m) => {
+      m.reset();
+      if (!saved) setRole('coordinator');
+      location.hash = '#/dashboard';
+    }).catch(() => setDemo(false));
   };
   const choose = (r: Role) => setRole(r);
 

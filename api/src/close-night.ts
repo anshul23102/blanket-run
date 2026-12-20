@@ -372,7 +372,7 @@ export async function handler(event: { night?: string } = {}): Promise<{ night: 
       putDaily: async (item) => { await client.send(new PutCommand({ TableName: TABLE_NAME, Item: { PK: `DAILY#${item.night}`, SK: 'META', GSI1PK: 'DAILYS', GSI1SK: item.night, entity: 'daily', ...item } })); },
       putObject: async (Key, Body, ContentType) => { await s3.send(new PutObjectCommand({ Bucket: bucket, Key, Body, ContentType })); },
     };
-  })();
+  })().catch((e) => { parts = undefined; throw e; }); // a failed start is retried, not cached
   const night = event.night && /^\d{4}-\d{2}-\d{2}$/.test(event.night) ? event.night : undefined;
   const item = await closeNight(await parts, new Date(), night);
   console.log(JSON.stringify({ level: 'INFO', message: 'close-night', service: 'blanket-run-close-night', night: item.night, eventCount: item.eventCount }));

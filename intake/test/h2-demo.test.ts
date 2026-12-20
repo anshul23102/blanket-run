@@ -97,3 +97,22 @@ describe('demo reply for an unlinked chat', () => {
     expect(all).not.toMatch(/kambal|8123|bachche/);
   });
 });
+
+describe('demo cost caps (security)', () => {
+  const model = { items: { blanket: 30 }, womenChildren: false, elderly: false, wetNight: false, confidence: 0.9 };
+  it('stops calling the model after 6 demo messages per chat per hour', async () => {
+    const extract = vi.fn(async () => ({ ok: false as const, followUp: 'q' }));
+    const { handler, sent } = setup(model, { extract });
+    for (let i = 0; i < 10; i++) await handler(ev(TEXT));
+    expect(extract).toHaveBeenCalledTimes(6);
+    expect(sent.length).toBe(7); // six demo replies and one "too many messages"
+  });
+  it('stops calling the model for all unlinked chats past the global hourly budget', async () => {
+    const extract = vi.fn(async () => ({ ok: false as const, followUp: 'q' }));
+    const { handler, store } = setup(model, { extract });
+    const hour = Math.floor(new Date('2026-12-18T22:00:00Z').getTime() / 3_600_000);
+    for (let i = 0; i < 150; i++) await store.addCount('all-chats', `demo:${hour}`, 7200);
+    await handler(ev(TEXT));
+    expect(extract).not.toHaveBeenCalled();
+  });
+});

@@ -48,7 +48,8 @@ export default function Needs({ rest = [] }: { rest?: string[] }) {
       <header className="nd-head">
         <h1 lang={lang}>{L('n.title')}</h1>
         <p className="nd-sub" lang={lang}>{L('n.sub')}</p>
-        {updatedAt && <p className="fine" lang={lang}>{L('n.updated', { time: formatTime(lang, updatedAt) })}</p>}
+        {/* The line is always there (a blank one until the first answer) so the page does not jump when the data arrives. */}
+        <p className="fine" lang={lang} aria-hidden={updatedAt ? undefined : true}>{updatedAt ? L('n.updated', { time: formatTime(lang, updatedAt) }) : '\u00a0'}</p>
         {isDemo() && <Banner tone="info" word={false}><span lang={lang}>{L('n.demo')}</span></Banner>}
       </header>
 

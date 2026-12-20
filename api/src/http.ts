@@ -26,7 +26,8 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import type { APIGatewayProxyEventV2, APIGatewayProxyStructuredResultV2 } from 'aws-lambda';
-import { z } from 'zod';
+// `import * as z` (not `{ z }`) lets esbuild drop zod's 64 unused locale files from the Lambda bundle.
+import * as z from 'zod';
 import type { Claim, CollectionPoint, ColdNight, Counts, ItemType, Need, Shelter, Stock } from '../../core/src/types.js';
 import { ITEM_TYPES, MAX_SERVINGS_QTY, maxClaimQty } from '../../core/src/types.js';
 import { haversineKm } from '../../core/src/geo.js';
@@ -40,6 +41,7 @@ import { type Cluster, type Coverage, type ClusterStore, type Sighting, SIGHTING
 import type { Snapshot } from './snapshot.js';
 import { EMPTY_FEEDS, type FeedReader, type FeedsCurrent } from './feeds/reader.js';
 import { nightKey } from './night.js';
+import { lazy } from './lazy.js';
 import { tokenForShelter, normaliseToken, createTokenResolver, createDynamoTokenStore, loadTokenKey, type TokenStore } from './tokens.js';
 
 export { type Cluster, type Coverage, type ClusterStore, createMemoryClusterStore, DEMO_CLUSTERS } from './cluster-store.js';
@@ -159,7 +161,7 @@ const notFound = (what = 'not_found') => new HttpError(404, what);
 function json(status: number, body: unknown, extraHeaders: Record<string, string> = {}): APIGatewayProxyStructuredResultV2 {
   return {
     statusCode: status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extraHeaders },
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...extraHeaders },
     body: JSON.stringify(body),
   };
 }
@@ -180,6 +182,12 @@ function maybeGzip(res: APIGatewayProxyStructuredResultV2, acceptEncoding: strin
 
 const etagOf = (body: string) => `W/"${createHash('sha1').update(body).digest('hex').slice(0, 20)}"`;
 
+const TRANSIENT_AWS = new Set([
+  'TransactionConflictException', 'TransactionInProgressException', 'ProvisionedThroughputExceededException',
+  'ThrottlingException', 'RequestLimitExceeded', 'TimeoutError', 'RequestTimeout', 'AbortError',
+]);
+const TRANSIENT_CANCEL = new Set(['TransactionConflict', 'ThrottlingError', 'ProvisionedThroughputExceeded']);
+
 /** Maps repo errors (matched by name, so no class identity issues across bundles). */
 function toHttp(e: unknown): HttpError | null {
   if (e instanceof HttpError) return e;
@@ -193,6 +201,15 @@ function toHttp(e: unknown): HttpError | null {
   // The claim time budget ran out under contention: retry shortly, never "no stock".
   if (name === 'Retryable') return new HttpError(503, 'busy', {}, { 'retry-after': '1' });
   if (name === 'RangeError') return bad('invalid_request');
+  // DynamoDB pushing back (write conflict on a hot item, throttling) or a socket timeout: nothing was applied, so
+  // the client may retry. 503 + Retry-After is what the web outbox already backs off on; a 500 would look like a bug.
+  if (name && TRANSIENT_AWS.has(name)) return new HttpError(503, 'busy', {}, { 'retry-after': '1' });
+  if (name === 'TransactionCanceledException') {
+    const rs = (e as { CancellationReasons?: Array<{ Code?: string }> }).CancellationReasons ?? [];
+    if (rs.length && rs.every((r) => !r?.Code || r.Code === 'None' || TRANSIENT_CANCEL.has(r.Code))) {
+      return new HttpError(503, 'busy', {}, { 'retry-after': '1' });
+    }
+  }
   return null;
 }
 
@@ -357,7 +374,15 @@ function cachedRead<K extends keyof ReadCache, T>(deps: Deps, slot: K, now: Date
   return value;
 }
 
-function shelterIndex(deps: Deps) { return new Map(deps.shelters.map((s) => [s.id, s])); }
+// The shelter list is static per container: index it once per Deps, not on every call (a request builds it several times).
+const shelterIdx = new WeakMap<Deps, { list: Shelter[]; map: Map<string, Shelter> }>();
+function shelterIndex(deps: Deps): Map<string, Shelter> {
+  const hit = shelterIdx.get(deps);
+  if (hit && hit.list === deps.shelters && hit.map.size === deps.shelters.length) return hit.map;
+  const map = new Map(deps.shelters.map((s) => [s.id, s]));
+  shelterIdx.set(deps, { list: deps.shelters, map });
+  return map;
+}
 
 const ownsShelter = (who: Principal | null, shelterId: string) =>
   !!who && who.roles.includes('shelter') && who.shelterId === shelterId;
@@ -390,8 +415,13 @@ function decorateRuns(deps: Deps, list: Run[], needs: Need[] = []) {
   }));
 }
 
+/** Open needs + stock, shared by /board, /runs and /tokens through the short in-container cache. */
+function openAndStock(deps: Deps, now: Date) {
+  return cachedRead(deps, 'open', now, () => Promise.all([deps.repo.listOpenNeeds(), deps.repo.listStock()]));
+}
+
 async function computeRuns(deps: Deps, now: Date, night: ColdNight, from?: { lat: number; lon: number }) {
-  const [needs, stock] = await cachedRead(deps, 'open', now, () => Promise.all([deps.repo.listOpenNeeds(), deps.repo.listStock()]));
+  const [needs, stock] = await openAndStock(deps, now);
   // A need above what its shelter can plausibly use waits for a coordinator before volunteers see it.
   const ranked = rankRuns(needs.filter((n) => !n.needsReview), shelterIndex(deps), stock, deps.points, night, from);
   return { needs, stock, runs: ranked };
@@ -681,7 +711,7 @@ async function postStock(c: Ctx): Promise<[number, unknown]> {
 
 const resolvers = new WeakMap<Deps, ReturnType<typeof createTokenResolver>>();
 
-async function resolveToken({ deps, params }: Ctx): Promise<[number, unknown]> {
+async function resolveToken({ deps, now, params }: Ctx): Promise<[number, unknown]> {
   const code = normaliseToken(params.code!);
   if (!code) throw bad('invalid_code');
   let resolve = resolvers.get(deps);
@@ -689,7 +719,8 @@ async function resolveToken({ deps, params }: Ctx): Promise<[number, unknown]> {
   const shelterId = await resolve(code);
   const shelter = shelterId ? shelterIndex(deps).get(shelterId) : undefined;
   if (!shelter) throw notFound('token_not_found');
-  const open = (await deps.repo.listOpenNeeds()).filter((n) => n.shelterId === shelter.id);
+  // Public route: read through the shared 4 s cache instead of a GSI query per request.
+  const open = (await openAndStock(deps, now))[0].filter((n) => n.shelterId === shelter.id);
   return [200, {
     kind: 'shelter',
     code,
@@ -719,7 +750,7 @@ async function volEvents({ deps, now, who, params, query }: Ctx): Promise<[numbe
   const redirected = claims.filter((c) => c.redirectedAt && c.redirectedAt > since && ['held', 'picked', 'redirected'].includes(c.status));
   if (!redirected.length) return [200, { events: [] }];
   const night = await deps.getNight(now);
-  const [needs] = await cachedRead(deps, 'open', now, () => Promise.all([deps.repo.listOpenNeeds(), deps.repo.listStock()]));
+  const [needs] = await openAndStock(deps, now);
   const sh = shelterIndex(deps);
   const events = redirected.sort((a, b) => a.redirectedAt!.localeCompare(b.redirectedAt!)).map((c) => {
     const point = deps.points.find((p) => p.id === c.pointId);
@@ -737,7 +768,7 @@ async function shelterView({ deps, now, who, params }: Ctx): Promise<[number, un
   const shelterId = params.id!;
   if (!who!.roles.includes('coordinator') && !ownsShelter(who, shelterId)) throw forbidden();
   if (!shelterIndex(deps).has(shelterId)) throw notFound('shelter_not_found');
-  const [needs] = await cachedRead(deps, 'open', now, () => Promise.all([deps.repo.listOpenNeeds(), deps.repo.listStock()]));
+  const [needs] = await openAndStock(deps, now);
   const need = needs.filter((n) => n.shelterId === shelterId).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0] ?? null;
   if (!need) return [200, { need: null, incoming: [] }];
   const active = await activeClaims(deps, deps.repo.listActiveClaims ? [] : await recentEvents(deps, now));
@@ -860,8 +891,14 @@ async function rescueVans({ deps }: Ctx): Promise<[number, unknown]> {
 }
 
 /** "ID not required" refusal: one more for tonight, a count and the time. No who, no where beyond an optional shelter. */
-async function postRefusal({ deps, now, body }: Ctx): Promise<[number, unknown]> {
+async function postRefusal({ deps, now, who, body }: Ctx): Promise<[number, unknown]> {
   const b = schemas.refusal.parse(body());
+  if (b.shelterId) {
+    // Only a real shelter may be named, and a caretaker may only name their own.
+    const onlyCaretaker = who!.roles.includes('shelter') && !who!.roles.includes('volunteer') && !who!.roles.includes('coordinator');
+    if (onlyCaretaker && !ownsShelter(who, b.shelterId)) throw forbidden();
+    if (!shelterIndex(deps).has(b.shelterId)) throw notFound('shelter_not_found');
+  }
   await deps.clusters.addRefusal(nightKey(now), now.toISOString());
   await deps.repo.logEvent('id_refusal', b.shelterId ? { shelterId: b.shelterId } : {}, now);
   return [201, { ok: true }];
@@ -898,7 +935,7 @@ export async function makeLogger(): Promise<Log> {
 
 // ---------------------------------------------------------------- Lambda entry point
 
-let lambdaHandler: Promise<Handler> | undefined;
+const lambdaHandler = lazy(() => defaultDeps().then(createHandler));
 
 /**
  * Builds the production dependencies: DynamoDB repo, DynamoDB cluster store (seeded from
@@ -941,6 +978,5 @@ export async function defaultDeps(overrides: Partial<Deps> = {}): Promise<Deps> 
 }
 
 export const handler: Handler = async (event) => {
-  lambdaHandler ??= defaultDeps().then(createHandler);
-  return (await lambdaHandler)(event);
+  return (await lambdaHandler())(event);
 };

@@ -15,7 +15,7 @@ import { authConfigFromEnv, createAuth, type Auth } from './auth';
 import { createHttpTransport, type Reply, type Transport } from './http-transport';
 import { runsPath } from './paths';
 import { wireBody } from './wire';
-import { createMock, type Mock } from './mock';
+import type { Mock } from './mock';
 import { normalizeBoard } from './lib/board';
 import type {
   BoardNeed, Claim, ClaimReason, ColdNight, Coverage, NeedInput, RedirectEvent, RescueVan, Role, RunsView, ShelterView, SightingKind, Stock, TokenView,
@@ -85,14 +85,23 @@ const changeListeners = new Set<() => void>();
 const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('br-demo') : null;
 channel?.addEventListener('message', () => changeListeners.forEach((fn) => fn()));
 
-export function getMock(): Mock {
-  mock ??= createMock({
-    storage: localStorage,
-    onChange: () => {
-      channel?.postMessage('change');
-      changeListeners.forEach((fn) => fn());
-    },
-  });
+/** The in-browser demo backend is its own chunk (it carries the shelter data): a live visitor who never taps "Try the demo" never downloads it. */
+let mockLoading: Promise<Mock> | null = null;
+export function loadMock(): Promise<Mock> {
+  mockLoading ??= import('./mock').then(({ createMock }) => {
+    mock ??= createMock({
+      storage: localStorage,
+      onChange: () => {
+        channel?.postMessage('change');
+        changeListeners.forEach((fn) => fn());
+      },
+    });
+    return mock;
+  }, (e) => { mockLoading = null; throw e; }); // a failed chunk load may be retried
+  return mockLoading;
+}
+/** The demo backend if it is already loaded, else null (call `loadMock()` first). */
+export function peekMock(): Mock | null {
   return mock;
 }
 /** Demo mode only: fires when any tab writes to the demo backend. */
@@ -104,7 +113,7 @@ export function onDemoChange(fn: () => void): () => void {
 const mockTransport: Transport = async (method, path, body, role) => {
   await new Promise((r) => setTimeout(r, 120)); // a little latency so states are visible
   if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new TypeError('offline'); // honour airplane mode in the demo too
-  return getMock().handle({ method, path, body, role, userId: deviceId() });
+  return (await loadMock()).handle({ method, path, body, role, userId: deviceId() });
 };
 
 const transport: Transport = (...args) => (isDemo() ? mockTransport : httpTransport)(...args);

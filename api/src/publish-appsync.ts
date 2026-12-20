@@ -16,7 +16,7 @@
 import { createHash, createHmac } from 'node:crypto';
 
 export type Publish = (channel: string, payload: unknown) => Promise<void>;
-type FetchFn = (url: string, init: { method: string; headers: Record<string, string>; body: string }) =>
+type FetchFn = (url: string, init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal }) =>
   Promise<{ ok: boolean; status: number; text(): Promise<string> }>;
 
 export function toAppSyncChannel(channel: string): string {
@@ -52,6 +52,9 @@ export interface AppSyncPublisherOptions {
   fetchFn?: FetchFn;
 }
 
+/** Live updates are best effort: a slow AppSync must not hold the stream batch. */
+const PUBLISH_TIMEOUT_MS = 5_000;
+
 export function createAppSyncPublisher(opts: AppSyncPublisherOptions = {}): Publish {
   const rawUrl = opts.url ?? process.env.APPSYNC_EVENTS_URL;
   if (!rawUrl) throw new Error('APPSYNC_EVENTS_URL is not set');
@@ -81,7 +84,7 @@ export function createAppSyncPublisher(opts: AppSyncPublisherOptions = {}): Publ
     let headers: Record<string, string> = { 'content-type': 'application/json' };
     if (apiKey) headers['x-api-key'] = apiKey;
     else headers = await (await getSigner())({ headers, body });
-    const res = await doFetch(url.toString(), { method: 'POST', headers, body });
+    const res = await doFetch(url.toString(), { method: 'POST', headers, body, signal: AbortSignal.timeout(PUBLISH_TIMEOUT_MS) });
     const text = await res.text();
     if (!res.ok) throw new Error(`AppSync publish ${res.status}: ${text.slice(0, 200)}`);
     try {

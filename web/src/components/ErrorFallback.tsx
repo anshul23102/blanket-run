@@ -36,10 +36,14 @@ export function L({ k }: { k: string }) {
  * If anything breaks, still show the phone numbers and a way back. Plain components only: no context, no
  * router, no network. The two tel: links work even with the rest of the app gone.
  */
-export class Crash extends Component<{ children: ReactNode }, { failed: boolean }> {
+export class Crash extends Component<{ children: ReactNode; resetKey?: string }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
+  }
+  /** One broken screen must not break the others: moving to another address gives the next screen a clean start. */
+  componentDidUpdate(prev: { resetKey?: string }) {
+    if (this.state.failed && prev.resetKey !== this.props.resetKey) this.setState({ failed: false });
   }
   render() {
     if (!this.state.failed) return this.props.children;

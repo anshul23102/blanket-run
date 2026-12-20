@@ -253,6 +253,7 @@ p > .bi > .bi-1,
 }
 .btn-sm {
   min-height: var(--hit);
+  min-width: 44px;
   padding: var(--s-1) var(--s-3);
   font-size: var(--t-sm);
 }
@@ -3098,6 +3099,8 @@ a.lrow:hover, button.lrow:hover { background: var(--surface-2); }
 }
 .tab {
   position: relative;
+  min-width: 44px;
+  justify-content: center;
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);

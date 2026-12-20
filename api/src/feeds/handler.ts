@@ -52,7 +52,7 @@ export async function handler(event: FeedEvent = {}): Promise<JobResult[]> {
   lambdaStore ??= (async () => {
     const [{ makeDocClient, TABLE_NAME }, { createDynamoFeedStore }] = await Promise.all([import('../table.js'), import('./dynamo-store.js')]);
     return createDynamoFeedStore(makeDocClient(), TABLE_NAME);
-  })();
+  })().catch((e) => { lambdaStore = undefined; throw e; }); // a failed start is retried, not cached
   const fetchFn: TextFetch = (url, init) => globalThis.fetch(url, { ...init, signal: init?.signal ?? AbortSignal.timeout(25_000) });
   const { makeDocClient, TABLE_NAME } = await import('../table.js');
   const { createNightStore, raiseStoredNight } = await import('../cold-check.js');

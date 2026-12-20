@@ -231,6 +231,11 @@ export class BlanketRunStack extends cdk.Stack {
         pointId: new cognito.StringAttribute({ mutable: true, minLen: 1, maxLen: 64 }),
       },
       autoVerify: { email: true },
+      // Matches docs/ADMIN-ONBOARDING.md (12+ characters, all four classes). Admin-set temporary passwords expire in 3 days.
+      passwordPolicy: {
+        minLength: 12, requireLowercase: true, requireUppercase: true, requireDigits: true, requireSymbols: true,
+        tempPasswordValidity: cdk.Duration.days(3),
+      },
       signInPolicy: { allowedFirstAuthFactors: { password: true, emailOtp: true } },
       accountRecovery: cognito.AccountRecovery.EMAIL_ONLY,
       mfa: cognito.Mfa.OFF, // passwordless OTP cannot be combined with required MFA
@@ -634,6 +639,12 @@ export class BlanketRunStack extends cdk.Stack {
       // Hot routes get their own route key so they can carry their own throttle (see below).
       httpRoutes.push(...httpApi.addRoutes({ path: '/claims', methods: [apigw.HttpMethod.POST], integration, authorizer }));
       httpRoutes.push(...httpApi.addRoutes({ path: '/board', methods: [apigw.HttpMethod.GET], integration, authorizer }));
+      // Each route key has its own throttle bucket, so a flood on one read must not use up the shared proxy bucket
+      // (picked, delivered, stock, feeds...). The polled reads get their own keys.
+      httpRoutes.push(...httpApi.addRoutes({ path: '/runs', methods: [apigw.HttpMethod.GET], integration, authorizer }));
+      httpRoutes.push(...httpApi.addRoutes({ path: '/shelters/{id}/view', methods: [apigw.HttpMethod.GET], integration, authorizer }));
+      httpRoutes.push(...httpApi.addRoutes({ path: '/needs', methods: [apigw.HttpMethod.POST], integration, authorizer }));
+      httpRoutes.push(...httpApi.addRoutes({ path: '/feeds/current', methods: [apigw.HttpMethod.GET], integration, authorizer }));
       // Everything else needs a Cognito JWT; the handler checks cognito:groups per route.
       httpRoutes.push(...httpApi.addRoutes({ path: '/{proxy+}', methods: [apigw.HttpMethod.GET, apigw.HttpMethod.POST, apigw.HttpMethod.DELETE], integration, authorizer }));
     }
@@ -649,13 +660,55 @@ export class BlanketRunStack extends cdk.Stack {
         'GET /board': perRoute(20, 50),
         'GET /tokens/{code}': perRoute(5, 10),
         'GET /night': perRoute(20, 50),
+        // 800 volunteers polling /runs every ~20 s is ~40 rps (ETag 304s); 150 caretakers poll their view.
+        'GET /runs': perRoute(150, 300),
+        'GET /shelters/{id}/view': perRoute(40, 80),
+        'POST /needs': perRoute(30, 60),
+        'GET /feeds/current': perRoute(20, 40),
       };
     }
 
     // ---------- Amplify Hosting (manual zip deploys: no repo, no tokens) ----------
+    // Response headers for every file. CSP is conservative: scripts only from the app itself, API Gateway and
+    // Cognito for connections, OpenStreetMap tiles for the map. 'unsafe-inline' is for styles only (React style
+    // attributes); there are no inline scripts. Geolocation is allowed for the app itself, everything else off.
+    const csp = [
+      "default-src 'self'",
+      "script-src 'self'",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https://tile.openstreetmap.org",
+      "font-src 'self' data:",
+      `connect-src 'self' https://*.execute-api.${this.region}.amazonaws.com https://cognito-idp.${this.region}.amazonaws.com`,
+      "worker-src 'self'",
+      "manifest-src 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'none'",
+    ].join('; ');
+    const headerLines = (pattern: string, headers: Record<string, string>) => [
+      `    - pattern: '${pattern}'`,
+      '      headers:',
+      ...Object.entries(headers).flatMap(([key, value]) => [`        - key: '${key}'`, `          value: "${value}"`]),
+    ];
+    const customHeaders = [
+      'customHeaders:',
+      ...headerLines('**', {
+        'Content-Security-Policy': csp,
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'Permissions-Policy': 'geolocation=(self), camera=(), microphone=(), payment=(), usb=()',
+        'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+        'X-Frame-Options': 'DENY',
+      }),
+      // A new deploy must reach phones at once: the worker and the shell are never served from a stale cache.
+      ...headerLines('/sw.js', { 'Cache-Control': 'no-cache' }),
+      ...headerLines('/index.html', { 'Cache-Control': 'no-cache' }),
+    ].join('\n');
     const amplifyApp = new amplify.CfnApp(this, 'WebApp', {
       name: 'blanket-run-web',
       platform: 'WEB',
+      customHeaders,
       customRules: [
         {
           // SPA fallback: unknown paths → index.html, real files untouched.

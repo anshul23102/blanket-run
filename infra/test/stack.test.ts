@@ -153,6 +153,19 @@ describe('BlanketRun stack', () => {
     }
   });
 
+  it('Amplify serves a CSP, nosniff, referrer and permissions headers; Cognito wants 12+ char passwords', () => {
+    const app = Object.values(t.findResources('AWS::Amplify::App'))[0]!.Properties as { CustomHeaders: string };
+    expect(app.CustomHeaders).toContain("script-src 'self'");
+    expect(app.CustomHeaders).toContain('tile.openstreetmap.org');
+    expect(app.CustomHeaders).toContain('cognito-idp.ap-southeast-2.amazonaws.com');
+    expect(app.CustomHeaders).toContain("frame-ancestors 'none'");
+    expect(app.CustomHeaders).toContain('geolocation=(self)');
+    expect(app.CustomHeaders).toContain('nosniff');
+    t.hasResourceProperties('AWS::Cognito::UserPool', {
+      Policies: { PasswordPolicy: Match.objectLike({ MinimumLength: 12, RequireSymbols: true }) },
+    });
+  });
+
   it('table: GSI1 and the sparse active-claims GSI2', () => {
     t.hasResourceProperties('AWS::DynamoDB::Table', {
       GlobalSecondaryIndexes: Match.arrayWith([

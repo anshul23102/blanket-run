@@ -100,3 +100,9 @@
 @media (forced-colors: active) {
   .mp-toggle[aria-pressed='true'] { outline: 2px solid Highlight; }
 }
+
+/* Messages laid over the map block (tiles unavailable, two-finger hint). Text on a solid paper plate, never over the tiles directly. */
+.mp-overlay { position: absolute; z-index: 800; inset-inline: var(--s3); margin: 0; padding: var(--s2) var(--s3); font-size: var(--t-sm); line-height: 1.5; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: var(--r, 4px); pointer-events: none; }
+.mp-overlay:lang(hi) { line-height: var(--lh-hindi, 1.65); }
+.mp-overlay-warn { bottom: 40px; }
+.mp-overlay-hint { top: 50%; transform: translateY(-50%); text-align: center; }

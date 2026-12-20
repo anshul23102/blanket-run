@@ -6,6 +6,12 @@ function brRouteFor(kind) {
   return '/#/';
 }
 
+// Older builds cached live API reads (board, clusters, needs...) in this cache. Delete it so a role-scoped
+// response never outlives sign-out on a shared phone.
+if (typeof self !== 'undefined' && typeof self.addEventListener === 'function' && typeof caches !== 'undefined') self.addEventListener('activate', function (event) {
+  event.waitUntil(caches.delete('br-api-reads'));
+});
+
 if (typeof self !== 'undefined' && typeof self.addEventListener === 'function') self.addEventListener('notificationclick', function (event) {
   event.notification.close();
   var data = event.notification.data || {};

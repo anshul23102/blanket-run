@@ -197,7 +197,7 @@ export async function handler() {
       feeds: createDynamoFeedReader(client, TABLE_NAME),
       snapshot: (night, now) => runHourlySnapshot({ repo, shelters, clusters, night, now, write: (s) => writeSnapshot(client, TABLE_NAME, s) }),
     };
-  })();
+  })().catch((e) => { lambdaParts = undefined; throw e; }); // a failed start is retried, not cached
   const parts = await lambdaParts;
   const night = await runColdCheck({
     fetchFn: globalThis.fetch as unknown as FetchFn, store: parts.store,

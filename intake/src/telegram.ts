@@ -69,7 +69,14 @@ const SESSION_TTL_MS = 30 * 60 * 1000;
 const MAX_TEXT = 500;
 
 /** Per chat, per hour. */
-export const LIMITS = { messages: 20, voiceNotes: 5, badStarts: 5, maxVoiceSeconds: 60 } as const;
+export const LIMITS = {
+  messages: 20, voiceNotes: 5, badStarts: 5, maxVoiceSeconds: 60,
+  /** Unlinked chats get a no-write demo that costs a model call: a few per chat per hour, and a cap across all chats. */
+  demoPerChat: 6, demoAllChats: 150,
+  /** A 60 s Telegram voice note is about 250 KB; anything past this is not a voice note. */
+  maxVoiceBytes: 2_000_000,
+} as const;
+const ALL_CHATS = 'all-chats';
 const HOUR_MS = 3_600_000;
 const HOUR_S = 3600;
 
@@ -300,6 +307,10 @@ async function onMessage(deps: TelegramDeps, updateId: number, msg: TgMessage, f
  */
 async function demoReply(deps: TelegramDeps, chatId: number, body: string) {
   const lang: Lang = detectLang(body);
+  // Cost cap on the open surface: anyone can message the bot, so the unlinked demo has its own per-chat and global hourly budgets.
+  const hour = Math.floor((deps.now?.() ?? new Date()).getTime() / HOUR_MS);
+  if (!(await admit(deps, chatId, chatKey(chatId), 'demo', LIMITS.demoPerChat, hour))) return;
+  if ((await deps.store.addCount(ALL_CHATS, `demo:${hour}`, 2 * HOUR_S)) > LIMITS.demoAllChats) return reply(deps, chatId, t.hi.rate_limited);
   let r: ExtractResult;
   try {
     r = await deps.extract(body, { lang });
@@ -350,10 +361,13 @@ async function onCallback(deps: TelegramDeps, update: TgUpdate) {
 
 // ---- real wiring (used by the Lambda; not exercised by unit tests) ----
 
+/** A hung Telegram call must not hold the Lambda for its whole timeout. */
+const TG_TIMEOUT_MS = 10_000;
+
 export function createTelegramApi(token: string, fetchFn: typeof fetch = fetch): TelegramApi {
   const base = `https://api.telegram.org/bot${token}`;
   const call = async (method: string, body: unknown) => {
-    const r = await fetchFn(`${base}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const r = await fetchFn(`${base}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(TG_TIMEOUT_MS) });
     if (!r.ok) throw new Error(`telegram_${method}_${r.status}`);
     return (await r.json()) as { result?: { file_path?: string } };
   };
@@ -368,7 +382,7 @@ export function createTelegramApi(token: string, fetchFn: typeof fetch = fetch):
       const form = new FormData();
       form.set('chat_id', String(chatId));
       form.set('voice', new Blob([audio as BlobPart], { type: 'audio/ogg' }), 'reply.ogg');
-      const r = await fetchFn(`${base}/sendVoice`, { method: 'POST', body: form });
+      const r = await fetchFn(`${base}/sendVoice`, { method: 'POST', body: form, signal: AbortSignal.timeout(TG_TIMEOUT_MS * 2) });
       if (!r.ok) throw new Error(`telegram_sendVoice_${r.status}`);
     },
     answerCallback: async (id, text) => { await call('answerCallbackQuery', { callback_query_id: id, ...(text ? { text } : {}) }); },
@@ -376,9 +390,13 @@ export function createTelegramApi(token: string, fetchFn: typeof fetch = fetch):
       const f = await call('getFile', { file_id: fileId });
       const path = f.result?.file_path;
       if (!path) throw new Error('telegram_getFile_no_path');
-      const r = await fetchFn(`https://api.telegram.org/file/bot${token}/${path}`);
+      const r = await fetchFn(`https://api.telegram.org/file/bot${token}/${path}`, { signal: AbortSignal.timeout(TG_TIMEOUT_MS * 2) });
       if (!r.ok) throw new Error(`telegram_file_${r.status}`);
-      return new Uint8Array(await r.arrayBuffer());
+      const len = Number(r.headers.get('content-length'));
+      if (Number.isFinite(len) && len > LIMITS.maxVoiceBytes) throw new Error('telegram_file_too_large');
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      if (bytes.byteLength > LIMITS.maxVoiceBytes) throw new Error('telegram_file_too_large');
+      return bytes;
     },
   };
 }
@@ -392,6 +410,7 @@ export function ssmParam(name: string): () => Promise<string> {
       const r = await new SSMClient({}).send(new GetParameterCommand({ Name: name, WithDecryption: true }));
       return r.Parameter?.Value ?? '';
     })();
+    cached.catch(() => { cached = undefined; }); // a failed read is retried on the next call, not cached
     return cached;
   };
 }

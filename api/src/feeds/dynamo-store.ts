@@ -5,7 +5,7 @@
 //   FEED#air / CURRENT         latest air-quality reading
 //   FEED#occupancy / META      asOf, fetchedAt, reporting counts, byShelter {nsCode: {capacity, dayCount, nightCount} | null}
 //   OCC#S001 / LATEST          one per shelter: capacity and latest day/night count (null = unknown)
-import { BatchWriteCommand, PutCommand, type DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
+import { BatchWriteCommand, PutCommand, type BatchWriteCommandOutput, type DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
 import type { AirQuality, FeedStore, OccupancySnapshot, SachetAlert } from './types.js';
 
 const HOUR = 3600;
@@ -40,7 +40,14 @@ export function createDynamoFeedStore(client: DynamoDBDocumentClient, table: str
             },
           },
         }));
-        await client.send(new BatchWriteCommand({ RequestItems: { [table]: chunk } }));
+        // BatchWrite can return UnprocessedItems under throttling; resend them (backoff) instead of dropping them.
+        let todo: any[] | undefined = chunk;
+        for (let tries = 0; todo?.length && tries < 6; tries++) {
+          if (tries) await new Promise((r) => setTimeout(r, Math.random() * 50 * 2 ** tries));
+          const r: BatchWriteCommandOutput = await client.send(new BatchWriteCommand({ RequestItems: { [table]: todo } }));
+          todo = r.UnprocessedItems?.[table];
+        }
+        if (todo?.length) throw new Error(`occupancy_unprocessed_${todo.length}`);
       }
     },
   };

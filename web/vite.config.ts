@@ -45,12 +45,8 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         runtimeCaching: [
-          {
-            // Live board, snapshots and nearby reads: show the last good answer when the network is gone.
-            urlPattern: ({ request, url }) => request.method === 'GET' && request.destination === '' && /\/(board|snapshots?|clusters|needs|nearby|shelters|points)(\/|$|\?)/.test(url.pathname),
-            handler: 'NetworkFirst',
-            options: { cacheName: 'br-api-reads', networkTimeoutSeconds: 4, expiration: { maxEntries: 60, maxAgeSeconds: 24 * 3600 }, cacheableResponse: { statuses: [200] } },
-          },
+          // Security: no rule caches API or sign-in responses (board, claims, needs carry role-scoped data and a
+          // signed-in phone may be shared). Only map tiles are runtime-cached; the app's own offline path is the outbox.
           {
             urlPattern: ({ url }) => url.hostname === 'tile.openstreetmap.org',
             handler: 'CacheFirst',

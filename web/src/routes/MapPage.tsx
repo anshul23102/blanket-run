@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import '../map.css';
 import { api } from '../api';
 import { CLUSTERS, districtOfPoint, districtOfSpot, POINTS, SHELTERS } from '../data';
@@ -40,12 +40,25 @@ export default function MapPage() {
   const [limit, setLimit] = useState(PAGE);
   const [selectedId, setSelectedId] = useState(placeFromHash);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const side = useRef<HTMLDivElement>(null);
+  const fromMap = useRef(false);
+  // A pin chosen on the map: on a phone the details sit under the map, so bring them into view (list choices already scroll the person there).
+  const pickOnMap = useCallback((id: string) => { fromMap.current = true; setSelectedId(id); }, []);
 
   useEffect(() => {
     const on = () => { const id = placeFromHash(); if (id) setSelectedId(id); };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
+
+  useEffect(() => {
+    if (!fromMap.current || !selectedId) return;
+    fromMap.current = false;
+    const el = side.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top > window.innerHeight * 0.6) el.scrollIntoView({ block: 'nearest', behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [selectedId]);
 
   const places = useMemo(
     () => buildPlaces({ shelters: SHELTERS, points: POINTS, clusters: CLUSTERS, needs: data?.needs ?? [], districtOfPoint, districtOfSpot }),
@@ -114,10 +127,10 @@ export default function MapPage() {
       <div className="mp-stage">
         <div className="mp-mapwrap" role="group" aria-label={L('m.map_label')}>
           <Suspense fallback={<div className="mp-wait" role="status"><Skeleton lines={4} /><span className="sr-only">{L('m.loading')}</span></div>}>
-            <MapCanvas places={drawn} selected={selected} active={active} onSelect={setSelectedId} lang={lang} labelOf={labelOf} />
+            <MapCanvas places={drawn} selected={selected} active={active} onSelect={pickOnMap} lang={lang} labelOf={labelOf} />
           </Suspense>
         </div>
-        <div className="mp-side">
+        <div className="mp-side" ref={side}>
           {selected ? (
             <PlacePanel p={selected} onClose={() => setSelectedId('')} />
           ) : (

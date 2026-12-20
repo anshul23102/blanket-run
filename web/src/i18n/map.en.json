@@ -77,5 +77,7 @@
  "m.error_body": "Places are still shown. Colours that show missing items are off until the network is back.",
  "m.t_layer_shelter": "Shelter",
  "m.t_layer_point": "Collection point",
- "m.t_layer_spot": "Street spot"
+ "m.t_layer_spot": "Street spot",
+ "m.tiles_failed": "The map pictures could not load (no internet?). Every place is still in the list below.",
+ "m.touch_hint": "Use two fingers to move the map."
 }

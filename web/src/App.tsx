@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type L
 import { I18nProvider, useI18n } from './i18n';
 import { getOutbox } from './api';
 import { Crash } from './components/ErrorFallback';
+import { importWithRetry } from './lib/lazy-retry';
 import { InstallHint } from './components/InstallHint';
 import { OfflineBanner } from './components/AppStatus';
 import { resolveRoute, type RouteId } from './paths';
@@ -19,7 +20,7 @@ import './shell.css';
 export interface RouteProps { rest: string[] }
 type Page = LazyExoticComponent<ComponentType<RouteProps>>;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const page = (load: () => Promise<{ default: ComponentType<any> }>): Page => lazy(load) as Page;
+const page = (load: () => Promise<{ default: ComponentType<any> }>): Page => lazy(() => importWithRetry(load)) as Page;
 
 /**
  * THE PAGE TABLE. One line per route (ids and owners are in paths.ts). To plug a finished page in, replace the
@@ -126,7 +127,7 @@ function Shell({ path }: { path: string }) {
   }, [framed, night, theme]);
 
   const body = (
-    <Crash>
+    <Crash resetKey={path}>
       <Suspense fallback={<div className="boot" aria-busy="true" />}>
         <Page rest={rest} key={def.id === 'shelter' || def.id === 'token-landing' ? `${def.id}-${rest[0] ?? ''}` : def.id} />
       </Suspense>

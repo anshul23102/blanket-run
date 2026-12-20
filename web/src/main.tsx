@@ -1,6 +1,8 @@
+import './lib/storage-guard'; // first: it must run before any module reads localStorage
 import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { Crash } from './components/ErrorFallback';
 import { I18nProvider } from './i18n';
 import './styles.css';
 import { captureInstallPrompt } from './lib/install';
@@ -11,7 +13,10 @@ const AuthGate = lazy(() => import('./auth-gate'));
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {/* Outermost net: if the shell itself (navigation, header) throws, the helplines and a reload button still show. */}
+    <Crash>
+      <App />
+    </Crash>
   </StrictMode>,
 );
 

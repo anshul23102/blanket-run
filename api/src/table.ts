@@ -78,6 +78,10 @@ export function makeDocClient(opts: ClientOptions = {}): DynamoDBDocumentClient 
   const endpoint = opts.endpoint ?? process.env.DDB_ENDPOINT;
   const raw = new DynamoDBClient({
     region: opts.region ?? process.env.AWS_REGION ?? 'ap-south-1',
+    // The SDK's defaults wait without limit and retry 3 times. A hung socket would otherwise hold a Lambda slot
+    // (the account allows very few) until the function timeout. Sockets are kept alive by the SDK's Node handler.
+    maxAttempts: 3,
+    requestHandler: { connectionTimeout: 2_000, requestTimeout: 5_000 },
     ...(endpoint ? { endpoint, credentials: { accessKeyId: 'local', secretAccessKey: 'local' } } : {}),
   });
   return DynamoDBDocumentClient.from(raw, { marshallOptions: { removeUndefinedValues: true } });

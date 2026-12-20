@@ -14,6 +14,7 @@ import {
 } from '@aws-sdk/client-scheduler';
 import type { Claim } from '../../core/src/types.js';
 import type { Repo } from './repo.js';
+import { lazy } from './lazy.js';
 
 export type ScheduleExpiry = (claim: Pick<Claim, 'id' | 'expiresAt'>) => Promise<void>;
 
@@ -45,7 +46,7 @@ export function createAwsScheduleExpiry(opts: AwsSchedulerOptions = {}): Schedul
   if (!targetArn || !roleArn) throw new Error('SCHEDULER_TARGET_ARN and SCHEDULER_ROLE_ARN are required');
   const groupName = opts.groupName ?? process.env.SCHEDULE_GROUP ?? 'claims';
   const dlqArn = opts.dlqArn ?? process.env.SCHEDULER_DLQ_ARN;
-  const client = opts.client ?? new SchedulerClient({ region: process.env.AWS_REGION ?? 'ap-south-1' });
+  const client = opts.client ?? new SchedulerClient({ region: process.env.AWS_REGION ?? 'ap-south-1', requestHandler: { connectionTimeout: 2_000, requestTimeout: 8_000 } });
 
   return async (claim) => {
     try {
@@ -130,12 +131,11 @@ export async function onExpiry(
   return { claimId, expired };
 }
 
-let lambdaRepo: Promise<Repo> | undefined;
+const lambdaRepo = lazy(async (): Promise<Repo> => {
+  const [{ createRepo }, { makeDocClient, TABLE_NAME }] = await Promise.all([import('./repo.js'), import('./table.js')]);
+  return createRepo(makeDocClient(), TABLE_NAME);
+});
 /** Lambda entry for the Scheduler target. */
 export async function handler(event: { claimId?: unknown }) {
-  lambdaRepo ??= (async () => {
-    const [{ createRepo }, { makeDocClient, TABLE_NAME }] = await Promise.all([import('./repo.js'), import('./table.js')]);
-    return createRepo(makeDocClient(), TABLE_NAME);
-  })();
-  return onExpiry(event, { repo: await lambdaRepo });
+  return onExpiry(event, { repo: await lambdaRepo() });
 }

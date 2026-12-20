@@ -45,13 +45,16 @@ export interface TranscribeOpts {
   maxWaitMs?: number;
 }
 
+/** The SDK default waits without limit; a hung socket must not hold the Lambda to its 120 s timeout. */
+const AWS_TIMEOUTS = { connectionTimeout: 3_000, requestTimeout: 15_000 };
+
 /** OGG bytes → Hindi transcript ('' when Transcribe fails or times out). */
 export async function transcribe(ogg: Uint8Array, opts: TranscribeOpts): Promise<string> {
   const bucket = opts.bucket ?? process.env.VOICE_BUCKET;
   if (!bucket) throw new Error('VOICE_BUCKET is not set');
   const region = process.env.AWS_REGION ?? 'ap-south-1';
-  const s3 = opts.s3 ?? new S3Client({ region });
-  const tr = opts.transcribe ?? new TranscribeClient({ region });
+  const s3 = opts.s3 ?? new S3Client({ region, requestHandler: AWS_TIMEOUTS });
+  const tr = opts.transcribe ?? new TranscribeClient({ region, requestHandler: AWS_TIMEOUTS });
   const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const pollMs = opts.pollMs ?? 2000;
   const maxPolls = Math.ceil((opts.maxWaitMs ?? 90_000) / pollMs);
@@ -95,7 +98,7 @@ export function speechInput(text: string, voice: 'Kajal' | 'Aditi' = 'Kajal'): S
 
 /** Hindi text → Ogg Opus bytes. Kajal (neural) first, Aditi (standard) as fallback. */
 export async function speak(textHi: string, opts: { polly?: Sender } = {}): Promise<Uint8Array> {
-  const polly = opts.polly ?? new PollyClient({ region: process.env.POLLY_REGION ?? process.env.AWS_REGION ?? 'ap-south-1' });
+  const polly = opts.polly ?? new PollyClient({ region: process.env.POLLY_REGION ?? process.env.AWS_REGION ?? 'ap-south-1', requestHandler: AWS_TIMEOUTS });
   let lastErr: unknown;
   for (const voice of ['Kajal', 'Aditi'] as const) {
     try {

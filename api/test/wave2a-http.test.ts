@@ -310,4 +310,9 @@ describe('Wave 2B extras', () => {
     expect((await call('POST', '/refusals', { who: vol(), body: { name: 'x' } })).status).toBe(400);
     expect((await call('POST', '/refusals', { body: {} })).status).toBe(401);
   });
+  it('POST /refusals only names a real shelter, and a caretaker only their own', async () => {
+    expect((await call('POST', '/refusals', { who: vol(), body: { shelterId: 'NOPE' } })).status).toBe(404);
+    expect((await call('POST', '/refusals', { who: shelter1, body: { shelterId: 'S2' } })).status).toBe(403);
+    expect((await call('POST', '/refusals', { who: shelter1, body: { shelterId: 'S1' } })).status).toBe(201);
+  });
 });
