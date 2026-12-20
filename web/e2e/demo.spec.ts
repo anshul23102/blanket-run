@@ -80,7 +80,9 @@ test('5 language switch keeps place (route, typed landmark, scroll)', async ({ p
   expect(page.url()).toContain('#/help');
   await expect(page.getByRole('textbox').first()).toHaveValue('Dwarka mor');
   const y1 = await page.evaluate(() => window.scrollY);
-  expect(Math.abs(y1 - y0), `scrollY ${y0} -> ${y1}`).toBeLessThan(150);
+  // Hindi text wraps taller than English (the night strip, the live-conditions line and the page itself), so some drift is
+  // expected; the check is that the page does not jump back to the top or somewhere else entirely.
+  expect(Math.abs(y1 - y0), `scrollY ${y0} -> ${y1}`).toBeLessThan(220);
   // and on the shelter route with a typed count
   await page.goto('/#/shelter');
   await pickShelter(page);
