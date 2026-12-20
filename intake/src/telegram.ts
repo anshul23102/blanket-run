@@ -8,9 +8,9 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { APIGatewayProxyEventV2, APIGatewayProxyResultV2, SQSBatchResponse, SQSEvent } from 'aws-lambda';
 import { Logger } from '@aws-lambda-powertools/logger';
-import type { Counts, Need, Shelter } from '@br/core';
+import type { Counts, ItemType, Need, Shelter } from '@br/core';
 import type { ExtractResult } from './extract.js';
-import { confirmCard, demoCard, detectLang, followUpFor, savedText, spokenCard, t, type Lang } from './i18n.js';
+import { confirmCard, demoCard, detectLang, followUpFor, itemLabel, savedText, spokenCard, t, type Lang } from './i18n.js';
 
 export interface SaveNeedInput {
   shelterId: string;
@@ -29,9 +29,11 @@ export interface TelegramApi {
   getFileBytes(fileId: string): Promise<Uint8Array>;
 }
 
+const toLatinDigits = (d: string): string => d.replace(/[\u0966-\u096F]/g, (c) => String(c.charCodeAt(0) - 0x0966));
+
 export type Session =
   | { kind: 'confirm'; pendingId: string; counts: Counts; flags: Need['flags']; peopleTonight: number | null; source: 'telegram' | 'voice'; lang: Lang; at: number }
-  | { kind: 'followup'; text: string; source: 'telegram' | 'voice'; lang: Lang; at: number };
+  | { kind: 'followup'; text: string; item?: ItemType; source: 'telegram' | 'voice'; lang: Lang; at: number };
 
 export interface ChatStore {
   getShelter(chatKey: string): Promise<string | null>;
@@ -258,7 +260,11 @@ async function onMessage(deps: TelegramDeps, updateId: number, msg: TgMessage, f
   const now = (deps.now?.() ?? new Date()).getTime();
   const prior = await deps.store.getSession(key);
   const lang: Lang = source === 'voice' ? 'hi' : detectLang(body);
-  const full = prior?.kind === 'followup' && now - prior.at < SESSION_TTL_MS ? `${prior.text}\n${body}`.slice(0, MAX_TEXT * 2) : body;
+  const fresh = prior?.kind === 'followup' && now - prior.at < SESSION_TTL_MS ? prior : null;
+  // The bot just asked "how many <item>?" and the reply is only a number: that number answers the question. It is written by the user, so every count is still traceable to their own text.
+  const bare = fresh?.item ? /^\s*([0-9\u0966-\u096F]{1,4})\s*(?:थाली|plates?|cups?|कप|पैकेट|packets?|जोड़ी|pairs?)?\s*$/i.exec(body) : null;
+  const answer = bare && fresh?.item ? `${toLatinDigits(bare[1])} ${itemLabel(fresh.item, fresh.lang)}` : body;
+  const full = fresh ? `${fresh.text}\n${answer}`.slice(0, MAX_TEXT * 2) : body;
 
   let r: ExtractResult;
   try {
@@ -269,7 +275,7 @@ async function onMessage(deps: TelegramDeps, updateId: number, msg: TgMessage, f
   }
 
   if (!r.ok) {
-    await deps.store.setSession(key, { kind: 'followup', text: full, source: prior?.kind === 'followup' && prior.source === 'voice' ? 'voice' : source, lang, at: now });
+    await deps.store.setSession(key, { kind: 'followup', text: full, item: r.item, source: prior?.kind === 'followup' && prior.source === 'voice' ? 'voice' : source, lang, at: now });
     return reply(deps, chatId, `${r.item ? followUpFor(r.item, lang) : r.followUp}\n${t[lang].ask_hint}`);
   }
 

@@ -168,7 +168,24 @@ describe('telegramHandler', () => {
     await handler(ev(textUpdate('कंबल चाहिए')));
     expect(h.sent.at(-1)!.text).toContain('कितने कंबल चाहिए?');
     await handler(ev(textUpdate('30')));
-    expect(calls.at(-1)).toBe('कंबल चाहिए\n30');
+    expect(calls.at(-1)).toBe('कंबल चाहिए\n30 कंबल');
+    expect(h.sent.at(-1)!.buttons).toBeDefined();
+  });
+
+  it('after "how many plates?", a bare "50" answers for the plates and is not asked again', async () => {
+    const h = setup({ extract: undefined });
+    const calls: string[] = [];
+    h.deps.extract = async (text) => {
+      calls.push(text);
+      if (!text.includes('\n')) return { ok: false, followUp: 'गरम खाने की कितनी थाली चाहिए?', item: 'hot_meal' };
+      return { ok: true, counts: { hot_meal: 50 }, flags: { womenChildren: false, elderly: false, wetNight: false }, peopleTonight: 50, confidence: 0.9 };
+    };
+    const handler = createTelegramHandler(h.deps);
+    await handler(ev(textUpdate('/start NS107')));
+    await handler(ev(textUpdate('50 log ka khana chahiye')));
+    expect(h.sent.at(-1)!.text).toContain('कितनी थाली');
+    await handler(ev(textUpdate('५०')));
+    expect(calls.at(-1)).toBe('50 log ka khana chahiye\n50 गरम खाना (थाली)');
     expect(h.sent.at(-1)!.buttons).toBeDefined();
   });
 

@@ -12,11 +12,11 @@ per-chat hourly message counter is touched (limit 20 messages an hour).
 | `/start` | Welcome, the QR steps, 112 and 14461. |
 | `30 kambal chahiye, 8 bachche hain` | `🧪 डेमो: बॉट ने यह समझा` then `• कंबल: 30` and `⚠️ महिलाएँ और बच्चे`, then: this chat is not linked, so nothing was saved, with the QR steps. The same note again in English. No Yes button. |
 | `30 कंबल, 10 दरी चाहिए` | The card with 30 कंबल and 10 दरी and the same "nothing saved" note. |
-| `chai chahiye` (no number) | A question: how many cups of tea? Plus "this is a demo, nothing saved". The bot never guesses a count. |
+| `chai chahiye` (no number) | A question: how many cups of tea? Plus "this is a demo, nothing saved". The bot never guesses a count. A reply of just a number (for example `20`) answers that question. |
 | A photo | "We cannot read photos. Scan the QR first." |
 | A voice note | Asks to link first (voice needs a linked chat). |
 
-The 8 in the first example is people (`bachche`), so it is never shown as an item count. Try `50 log ka khana chahiye` to
+Tested live on 20 Dec: in a linked chat the card, the Yes button and the saved line work. The 8 in the first example is people (`bachche`), so it is never shown as an item count. Try `50 log ka khana chahiye` to
 show that the bot asks for the number instead of using 50.
 
 ## Real flow (linked chat)

@@ -223,7 +223,7 @@ Every Hindi string changed in the copy pass of 19 Dec 2026, with its English mea
 | `intake: ask_ground_sheet` | कितनी दरी चाहिए? | How many ground sheets do you need? | was: कितनी दरी/चटाई चाहिए? |
 | `intake: ask_jacket_adult` | बड़ों के लिए कितनी जैकेट चाहिए? | How many adult jackets do you need? | was: बड़ों के लिए कितनी जैकेट/स्वेटर चाहिए? |
 | `intake: ask_jacket_child` | बच्चों के लिए कितनी जैकेट चाहिए? | How many children's jackets do you need? | was: बच्चों के लिए कितनी जैकेट/स्वेटर चाहिए? |
-| `intake: ask_hint` | संख्या लिखकर भेजें, जैसे: 30 कंबल। | Send the number, for example: 30 blankets. | was: संख्या लिखकर भेजें, जैसे: 30 कंबल |
+| `intake: ask_hint` | संख्या के साथ चीज़ का नाम भी लिखें, जैसे: 50 थाली खाना या 30 कंबल। | Send the number, for example: 30 blankets. | was: संख्या लिखकर भेजें, जैसे: 30 कंबल |
 | `intake: card_people` | आज रात लोगों की संख्या | People tonight | was: आज रात लोग |
 | `intake: flag_womenChildren` | महिलाएँ और बच्चे | Women and children | was: महिलाएँ/बच्चे |
 | `intake: saved` | ✅ दर्ज हो गया। वॉलंटियर अब इसे देख सकते हैं। | ✅ Recorded. Volunteers can see it now. | NS? was: ✅ दर्ज हो गया। स्वयंसेवकों को दिख रहा है। |

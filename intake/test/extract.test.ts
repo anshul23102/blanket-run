@@ -119,6 +119,17 @@ describe('extractNeed', () => {
     expect(r).toEqual({ ok: false, followUp: 'कितनी टोपियाँ चाहिए?', item: 'cap' });
   });
 
+  it('a bare number that answers "how many plates?" counts for the plates, while "50 log" stays people', async () => {
+    const text = '50 log ka khana chahiye\n50 गरम खाना (थाली)';
+    const r = await extractNeed(text, { converse: fixedConverse({ items: { hot_meal: 50 }, peopleTonight: 50, womenChildren: false, elderly: false, wetNight: false, confidence: 0.9 }) });
+    expect(r).toMatchObject({ ok: true, counts: { hot_meal: 50 }, peopleTonight: 50 });
+  });
+
+  it('without the answering number, "50 log ka khana" still asks how many plates', async () => {
+    const r = await extractNeed('50 log ka khana chahiye', { converse: fixedConverse({ items: { hot_meal: 50 }, peopleTonight: 50, womenChildren: false, elderly: false, wetNight: false, confidence: 0.9 }) });
+    expect(r).toMatchObject({ ok: false, item: 'hot_meal' });
+  });
+
   it('rejects a changed number (300 for "30 kambal")', async () => {
     const r = await extractNeed('30 kambal', { converse: fixedConverse({ items: { blanket: 300 }, womenChildren: false, elderly: false, wetNight: false, confidence: 0.9 }) });
     expect(r.ok).toBe(false);
