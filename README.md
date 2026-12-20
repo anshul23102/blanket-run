@@ -6,6 +6,10 @@ Built solo by TeamBreezy for AWS Winter Hacks (WeMakeDevs × AWS), 17–20 Dec 2
 
 **Live app (no sign-in): <https://main.d380llrm3jsq1m.amplifyapp.com>** (opens in Hindi; tap **Try the demo**)
 **Telegram bot (live): <https://t.me/BlanketRunDelhi_bot>** (`@BlanketRunDelhi_bot`). It answers: send `30 kambal chahiye, 8 bachche hain` and it replies with a confirm card (Bedrock reads the message, code checks every number). A chat that is not linked to a shelter gets a demo card and nothing is saved; a linked chat saves a need only after the caretaker taps Yes. Checked on the live bot on 20 Dec 2026 ([docs/TELEGRAM-DEMO.md](docs/TELEGRAM-DEMO.md)). **WhatsApp:** the same logic is built and tested behind Meta's webhook but **not deployed or connected** (it needs the owner's Meta credentials: [docs/WHATSAPP-SETUP.md](docs/WHATSAPP-SETUP.md)).
+
+**Trust and limits:** [as built](docs/AS-BUILT.md) · [claims ledger](docs/CLAIMS.md) · [safety rules and their tests](docs/SAFETY-RULES.md) · [what the AI may and may not do](docs/AGENT-BOUNDARIES.md) · [who built what, AI tools used](CONTRIBUTIONS.md) · [what happens when something fails](docs/RESILIENCE.md) · [demo runbook](docs/DEMO-RUNBOOK.md) · [how the ranking works](docs/HOW-RANKING-WORKS.md) · [what past winners did](docs/PAST-WINNERS-ANALYSIS.md)
+
+**Judge this in 90 seconds:** (1) open the live app and tap **Try the demo**, no sign-in; (2) follow the [2-minute click path](docs/DEMO-RUNBOOK.md); (3) the proof on AWS: `scripts/race-aws.ts` on the real table printed *50 attempts, 10 won, stock 0*; (4) the checks: 1,286 tests and 92 browser checks pass; (5) each criterion with its evidence: [judging map](docs/JUDGING-MAP.md).
 [Demo video (under 3:00): VIDEO_URL] · [Builder Center post: BLOG_URL] · [Repo](https://github.com/anshul23102/blanket-run)
 
 `[OWNER-ONLY items, including these placeholders: see the owner checklist in docs/SUBMISSION.md. Delete this line before submitting.]`
@@ -113,7 +117,20 @@ Blanket Run is the **supply layer**. It doesn't run shelters or rescue. It point
 
 The pages you will see: **Start**, **Dashboard**, **Needs**, **Runs**, **Stock**, **Map**, **Districts and shelters**, **Directory**, **Reports and print** (night report, print kit with token cards, the A4 "how to ask" poster and the delivery slip, and the Recorded night), **Help** (helplines first, "what to say" scripts, rescue and ID-refused cards, SOS builder, donate panel) and the caretaker's **Shelter** flow. The alert bell and the language switch are in the header of every page.
 
-Architecture diagram: [docs/architecture.svg](docs/architecture.svg) (drawn from the CDK stack in `infra/`; check it against what you deployed). Screenshots: SCREENSHOTS_AND_DIAGRAM_TO_BE_ADDED_BY_OWNER (`docs/screens/*.png` do not exist yet).
+Architecture diagram: [docs/architecture.svg](docs/architecture.svg) (drawn from the CDK stack in `infra/`; check it against what you deployed)..
+
+### Screenshots (20 Dec 2026)
+The Start page is the live site (the weather line and cold level are real). The other screens are the app in **demo mode**: the needs, stock, volunteers and the recorded-night events are simulated and labelled "Simulated / Demo" on screen; the shelters are real DUSIB records. The Telegram image is a real reply from the live bot.
+
+| | |
+|---|---|
+| ![Start page, live weather](docs/media/01-start.jpg) **Start** (live) | ![Dashboard](docs/media/02-dashboard.jpg) **Dashboard** |
+| ![Needs ranked, with the reason](docs/media/03-needs.jpg) **Needs**: ranked, with the reason | ![Map with live status line](docs/media/04-map.jpg) **Map** |
+| ![Districts and shelters, DUSIB report](docs/media/05-districts.jpg) **Districts and shelters** (real DUSIB report) | ![Directory of helplines](docs/media/06-directory.jpg) **Directory** |
+| ![Token card for people with no phone](docs/media/07-token-card.jpg) **Token card** | ![Recorded night, 15 January 2026](docs/media/08-recorded-night.jpg) **Recorded night** |
+| ![Volunteer runs](docs/media/09-volunteer-runs.jpg) **Volunteer: Runs** | ![Shelter request](docs/media/10-shelter-request.jpg) **Shelter: ask in one tap** |
+| ![Telegram bot confirm card](docs/media/11-telegram-bot.jpg) **Telegram bot** (real reply; nothing saved until Yes) | |
+
 
 ---
 
